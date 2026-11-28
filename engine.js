@@ -494,6 +494,6 @@
   return {
     clone, stateAt, territory, analyse, coachLevel, analysisMs, LEVELS,
     geom, flood, allGroups, tryPlay, isOwnEye, stars, handicapPoints, newState, play, pass, undo, coord,
-    serialize, deserialize, toSGF, scoreArea, chooseMove, suggest, estimateDead, runPlayout, candidates
+    serialize, deserialize, toSGF, scoreArea, chooseMove, suggest, estimateDead, runPlayout, candidates, describe, nothingLeft: () => TX.T('engine.nothing-left')
   };
 });
