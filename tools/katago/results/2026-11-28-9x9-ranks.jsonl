@@ -48,3 +48,36 @@
 {"level":"x1","rank":"20k","gc":"b","hcap":4,"n":9,"moves":96,"gcWon":true,"winner":1,"how":"B+66.5"}
 {"level":"x0","rank":"10k","gc":"b","hcap":0,"n":9,"moves":80,"gcWon":false,"winner":2,"how":"gocoach resigned"}
 {"level":"x0","rank":"5k","gc":"b","hcap":0,"n":9,"moves":74,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.4","rank":"20k","gc":"b","hcap":0,"n":9,"moves":100,"gcWon":true,"winner":1,"how":"B+17.5"}
+{"level":"x0.2","rank":"10k","gc":"b","hcap":0,"n":9,"moves":91,"gcWon":true,"winner":1,"how":"B+29.5"}
+{"level":"x0.2","rank":"15k","gc":"b","hcap":0,"n":9,"moves":98,"gcWon":true,"winner":1,"how":"B+10.5"}
+{"level":"x0.6","rank":"20k","gc":"b","hcap":0,"n":9,"moves":46,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.4","rank":"15k","gc":"b","hcap":0,"n":9,"moves":70,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.6","rank":"20k","gc":"b","hcap":2,"n":9,"moves":77,"gcWon":true,"winner":1,"how":"B+0.5"}
+{"level":"x0.8","rank":"20k","gc":"b","hcap":2,"n":9,"moves":72,"gcWon":true,"winner":1,"how":"B+0.5"}
+{"level":"x0.8","rank":"20k","gc":"b","hcap":3,"n":9,"moves":69,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x1","rank":"20k","gc":"b","hcap":3,"n":9,"moves":67,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x1","rank":"20k","gc":"b","hcap":4,"n":9,"moves":87,"gcWon":true,"winner":1,"how":"B+10.5"}
+{"level":"x0","rank":"10k","gc":"w","hcap":0,"n":9,"moves":65,"gcWon":false,"winner":1,"how":"gocoach resigned"}
+{"level":"x0.2","rank":"10k","gc":"w","hcap":0,"n":9,"moves":73,"gcWon":false,"winner":1,"how":"gocoach resigned"}
+{"level":"x0","rank":"5k","gc":"w","hcap":0,"n":9,"moves":111,"gcWon":true,"winner":2,"how":"W+9.5"}
+{"level":"x0.2","rank":"15k","gc":"w","hcap":0,"n":9,"moves":99,"gcWon":true,"winner":2,"how":"W+1.5"}
+{"level":"x0.4","rank":"20k","gc":"w","hcap":0,"n":9,"moves":69,"gcWon":false,"winner":1,"how":"gocoach resigned"}
+{"level":"x0.6","rank":"20k","gc":"b","hcap":2,"n":9,"moves":49,"gcWon":true,"winner":1,"how":"B+6.5"}
+{"level":"x0.6","rank":"20k","gc":"w","hcap":0,"n":9,"moves":101,"gcWon":false,"winner":1,"how":"B+23.5"}
+{"level":"x0.8","rank":"20k","gc":"b","hcap":2,"n":9,"moves":67,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.4","rank":"15k","gc":"w","hcap":0,"n":9,"moves":136,"gcWon":true,"winner":2,"how":"resign"}
+{"level":"x1","rank":"20k","gc":"b","hcap":3,"n":9,"moves":45,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.8","rank":"20k","gc":"b","hcap":3,"n":9,"moves":65,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x1","rank":"20k","gc":"b","hcap":4,"n":9,"moves":61,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0","rank":"5k","gc":"b","hcap":0,"n":9,"moves":66,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0","rank":"10k","gc":"b","hcap":0,"n":9,"moves":70,"gcWon":true,"winner":1,"how":"B+0.5"}
+{"level":"x0.2","rank":"15k","gc":"b","hcap":0,"n":9,"moves":123,"gcWon":true,"winner":1,"how":"resign"}
+{"level":"x0.4","rank":"20k","gc":"b","hcap":0,"n":9,"moves":82,"gcWon":true,"winner":1,"how":"B+4.5"}
+{"level":"x0.2","rank":"10k","gc":"b","hcap":0,"n":9,"moves":84,"gcWon":true,"winner":1,"how":"B+6.5"}
+{"level":"x0.4","rank":"15k","gc":"b","hcap":0,"n":9,"moves":94,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.6","rank":"20k","gc":"b","hcap":2,"n":9,"moves":57,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.6","rank":"20k","gc":"b","hcap":0,"n":9,"moves":90,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x0.8","rank":"20k","gc":"b","hcap":2,"n":9,"moves":61,"gcWon":true,"winner":1,"how":"B+2.5"}
+{"level":"x0.8","rank":"20k","gc":"b","hcap":3,"n":9,"moves":49,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x1","rank":"20k","gc":"b","hcap":3,"n":9,"moves":53,"gcWon":false,"winner":2,"how":"gocoach resigned"}
