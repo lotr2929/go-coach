@@ -152,6 +152,7 @@ dialog { background: var(--surface); color: var(--ink); border: 0; border-radius
 dialog::backdrop { background: rgba(20, 24, 23, .45); }
 .opt { margin: 10px 0; }
 .opt .lbl { display: block; font-size: .85rem; color: var(--mute); margin-bottom: 4px; }
+.opt select { font: inherit; padding: 2px 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .chips label { position: relative; }
 .chips input { position: absolute; opacity: 0; inset: 0; }

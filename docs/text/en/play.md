@@ -30,16 +30,10 @@ White
 Random
 
 ## opt.level
-Computer level
+Computer's rank
 
-## opt.easy
-Easy
-
-## opt.medium
-Medium
-
-## opt.hard
-Hard
+## opt.rank
+{kyu} kyu
 
 ## opt.handicap
 Handicap stones

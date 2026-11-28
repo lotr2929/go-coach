@@ -30,7 +30,7 @@
      stronger when the computer is Black and has them. */
   function opponentKyu(g) {
     const size = g.size <= 9 ? 9 : g.size <= 13 ? 13 : 19;
-    const base = (LEVEL_KYU[size] || LEVEL_KYU[9])[g.level] || 20;
+    const base = /^\d+k$/.test(g.level) ? parseInt(g.level, 10) : (LEVEL_KYU[size] || LEVEL_KYU[9])[g.level] || 20; /* a rank, e.g. 20k */
     const stones = g.handicap >= 2 ? g.handicap : 0;
     return base + (g.human === 1 ? 1 : -1) * stones * STONE[size];
   }
@@ -128,7 +128,8 @@
     report(apply(st, kyu, solved ? 1 : 0, 1), solved ? 'after-lesson' : 'after-lesson-wrong');
   }
   paint();
-  Object.assign(api, { game, lesson, read, text: () => text(read()) });
+  const mine = () => { const st = read(); return st.whole === null ? START : st.whole; }; /* the whole grade, for the New game box */
+  Object.assign(api, { game, lesson, read, mine, text: () => text(read()) });
   G.grade = api;
   return api;
 });

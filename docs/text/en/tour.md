@@ -99,7 +99,7 @@ Keep this game in the cloud. Press it again to save your latest moves over the s
 New game
 
 ## new.text
-Choose the board size (9 × 9 is quick, 13 × 13 is medium, 19 × 19 is the full game), your colour, the computer’s level (Easy, Medium or Hard), the coach’s level and any handicap stones. Starting a new game also clears the chat.
+Choose the board size (9 × 9 is quick, 13 × 13 is medium, 19 × 19 is the full game), your colour, the computer’s rank (from 30 kyu up to the strongest it plays on that board) and any handicap stones. Starting a new game also clears the chat.
 
 ## chat.title
 The chat

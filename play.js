@@ -30,17 +30,30 @@
       lab.append(inp, sp); box.append(lab);
     }
   }
-  const chosen = name => { const c = document.querySelector(`input[name="${name}"]:checked`); return c ? c.value : null; };
+  const chosen = name => { const c = document.querySelector(`input[name="${name}"]:checked, select[name="${name}"]`); return c ? c.value : null; };
+  /* The computer's rank (Boon, 28 Nov 2026: ranks, not Easy, Medium and Hard): from 30 kyu up to the strongest it plays on the
+     chosen board size (rank.js). It starts at the rank chosen last time, or else at the player's own grade. */
+  function rankPicker() {
+    const R = window.GoRank, n = +(chosen('size') || settings.size), top = R.strongest(n);
+    const was = chosen('level') || settings.level;
+    const want = /^\d+k$/.test(was) ? parseInt(was, 10) : G.grade ? G.grade.mine() : R.WEAKEST;
+    const el = $('#optLevel');
+    el.innerHTML = '<label><span class="lbl"></span><select name="level"></select></label>';
+    el.querySelector('.lbl').textContent = T('opt.level');
+    const sel = el.querySelector('select');
+    for (let k = R.WEAKEST; k >= top; k--) sel.add(new Option(T('opt.rank', { kyu: k }), k + 'k'));
+    sel.value = Math.max(top, Math.min(R.WEAKEST, Math.round(want))) + 'k';
+  }
 
   function openNewDialog() {
     chips($('#optSize'), 'size', T('opt.size'), [[9, '9×9'], [13, '13×13'], [19, '19×19']], settings.size);
     chips($('#optColour'), 'colour', T('opt.colour'), [['black', T('opt.black')], ['white', T('opt.white')], ['random', T('opt.random')], ['both', T('opt.both')]], settings.colour);
-    chips($('#optLevel'), 'level', T('opt.level'), [['easy', T('opt.easy')], ['medium', T('opt.medium')], ['hard', T('opt.hard')]], settings.level);
+    $('#optLevel').innerHTML = ''; rankPicker();
     chips($('#optHandicap'), 'handicap', T('opt.handicap'), [[0, T('opt.none')], [2, '2'], [3, '3'], [4, '4'], [5, '5']], settings.handicap);
     const help = () => {
       $('#newHelp').textContent = T('new-help');
     };
-    $('#newForm').onchange = help; help();
+    $('#newForm').onchange = e => { if (e.target.name === 'size') rankPicker(); help(); }; help();
     if (G.newTabs) G.newTabs.show('new'); /* the box always opens on its first tab (cloudsave.js adds the second, Saved games) */
     $('#newDlg').showModal();
   }
@@ -235,7 +248,9 @@
     /* Back on a line already played (Boon, 28 Nov 2026): the computer plays the same move again, so the line ahead is kept. */
     const next = ahead(), again = next.length > 0 && next[0].c === s.turn;
     Play.thinking = true; renderPlay();
-    const res = again ? { move: next[0].i, note: window.GoText.T('engine.nothing-left') } : await E.chooseMove(s, s.turn, { level: Play.level, cancelled: () => tok !== Play.token });
+    const cancelled = () => tok !== Play.token, rank = /^\d+k$/.test(Play.level) ? parseInt(Play.level, 10) : null; /* old games: easy, medium, hard */
+    const res = again ? { move: next[0].i, note: window.GoText.T('engine.nothing-left') }
+      : rank !== null ? await window.GoRank.choose(E, window.GoSearch, s, s.turn, { rank, cancelled }) : await E.chooseMove(s, s.turn, { level: Play.level, cancelled });
     if (tok !== Play.token || !res) return;
     /* Resign when clearly lost, or pass first when nothing is left worth playing (endgame.js). Not in the guided first game. */
     const end = Play.guided || again ? null : window.GoEndgame.decide(E, s, s.turn, res.move, Play.endMem || (Play.endMem = {}));
