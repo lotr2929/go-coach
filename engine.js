@@ -32,6 +32,7 @@
   const scratch = {};
   function flood(g, board, i) {
     const sc = scratch[g.n] || (scratch[g.n] = { m: new Int32Array(g.n * g.n), l: new Int32Array(g.n * g.n), s: 0 });
+    if (sc.s >= 0x7ffffff0) { sc.m.fill(0); sc.l.fill(0); sc.s = 0; } /* the marks are 32-bit: start again before they overflow */
     const stamp = ++sc.s, c = board[i];
     const stones = [i], libs = [];
     sc.m[i] = stamp;
@@ -336,7 +337,9 @@
     if (level === 'hard' || level === 'expert') { /* tree search in search.js */
       /* The coach (expert) searches on every core of the device (parallel.js); the computer (hard) on one. */
       const S = level === 'expert' && typeof GoParallel !== 'undefined' ? GoParallel : typeof GoSearch !== 'undefined' ? GoSearch : require('./search.js');
-      const r = await S.search(s, color, { ms, oppPassed, cancelled: opts.cancelled });
+      /* Passing is a choice once the opponent has passed or the board is filling up (as for Medium), so the computer can stop
+         instead of filling in its own territory when the opponent plays on. */
+      const r = await S.search(s, color, { ms, oppPassed: oppPassed || s.moves.length > N * 0.45, cancelled: opts.cancelled });
       const c = r && cands.find(q => q.move === r.move);
       return r && (r.move < 0 ? { move: -1, note: TX.T('engine.nothing-left'), winrate: r.winrate } : { move: r.move, note: c ? describe(c) : TX.T('engine.reading-ahead'), winrate: r.winrate });
     }

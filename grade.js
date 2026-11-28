@@ -15,8 +15,8 @@
   const START = 25;           /* a new player's estimate, in kyu: uncertain, so it moves fast at first */
   const SCALE = 120;          /* about 70% wins against a player one grade weaker, as in European ratings at kyu level */
   /* The computer's strength in kyu. 9×9 measured against KataGo (25 Nov 2026): Easy about 30 kyu, Medium about 20 kyu,
-     Hard about 7 to 8 kyu. 13×13 and 19×19 are estimates until measured: the engine is weaker on larger boards. */
-  const LEVEL_KYU = { 9: { easy: 30, medium: 20, hard: 8 }, 13: { easy: 30, medium: 22, hard: 12 }, 19: { easy: 30, medium: 24, hard: 15 } };
+     Hard about 7 to 8 kyu. 13×13 Hard measured (28 Nov 2026): about 10 kyu. The rest are estimates until measured. */
+  const LEVEL_KYU = { 9: { easy: 30, medium: 20, hard: 8 }, 13: { easy: 30, medium: 22, hard: 10 }, 19: { easy: 30, medium: 24, hard: 15 } };
   /* What one handicap stone is worth, in grades, by board size (a stone matters more on a small board). */
   const STONE = { 9: 3, 13: 2, 19: 1 };
 
