@@ -33,7 +33,7 @@ Two layouts:
 
 ## Features
 
-- **Games against the computer** on 9×9, 13×13 and 19×19; handicap; Easy, Medium, Hard (Hard is about 7 to 8 kyu on 9×9). The
+- **Games against the computer** on 9×9, 13×13 and 19×19; handicap; Easy, Medium, Hard (Hard is about 7 to 8 kyu on 9×9, about 10 kyu on 13×13). The
   computer resigns when clearly lost and passes when nothing is left. Undo and redo, a move tree, scoring with dead stones,
   saving games (on the device and, with the Save button, in the cloud).
 - **The coach**: a chat that recognises plain requests ("basic rules", "show me the welcome message"), hints, analysis

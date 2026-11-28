@@ -15,3 +15,10 @@
 {"level":"expert","rank":"10k","gc":"w","hcap":0,"n":13,"moves":183,"gcWon":true,"winner":2,"how":"W+5.5"}
 {"level":"hard","rank":"15k","gc":"b","hcap":0,"n":13,"moves":220,"gcWon":true,"winner":1,"how":"B+13.5"}
 {"level":"expert","rank":"5k","gc":"w","hcap":0,"n":13,"moves":163,"gcWon":false,"winner":1,"how":"B+166.5"}
+{"level":"hard","rank":"10k","gc":"b","hcap":0,"n":13,"moves":188,"gcWon":true,"winner":1,"how":"B+10.5"}
+{"level":"expert","rank":"10k","gc":"b","hcap":0,"n":13,"moves":174,"gcWon":true,"winner":1,"how":"B+10.5"}
+{"level":"expert","rank":"5k","gc":"b","hcap":0,"n":13,"moves":164,"gcWon":false,"winner":2,"how":"W+179.5"}
+{"level":"hard","rank":"15k","gc":"w","hcap":0,"n":13,"moves":205,"gcWon":false,"winner":1,"how":"B+62.5"}
+{"level":"hard","rank":"10k","gc":"w","hcap":0,"n":13,"moves":199,"gcWon":true,"winner":2,"how":"W+3.5"}
+{"level":"expert","rank":"10k","gc":"w","hcap":0,"n":13,"moves":188,"gcWon":true,"winner":2,"how":"W+5.5"}
+{"level":"expert","rank":"5k","gc":"w","hcap":0,"n":13,"moves":197,"gcWon":false,"winner":1,"how":"B+125.5"}
