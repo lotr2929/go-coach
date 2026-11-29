@@ -15,8 +15,9 @@
   const START = 25;           /* a new player's estimate, in kyu: uncertain, so it moves fast at first */
   const SCALE = 120;          /* about 70% wins against a player one grade weaker, as in European ratings at kyu level */
   /* The computer's strength in kyu. 9×9 measured against KataGo (25 Nov 2026): Easy about 30 kyu, Medium about 20 kyu,
-     Hard about 7 to 8 kyu. 13×13 Hard measured (28 Nov 2026): about 10 kyu. The rest are estimates until measured. */
-  const LEVEL_KYU = { 9: { easy: 30, medium: 20, hard: 8 }, 13: { easy: 30, medium: 22, hard: 10 }, 19: { easy: 30, medium: 24, hard: 15 } };
+     Hard about 7 to 8 kyu. 13×13 Hard measured (28 Nov 2026): about 10 kyu; 19×19 Hard (29 Nov 2026): about 14 kyu. Games at a rank
+     (e.g. 20k, rank.js) use the rank itself. */
+  const LEVEL_KYU = { 9: { easy: 30, medium: 20, hard: 8 }, 13: { easy: 30, medium: 22, hard: 10 }, 19: { easy: 30, medium: 24, hard: 14 } };
   /* What one handicap stone is worth, in grades, by board size (a stone matters more on a small board). */
   const STONE = { 9: 3, 13: 2, 19: 1 };
 
@@ -30,7 +31,7 @@
      stronger when the computer is Black and has them. */
   function opponentKyu(g) {
     const size = g.size <= 9 ? 9 : g.size <= 13 ? 13 : 19;
-    const base = (LEVEL_KYU[size] || LEVEL_KYU[9])[g.level] || 20;
+    const base = /^\d+k$/.test(g.level) ? parseInt(g.level, 10) : (LEVEL_KYU[size] || LEVEL_KYU[9])[g.level] || 20; /* a rank, e.g. 20k */
     const stones = g.handicap >= 2 ? g.handicap : 0;
     return base + (g.human === 1 ? 1 : -1) * stones * STONE[size];
   }
@@ -128,7 +129,8 @@
     report(apply(st, kyu, solved ? 1 : 0, 1), solved ? 'after-lesson' : 'after-lesson-wrong');
   }
   paint();
-  Object.assign(api, { game, lesson, read, text: () => text(read()) });
+  const mine = () => { const st = read(); return st.whole === null ? START : st.whole; }; /* the whole grade, for the New game box */
+  Object.assign(api, { game, lesson, read, mine, text: () => text(read()) });
   G.grade = api;
   return api;
 });
