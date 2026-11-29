@@ -39,6 +39,7 @@ const fromGtp = (n, v) => {
   for (const p of E.handicapPoints(n, hcap)) await kg.send(`play B ${E.coord(n, p)}`);
   let result = null, moves = 0;
   const mem = {};
+  let wouldResign = 0;
   while (!result) {
     const col = s.turn;
     if (moves >= n * n * 2) break;
@@ -48,7 +49,8 @@ const fromGtp = (n, v) => {
         : await E.chooseMove(s, col, { level });
       let m = r ? r.move : -1;
       const end = END.decide(E, s, col, m, mem);
-      if (end === 'resign') { result = { winner: 3 - gc, how: 'gocoach resigned' }; break; }
+      if (end === 'resign' && !process.env.NORESIGN) { result = { winner: 3 - gc, how: 'gocoach resigned' }; break; }
+      if (end === 'resign' && !wouldResign) wouldResign = moves; /* NORESIGN=1: note it, play on (checks the resign rule) */
       if (end === 'pass') m = -1;
       if (m < 0) E.pass(s); else if (!E.play(s, m).ok) { result = { error: 'gocoach illegal' }; break; }
       const a = await kg.send(`play ${col === 1 ? 'B' : 'W'} ${m < 0 ? 'pass' : E.coord(n, m)}`);
@@ -68,6 +70,6 @@ const fromGtp = (n, v) => {
     result = { winner: w, how: fs };
   }
   kg.kill();
-  console.log(JSON.stringify(Object.assign({ level, rank, gc: gcCol, hcap, n, moves, gcWon: result.winner === gc }, result)));
+  console.log(JSON.stringify(Object.assign({ level, rank, gc: gcCol, hcap, n, moves, gcWon: result.winner === gc }, wouldResign ? { wouldResign } : {}, result)));
   process.exit(0);
 })().catch(e => { console.log(JSON.stringify({ level, rank, error: String(e) })); process.exit(1); });
