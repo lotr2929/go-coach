@@ -19,12 +19,13 @@
   const WEAKEST = 30;
   /* Settings per board size: [kyu, x]. 9×9 measured against KataGo (28-29 Nov 2026, 117 games, about ±1 grade; weaker than
      20 kyu through handicap games, one stone counted as 3 grades). 13×13 measured (29 Nov 2026, 90 games, about ±1 grade;
-     one stone counted as 2 grades; at x = 0 and 0.2 it plays about the same). 19×19 is a first estimate until measured.
+     one stone counted as 2 grades; at x = 0 and 0.2 it plays about the same). 19×19 measured (29 Nov 2026, 32 games, about
+     ±1.5 grades) from x = 0 to 0.6; weaker settings follow the 13×13 spacing (at most 5 handicap stones, worth too little there).
      The search thinks for a fixed time, so a slow phone plays somewhat weaker than these measurements (made on a server). */
   const CAL = {
     9: [[8, 0], [10, 0.2], [17.5, 0.4], [24.5, 0.6], [29, 0.8], [31.7, 1]],
     13: [[11, 0], [12, 0.2], [19, 0.4], [25, 0.6], [28, 0.8], [31, 1]],
-    19: [[14, 0], [22, 0.4], [30, 1]]
+    19: [[14, 0], [17.5, 0.2], [18.5, 0.4], [24.5, 0.6], [28, 0.8], [31, 1]]
   };
   const table = n => CAL[n <= 9 ? 9 : n <= 13 ? 13 : 19];
 
