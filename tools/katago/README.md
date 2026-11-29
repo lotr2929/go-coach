@@ -16,6 +16,13 @@ To run many games, three at a time (a four-core computer), from a list with one 
 
     xargs -P3 -L1 sh -c 'node tools/katago/match.js "$0" "$1" "$2" "$3" "$4" >> results.jsonl' < jobs.txt
 
+## match-net.js (trial, 29 Nov 2026)
+Plays one game: a small KataGo model against KataGo imitating a human rank, to see whether a small model could run Go Coach's stronger ranks and the coach (docs/decisions.md, "Two engines").
+
+    NET=tools/katago/bin/<small model>.bin.gz node tools/katago/match-net.js <p0.8|v16> <rank e.g. 10k> <b|w> <handicap> <size>
+
+`p<T>` uses only the model's first guess (no search), drawn with temperature T in plain JavaScript, as a phone would run it: p0 is its top choice, higher is weaker. `v<N>` uses KataGo's search with N visits. The line also gives `msPerMove` on this computer. calibrate.js reads the results like match.js's.
+
 ## summarise.js
     node tools/katago/summarise.js tools/katago/results/<file>.jsonl
 
