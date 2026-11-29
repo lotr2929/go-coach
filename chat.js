@@ -129,6 +129,10 @@
     const q = text.trim();
     if (!q) return;
     G.chatRecord('user', q); /* your question heads the exchange; the coach's answers go under it */
+    route(q);
+  }
+  /* Works out and does what q asks, without showing q again (a "Did you mean" choice shows its own words). */
+  function route(q) {
     const info = G.lessonInfo();
     const teaching = !!(G.teaching && G.teaching.on), exploring = !!(G.exploring && G.exploring.on), kifu = !!(G.kifu && G.kifu.on), setup = !!(G.setupOn && G.setupOn());
     if (teaching && G.teaching.ask(q)) return;
@@ -143,6 +147,7 @@
     if (r.topic) { topic = r.topic; G.focus = 'term'; }
     const f = r.action ? (info ? LESSON_ACTIONS : held ? TEACH_ACTIONS : PLAY_ACTIONS)[r.action] : null;
     if (r.action && !f) return say(T('game-only'));
+    if (r.suggest) return menu(r.suggest.map(c => ({ label: c.label, run: () => route(c.say) })), r.text); /* "Did you mean" (understand.js) */
     if (r.text) say(r.text);
     if (f && !['history', 'kifu'].includes(r.action) && G.pageOpen()) G.closePage();
     if (f) f(r.arg);

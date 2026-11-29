@@ -1,8 +1,8 @@
 /* Go Coach — the coach's brain. Understands typed questions with keyword rules and reads the board with the local engine. No AI service. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./text.js'));
-  else root.GoCoach = factory(root.GoText);
-})(typeof self !== 'undefined' ? self : this, function (TX) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./text.js'), require('./understand.js'));
+  else root.GoCoach = factory(root.GoText, root.GoUnderstand);
+})(typeof self !== 'undefined' ? self : this, function (TX, U) {
   'use strict';
   const { T } = TX; /* the wording, from docs/text (text.js) */
 
@@ -108,7 +108,14 @@
   const coordName = (n, i) => LETTERS[i % n] + (n - ((i / n) | 0));
   const out = (text, extra) => Object.assign({ text }, extra || {});
 
+  /* The coach's answer to a typed message. When its rules below miss, understand.js tries other ways of asking (phrases.md) and
+     corrects spelling slips towards the words the coach knows; failing that, the answer carries "Did you mean" choices (suggest). */
+  const knownWords = () => shapeTerms().concat(TERMS).flatMap(x => x.w).concat(LESSON_WORDS.flatMap(x => x[1]));
   function reply(text, ctx) {
+    return U.understand(text, q => match(q, ctx), knownWords());
+  }
+
+  function match(text, ctx) {
     ctx = ctx || {};
     const n = ctx.n || 9;
     const raw = String(text || '').trim();
@@ -190,7 +197,7 @@
     if (has(/^(help|\?)$|\bwhat can (you|i)\b|\bhow do i use (you|this|the coach)\b/)) return out(HELP);
     const term = findTerm(t);
     if (term) return out(term.t, { topic: term.w[0] });
-    return out(FALLBACK);
+    return out(FALLBACK, { fallback: true });
   }
 
   /* What would a move at idx do? Uses the engine E and the game state s. */

@@ -228,7 +228,7 @@
       }
       if (has(/\b(explain|more detail|tell me more|elaborate|why|how come|clarify|confused|don'?t (understand|get)|what does (that|this) mean|what do you mean)\b/)) {
         const r = C.reply(q, { n: 9 });
-        if (!r.action && r.text && !/^I am a rule-based coach/.test(r.text) && t.split(' ').length > 3) return false;
+        if (!r.action && r.text && !r.fallback && t.split(' ').length > 3) return false;
         settle();
         say(sc.more || w('ask-anything'));
         return true;
