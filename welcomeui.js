@@ -10,7 +10,7 @@
   const ACTIONS = {
     whatisgo: () => G.openDoc('whatisgo'),
     history: () => G.openHistory(),
-    teach: () => G.showMenu(), /* "Teach me" goes straight to the lessons (Boon, 25 Nov 2026) */
+    teach: () => G.course.teachMe(), /* "Teach me": Learn by playing at the player's level (Boon, 29 Nov 2026; courseui.js) */
     coach: () => {
       if (busy()) return G.say(T('welcome.coach-busy'));
       if (settings.mode === 'coach') return G.say(T('welcome.coach-already'));
