@@ -9,6 +9,9 @@
   const css = document.createElement('style');
   css.textContent = 'body:not(.paging) #btnBoardSize { display: none !important; }';
   document.head.append(css);
+  /* (29 Nov 2026) claude.ai's own page frame pads the top and bottom by the phone's safe areas, and Go Coach's body does the
+     same, so on a phone the page was taller than the screen and the message box sat below it. The frame's padding is removed. */
+  css.textContent += ' :root { padding: 0 !important; }';
   new MutationObserver(() => {
     if (!document.body.classList.contains('paging') && G.boardBig && G.boardBig()) G.setBoardBig(false);
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -75,7 +78,7 @@
     const E = G.E;
     let showChat = false, seen = -1;
     const ownGame = () => { const P = G.Play; return !!(P && P.s) && !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) &&
-      !(G.exploring && G.exploring.on) && !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()); };
+      !(G.exploring && G.exploring.on) && !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()) && !(G.courseOn && G.courseOn()); };
     const line = () => { const P = G.Play, out = P.s.moves.slice(); for (let r = P.redo.length - 1; r >= 0; r--) out.push(...P.redo[r]); return out; };
     function paint() {
       const P = G.Play;

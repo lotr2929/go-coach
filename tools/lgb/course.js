@@ -183,7 +183,7 @@
 
   function start() {
     const st = G.settings;
-    Object.assign(st, { size: 9, colour: 'black', level: 'easy', handicap: 0, mode: 'play' });
+    Object.assign(st, { size: 9, colour: 'black', level: 'easy', handicap: 0 }); /* the mode is left as it is (Boon, 29 Nov 2026: it switched him to Play) */
     if (G.saveSettings) G.saveSettings();
     C.on = false;
     G.startNewGame();
@@ -212,4 +212,5 @@
   G.askCoach = q => (/\b(level\s*(1|one)|learn(ing)? by playing|discovering go)\b/i.test(q) || (!inPuzzles() && !(G.teaching && G.teaching.on) && lessonAsk(q))
     ? (fresh(), true) : ask ? ask(q) : false);
   G.courseLevel1 = start;
+  G.courseOn = () => C.on; /* mock.js: a Learn by playing game keeps the chat, never the moves list */
 })();
