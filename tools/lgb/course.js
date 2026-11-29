@@ -197,7 +197,19 @@
     G.lessonFiles.menuItems = () => [{ head: true, label: 'Learn by playing', note: 'A real game against the computer, with five lessons on the way.' },
       { label: '• Level 1 (30 kyu): Discovering Go', run: () => { if (G.exitLesson) G.exitLesson(); start(); } }].concat(items());
   }
+  /* (Boon, 29 Nov 2026) "Teach me" goes straight to Learn by playing, and the old lessons are retired: the Lessons menu, the
+     built-in lessons and the lessons by grade are no longer offered. Asking for the lessons ("teach me", "lessons", "lesson 3",
+     the welcome's "Teach me"), in the chat or anywhere that opened the menu, starts Level 1 instead. Puzzle mode keeps its own
+     list (learn.js showMenu shows the solved puzzles there); "basic rules" still starts the step-by-step teacher. */
+  const fresh = () => { if (G.Lesson && G.Lesson.on && !(G.isPuzzle && G.isPuzzle())) G.exitLesson(); start(); };
+  const inPuzzles = () => !!(G.isPuzzle && G.isPuzzle());
+  const menu = G.showMenu;
+  G.showMenu = () => (inPuzzles() ? menu() : fresh());
+  const open = G.openLesson; /* lesson and puzzle files open through it too (lessonfiles.js): only the built-in lessons are retired */
+  G.openLesson = i => { const L = G.LS.list[i]; return L && !String(L.id).startsWith('file:') ? fresh() : open(i); };
+  const lessonAsk = q => { try { const r = window.GoCoach.reply(q, { n: 9 }); return !!(r && ['teach', 'menu', 'lesson'].includes(r.action)); } catch (e) { return false; } };
   const ask = G.askCoach;
-  G.askCoach = q => (/\b(level\s*(1|one)|learn(ing)? by playing|discovering go)\b/i.test(q) ? (start(), true) : ask ? ask(q) : false);
+  G.askCoach = q => (/\b(level\s*(1|one)|learn(ing)? by playing|discovering go)\b/i.test(q) || (!inPuzzles() && !(G.teaching && G.teaching.on) && lessonAsk(q))
+    ? (fresh(), true) : ask ? ask(q) : false);
   G.courseLevel1 = start;
 })();
