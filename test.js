@@ -223,7 +223,7 @@ async function t(name, fn) {
     assert.strictEqual(C.reply('explain the position', { n: 9 }).action, 'summary');
     assert.strictEqual(C.reply('what should I be thinking about?', { n: 9 }).action, 'think');
   });
-  await t('teach me opens the lessons; basic rules, guided game and the welcome are understood in words', () => {
+  await t('teach me starts Learn by playing; basic rules, guided game and the welcome are understood in words', () => {
     const ask = q => C.reply(q, { n: 9 });
     for (const q of ['teach me', 'Can you teach me?', 'please teach me', 'I want to learn Go']) assert.strictEqual(ask(q).action, 'teach', q);
     for (const q of ['basic rules', 'Basic rules of Go', 'take me to the basic rules', 'Could you teach me the basics of Go?', 'learn the rules']) assert.strictEqual(ask(q).action, 'rules', q);
@@ -477,6 +477,7 @@ async function t(name, fn) {
   await require('./test-grade.js')(t); /* the Go Coach grade */
   await require('./test-endgame.js')(t); /* when the computer passes first or resigns */
   await require('./test-problems.js')(t); /* lessons from the lessons/ folder */
+  await require('./test-course.js')(t); /* Learn by playing (Teach me) */
   console.log(failed ? failed + ' FAILED, ' + passed + ' passed' : 'all ' + passed + ' tests passed');
   process.exit(failed ? 1 : 0);
 })();

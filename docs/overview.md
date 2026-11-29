@@ -38,7 +38,8 @@ Two layouts:
   saving games (on the device and, with the Save button, in the cloud).
 - **The coach**: a chat that recognises plain requests ("basic rules", "show me the welcome message"), hints, analysis
   (best moves A to E), a territory map, Shapes, game review, and explanations in plain words.
-- **Learning**: the guided first game, a step-by-step teacher of the rules, 9×9 lessons (`lessons/`), puzzles (`puzzles/`),
+- **Learning**: "Teach me" starts Learn by playing (`course.js`, `courseui.js`): a real 9×9 game in which the computer sets up
+  each lesson on purpose and the coach guides; Level 1 (30 kyu, Discovering Go) is built. Also the guided first game, a step-by-step teacher of the rules, 9×9 lessons (`lessons/`), puzzles (`puzzles/`),
   100 famous games to step through (Kifu, `kifu/`), the History of Go and other reading pages (`docs/text/en/pages/`).
 - **Go Coach grade**: a kyu grade from puzzles solved first time and games played, shown beside the player's name.
 - **Accounts**: the app opens fresh as a guest each time; signing in is typing a name (no password yet), which keeps grade,

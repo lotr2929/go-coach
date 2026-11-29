@@ -94,7 +94,7 @@
   playView.onHover = showTip;
 
   /* The game as it is kept on this device (and, with the Save button, in the cloud: cloudsave.js). */
-  const gameRecord = () => ({ human: Play.human, level: Play.level, over: Play.over, guided: !!Play.guided, both: !!Play.both, helped: !!Play.helped, edited: !!Play.edited, graded: !!Play.graded, s: E.serialize(Play.s), tree: Play.tree, cloudId: Play.cloudId || null });
+  const gameRecord = () => ({ human: Play.human, level: Play.level, over: Play.over, guided: !!Play.guided, both: !!Play.both, helped: !!Play.helped, edited: !!Play.edited, graded: !!Play.graded, course: Play.course || null, s: E.serialize(Play.s), tree: Play.tree, cloudId: Play.cloudId || null });
   function saveGame() {
     if (!Play.s) return;
     if (G.Tree) Play.tree = G.Tree.add(Play.tree || G.Tree.fresh(), Play.s.moves); /* the move tree (movetree.js) keeps every line tried */
@@ -105,6 +105,7 @@
     if (G.kifu && G.kifu.on) G.exitKifu(true);
     Play.token++;
     Play.guided = !!(opts && opts.guided); Play.seen = {};
+    Play.course = (opts && opts.course) || null; /* a Learn by playing game (course.js, courseui.js) */
     Play.helped = false; Play.edited = false; Play.graded = false; /* for the Go Coach grade (grade.js) */
     Play.endMem = {}; Play.compResigned = false; /* endgame.js: turns in a row the computer has been clearly lost; computer.js */
     Play.s = E.newState(settings.size, settings.handicap);
@@ -130,7 +131,7 @@
     if (!g) return false;
     try {
       Play.s = E.deserialize(g.s); Play.human = g.human; Play.level = g.level; Play.over = !!g.over; Play.guided = !!g.guided; Play.both = !!g.both; Play.seen = {}; Play.cloudId = g.cloudId || null;
-      Play.helped = !!g.helped; Play.edited = !!g.edited; Play.graded = !!g.graded;
+      Play.helped = !!g.helped; Play.edited = !!g.edited; Play.graded = !!g.graded; Play.course = g.course || null;
       Play.tree = g.tree && g.tree.k ? g.tree : null;
     } catch (e) { return false; }
     Play.token++; Play.redo = []; Play.lastAI = null; Play.compResigned = false; G.explained = null; G.lastExplain = null; /* a game opened over another one (from the saved games) drops the old game's leftovers */
@@ -249,11 +250,16 @@
     const next = ahead(), again = next.length > 0 && next[0].c === s.turn;
     Play.thinking = true; renderPlay();
     const cancelled = () => tok !== Play.token, rank = /^\d+k$/.test(Play.level) ? parseInt(Play.level, 10) : null; /* old games: easy, medium, hard */
+    /* A Learn by playing game: the computer sets up a lesson when one is due (courseui.js). */
+    const lesson = !again && Play.course && G.course ? await G.course.move(s) : null;
+    if (tok !== Play.token) return;
     const res = again ? { move: next[0].i, note: window.GoText.T('engine.nothing-left') }
+      : lesson !== null ? { move: lesson, note: '' }
       : rank !== null ? await window.GoRank.choose(E, window.GoSearch, s, s.turn, { rank, cancelled }) : await E.chooseMove(s, s.turn, { level: Play.level, cancelled });
     if (tok !== Play.token || !res) return;
     /* Resign when clearly lost, or pass first when nothing is left worth playing (endgame.js). Not in the guided first game. */
-    const end = Play.guided || again ? null : window.GoEndgame.decide(E, s, s.turn, res.move, Play.endMem || (Play.endMem = {}));
+    let end = Play.guided || again || lesson !== null ? null : window.GoEndgame.decide(E, s, s.turn, res.move, Play.endMem || (Play.endMem = {}));
+    if (end === 'resign' && Play.course) end = null; /* a lesson game is played to the count */
     if (tok !== Play.token) return;
     Play.thinking = false;
     Play.redo = again ? keepAhead(res.move) : [];
@@ -410,7 +416,7 @@
     if (!Play.graded && G.grade) {
       Play.graded = true;
       G.grade.game({ won, level: Play.level, size: Play.s.n, handicap: Play.s.handicap || 0, human: Play.human, moves: Play.s.moves.length,
-        helped: Play.helped || settings.mode === 'coach', guided: Play.guided, both: Play.both, edited: Play.edited });
+        helped: Play.helped || settings.mode === 'coach', guided: Play.guided || !!Play.course, both: Play.both, edited: Play.edited }); /* lesson games do not count */
     }
     say(title + '. ' + text);
     renderPlay(); saveGame();

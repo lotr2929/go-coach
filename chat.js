@@ -84,7 +84,8 @@
     },
     menu: () => G.showMenu(),
     lesson: arg => { const i = lessonIndex(arg); if (i >= 0) G.openLesson(i); else G.showMenu(); },
-    teach: () => G.showMenu(), /* "Teach me" goes straight to the lessons (Boon, 25 Nov 2026) */
+    teach: () => G.course.teachMe(), /* "Teach me": Learn by playing at the player's level (Boon, 29 Nov 2026; courseui.js) */
+    course: () => G.course.fromStart(),
     rules: () => G.startTeaching(),
     guided: () => G.startGuidedGame(),
     setup: () => G.startSetup(),
@@ -108,7 +109,8 @@
     menu: () => G.showMenu(),
     lesson: arg => { const i = lessonIndex(arg); if (i >= 0) G.openLesson(i); else G.showMenu(); },
     exit: () => G.exitLesson(),
-    teach: () => G.showMenu(),
+    teach: () => G.course.teachMe(),
+    course: () => G.course.fromStart(),
     rules: () => G.startTeaching(),
     guided: () => { G.exitLesson(); G.startGuidedGame(); },
     history: () => G.openHistory()
@@ -118,6 +120,7 @@
   const TEACH_ACTIONS = {
     exit: () => (G.setupOn && G.setupOn() ? G.leaveSetup() : G.kifu && G.kifu.on ? G.exitKifu() : G.exploring && G.exploring.on ? G.exitExploring() : G.exitTeaching()),
     teach: () => say(T('busy')),
+    course: () => say(T('busy')),
     rules: () => say(T('busy')),
     guided: () => say(T('busy')),
     history: () => G.openHistory(),

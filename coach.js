@@ -165,6 +165,9 @@
     /* The step-by-step teacher (teachui.js) and the guided first game (play.js), asked for in your own words. */
     if (has(/\bbasic rules\b/) || has(/^((can|could|would) you |please )*(teach me (the )?(basics|rules|game|how to play( go)?)( of go)?|(the )?basics( of go)?|learn (the )?(basics|game|rules)( of go)?)( please)?$/)) return out('', { action: 'rules' });
     if (has(/\b(guided (first )?game|(my |a )?first game|play (a game )?with (your |the )?(help|guidance))\b/)) return out('', { action: 'guided' });
+    /* Learn by playing from Level 1 (courseui.js): "start from the beginning", "teach me from the beginning", "level 1". */
+    if (has(/^((can|could|would) you |please )*(start|begin|teach me|teach|start teaching me|start learning|learn|start (again|over)|go back|take me back)( go| again| over)? (from|at|to) (the )?(very )?(beginning|start|scratch)( again)?( please)?$/) ||
+      has(/^((start|play|begin|open) )?(learn(ing)? by playing|level (1|one)|discovering go)( please)?$/)) return out('', { action: 'course' });
     if (has(/^((can|could|would) you |please )*(teach me|teach me (go|something)( about go)?|teaching mode|start (the )?(teaching|tutorial|lessons?)( mode)?|learn go|(i am|i'?m) (a )?beginner|new to go|(i want|i would like|i'?d like) to learn( go| how to play( go)?)?)( please)?$/)) return out('', { action: 'teach' });
     if (has(/\b(teach|lessons?|tutorial|beginner|learn( go)?|how (do|to) (i )?play|how does go work|rules( of go)?|basics)\b/)) {
       let id = null;
