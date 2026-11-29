@@ -115,4 +115,74 @@
     document.getElementById('btnMode').addEventListener('click', () => setTimeout(paint, 0));
     paint();
   }
+  /* 6. (Boon, 29 Nov 2026) Coach mode reacts to every move you make. Go Coach's own verdict needs the coach's analysis to have
+        finished before you moved; when it has not (you moved quickly, or the analysis was skipped), the coach now says what
+        your move does instead, so no move goes without a word. Play mode stays silent (CLAUDE.md rule 8). */
+  const P = G.Play, CM = window.GoCommentary, E2 = G.E;
+  let tapAt = 0, reacted = false, count = P && P.s ? P.s.moves.length : 0, game = P && P.s;
+  const board = document.getElementById('playBoard');
+  if (board) board.addEventListener('click', () => { tapAt = Date.now(); }, true);
+  const verdict = G.coachVerdict;
+  G.coachVerdict = (prev, i) => { const v = verdict(prev, i); if (v) reacted = true; return v; };
+  const plain = () => !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) && !(G.exploring && G.exploring.on) &&
+    !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()) && !P.both && !P.guided;
+  document.addEventListener('gc:play-changed', () => {
+    if (!P.s) return;
+    const k = P.s.moves.length, s = P.s, fresh = s === game && k === count + 1;
+    game = s; count = k;
+    if (!fresh || Date.now() - tapAt > 1500 || G.settings.mode !== 'coach' || !plain()) return;
+    const m = s.moves[k - 1];
+    if (!m || m.c !== P.human || m.i < 0) return;
+    reacted = false;
+    setTimeout(() => {
+      if (reacted || P.s !== s) return;
+      try { G.say('**Your move:**\n' + CM.render(CM.describeMove(E2, E2.stateAt(s, k - 1), m.i, m.c, P.human), { bullets: 2 })); } catch (e) {}
+    }, 0);
+  });
+
+  /* 7. (Boon, 29 Nov 2026) The suggested moves A to E: switching to Play mode takes them off the board, and switching back to
+        Coach mode brings them back. In Play mode, Analyse (help when asked) still shows them. */
+  let marksOff = (G.settings.mode || 'play') !== 'coach';
+  const marks = G.anaMarks;
+  G.anaMarks = () => (marksOff ? {} : marks());
+  const modeBtn = document.getElementById('btnMode'), anaBtn = document.getElementById('btnAnalyse');
+  if (modeBtn) modeBtn.addEventListener('click', () => { marksOff = G.settings.mode !== 'coach'; G.renderPlay(); });
+  if (anaBtn) anaBtn.addEventListener('click', () => { marksOff = false; }, true);
+
+  /* 8. (Boon, 29 Nov 2026) A Computer setting in Settings: the computer's rank, "Auto" or a rank from 30 kyu up to the
+        strongest on the board size you play. Auto plays at your own Go Coach grade, so it follows you as your grade changes
+        (a guest starts at 25 kyu). The New game box offers the same choice and both show the same setting. */
+  const R = window.GoRank, TT = (k, v) => window.GoText.T(k, v);
+  const AUTO = 'auto', AUTO_TEXT = 'Auto (at your grade)';
+  const autoRank = n => Math.max(R.strongest(n), Math.min(R.WEAKEST, Math.round(G.grade ? G.grade.mine() : 25)));
+  /* A game started on Auto gets its rank as it starts, before the computer's first move (renderPlay sends this at once). */
+  document.addEventListener('gc:play-changed', () => { if (P.s && P.level === AUTO) P.level = autoRank(P.s.n) + 'k'; });
+  const fill = (sel, n, val) => {
+    sel.textContent = '';
+    sel.add(new Option(AUTO_TEXT, AUTO));
+    for (let k = R.WEAKEST; k >= R.strongest(n); k--) sel.add(new Option(TT('play.opt.rank', { kyu: k }), k + 'k'));
+    sel.value = val === AUTO ? AUTO : Math.max(R.strongest(n), Math.min(R.WEAKEST, parseInt(val, 10) || autoRank(n))) + 'k';
+  };
+  const general = document.querySelector('#setDlg h3[data-t="screen.set-general"]');
+  if (general) {
+    const h = document.createElement('h3'); h.className = 'grp'; h.textContent = 'Computer';
+    const box = document.createElement('div'); box.className = 'opt inline';
+    const lab = document.createElement('label'); lab.className = 'lbl'; lab.htmlFor = 'setComputer'; lab.textContent = "Computer's rank:";
+    const sel = document.createElement('select'); sel.id = 'setComputer';
+    box.append(lab, sel); general.before(h, box);
+    document.getElementById('btnSettings').addEventListener('click', () => fill(sel, G.settings.size, /^\d+k$/.test(G.settings.level) ? G.settings.level : AUTO));
+    sel.addEventListener('change', () => { G.settings.level = sel.value; G.saveSettings(); G.toast(sel.value === AUTO ? 'From your next game, the computer plays at your grade.' : 'From your next game, the computer plays at ' + TT('play.opt.rank', { kyu: parseInt(sel.value, 10) }) + '.', 3000); });
+  }
+  /* The New game box: the same choice, Auto included. Its rank list is rebuilt when the board size changes. */
+  const optLevel = document.getElementById('optLevel');
+  let boxPick = null; /* the rank chosen in the box while it is open; null until the player picks one */
+  const newBtn = document.getElementById('btnNew');
+  if (newBtn) newBtn.addEventListener('click', () => { boxPick = null; }, true);
+  if (optLevel) new MutationObserver(() => {
+    const sel = optLevel.querySelector('select[name="level"]');
+    if (!sel || sel.querySelector('option[value="auto"]')) return;
+    const n = +((document.querySelector('input[name="size"]:checked') || {}).value || G.settings.size);
+    fill(sel, n, boxPick || (G.settings.level === AUTO ? AUTO : sel.value));
+    sel.addEventListener('change', () => { boxPick = sel.value; });
+  }).observe(optLevel, { childList: true, subtree: true });
 })();
