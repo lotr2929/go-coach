@@ -116,3 +116,5 @@
 {"level":"x0.8","rank":"20k","gc":"b","hcap":2,"n":9,"moves":65,"gcWon":false,"winner":2,"how":"gocoach resigned"}
 {"level":"x0.6","rank":"20k","gc":"w","hcap":0,"n":9,"moves":93,"gcWon":true,"winner":2,"how":"W+1.5"}
 {"level":"x0.8","rank":"20k","gc":"b","hcap":3,"n":9,"moves":49,"gcWon":true,"winner":1,"how":"B+0.5"}
+{"level":"x1","rank":"20k","gc":"b","hcap":4,"n":9,"moves":51,"gcWon":false,"winner":2,"how":"gocoach resigned"}
+{"level":"x1","rank":"20k","gc":"b","hcap":3,"n":9,"moves":65,"gcWon":false,"winner":2,"how":"gocoach resigned"}
