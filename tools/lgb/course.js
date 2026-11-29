@@ -112,7 +112,9 @@
       const mine = nb(s, m.i).filter(x => s.board[x] === H).map(x => E.flood(E.geom(s.n), s.board, x));
       const a = mine[0];
       tick(1);
-      say(`**Lesson 2: Liberties.** White plays ${at}, right next to your stone.\n\nThe empty points directly beside a stone (up, down, left and right, not diagonally) are its **liberties**: its breathing space. Your stone at ${pt(a.stones[0])} now has ${a.libs.length} liberties left (${a.libs.map(pt).join(', ')}), because White has taken one. White's stone has ${libs(s.board, m.i).length}.\n\nStones of the same colour that touch along a line join into one group and share their liberties. Keep your stones' liberties in mind as you play.`);
+      /* (Boon, 29 Nov 2026) Its liberties are ringed on the board until your next move (play.js clears Play.hint on a move). */
+      if (G.Play.s === C.s) { G.Play.hint = a.libs.slice(); G.renderPlay(); }
+      say(`**Lesson 2: Liberties.** White plays ${at}, right next to your stone.\n\nThe empty points directly beside a stone (up, down, left and right, not diagonally) are its **liberties**: its breathing space. Your stone at ${pt(a.stones[0])} now has ${a.libs.length} liberties left (${a.libs.map(pt).join(', ')}, ringed in blue on the board), because White has taken one. White's stone has ${libs(s.board, m.i).length}.\n\nStones of the same colour that touch along a line join into one group and share their liberties. Keep your stones' liberties in mind as you play.`);
       return;
     }
     if (staged === 'atari') {

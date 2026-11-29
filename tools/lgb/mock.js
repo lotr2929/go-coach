@@ -30,7 +30,7 @@
 
   /* 3. (Boon, 28 Nov 2026) A Clear button in the middle of the row under the board (the Shapes and Territory row): it clears
         the board for a new game with the same settings (size, handicap, colour), without the New game box. A slip would lose
-        the game, so the first tap asks "Sure?" and a second tap within 3 seconds clears. Shown only in an ordinary game: not
+        the game, so the first tap asked "Sure?" (removed, see below). Shown only in an ordinary game: not
         in a famous game or while exploring a move (lessons, puzzles and the teacher hide the whole row already). */
   /* 4. (Boon, 28 Nov 2026) The message row under the chat was larger than the rest (16px against the chat's 15.2px and the
         buttons' 13.6px). Its typing and placeholder now match the chat text (--text), and Clear and Send match the other
@@ -47,13 +47,26 @@
     row.lastElementChild.before(clear);
     row.style.position = 'relative';
     css.textContent += ' #btnClearBoard { position: absolute; left: 50%; transform: translateX(-50%); }';
-    let armed = 0;
-    const reset = () => { armed = 0; clear.textContent = 'Clear'; };
+    /* (Boon, 29 Nov 2026) No "Sure?": Clear clears at once, and Undo brings the cleared game back (until a move of yours is
+       played in the new game, or another game starts). */
+    let stash = null;
     clear.addEventListener('click', () => {
-      if (Date.now() - armed > 3000) { armed = Date.now(); clear.textContent = 'Sure?'; setTimeout(() => { if (armed && Date.now() - armed >= 3000) reset(); }, 3100); return; }
-      reset();
+      const P = G.Play;
+      const rec = P.s && P.s.moves.length ? G.gameRecord() : null;
       G.startNewGame();
+      stash = rec ? { rec, game: G.Play.s } : null;
+      G.renderPlay();
     });
+    const canBack = () => { const P = G.Play; return !!(stash && P.s === stash.game && P.phase === 'play' && !P.s.moves.some(m => m.c === P.human)); };
+    const undo = G.undoMove;
+    G.undoMove = () => {
+      if (!canBack() || G.Play.s.moves.length) return undo();
+      G.store(G.KEY.game, stash.rec); stash = null;
+      G.restoreGame();
+    };
+    document.getElementById('btnUndo').onclick = () => G.undoMove();
+    /* Undo is normally greyed out on an empty board; it stays on while the cleared game can come back. */
+    document.addEventListener('gc:play-changed', () => setTimeout(() => { if (canBack()) document.getElementById('btnUndo').disabled = false; }, 0));
     const show = () => { clear.hidden = !!((G.kifu && G.kifu.on) || (G.exploring && G.exploring.on) || (G.setupOn && G.setupOn())); };
     new MutationObserver(show).observe(row, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
     document.addEventListener('click', () => setTimeout(show, 0), true);
