@@ -477,6 +477,7 @@ async function t(name, fn) {
   await require('./test-grade.js')(t); /* the Go Coach grade */
   await require('./test-endgame.js')(t); /* when the computer passes first or resigns */
   await require('./test-problems.js')(t); /* lessons from the lessons/ folder */
+  await require('./test-understand.js')(t); /* spelling slips, other ways of asking, "Did you mean" */
   console.log(failed ? failed + ' FAILED, ' + passed + ' passed' : 'all ' + passed + ' tests passed');
   process.exit(failed ? 1 : 0);
 })();

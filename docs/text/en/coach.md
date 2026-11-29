@@ -126,4 +126,4 @@ Let us explore {point} on the board.
 Playing {point}.
 
 ## fallback
-I am a rule-based coach, not a general AI, so I may have missed how you phrased that. Try one of the buttons below, or ask about a Go term, the rules or the position.
+I am a rule-based coach, not a general AI, so I may have missed how you phrased that. Did you mean one of these? You can also ask about a Go term, the rules or the position.

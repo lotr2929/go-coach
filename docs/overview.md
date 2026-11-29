@@ -36,7 +36,7 @@ Two layouts:
 - **Games against the computer** on 9×9, 13×13 and 19×19; handicap; the computer plays at a rank you choose, from 30 kyu up to 8 kyu on 9×9, 11 kyu on 13×13 and 14 kyu on 19×19 (rank.js, measured against KataGo). The
   computer resigns when clearly lost and passes when nothing is left. Undo and redo, a move tree, scoring with dead stones,
   saving games (on the device and, with the Save button, in the cloud).
-- **The coach**: a chat that recognises plain requests ("basic rules", "show me the welcome message"), hints, analysis
+- **The coach**: a chat that recognises plain requests ("basic rules", "show me the welcome message"), forgives spelling slips, knows other ways of asking (phrases.md) and offers "Did you mean" buttons when unsure, hints, analysis
   (best moves A to E), a territory map, Shapes, game review, and explanations in plain words.
 - **Learning**: the guided first game, a step-by-step teacher of the rules, 9×9 lessons (`lessons/`), puzzles (`puzzles/`),
   100 famous games to step through (Kifu, `kifu/`), the History of Go and other reading pages (`docs/text/en/pages/`).

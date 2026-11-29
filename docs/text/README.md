@@ -4,6 +4,8 @@ All the words Go Coach shows are kept here, so they can be edited or translated 
 Two things stay in the code for now: the words the coach recognises when you type (such as "hint" or "why"), and the
 quick-reply buttons in the chat, which send those same words. Translating them is a separate job, because each language
 needs its own patterns.
+The exception is `en/phrases.md`: other ways of asking for the coach's main requests (lessons, hint, undo and so on), one per line.
+Add to it freely; a test checks that every line is understood.
 
 ## The folders
 

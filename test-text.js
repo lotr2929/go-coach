@@ -77,14 +77,14 @@ module.exports = async function (t) {
     assert.strictEqual(r('kifu').action, 'kifu'); /* the word alone still opens the famous games */
     for (const q of ['What are the various Go terms?', 'Go terms', 'glossary', 'list of Go terms']) assert.strictEqual(r(q).text, TX.T('terms.list'), q);
     for (const w of TX.T('terms.list').match(/"[^"]+"/g).map(x => x.slice(1, -1)).filter(w => !/^(what|go terms|commands)\b/i.test(w))) {
-      assert.notStrictEqual(r('what is ' + w + '?').text, TX.T('coach.fallback'), 'terms.md lists "' + w + '" but the coach cannot explain it');
+      assert(!r('what is ' + w + '?').fallback, 'terms.md lists "' + w + '" but the coach cannot explain it');
     }
     assert.strictEqual(r('help').text, C.INTRO);
     assert.strictEqual(r('show me').action, 'showme');
     for (const q of ['play both sides', 'let me choose White\'s moves', 'both sides']) assert.deepStrictEqual([r(q).action, r(q).arg], ['both', true], q);
     for (const q of ['computer plays', 'let the computer play']) assert.deepStrictEqual([r(q).action, r(q).arg], ['both', false], q);
     for (const q of ['hint', 'analyse', 'what about D4?', 'play D4', 'am I in danger?', 'explain the position', 'review', 'undo', 'pass', 'resign', 'new game', 'explore D4', 'teach me', 'lessons', 'lesson 3', 'what is ko?', 'rules', 'first move', 'checklist', 'famous games', 'history of Go', 'show liberties', 'hide liberties', 'show coordinates', 'hide coordinates', 'turn on sound', 'turn off sound']) {
-      assert.notStrictEqual(r(q).text, TX.T('coach.fallback'), 'commands.md suggests "' + q + '" but the coach does not understand it');
+      assert(!r(q).fallback, 'commands.md suggests "' + q + '" but the coach does not understand it');
     }
   });
   await t('the welcome: numbers, words and help pick the right request', () => {
