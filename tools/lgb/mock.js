@@ -32,7 +32,9 @@
   /* 4. (Boon, 28 Nov 2026) The message row under the chat was larger than the rest (16px against the chat's 15.2px and the
         buttons' 13.6px). Its typing and placeholder now match the chat text (--text), and Clear and Send match the other
         buttons (.85rem). Note for Go Coach: on an iPhone, a typing box under 16px makes Safari zoom in when tapped. */
-  css.textContent += ' .chatInput { font-size: var(--text); } .chatForm button { font-size: .85rem; }';
+  /* (29 Nov 2026) The rule above never took effect: style.css comes after this style and its "font: inherit" won, so the box
+     stayed at 16px. Now with #chat in front, so it wins, and at the buttons' size (.85rem), as Boon asked. */
+  css.textContent += ' #chat .chatInput { font-size: .85rem; } .chatForm button { font-size: .85rem; }';
 
   const row = document.getElementById('boardBar');
   if (row) {

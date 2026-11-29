@@ -68,6 +68,6 @@
     if (!comments) return;
     try { ok = (await comments.canSendToClaude()) === 'available'; } catch (e) { ok = false; }
     const input = document.querySelector('.chatInput');
-    if (ok && input) input.placeholder = 'Ask Claude, your coach\u2026';
+    if (ok && input) input.placeholder = 'Ask Claude\u2026';
   })();
 })();
