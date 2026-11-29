@@ -17,9 +17,10 @@
   'use strict';
   const STRONG_MS = 3500, WEAK_MS = 300, T_MAX = 2, UNREAD = 0.5;
   const WEAKEST = 30;
-  /* Measured settings per board size: [kyu, x]. First estimates, to be replaced by measurements (see the comment above). */
+  /* Settings per board size: [kyu, x]. 9×9 measured against KataGo (28-29 Nov 2026, 117 games, about ±1 grade; weaker than
+     20 kyu through handicap games, one stone counted as 3 grades). 13×13 and 19×19 are first estimates until measured. */
   const CAL = {
-    9: [[8, 0], [20, 0.45], [30, 1]],
+    9: [[8, 0], [10, 0.2], [17.5, 0.4], [24.5, 0.6], [29, 0.8], [31.7, 1]],
     13: [[10, 0], [20, 0.4], [30, 1]],
     19: [[14, 0], [22, 0.4], [30, 1]]
   };
