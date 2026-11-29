@@ -96,7 +96,7 @@
   function renderLesson() {
     const L = LS.list[Lesson.idx], s = Lesson.s;
     let terr = null;
-    if (L.type === 'quiz' && Lesson.answered) terr = E.scoreArea(s.n, s.board).terr;
+    if (L.terr || (L.type === 'quiz' && Lesson.answered)) terr = E.scoreArea(s.n, s.board).terr;
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
     $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
     playView.set({
