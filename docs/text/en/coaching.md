@@ -167,7 +167,13 @@ Ask "why A?" or "compare A and B" for more.
 {side} is ahead by about {points} points (komi included). A rough estimate from random games played out from this position.
 
 ## coach-mode
-Coach mode: I will comment on your moves as you play. To learn Go step by step, type "Teach me".
+Hi, I'm your Coach. I can suggest moves and advise on your moves as you play. Type "No suggestions" if you only want advice on your moves. To learn Go step by step, type "Teach me".
 
 ## play-mode
 Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a review at any time, or type "Coach me" to have me comment on your moves.
+
+## suggest-off
+No suggestions: in Coach mode I will only comment on your own moves. Type "Show suggestions" to have them back.
+
+## suggest-on
+Suggestions on: in Coach mode I will suggest moves after every turn.
