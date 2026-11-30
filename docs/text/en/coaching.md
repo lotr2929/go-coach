@@ -170,4 +170,4 @@ Ask "why A?" or "compare A and B" for more.
 Coach mode: I will comment on your moves as you play. To learn Go step by step, type "Teach me".
 
 ## play-mode
-Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a review at any time.
+Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a review at any time, or type "Coach me" to have me comment on your moves.
