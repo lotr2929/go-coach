@@ -167,7 +167,7 @@ Ask "why A?" or "compare A and B" for more.
 {side} is ahead by about {points} points (komi included). A rough estimate from random games played out from this position.
 
 ## coach-mode
-Coach mode: after every turn I will suggest moves, and I will tell you how each of your moves went. Switch back to Play mode if you would rather play without help.
+Coach mode: I will comment on your moves as you play. To learn Go step by step, type "Teach me".
 
 ## play-mode
 Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a review at any time.

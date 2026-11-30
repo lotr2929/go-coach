@@ -295,11 +295,15 @@
     if (G.mapTerritory) G.mapTerritory();
     if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true);
   }
+  /* Switching to Coach mode is quiet (Boon, 30 Nov 2026): the first time in a session the coach says one short line and points
+     to Teach me; after that nothing is said and nothing is analysed until the next turn. */
+  let coachToldOnce = false;
   function setMode(mode) {
     settings.mode = mode; saveSettings(); renderPlay();
     if (mode === 'coach') {
-      say(T('coach-mode'));
-      coachAuto();
+      if (!coachToldOnce) { coachToldOnce = true; say(T('coach-mode')); }
+      refreshEstimate();
+      if (G.mapTerritory) G.mapTerritory();
     } else say(T('play-mode'));
   }
   $('#btnAnalyse').onclick = () => analyse(false);
