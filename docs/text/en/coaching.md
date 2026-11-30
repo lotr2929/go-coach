@@ -176,4 +176,4 @@ Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a revi
 No suggestions: in Coach mode I will only comment on your own moves. Type "Show suggestions" to have them back.
 
 ## suggest-on
-Suggestions on: in Coach mode I will suggest moves after every turn.
+Suggestions on: in Coach mode I will suggest moves again from your next turn. Tap Analyse to see them for this position now.
