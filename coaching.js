@@ -310,11 +310,16 @@
     } else say(T('play-mode'));
   }
   /* "No suggestions" / "Show suggestions" typed in the chat (Boon, 30 Nov 2026): Coach mode then only comments on your moves. */
-  function suggestAsk(q) {
+  function suggestWord(q) { /* 'on', 'off' or null */
     const t = q.trim().toLowerCase().replace(/[.!]+$/, '');
-    const off = /^((no|stop|hide|turn off)( the)?( move)? suggestions?|suggestions? off)( please)?$/.test(t);
-    const on = /^((show|give)( me)?( the)?( move)? suggestions?|turn on( the)?( move)? suggestions?|suggestions? on)( please)?$/.test(t);
-    if (!off && !on) return false;
+    if (/^((no|stop|hide|turn off)( the)?( move)? suggestions?|suggestions? off)( please)?$/.test(t)) return 'off';
+    if (/^((show|give)( me)?( the)?( move)? suggestions?|turn on( the)?( move)? suggestions?|suggestions? on)( please)?$/.test(t)) return 'on';
+    return null;
+  }
+  function suggestAsk(q) {
+    const w = suggestWord(q);
+    if (!w) return false;
+    const on = w === 'on';
     settings.suggest = on; saveSettings(); renderPlay();
     say(T(on ? 'suggest-on' : 'suggest-off'));
     return true;
@@ -322,5 +327,5 @@
   $('#btnAnalyse').onclick = () => analyse(false);
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord });
 })();
