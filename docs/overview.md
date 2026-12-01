@@ -49,8 +49,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   bar. Switched on by the mode button or by typing "Coach me". The coach introduces itself once a session. **Suggested moves**
   (letters A to E on the board) are off when Coach mode starts: the coach tells you to type "Show suggestions". "Show
   suggestions" switches to Coach mode with suggestions (from Play mode too); "Stop suggestions" or "No suggestions" turns them
-  off. There is no Play mode with suggestions (Boon, 1 Dec 2026). **Waiting** (PR #69; on the board). In `main` today Coach
-  mode always suggests moves and analyses as soon as it is switched on.
+  off. There is no Play mode with suggestions (Boon, 1 Dec 2026). **Live** (1 Dec 2026).
 - **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
   days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
   video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
@@ -199,8 +198,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
-| #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
-| #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
+| #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Already live through #69 (merged 1 Dec); can be closed |
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
