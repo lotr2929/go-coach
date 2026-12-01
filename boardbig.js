@@ -29,10 +29,11 @@
     syncFull();
   }
 
-  /* The device's own full screen (Boon, 28 Nov 2026: "it's not really full screen"): while the board panel or the chat is full
-     screen, the browser's address bar and the phone's bars are hidden too. Where a browser cannot (an iPhone), the app's own
-     full screen still works. Leaving the device's full screen (the phone's back gesture, Esc) also ends the app's. */
-  const wantFull = () => big || document.body.classList.contains('chatBig');
+  /* The device's own full screen (Boon, 28 Nov 2026: "it's not really full screen"): while the board panel is full screen, the
+     browser's address bar and the phone's bars are hidden too. Where a browser cannot (an iPhone), the app's own full screen
+     still works. Leaving the device's full screen (the phone's back gesture, Esc) also ends the app's. The enlarged chat does
+     not use it (Boon, 1 Dec 2026): Chrome's "to exit full screen" notice covered the Ask row each time. */
+  const wantFull = () => big;
   function syncFull() {
     const want = wantFull(), on = !!document.fullscreenElement, el = document.documentElement;
     try {
@@ -43,7 +44,6 @@
   document.addEventListener('fullscreenchange', () => {
     if (document.fullscreenElement) return;
     if (big) setBig(false);
-    if (document.body.classList.contains('chatBig')) $('#btnChatSize').click();
   });
 
   btn.addEventListener('click', () => setBig(!big));

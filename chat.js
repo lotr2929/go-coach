@@ -167,7 +167,6 @@
     sizeBtn.setAttribute('aria-pressed', String(big));
     sizeBtn.title = sizeBtn.ariaLabel = T(big ? 'shrink' : 'enlarge');
     box.scrollTop = box.scrollHeight;
-    if (G.syncFullscreen) G.syncFullscreen(); /* the device's own full screen too (boardbig.js) */
     fitKeyboard();
   }
   /* The phone's keyboard: while the chat is enlarged, it ends where the keyboard starts, so the Ask row stays in sight above it
