@@ -43,8 +43,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 - **Play mode**: a normal, silent game against the computer, like a real game of Go. The stone counts and prisoners show; no
   move notes, Territory, Shapes or score bar (`play.js` `playSilent()`). There is no Analyse or hint in Play mode: the Analyse
-  button, a hint or anything else that needs the coach switches to Coach mode first (Boon, 1 Dec 2026; `coaching.js`
-  `toCoach`). **Live.**
+  button is hidden, and typing "analyse", asking for a hint or anything else that needs the coach switches to Coach mode
+  first (Boon, 1 Dec 2026; `coaching.js` `toCoach`, `play.js`). **Live.**
 - **Coach mode**: the same game with the coach advising on every move you make, hover notes, Territory, Shapes and the score
   bar. Switched on by the mode button or by typing "Coach me". The coach introduces itself once a session. **Suggested moves**
   (letters A to E on the board) are off when Coach mode starts: the coach tells you to type "Show suggestions". "Show

@@ -199,6 +199,7 @@
     $('#btnRedo').disabled = !playing || Play.thinking || !Play.redo.length;
     $('#btnResign').disabled = !playing;
     $('#btnAnalyse').disabled = !playing || Play.thinking;
+    $('#btnAnalyse').hidden = playSilent(); /* no Analyse in Play mode (Boon, 1 Dec 2026); typing "analyse" switches to Coach mode */
     $('#btnMode').textContent = T(settings.mode === 'coach' ? 'coach-mode' : 'play-mode');
     $('#btnMode').classList.toggle('primary', settings.mode === 'coach');
     if (G.syncTerrTab) G.syncTerrTab();
