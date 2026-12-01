@@ -1,6 +1,6 @@
 # Moving Go Coach from Vercel to Cloudflare
 
-Boon's decision of 26 Nov 2026 (see `docs/decisions.md`): move before promoting, because Vercel's free plan is for non-commercial use only and Cloudflare's free plan is not.
+Boon's decision of 26 Nov 2026 (see `docs/overview.md`): move before promoting, because Vercel's free plan is for non-commercial use only and Cloudflare's free plan is not.
 
 Nothing in Go Coach needs a build or a server, so it moves as plain files. GitHub stays the meeting point: Cloudflare, like Vercel now, puts `main` live by itself whenever it changes, so "Deploy from the laptop" and "Merge on GitHub" keep working.
 
@@ -24,7 +24,7 @@ Nothing in Go Coach needs a build or a server, so it moves as plain files. GitHu
 
 ### Claude (one small change, then "May I merge on GitHub?")
 1. Add `_headers`, Cloudflare's version of `vercel.json`: no caching for `sw.js` (so updates arrive) and the right type for `manifest.webmanifest`.
-2. Change "Vercel" to "Cloudflare" in CLAUDE.md rule 7, deploy.bat's messages and decisions.md.
+2. Change "Vercel" to "Cloudflare" in CLAUDE.md rule 7, deploy.bat's messages and docs/overview.md.
 3. Check the new address: the app opens, installs, works offline, Save and Saved games work, and the version number matches.
 
 ### Afterwards

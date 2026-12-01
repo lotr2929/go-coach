@@ -1,5 +1,5 @@
 /* Live Go Board trial (Boon, 28 Nov 2026): "Learn by playing", Level 1 (30 kyu), Discovering Go. Tried here first, as
-   docs/decisions.md says; to be built into Go Coach properly (wording in docs/text, its own file, tests) once Boon is happy.
+   docs/overview.md says; to be built into Go Coach properly (wording in docs/text, its own file, tests) once Boon is happy.
    A fresh 9×9 game against the computer each time (you play Black). The computer plays an easy game, but at the right
    moments it sets up the level's lessons on purpose: it touches your stone (liberties), puts one of your stones in atari
    that you can save (escape), and leaves one of its own stones with one liberty (capture). The coach guides you at each

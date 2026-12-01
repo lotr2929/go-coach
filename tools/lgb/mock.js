@@ -1,4 +1,4 @@
-/* Live Go Board: changes being tried for Go Coach (the mock-up, docs/decisions.md). Each change here is to be built into
+/* Live Go Board: changes being tried for Go Coach (the mock-up, docs/overview.md). Each change here is to be built into
    Go Coach properly once Boon is happy with it, and then removed from this file.
    1. (Boon, 28 Nov 2026) Three modes only: Play, Coach and Puzzles. Game mode (the board panel full screen with the board on
       it) is gone: the board's expand arrow shows only while a page such as "Why Play Go?" is open, and the full screen ends
