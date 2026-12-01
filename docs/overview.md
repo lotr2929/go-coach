@@ -1,95 +1,223 @@
-# Go Coach: what it is and what it does
+# Go Coach: the map
 
-One page that sums up the whole app, for anyone (or any Claude) joining the work. Written 28 Nov 2026; keep it up to date when a
-feature is added or changed. The details and the reasons live elsewhere:
+The whole app on one page: every feature, the files that run it, whether it works, and Boon's current decisions about it.
+Anyone taking over (a Claude session or a programmer) starts here. Last updated 1 Dec 2026.
 
-- `CLAUDE.md`: the rules for working on the code (Boon's rules 1 to 9, how to check, how to put a change live).
-- `docs/decisions.md`: Boon's direction and every decision, with the reasons.
-- `docs/phone-notes/`: one note per working session (what was asked, changed, checked); the newest are at the end of the list.
-- `lessons/README.md`: the puzzle and lesson file format, and how to check and publish them.
-- `tools/katago/README.md`: KataGo, used only on a developer's computer to check and rank puzzles.
+## How the documents fit together
+
+- **This map** (`docs/overview.md`): what the app is and does **now**, and Boon's decisions as they stand. Update it in the
+  same change as the code: a feature's status, its files, a new or changed decision (in the area it belongs to), and the list
+  of work waiting in pull requests.
+- **The code journal** (`docs/code-journal/`): one note per working session, phone, cloud or laptop, named
+  `YYYY-MM-DD-HHMM.md`: what was asked, what changed, what Boon decided and why, what is left, how to try it. The newest notes
+  show the latest state of the code. Older decisions with their full reasons are in
+  `docs/code-journal/decisions-until-2026-12-01.md` (the old decisions file, kept as history).
+- **`CLAUDE.md`**: the rules for working on the code (Boon's rules 1 to 9), how to check work, how to put a change live.
+- Details elsewhere: `lessons/README.md` (puzzle and lesson file format), `docs/text/README.md` (the wording files),
+  `tools/katago/README.md` (KataGo, used only on a developer's computer), `docs/supabase/` (the cloud tables).
+
+**Status words used below**
+
+- **Live**: in `main` and on https://go-coach.pages.dev. "Live" means it is in the app; it does not mean every case has been
+  checked in a browser (the tests check the logic, not the screen).
+- **Board only**: tried on the Live Go Board (below), not yet in Go Coach.
+- **Waiting**: built on a branch, in an open pull request, not merged.
+- **Planned**: decided or discussed, not built.
+- **Problem**: known not to work, or to work badly.
 
 ## What Go Coach is
 
-The beginner's Go app by Boon Ong: a web app that installs on a phone (a PWA, plain JavaScript, no build step), live at
-https://go-coach.pages.dev (Cloudflare Pages, published from `main` on GitHub, lotr2929/go-coach). Free beta now; subscriptions
-planned for the new year. Its aim: show competitive people that restraint wins (Go as a war you win by building). It stays
-local: rules and random play-outs, no neural network and no AI service in the app. A separate later app, World of Go, will have
-the neural network.
+The beginner's Go app by Boon Ong: a web app that installs on a phone (a PWA: plain JavaScript files loaded by `index.html`,
+no build step, no libraries). Live at https://go-coach.pages.dev (Cloudflare Pages, published automatically from `main` on
+GitHub, lotr2929/go-coach). Free beta now; subscriptions planned for the new year. Its aim: show competitive people, with
+evidence, that restraint wins (Go as a war you win by building, not destroying). It stays local: rules and random play-outs, no
+neural network and no AI service in the app. A separate later app, World of Go, will have the neural network (some files still
+say "World of Go" in their first line; they are Go Coach's).
 
-## Modes and layouts (Boon, 28 Nov 2026)
+**How the code is put together.** `index.html` loads about 60 small script files in order (each under 500 lines). `util.js`
+creates the shared object `window.GC` (written `G` in the files); each file adds its functions to it, and `main.js` starts the
+app last. Files that need no screen (the engine, the coach's brain, the wording) also run in Node, so `node test.js` can test
+them. `sw.js` is the offline cache; its version number (`node bump-version.js`) makes installed copies update.
 
-Two layouts:
+## Modes and layouts
 
-- **Board + Coach** (the usual view: the board, with the coach's chat beside or below it):
-  - **Play mode**: a normal, silent game against the computer. No help unless asked (Analyse, or asking the coach for a hint).
-  - **Coach mode**: the same game with the coach commenting on every move, hover notes, Territory and Shapes.
-  - **Puzzle mode**: tap the title "Go Coach". Puzzles at the player's grade, one after another, with a streak of days.
-- **Board only**: the full-screen button beside the prisoners.
-  - **Game mode**: the board as large as the screen, with Pass, Resign and New. No coach at all (shrink the board to reach
-    it). In a game against the computer, the **Computer panel** ("Computer:") lists the computer's moves, passes and
-    resignation. Tap a move to go back or forward to it; the line stays until a different move is played.
-  - A reading page (an essay) shown full screen fills the screen with just the page.
+- **Play mode**: a normal, silent game against the computer, like a real game of Go. The stone counts and prisoners show; no
+  move notes, Territory, Shapes or score bar (`play.js` `playSilent()`). There is no Analyse or hint in Play mode: the Analyse
+  button is hidden, and typing "analyse", asking for a hint or anything else that needs the coach switches to Coach mode
+  first (Boon, 1 Dec 2026; `coaching.js` `toCoach`, `play.js`). **Live.**
+- **Coach mode**: the same game with the coach advising on every move you make, hover notes, Territory, Shapes and the score
+  bar. Switched on by the mode button or by typing "Coach me". The coach introduces itself once a session. **Suggested moves**
+  (letters A to E on the board) are off when Coach mode starts: the coach tells you to type "Show suggestions". "Show
+  suggestions" switches to Coach mode with suggestions (from Play mode too); "Stop suggestions" or "No suggestions" turns them
+  off. There is no Play mode with suggestions (Boon, 1 Dec 2026). **Waiting** (PR #69; on the board). In `main` today Coach
+  mode always suggests moves and analyses as soon as it is switched on.
+- **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
+  days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
+  video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
+- **Full-screen board** (the button beside the prisoners): the board as large as the screen, with Pass, Resign and New, and
+  no coach; in a game against the computer the Computer panel lists its moves (`boardbig.js`, `computer.js`). **Live.**
+  Boon's later decision (28 Nov 2026): **three modes only, Play, Coach and Puzzles, no Game mode**: the board's expand arrow
+  shows only while a reading page is open. **Board only** (mock.js item 1).
+- **The chat full screen**: the button at the top right of the chat, or swiping up on the chat. Covers the app (not the
+  phone's full screen, so Chrome shows no notice); only the button shrinks it; the Ask row stays above the keyboard.
+  `chat.js`, `style.css`. **Live** (1 Dec 2026).
 
-## Features
+## The game against the computer
 
-- **Games against the computer** on 9×9, 13×13 and 19×19; handicap; the computer plays at a rank you choose, from 30 kyu up to 8 kyu on 9×9, 11 kyu on 13×13 and 14 kyu on 19×19 (rank.js, measured against KataGo). The
-  computer resigns when clearly lost and passes when nothing is left. Undo and redo, a move tree, scoring with dead stones,
-  saving games (on the device and, with the Save button, in the cloud).
-- **The coach**: a chat that recognises plain requests ("basic rules", "show me the welcome message"), hints, analysis
-  (best moves A to E), a territory map, Shapes, game review, and explanations in plain words.
-- **Learning**: the guided first game, a step-by-step teacher of the rules, 9×9 lessons (`lessons/`), puzzles (`puzzles/`),
-  100 famous games to step through (Kifu, `kifu/`), the History of Go and other reading pages (`docs/text/en/pages/`).
-- **Go Coach grade**: a kyu grade from puzzles solved first time and games played, shown beside the player's name.
-- **Accounts**: the app opens fresh as a guest each time; signing in is typing a name (no password yet), which keeps grade,
-  streak and puzzles on the device. A guest's progress is not recorded.
-- **Messages**: the envelope sends a message to Go Coach; Claude answers them for Boon.
-- **Usage log**: anonymous, insert-only, with a switch in Settings.
-- **Wording**: every sentence the app shows is in `docs/text/en/*.md`, so Boon can edit it and it can be translated.
+- **Rules and scoring**: `engine.js` (rules, captures, ko, area scoring with dead stones, SGF of the game).
+- **The computer's strength**: `search.js` (tree search over fast random games), `rank.js` (the computer plays at a kyu rank,
+  30 kyu up to 8 kyu on 9×9, 11 kyu on 13×13, 14 kyu on 19×19, measured against KataGo; no more Easy, Medium and Hard). The New
+  game box offers "Computer's rank", starting at the player's grade. **Live.** A Settings choice "Computer's rank" with Auto (at
+  your grade): **Board only** (mock.js item 8).
+- **Resigning and passing**: the computer resigns when clearly lost and passes first when nothing is left (`endgame.js`).
+  **Live.**
+- **Playing**: `play.js` (new game box, turns, undo and redo, hints, scoring, result), `movetree.js` (every move as a dot; tap
+  to go back), `boardbar.js` (the undo and redo triangles under the board), `setup.js` (Set up: place stones by hand),
+  `board.js` (drawing the board and taps). **Live.**
+- **Board sizes**: 9×9, 13×13, 19×19, with handicap. **Live.**
+- **Problem**: the engine misjudges whether a big group lives; its losses are large. On a slow phone the computer plays
+  somewhat weaker than measured (it thinks for a fixed time). 19×19 strength is partly estimated.
+- **Board only**: a Clear button under the board (clears for a new game with the same settings; Undo brings the cleared game
+  back) and the game buttons in the order mode, Pass, Resign, Analyse, Save, then New and Set up together (mock.js items 2, 3).
 
-## Puzzles: where they stand and how to add more
+## The coach
 
-**Now (28 Nov 2026): 98 puzzles**, all 9×9 or from famous games: 69 at 30-25k, 20 at 25-20k, 7 at 20-15k, 2 at 15-10k.
+- **Understanding typed messages**: `coach.js` (keyword rules; plain requests such as "basic rules", "show me the welcome
+  message", a point such as "D4", a letter A to E). Boon's rule: anything the app has, asked for in plain words, should take the
+  player there; add the obvious phrasings and a test with every feature. **Live.** Forgiving spelling slips and "Did you mean"
+  buttons: **Waiting** (PR #62, `understand.js`).
+- **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
+  review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
+  strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
+  item 6).
+- **Explanations**: `commentary.js` (what a move does, in plain words), `reading.js` (reading a fight when stones are short of
+  liberties: weak stones, your safety, the best move against the opponent's best answer), `explain.js` (plays two moves out
+  and says why one beats the other, with points), `proverbs.js` (one real, attributed saying at the end). **Live.**
+- **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
+  `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
+- **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
+  last; quotes must be real and attributed ("attributed to" until checked against a book); war vocabulary welcome, with the Go
+  term in brackets. British English.
 
-- p0301 to p0350: the 50 simplest (last liberty, counting liberties, escaping atari, two eyes, taking an eye away), built
-  and checked by `tools/lessons/build-puzzles-2026-11-27.js` (the computer reads every answer out).
-- p0401 to p0426: busy-board puzzles from famous games ("save the group in atari", "capture the stone in atari"), found by
-  `tools/katago/find-atari.js`, checked and ranked by `tools/katago/rank-puzzles.js` (KataGo: the answer must be within 1.5
-  points of its best move; the human-style model says which rank finds it), written by `tools/katago/make-atari-puzzles.js`.
-- p02xx: "decisive move" puzzles from famous games (`tools/katago/find-decisive.js`, then `make-puzzles.js`).
+## The chat
 
-**Target**: about 750 (about 30 per grade from 30 kyu to 5 kyu), growing to 2,000 to 3,000. Boon's next wishes in
-`docs/decisions.md` (Puzzle mode): eye-point puzzles, more 13×13 and 19×19 (from the Brouwer database), and tagging puzzles by
-the principle they teach.
+- **How it is kept**: `chatlog.js`. One list under the session's date and time, oldest first; only the newest coach's message
+  shows in full, earlier lines fold to one line (tap to open). Only New starts a new session; pull down for earlier sessions,
+  folded by day. The last 100 sessions are kept on the device. **Live.**
+- **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
+  swipe up). **Live.**
+- **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
+  5 How to use the app. "Help" brings it back. It starts with a sentence saying Go Coach is in beta. **Live.**
+- **The tour** ("How to use the app"): `tour.js`, a moving highlight over each part of the screen. **Live.**
+- **Board only**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go to a
+  move); sending a message brings the chat back (mock.js item 5). The message row at the same text size as the rest (item 4).
 
-**Rules for puzzles**
+## Learning
 
-1. One SGF file per puzzle in its grade-band folder (`puzzles/30-25k/`, ...); the format is in `lessons/README.md`.
-2. **Numbers**: a second account uses **5000 to 9999** (`lessons/README.md`), so files from two accounts never clash.
-3. Every answer must be checked by a program (the computer's reader in `tools/lessons/`, or KataGo), never just written.
-   Texts about a famous game come only from the game file's own details (players, event, date, result): nothing invented.
-4. KataGo runs only on the developer's computer (on the laptop: `tools/katago/bin`, ignored by git). It is never put into
-   the app; only the finished puzzle files are.
-5. After adding files: `node make-lessons.js` (checks every puzzle and rebuilds `puzzles/index.json`, easiest first), then
-   `node test.js`. Put them live as `CLAUDE.md` rule 7 says, only with Boon's yes.
-6. **How a puzzle reads** (Boon, 28 Nov 2026): background first, hints step by step after wrong moves, a short explanation
-   at the end, and a longer one if asked. See `lessons/README.md`, "How a puzzle should read".
+- **Teach me** goes to the lessons. Boon's decision (28 Nov 2026): **no separate lessons in future**; the coach teaches through
+  games in which the computer is set up to teach a lesson ("Learn by playing"). Learn by playing Level 1: **Board only**
+  (`tools/lgb/course.js`); in the app: **Waiting** (PR #66, and Lesson 5 "Where to play" in PR #65). Lesson games of one whole
+  game: **Waiting**, unfinished (PR #58).
+- **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in chapters, run on the main board), `problems.js` and
+  `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
+  checked by `make-lessons.js`). **Live.**
+- **The teacher of the rules**: `curriculum.js`, `teach.js`, `teachui.js` (scripted steps; "basic rules"). **Live.**
+- **Guided first game**: `guide.js`. **Live** (still uses the old easy level).
+- **Explore a move**: `explore.js`, `exploreui.js` (follow a move through a few replies on a copy of the game). **Live.**
+- **Famous games (Kifu)**: `kifu.js`, `kifuui.js`, `sgf.js`, the 100 games in `kifu/` (built by `make-kifu.js`). **Live.**
+- **Reading pages**: `history.js`, `page.js` (Why Play Go?, A Short History of Go, the beta page; text in
+  `docs/text/en/pages/`). **Live.**
 
-## Handover, 28 Nov 2026: puzzles move to Boon's Claude Desktop (Curtin account)
+## Puzzles
 
-**Done today** (phone and cloud sessions; notes in `docs/phone-notes/2026-11-28-*.md`):
+- **98 puzzles** (28 Nov 2026), 9×9 or from famous games: 69 at 30-25k, 20 at 25-20k, 7 at 20-15k, 2 at 15-10k. **Live.**
+- **Rules**: one SGF file per puzzle in its grade-band folder (`puzzles/30-25k/`, ...; format in `lessons/README.md`).
+  Numbers: Boon's account 0001 to 4999, a second account 5000 to 9999. Every answer checked by a program (`tools/lessons/` or
+  KataGo), never just written; stories about a famous game come only from the game file's own details. After adding files run
+  `node make-lessons.js` then `node test.js`.
+- **How a puzzle should read** (Boon, 28 Nov 2026): background first, hints step by step after wrong moves (the area first,
+  never the point), a short explanation at the end and a longer one on request. **Planned**: the app change, then the puzzles
+  rewritten a batch at a time.
+- **Planned**: about 750 puzzles (30 per grade from 30 to 5 kyu), growing to 2,000 to 3,000; eye-point puzzles; more 13×13
+  and 19×19; tagging by the principle taught; dan puzzles later.
 
-- One text size for the chat and the reading pages.
-- The full-screen board, now Game mode with no coach, laid out for a phone upright and on its side, using the device's own
-  full screen.
-- The Computer panel in Game mode: the computer's moves, passes and resignation. It scrolls, a tap on a move goes to it, and
-  the line is kept until a different move is played.
+## The Go Coach grade
 
-**For the Curtin session, to start:**
+- `grade.js`: a kyu grade, shown as "18 kyu (17.62)" beside the name, moving after every counted game and puzzle. Only games
+  without help count (not Coach mode, Analyse, hints, undo, the guided game, both sides, Set up or games under 10 moves);
+  puzzles count on the first try only. New players start at 25 kyu. A Settings switch hides it. **Live.**
+- Always called "Go Coach grade", Go Coach's own scale, never an official rank (Australian consumer law).
+- **Planned**: free up to 10 kyu, a subscription above (not switched on during the beta); publishing the method.
 
-1. Work in the same repository (GitHub lotr2929/go-coach, or the laptop folder `C:\_Personal\_myApps\myGoCoach` after
-   `git pull` on `main`). Read `CLAUDE.md`, this page, `docs/decisions.md` and the newest `docs/phone-notes/`.
-2. Number new puzzles from **p5000** upwards.
-3. Build them with the tools above, on a branch. Check them with `node make-lessons.js` and `node test.js`, and add a note in
-   `docs/phone-notes/` before asking Boon to put them live.
-4. Only one session changes `main` at a time: GitHub is the meeting point.
+## Accounts, storage and the network
+
+- **Accounts**: `account.js`, `username.js`. The app opens fresh as a guest every time; a guest's data is wiped at the next
+  open and a guest's puzzles and grade are not recorded. Signing in is typing a name (no password yet); several names can share
+  a device. **Live.**
+- **Storage**: `storagewarn.js` (a browser gives about 5 MB; a warning at 80%, a choice at 95%). **Live.**
+- **Network** (the only files allowed to use it, CLAUDE.md rule 2):
+  - `cloudsave.js`: the Save button and the Saved games tab (Supabase, five functions, private to the device by a random key).
+    **Live.** Saved games on the device with Export and Import instead: **Waiting** (PR #31, old).
+  - `messages.js`: the envelope at the top right; players write to Go Coach and Claude answers for Boon (Supabase, four
+    functions, `docs/supabase/gocoach_messages.sql`). **Live.**
+  - `telemetry.js`: an anonymous usage log, insert-only, with a Settings switch. **Live.**
+  - `lessonfiles.js`: fetches lesson and puzzle files from Go Coach's own site. **Live.**
+- **Problem / open question**: the cloud tables share Boon's Supabase project with his private data; a separate project was
+  recommended before the public release.
+
+## Look, screen and wording
+
+- `style.css` (all colours as tokens at the top; light and dark), `fontsize.js` (Settings > Text size), `pagetext.js` and
+  `text.js` (the wording), `index.html`. Design: calm and light, square corners, no borders, buttons as plain words. **Live.**
+- **Wording**: every sentence the app shows is in `docs/text/en/*.md`; run `node make-text.js` after changing one (it rebuilds
+  `text-data.js`). **Live.**
+- **Logo**: two realistic overlapping stones on a grid cross (`logo-mark.svg`, `docs/logo.svg`, icons by `make-icons.js`).
+- **Installing and updating**: `manifest.webmanifest`, `sw.js` (offline cache), `update.js` (asks for a new version when the
+  app is opened). **Live.**
+
+## Tools and checks (never loaded by the app)
+
+- Tests: `node test.js` runs everything (`test-*.js`). Version: `node bump-version.js`. Wording: `node make-text.js`. Lessons
+  and puzzles: `node make-lessons.js`. Famous games: `node make-kifu.js`. Icons: `node make-icons.js`.
+- `deploy.bat`: the laptop's only way to put a change live (tests, version, merge into `main`, push).
+- `tools/katago/`: measuring the computer's ranks and building and ranking puzzles with KataGo (developer's computer only).
+- `tools/lessons/`: the capture-and-escape reader that checks lesson and puzzle answers.
+- `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`) and the trials
+  (`mock.js`, `course.js`).
+- `_retired/`: old files kept for reference, not loaded.
+
+## The Live Go Board
+
+Boon's private claude.ai page (https://claude.ai/artifact/LDuvdwuhbf6FRxBQDKcXEd): a copy of Go Coach where Claude is the
+coach and new ideas are tried first, because Claude can change it in seconds. When Boon is happy with an idea, it is built into
+Go Coach properly. Anything that relies on Claude answering freely must become text written in advance first. Go Coach has no
+link to the board.
+
+## Work waiting in pull requests (1 Dec 2026)
+
+Each needs Boon's decision: try it, merge it, or drop it.
+
+| PR | What | State |
+|---|---|---|
+| #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
+| #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
+| #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
+| #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
+| #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
+| #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
+| #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
+| #58 | Lesson games: a lesson that is one whole game | Unfinished |
+| #57 | Live Go Board: moves panel in Play mode | Board trial |
+| #31 | Saved games on the device, with Export and Import | Old; may clash with newer code |
+| #25 | Score bar in Play both sides; lesson steps in the folded chat | Old; may clash with newer code |
+
+## Plans and ideas (not built)
+
+- **Business**: free beta now; subscriptions in the new year. Before charging: real sign-in (Supabase Auth), a member flag,
+  payments (PayPal or Stripe), ABN, privacy policy and terms.
+- **Discussion board** for subscribers (topics and replies; Claude answers once or twice a day).
+- **Partnerships**: the International Go Federation and the Australian Go Association, after Go Coach is finished. No own
+  multiplayer server; playing a friend online later (an invite link first).
+- **Promotion**: web first, spending nothing (r/baduk, Go forums, Australian Go Association, Perth clubs, short videos).
+- **Engine**: a stronger engine can wait for subscribers; next ideas are life and death in the play-outs and ladders.
+- **Open items**: sequences shown move by move; Japanese/Korean scoring; a privacy note; more sayings.

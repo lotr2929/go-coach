@@ -1,5 +1,5 @@
 /* Live Go Board trial (Boon, 28 Nov 2026): "Learn by playing", Level 1 (30 kyu), Discovering Go. Tried here first, as
-   docs/decisions.md says; to be built into Go Coach properly (wording in docs/text, its own file, tests) once Boon is happy.
+   docs/overview.md says; to be built into Go Coach properly (wording in docs/text, its own file, tests) once Boon is happy.
    A fresh 9×9 game against the computer each time (you play Black). The computer plays an easy game, but at the right
    moments it sets up the level's lessons on purpose: it touches your stone (liberties), puts one of your stones in atari
    that you can save (escape), and leaves one of its own stones with one liberty (capture). The coach guides you at each
@@ -9,11 +9,11 @@
   'use strict';
   const G = window.GC, E = window.GoEngine;
   const say = t => G.say && G.say(t);
-  const C = { on: false, s: null, n: 0, done: {}, task: null, moves: 0, said: {} };
+  const C = { on: false, s: null, n: 0, done: {}, task: null, moves: 0, said: {}, map: null, mapTok: 0 };
   const H = 1, W = 2; /* the learner plays Black */
   const pt = i => E.coord(C.s.n, i);
   const libs = (b, i) => E.flood(E.geom(C.s.n), b, i).libs;
-  const LESSONS = ['Board and stones', 'Liberties', 'Atari: escape', 'Capture', 'Territory and the count'];
+  const LESSONS = ['Board and stones', 'Liberties', 'Atari: escape', 'Capture', 'Where to play', 'Territory and the count'];
   const tick = k => { C.done[k] = true; };
   const progress = () => LESSONS.map((t, k) => (C.done[k] ? '✓ ' : '• ') + (k + 1) + '. ' + t).join('\n');
 
@@ -112,7 +112,9 @@
       const mine = nb(s, m.i).filter(x => s.board[x] === H).map(x => E.flood(E.geom(s.n), s.board, x));
       const a = mine[0];
       tick(1);
-      say(`**Lesson 2: Liberties.** White plays ${at}, right next to your stone.\n\nThe empty points directly beside a stone (up, down, left and right, not diagonally) are its **liberties**: its breathing space. Your stone at ${pt(a.stones[0])} now has ${a.libs.length} liberties left (${a.libs.map(pt).join(', ')}), because White has taken one. White's stone has ${libs(s.board, m.i).length}.\n\nStones of the same colour that touch along a line join into one group and share their liberties. Keep your stones' liberties in mind as you play.`);
+      /* (Boon, 29 Nov 2026) Its liberties are ringed on the board until your next move (play.js clears Play.hint on a move). */
+      if (G.Play.s === C.s) { G.Play.hint = a.libs.slice(); G.renderPlay(); }
+      say(`**Lesson 2: Liberties.** White plays ${at}, right next to your stone.\n\nThe empty points directly beside a stone (up, down, left and right, not diagonally) are its **liberties**: its breathing space. Your stone at ${pt(a.stones[0])} now has ${a.libs.length} liberties left (${a.libs.map(pt).join(', ')}, ringed in blue on the board), because White has taken one. White's stone has ${libs(s.board, m.i).length}.\n\nStones of the same colour that touch along a line join into one group and share their liberties. Keep your stones' liberties in mind as you play.`);
       return;
     }
     if (staged === 'atari') {
@@ -126,9 +128,9 @@
       say(`**Lesson 4: Capture.** White plays ${at}, but look: that stone has **only one liberty**, at ${pt(t.lib)}. White has put its own stone in atari, a beginner's mistake.\n\n**Your turn:** capture it. Fill its last liberty and it comes off the board.`);
       return;
     }
-    if (!C.done[4] && s.moves.length >= 30 && !C.said.territory) {
+    if (!C.done[5] && s.moves.length >= 30 && !C.said.territory) {
       C.said.territory = true;
-      say(`**Lesson 5: Territory.** The game is now about borders. The empty points you surround are your **territory**; at the end each side scores its stones on the board plus the empty points it surrounds. White also gets 6.5 points (komi) for moving second.\n\nClose the gaps in your borders, and block White where its border meets yours. When there is nothing useful left, pass; when both pass, the game is counted.`);
+      say(`**Lesson 6: Territory.** The game is now about borders. The empty points you surround are your **territory**; at the end each side scores its stones on the board plus the empty points it surrounds. White also gets 6.5 points (komi) for moving second.\n\nClose the gaps in your borders, and block White where its border meets yours. When there is nothing useful left, pass; when both pass, the game is counted.`);
     }
   }
   function afterHuman(m) {
@@ -153,11 +155,24 @@
       if (s.board[t.stone] === W) { say(`White's stone at ${pt(t.stone)} still has one liberty, at ${pt(t.lib)}. White will try to save it now.`); return; }
       C.task = null; tick(3);
       say(`Captured! White's stone comes off the board and becomes your prisoner. Capturing is how you remove stones: take away every liberty.\n\n${progress()}`);
+      wherePlay();
     }
   }
+  /* Lesson 5 (Boon, 29 Nov 2026): where to play, straight after capturing, with the territory map of this game on the board.
+     The map is the course's own (terr.js's map is off in Play mode); it stays until the learner's next move. */
+  async function wherePlay() {
+    tick(4);
+    say(`**Lesson 5: Where to play.** Now you know how stones are captured, the next question is where to put them. Some points really are better than others: **corners first, then the sides, then the centre**.\n\nThe reason is territory. A corner is the cheapest place to fence in, because two edges of the board already wall it in. To fence in 4 points takes about 4 stones in a corner, 6 on a side and 8 in the centre.\n\nHow far from the edge? Count the lines in from the edge. The **third line** is best for taking territory; the **fourth line** builds strength facing the centre (influence). The first and second lines are too low: stones there have little room. The fifth line and above are too high to hold territory.\n\nOn a 19×19 board the favourite first moves are in the corners: the 4-4 point (the star point), the 3-4 point and the 3-3 point. On this 9×9 board they are C3, C4 or D3, and D4, and the same in each corner. The board is so small that the centre point, E5, is also a strong start.\n\nThe squares on the board now show the **territory map** of this game: who is likely to end up owning each empty point (dark for Black, light for White; the bigger the square, the surer). Look at where the territory is forming. If a corner or side is still open, that is usually the biggest place to play. The map goes away when you play your next move.`);
+    const s = E.clone(C.s), mine = ++C.mapTok, gone = () => !C.on || C.mapTok !== mine;
+    const r = await E.territory(s, 0, gone, { ms: 1500 });
+    if (r && !gone()) { C.map = r.own; G.renderPlay(); }
+  }
+  const terrOwn = G.terrOwn;
+  G.terrOwn = () => (C.on && C.map && G.Play.s === C.s ? C.map : terrOwn());
+
   function atCount() {
     if (C.said.count) return;
-    C.said.count = true; tick(4);
+    C.said.count = true; tick(5);
     const sc = E.scoreArea(C.s.n, C.s.board, G.Play.dead);
     say(`**The count.** Both players passed, so the game is over. Each side scores its stones plus the empty points it surrounds: Black ${sc.black}, White ${sc.white} + 6.5 komi = ${sc.white + 6.5}. ${sc.black > sc.white + 6.5 ? 'Black wins' : 'White wins'} by ${Math.abs(sc.black - sc.white - 6.5)}.\n\nIf some stones are clearly dead (they could never escape), tap them to take them off before you confirm.\n\n**Level 1 complete.**\n${progress()}\n\nPlay Level 1 again for a new game, or try Level 2 when it is ready.`);
   }
@@ -169,6 +184,7 @@
     if (P.s !== C.s) { C.on = false; return; } /* a new game ends the lesson game */
     const k = P.s.moves.length;
     if (k < C.moves) { /* undo */
+      C.mapTok++; if (C.map) { C.map = null; G.renderPlay(); }
       if (C.task && C.task.at > k) C.task = null;
       if (C.task) { C.task.punish = 0; C.task.shown = false; }
       C.moves = k; return;
@@ -176,6 +192,7 @@
     for (; C.moves < k; C.moves++) {
       const m = P.s.moves[C.moves];
       C.b = E.stateAt(P.s, C.moves + 1); /* the board just after this move (the computer may already have answered) */
+      if (m.c === H) { C.mapTok++; if (C.map) { C.map = null; G.renderPlay(); } }
       if (m.c === H) afterHuman(m); else afterComputer(m);
     }
     if (P.phase === 'scoring' && !P.thinking) atCount();
@@ -183,21 +200,34 @@
 
   function start() {
     const st = G.settings;
-    Object.assign(st, { size: 9, colour: 'black', level: 'easy', handicap: 0, mode: 'play' });
+    Object.assign(st, { size: 9, colour: 'black', level: 'easy', handicap: 0 }); /* the mode is left as it is (Boon, 29 Nov 2026: it switched him to Play) */
     if (G.saveSettings) G.saveSettings();
     C.on = false;
     G.startNewGame();
-    Object.assign(C, { on: true, s: G.Play.s, done: {}, task: null, moves: 0, said: {} });
-    say(`**Learn by playing — Level 1 (30 kyu): Discovering Go.** A real game against the computer, with five lessons on the way:\n${progress()}\n\n**Lesson 1: The board and stones.** Go is played on a 19×19 board (361 points), a 13×13 (169) or a 9×9 (81). The rules are the same on all three; the 9×9 board is quick, so it is the best place to learn. Stones are played on the points where the lines cross, not in the squares. Black plays first, then you take turns. The aim is to surround more of the board than your opponent.\n\nYou are Black. **Your turn:** place your first stone anywhere. A point near the middle, or on the third line in from a corner, is a good start.`);
+    Object.assign(C, { on: true, s: G.Play.s, done: {}, task: null, moves: 0, said: {}, map: null });
+    say(`**Learn by playing — Level 1 (30 kyu): Discovering Go.** A real game against the computer, with six lessons on the way:\n${progress()}\n\n**Lesson 1: The board and stones.** Go is played on a 19×19 board (361 points), a 13×13 (169) or a 9×9 (81). The rules are the same on all three; the 9×9 board is quick, so it is the best place to learn. Stones are played on the points where the lines cross, not in the squares. Black plays first, then you take turns. The aim is to surround more of the board than your opponent.\n\nYou are Black. **Your turn:** place your first stone anywhere. A point near the middle, or on the third line in from a corner, is a good start.`);
   }
 
   /* Ways in: the Lessons menu, and asking in the chat ("level 1", "learn by playing"). */
   if (G.lessonFiles) {
     const items = G.lessonFiles.menuItems;
-    G.lessonFiles.menuItems = () => [{ head: true, label: 'Learn by playing', note: 'A real game against the computer, with five lessons on the way.' },
+    G.lessonFiles.menuItems = () => [{ head: true, label: 'Learn by playing', note: 'A real game against the computer, with six lessons on the way.' },
       { label: '• Level 1 (30 kyu): Discovering Go', run: () => { if (G.exitLesson) G.exitLesson(); start(); } }].concat(items());
   }
+  /* (Boon, 29 Nov 2026) "Teach me" goes straight to Learn by playing, and the old lessons are retired: the Lessons menu, the
+     built-in lessons and the lessons by grade are no longer offered. Asking for the lessons ("teach me", "lessons", "lesson 3",
+     the welcome's "Teach me"), in the chat or anywhere that opened the menu, starts Level 1 instead. Puzzle mode keeps its own
+     list (learn.js showMenu shows the solved puzzles there); "basic rules" still starts the step-by-step teacher. */
+  const fresh = () => { if (G.Lesson && G.Lesson.on && !(G.isPuzzle && G.isPuzzle())) G.exitLesson(); start(); };
+  const inPuzzles = () => !!(G.isPuzzle && G.isPuzzle());
+  const menu = G.showMenu;
+  G.showMenu = () => (inPuzzles() ? menu() : fresh());
+  const open = G.openLesson; /* lesson and puzzle files open through it too (lessonfiles.js): only the built-in lessons are retired */
+  G.openLesson = i => { const L = G.LS.list[i]; return L && !String(L.id).startsWith('file:') ? fresh() : open(i); };
+  const lessonAsk = q => { try { const r = window.GoCoach.reply(q, { n: 9 }); return !!(r && ['teach', 'menu', 'lesson'].includes(r.action)); } catch (e) { return false; } };
   const ask = G.askCoach;
-  G.askCoach = q => (/\b(level\s*(1|one)|learn(ing)? by playing|discovering go)\b/i.test(q) ? (start(), true) : ask ? ask(q) : false);
+  G.askCoach = q => (/\b(level\s*(1|one)|learn(ing)? by playing|discovering go)\b/i.test(q) || (!inPuzzles() && !(G.teaching && G.teaching.on) && lessonAsk(q))
+    ? (fresh(), true) : ask ? ask(q) : false);
   G.courseLevel1 = start;
+  G.courseOn = () => C.on; /* mock.js: a Learn by playing game keeps the chat, never the moves list */
 })();

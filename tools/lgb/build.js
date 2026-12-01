@@ -1,5 +1,5 @@
 /* Builds the Live Go Board: a copy of Go Coach, published as Boon's private claude.ai page, with Claude as the coach
-   (Boon, 28 Nov 2026; see docs/decisions.md). Never loaded by the app. Usage: node tools/lgb/build.js <output folder>
+   (Boon, 28 Nov 2026; see docs/overview.md). Never loaded by the app. Usage: node tools/lgb/build.js <output folder>
    It copies the app's scripts, style, logo, famous games, lessons, puzzles and pages, makes the page from index.html
    (without its <head>, which claude.ai provides) and adds tools/lgb/lgb.js, the bridge to Claude, tools/lgb/mock.js, the changes being tried, and tools/lgb/course.js, the
    "Learn by playing" trial. Claude then publishes

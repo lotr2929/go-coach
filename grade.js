@@ -1,6 +1,6 @@
 /* Go Coach — the Go Coach grade, version 1 (Boon, 27 Nov 2026): a kyu grade that moves after every game against the computer
    and every lesson exercise, shown at the top beside the player's name, e.g. "18 kyu (17.62)".
-   How it works (see docs/decisions.md, "Go Coach grade"): a rating like the European Go Federation's, 100 points a grade
+   How it works (see docs/overview.md, "Go Coach grade"): a rating like the European Go Federation's, 100 points a grade
    (r = 2100 − 100 × kyu, so 1 dan is 2100). Each computer level and each lesson exercise has a place on the scale; a result
    moves the rating by K × weight × (result − expected). New players move faster. Only games played without help count (Boon,
    27 Nov 2026): not games with Coach mode, Analyse, hints or undo, nor the guided first game, playing both sides, games changed

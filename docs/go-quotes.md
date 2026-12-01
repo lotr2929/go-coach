@@ -1,6 +1,6 @@
 # Go quotes: a working list
 
-A collection of quotes about Go for possible use in the app, with how well each one is sourced. This is a reference file, not app wording: anything chosen for the app goes into docs/text/en (see proverbs.md) and follows the rule in docs/decisions.md that quotes must be real and attributed.
+A collection of quotes about Go for possible use in the app, with how well each one is sourced. This is a reference file, not app wording: anything chosen for the app goes into docs/text/en (see proverbs.md) and follows the rule in docs/overview.md that quotes must be real and attributed.
 
 Started 24 November 2026 from two web pages:
 - Wikiquote, "Go (game)": https://en.wikiquote.org/wiki/Go_(game) (lists only sourced quotes on the page; unsourced ones are on its talk page)
@@ -12,7 +12,7 @@ Status words used below:
 - **Attributed**: no source, or the source is disputed. Show as "attributed to" if used.
 
 ## Checked against Boon's books
-(From the 24 Nov 2026 session; see docs/phone-notes. Not yet used in the app.)
+(From the 24 Nov 2026 session; see docs/code-journal. Not yet used in the app.)
 
 - "One cannot win a game just because he wants to. The outside world is always disturbing. If my mind is shaken by this disturbance, I would lose." Go Seigen, in *Go on Go*.
 - "It is only common sense to drive your enemy towards your thick positions and away from your thin ones." Kaoru Iwamoto, *Go for Beginners* (1972), p. 107.
