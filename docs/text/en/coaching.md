@@ -170,10 +170,10 @@ Ask "why A?" or "compare A and B" for more.
 Hi, I'm your Coach. I can suggest moves and advise on your moves as you play. Type "No suggestions" if you only want advice on your moves. To learn Go step by step, type "Teach me".
 
 ## play-mode
-Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a review at any time, or type "Coach me" to have me comment on your moves.
+Play mode: I stay quiet unless you ask. Ask me for a hint, an analysis or a review at any time, or type "Show suggestions" to have me suggest moves and comment on yours.
 
 ## suggest-off
 No suggestions: in Coach mode I will only comment on your own moves. Type "Show suggestions" to have them back.
 
 ## suggest-on
-Suggestions on: in Coach mode I will suggest moves again from your next turn. Tap Analyse to see them for this position now.
+Suggestions on: Coach mode suggests moves (A to E on the board) after every turn and comments on your moves. Type "No suggestions" to stop the suggestions.

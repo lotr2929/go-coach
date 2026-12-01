@@ -319,13 +319,21 @@
   function suggestAsk(q) {
     const w = suggestWord(q);
     if (!w) return false;
-    const on = w === 'on';
-    settings.suggest = on; saveSettings(); renderPlay();
-    say(T(on ? 'suggest-on' : 'suggest-off'));
+    if (w === 'on') showSuggestions(); else { settings.suggest = false; saveSettings(); renderPlay(); say(T('suggest-off')); }
     return true;
+  }
+  /* "Show suggestions" (Boon, 1 Dec 2026: clearer than "Coach me", which still works): Coach mode with suggestions, from
+     Play mode too, and the suggestions for the position on the board straight away when it is your turn. */
+  function showSuggestions() {
+    settings.suggest = true; saveSettings();
+    if (settings.mode !== 'coach') { coachToldOnce = true; $('#btnMode').click(); } /* the mode button, so everything that follows it is told */
+    say(T('suggest-on'));
+    const c = current();
+    if (c && c.quiet) last = null; /* analysed quietly (suggestions were off): analyse again, out loud */
+    coachAuto();
   }
   $('#btnAnalyse').onclick = () => analyse(false);
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, showSuggestions });
 })();

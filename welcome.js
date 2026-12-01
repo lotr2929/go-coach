@@ -12,7 +12,7 @@
     { key: 'whatisgo', words: /^(what('s| is) go|why play go|about go|tell me about go)\b/ },
     { key: 'history', words: /^(a )?(short )?history( of go)?$/ },
     { key: 'teach', words: /^teach me$/ },
-    { key: 'coach', words: /^(coach me|coach mode)$/ },
+    { key: 'coach', words: /^(coach me|coach mode|(show|give)( me)?( the)?( move)? suggestions?( please)?)$/ }, /* "Show suggestions" is the name (Boon, 1 Dec 2026) */
     { key: 'tour', words: /^(how (do i|to|can i) use (the |this )?app|(app )?tour|show me (around|the app)|how does (the |this )?app work)\b/ }
   ];
   OPTIONS.forEach((o, i) => { o.label = `${i + 1}  ${TX.T('welcome.' + o.key)}`; });
