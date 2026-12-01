@@ -354,6 +354,7 @@
   async function giveHint() {
     const s = Play.s;
     if (!s || !myTurn(s)) return;
+    if (G.toCoach) G.toCoach(); /* a hint is Coach mode's help (coaching.js) */
     const tok = ++Play.token;
     Play.helped = true; /* a hint: the game no longer counts towards the grade */
     Play.thinking = true; renderPlay();

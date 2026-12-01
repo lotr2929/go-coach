@@ -332,8 +332,10 @@
     renderPlay();
     if (on) { last = null; coachAuto(); } /* suggestions for this position now, when it is your turn */
   }
-  $('#btnAnalyse').onclick = () => analyse(false);
+  /* Help needs Coach mode (Boon, 1 Dec 2026): there is no Analyse or hint in Play mode; asking for one switches to Coach mode first. */
+  const toCoach = () => { if (G.playSilent()) setMode('coach'); };
+  $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach });
 })();
