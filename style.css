@@ -202,6 +202,7 @@ body.chatBig #chat { position: fixed; z-index: 30; top: env(safe-area-inset-top)
 .quick button { padding: 3px 4px; font-size: .85rem; white-space: nowrap; }
 .quick:empty { display: none; }
 .chatForm { flex: none; display: flex; gap: 6px; padding: 8px 10px 10px; }
+body.chatBig .chatForm { padding-bottom: 32px; } /* lifted clear of the phone's bottom edge (Boon, 1 Dec 2026) */
 .chatInput { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--surface); border: 0; border-bottom: 1px solid var(--mute); border-radius: 0; padding: 6px 2px; }
 .chatInput::placeholder { color: var(--mute); font-style: italic; }
 
