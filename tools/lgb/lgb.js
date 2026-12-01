@@ -34,6 +34,7 @@
 
   /* An app request (it names an action Go Coach runs) stays with Go Coach; anything else goes to Claude. */
   function isAppRequest(q) {
+    if (G.suggestWord && G.suggestWord(q)) return true; /* "No suggestions" / "Show suggestions" (coaching.js) */
     try { const r = C.reply(q, { n: (G.Play && G.Play.s && G.Play.s.n) || 9 }); return !!(r && r.action); } catch (e) { return false; }
   }
   const local = G.askCoach;
