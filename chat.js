@@ -170,6 +170,15 @@
     if (G.syncFullscreen) G.syncFullscreen(); /* the device's own full screen too (boardbig.js) */
   }
   sizeBtn.onclick = () => setBig(!document.body.classList.contains('chatBig'));
+  /* Swiping up on the chat panel enlarges it (Boon, 1 Dec 2026). Swiping down only scrolls; shrinking is the button's job. */
+  let swipeX = 0, swipeY = null;
+  root.addEventListener('touchstart', e => { const t = e.touches[0]; swipeX = t.clientX; swipeY = e.touches.length === 1 ? t.clientY : null; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (swipeY === null || document.body.classList.contains('chatBig')) return;
+    const t = e.changedTouches[0], dy = t.clientY - swipeY, dx = t.clientX - swipeX;
+    swipeY = null;
+    if (dy < -40 && -dy > Math.abs(dx) * 1.5) setBig(true);
+  }, { passive: true });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('chatBig')) setBig(false); });
   setBig(false);
   setChips(PLAY_CHIPS);
