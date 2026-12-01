@@ -9,6 +9,9 @@
   const css = document.createElement('style');
   css.textContent = 'body:not(.paging) #btnBoardSize { display: none !important; }';
   document.head.append(css);
+  /* (29 Nov 2026) claude.ai's own page frame pads the top and bottom by the phone's safe areas, and Go Coach's body does the
+     same, so on a phone the page was taller than the screen and the message box sat below it. The frame's padding is removed. */
+  css.textContent += ' :root { padding: 0 !important; }';
   new MutationObserver(() => {
     if (!document.body.classList.contains('paging') && G.boardBig && G.boardBig()) G.setBoardBig(false);
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -27,12 +30,14 @@
 
   /* 3. (Boon, 28 Nov 2026) A Clear button in the middle of the row under the board (the Shapes and Territory row): it clears
         the board for a new game with the same settings (size, handicap, colour), without the New game box. A slip would lose
-        the game, so the first tap asks "Sure?" and a second tap within 3 seconds clears. Shown only in an ordinary game: not
+        the game, so the first tap asked "Sure?" (removed, see below). Shown only in an ordinary game: not
         in a famous game or while exploring a move (lessons, puzzles and the teacher hide the whole row already). */
   /* 4. (Boon, 28 Nov 2026) The message row under the chat was larger than the rest (16px against the chat's 15.2px and the
         buttons' 13.6px). Its typing and placeholder now match the chat text (--text), and Clear and Send match the other
         buttons (.85rem). Note for Go Coach: on an iPhone, a typing box under 16px makes Safari zoom in when tapped. */
-  css.textContent += ' .chatInput { font-size: var(--text); } .chatForm button { font-size: .85rem; }';
+  /* (29 Nov 2026) The rule above never took effect: style.css comes after this style and its "font: inherit" won, so the box
+     stayed at 16px. Now with #chat in front, so it wins, and at the buttons' size (.85rem), as Boon asked. */
+  css.textContent += ' #chat .chatInput { font-size: .85rem; } .chatForm button { font-size: .85rem; }';
 
   const row = document.getElementById('boardBar');
   if (row) {
@@ -42,13 +47,26 @@
     row.lastElementChild.before(clear);
     row.style.position = 'relative';
     css.textContent += ' #btnClearBoard { position: absolute; left: 50%; transform: translateX(-50%); }';
-    let armed = 0;
-    const reset = () => { armed = 0; clear.textContent = 'Clear'; };
+    /* (Boon, 29 Nov 2026) No "Sure?": Clear clears at once, and Undo brings the cleared game back (until a move of yours is
+       played in the new game, or another game starts). */
+    let stash = null;
     clear.addEventListener('click', () => {
-      if (Date.now() - armed > 3000) { armed = Date.now(); clear.textContent = 'Sure?'; setTimeout(() => { if (armed && Date.now() - armed >= 3000) reset(); }, 3100); return; }
-      reset();
+      const P = G.Play;
+      const rec = P.s && P.s.moves.length ? G.gameRecord() : null;
       G.startNewGame();
+      stash = rec ? { rec, game: G.Play.s } : null;
+      G.renderPlay();
     });
+    const canBack = () => { const P = G.Play; return !!(stash && P.s === stash.game && P.phase === 'play' && !P.s.moves.some(m => m.c === P.human)); };
+    const undo = G.undoMove;
+    G.undoMove = () => {
+      if (!canBack() || G.Play.s.moves.length) return undo();
+      G.store(G.KEY.game, stash.rec); stash = null;
+      G.restoreGame();
+    };
+    document.getElementById('btnUndo').onclick = () => G.undoMove();
+    /* Undo is normally greyed out on an empty board; it stays on while the cleared game can come back. */
+    document.addEventListener('gc:play-changed', () => setTimeout(() => { if (canBack()) document.getElementById('btnUndo').disabled = false; }, 0));
     const show = () => { clear.hidden = !!((G.kifu && G.kifu.on) || (G.exploring && G.exploring.on) || (G.setupOn && G.setupOn())); };
     new MutationObserver(show).observe(row, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
     document.addEventListener('click', () => setTimeout(show, 0), true);
@@ -73,7 +91,7 @@
     const E = G.E;
     let showChat = false, seen = -1;
     const ownGame = () => { const P = G.Play; return !!(P && P.s) && !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) &&
-      !(G.exploring && G.exploring.on) && !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()); };
+      !(G.exploring && G.exploring.on) && !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()) && !(G.courseOn && G.courseOn()); };
     const line = () => { const P = G.Play, out = P.s.moves.slice(); for (let r = P.redo.length - 1; r >= 0; r--) out.push(...P.redo[r]); return out; };
     function paint() {
       const P = G.Play;
@@ -115,4 +133,83 @@
     document.getElementById('btnMode').addEventListener('click', () => setTimeout(paint, 0));
     paint();
   }
+  /* 6. (Boon, 29 Nov 2026) Coach mode reacts to every move you make. Go Coach's own verdict needs the coach's analysis to have
+        finished before you moved; when it has not (you moved quickly, or the analysis was skipped), the coach now says what
+        your move does instead, so no move goes without a word. Play mode stays silent (CLAUDE.md rule 8). */
+  const P = G.Play, CM = window.GoCommentary, E2 = G.E;
+  let tapAt = 0, reacted = false, count = P && P.s ? P.s.moves.length : 0, game = P && P.s;
+  const board = document.getElementById('playBoard');
+  if (board) board.addEventListener('click', () => { tapAt = Date.now(); }, true);
+  const verdict = G.coachVerdict;
+  G.coachVerdict = (prev, i) => { const v = verdict(prev, i); if (v) reacted = true; return v; };
+  const plain = () => !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) && !(G.exploring && G.exploring.on) &&
+    !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()) && !P.both && !P.guided;
+  document.addEventListener('gc:play-changed', () => {
+    if (!P.s) return;
+    const k = P.s.moves.length, s = P.s, fresh = s === game && k === count + 1;
+    game = s; count = k;
+    if (!fresh || Date.now() - tapAt > 1500 || G.settings.mode !== 'coach' || !plain()) return;
+    const m = s.moves[k - 1];
+    if (!m || m.c !== P.human || m.i < 0) return;
+    reacted = false;
+    setTimeout(() => {
+      if (reacted || P.s !== s) return;
+      try { G.say('**Your move:**\n' + CM.render(CM.describeMove(E2, E2.stateAt(s, k - 1), m.i, m.c, P.human), { bullets: 2 })); } catch (e) {}
+    }, 0);
+  });
+
+  /* 7. (Boon, 29 Nov 2026) The suggested moves A to E: switching to Play mode takes them off the board, and switching back to
+        Coach mode brings them back. In Play mode, Analyse (help when asked) still shows them. */
+  let marksOff = (G.settings.mode || 'play') !== 'coach';
+  const marks = G.anaMarks;
+  G.anaMarks = () => (marksOff ? {} : marks());
+  const modeBtn = document.getElementById('btnMode'), anaBtn = document.getElementById('btnAnalyse');
+  if (modeBtn) modeBtn.addEventListener('click', () => { marksOff = G.settings.mode !== 'coach'; G.renderPlay(); });
+  if (anaBtn) anaBtn.addEventListener('click', () => { marksOff = false; }, true);
+
+  /* 8. (Boon, 29 Nov 2026) A Computer setting in Settings: the computer's rank, "Auto" or a rank from 30 kyu up to the
+        strongest on the board size you play. Auto plays at your own Go Coach grade, so it follows you as your grade changes
+        (a guest starts at 25 kyu). This is the computer's official rank, kept in settings.computer. The New game box opens at
+        it and can choose another rank (or Auto) for that one game only: it never changes the Settings choice (Boon, 29 Nov 2026). */
+  const R = window.GoRank, TT = (k, v) => window.GoText.T(k, v);
+  const AUTO = 'auto', AUTO_TEXT = 'Auto (at your grade)';
+  const official = () => G.settings.computer || (/^\d+k$/.test(G.settings.level) ? G.settings.level : AUTO);
+  if (!G.settings.computer) G.settings.computer = official(); /* first visit: the rank chosen before becomes the official one */
+  const autoRank = n => Math.max(R.strongest(n), Math.min(R.WEAKEST, Math.round(G.grade ? G.grade.mine() : 25)));
+  /* A game started on Auto gets its rank as it starts, before the computer's first move (renderPlay sends this at once). */
+  document.addEventListener('gc:play-changed', () => { if (P.s && P.level === AUTO) P.level = autoRank(P.s.n) + 'k'; });
+  const fill = (sel, n, val) => {
+    sel.textContent = '';
+    sel.add(new Option(AUTO_TEXT, AUTO));
+    for (let k = R.WEAKEST; k >= R.strongest(n); k--) sel.add(new Option(TT('play.opt.rank', { kyu: k }), k + 'k'));
+    sel.value = val === AUTO ? AUTO : Math.max(R.strongest(n), Math.min(R.WEAKEST, parseInt(val, 10) || autoRank(n))) + 'k';
+  };
+  const general = document.querySelector('#setDlg h3[data-t="screen.set-general"]');
+  if (general) {
+    const h = document.createElement('h3'); h.className = 'grp'; h.textContent = 'Computer';
+    const box = document.createElement('div'); box.className = 'opt inline';
+    const lab = document.createElement('label'); lab.className = 'lbl'; lab.htmlFor = 'setComputer'; lab.textContent = "Computer's rank:";
+    const sel = document.createElement('select'); sel.id = 'setComputer';
+    box.append(lab, sel); general.before(h, box);
+    document.getElementById('btnSettings').addEventListener('click', () => fill(sel, G.settings.size, official()));
+    sel.addEventListener('change', () => { G.settings.computer = G.settings.level = sel.value; G.saveSettings(); G.toast(sel.value === AUTO ? 'From your next game, the computer plays at your grade.' : 'From your next game, the computer plays at ' + TT('play.opt.rank', { kyu: parseInt(sel.value, 10) }) + '.', 3000); });
+  }
+  /* The New game box: the same choice, Auto included, for this game only. Its rank list is rebuilt when the board size changes. */
+  const optLevel = document.getElementById('optLevel');
+  let boxPick = null; /* the rank chosen in the box while it is open; null until the player picks one */
+  const newBtn = document.getElementById('btnNew');
+  if (newBtn) newBtn.addEventListener('click', () => { boxPick = null; }, true);
+  if (optLevel) new MutationObserver(() => {
+    const sel = optLevel.querySelector('select[name="level"]');
+    if (!sel || sel.querySelector('option[value="auto"]')) return;
+    const n = +((document.querySelector('input[name="size"]:checked') || {}).value || G.settings.size);
+    fill(sel, n, boxPick || official());
+    sel.addEventListener('change', () => { boxPick = sel.value; });
+  }).observe(optLevel, { childList: true, subtree: true });
+  /* Start: main.js stores the box's rank in settings.level and starts the game a moment later; once that game has its rank,
+     settings.level goes back to the official rank, so the box's choice lasts for this game only. */
+  const newForm = document.getElementById('newForm');
+  if (newForm) newForm.addEventListener('submit', e => {
+    if (e.submitter && e.submitter.value === 'start') setTimeout(() => { G.settings.level = official(); G.saveSettings(); }, 0);
+  });
 })();

@@ -31,13 +31,13 @@ A Short History of Go
 Teach me
 
 ## coach
-Coach me
+Show suggestions
 
 ## tour
 How to use the app
 
 ## coach-busy
-Coach mode is for your own game. Say "back to game" first, then "coach me".
+Coach mode is for your own game. Say "back to game" first, then "show suggestions".
 
 ## coach-already
 Coach mode is already on: I suggest moves after every turn and tell you how each of your moves went. Tap "Coach mode" to switch it off.

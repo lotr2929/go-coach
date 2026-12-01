@@ -13,8 +13,8 @@
     teach: () => G.showMenu(), /* "Teach me" goes straight to the lessons (Boon, 25 Nov 2026) */
     coach: () => {
       if (busy()) return G.say(T('welcome.coach-busy'));
-      if (settings.mode === 'coach') return G.say(T('welcome.coach-already'));
-      $('#btnMode').click(); /* coaching.js switches the mode and explains it in the chat */
+      if (settings.mode === 'coach' && settings.suggest !== false) return G.say(T('welcome.coach-already'));
+      G.showSuggestions(); /* coaching.js: Coach mode with suggestions (Boon, 1 Dec 2026) */
     },
     tour: () => G.startTour(),
     help: () => show()

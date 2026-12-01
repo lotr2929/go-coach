@@ -36,7 +36,7 @@
   }
   function marks() {
     const c = current(), m = {};
-    if (c) c.res.moves.slice(0, 5).forEach((x, i) => { m[x.move] = LETS[i]; });
+    if (c && !c.quiet) c.res.moves.slice(0, 5).forEach((x, i) => { m[x.move] = LETS[i]; });
     return m;
   }
   const own = () => { const c = current(); return c && c.res.own ? c.res.own : null; };
@@ -102,7 +102,9 @@
     return { moves, own: o.own, diff: o.diff, sims: r.sims };
   }
 
-  async function analyse(auto) {
+  /* quiet: Coach mode with "No suggestions" (settings.suggest false). The position is still analysed, so the coach can
+     comment on the learner's next move, but no suggestions are said or lettered on the board. */
+  async function analyse(auto, quiet) {
     const s0 = Play.s;
     if (!s0 || Play.thinking || Play.phase !== 'play' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
     const s = E.clone(s0), tok = ++Play.token;
@@ -111,9 +113,9 @@
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n), () => tok !== Play.token);
     if (tok !== Play.token || !res) return;
     Play.thinking = false;
-    last = { s, res, sig: sigOf(s) };
+    last = { s, res, sig: sigOf(s), quiet: !!quiet };
     store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
-    say(analysisText(s, res, !!auto));
+    if (!quiet) say(analysisText(s, res, !!auto));
     renderPlay();
   }
 
@@ -205,8 +207,9 @@
   /* ---------- questions about the lettered suggestions ---------- */
   /* Returns true when the question was about the current suggestions, so the normal coach does not also answer. */
   function ask(q) {
+    if (suggestAsk(q)) return true;
     const c = current();
-    if (!c) {
+    if (!c || c.quiet) {
       if (/\b[A-E]\b/.test(q) && /\b(why|explain|compare|play|better|worse|advantage|safe)\b/i.test(q)) {
         say(T('changed'));
         analyse(true).then(() => {
@@ -293,17 +296,44 @@
   function coachAuto() {
     refreshEstimate();
     if (G.mapTerritory) G.mapTerritory();
-    if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true);
+    if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true, settings.suggest === false);
   }
+  /* Switching to Coach mode is quiet (Boon, 30 Nov 2026): the first time in a session the coach says one short line and points
+     to Teach me; after that nothing is said and nothing is analysed until the next turn. */
+  let coachToldOnce = false;
   function setMode(mode) {
     settings.mode = mode; saveSettings(); renderPlay();
     if (mode === 'coach') {
-      say(T('coach-mode'));
-      coachAuto();
+      if (!coachToldOnce) { coachToldOnce = true; say(T('coach-mode')); }
+      refreshEstimate();
+      if (G.mapTerritory) G.mapTerritory();
     } else say(T('play-mode'));
+  }
+  /* "No suggestions" / "Show suggestions" typed in the chat (Boon, 30 Nov 2026): Coach mode then only comments on your moves. */
+  function suggestWord(q) { /* 'on', 'off' or null */
+    const t = q.trim().toLowerCase().replace(/[.!]+$/, '');
+    if (/^((no|stop|hide|turn off)( the)?( move)? suggestions?|suggestions? off)( please)?$/.test(t)) return 'off';
+    if (/^((show|give)( me)?( the)?( move)? suggestions?|turn on( the)?( move)? suggestions?|suggestions? on)( please)?$/.test(t)) return 'on';
+    return null;
+  }
+  function suggestAsk(q) {
+    const w = suggestWord(q);
+    if (!w) return false;
+    if (w === 'on') showSuggestions(); else { settings.suggest = false; saveSettings(); renderPlay(); say(T('suggest-off')); }
+    return true;
+  }
+  /* "Show suggestions" (Boon, 1 Dec 2026: clearer than "Coach me", which still works): Coach mode with suggestions, from
+     Play mode too, and the suggestions for the position on the board straight away when it is your turn. */
+  function showSuggestions() {
+    settings.suggest = true; saveSettings();
+    if (settings.mode !== 'coach') { coachToldOnce = true; $('#btnMode').click(); } /* the mode button, so everything that follows it is told */
+    say(T('suggest-on'));
+    const c = current();
+    if (c && c.quiet) last = null; /* analysed quietly (suggestions were off): analyse again, out loud */
+    coachAuto();
   }
   $('#btnAnalyse').onclick = () => analyse(false);
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, showSuggestions });
 })();
