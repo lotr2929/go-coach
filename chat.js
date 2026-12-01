@@ -167,9 +167,27 @@
     sizeBtn.setAttribute('aria-pressed', String(big));
     sizeBtn.title = sizeBtn.ariaLabel = T(big ? 'shrink' : 'enlarge');
     box.scrollTop = box.scrollHeight;
-    if (G.syncFullscreen) G.syncFullscreen(); /* the device's own full screen too (boardbig.js) */
+    fitKeyboard();
   }
+  /* The phone's keyboard: while the chat is enlarged, it ends where the keyboard starts, so the Ask row stays in sight above it
+     (Boon, 1 Dec 2026). The visual viewport is the part of the screen the keyboard leaves. */
+  const vv = window.visualViewport;
+  function fitKeyboard() {
+    const gap = vv && document.body.classList.contains('chatBig') ? Math.round(innerHeight - vv.height - vv.offsetTop) : 0;
+    root.style.bottom = gap > 60 ? gap + 'px' : '';
+    if (gap > 60) box.scrollTop = box.scrollHeight;
+  }
+  if (vv) { vv.addEventListener('resize', fitKeyboard); vv.addEventListener('scroll', fitKeyboard); }
   sizeBtn.onclick = () => setBig(!document.body.classList.contains('chatBig'));
+  /* Swiping up on the chat panel enlarges it (Boon, 1 Dec 2026). Swiping down only scrolls; shrinking is the button's job. */
+  let swipeX = 0, swipeY = null;
+  root.addEventListener('touchstart', e => { const t = e.touches[0]; swipeX = t.clientX; swipeY = e.touches.length === 1 ? t.clientY : null; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (swipeY === null || document.body.classList.contains('chatBig')) return;
+    const t = e.changedTouches[0], dy = t.clientY - swipeY, dx = t.clientX - swipeX;
+    swipeY = null;
+    if (dy < -40 && -dy > Math.abs(dx) * 1.5) setBig(true);
+  }, { passive: true });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('chatBig')) setBig(false); });
   setBig(false);
   setChips(PLAY_CHIPS);
