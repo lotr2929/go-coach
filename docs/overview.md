@@ -23,7 +23,7 @@ Two layouts:
 
 - **Board + Coach** (the usual view: the board, with the coach's chat beside or below it):
   - **Play mode**: a normal, silent game against the computer. No help unless asked (Analyse, or asking the coach for a hint).
-  - **Coach mode**: the same game with the coach commenting on every move, hover notes, Territory and Shapes. Turned on with the button or by typing "Coach me"; the coach introduces itself the first time in a session only. Typing "No suggestions" stops it suggesting moves (it still comments on yours); "Show suggestions" brings them back.
+  - **Coach mode**: the same game with the coach commenting on every move, hover notes, Territory and Shapes. Turned on with the button or by typing "Coach me"; the coach introduces itself the first time in a session only. Coach mode starts without suggested moves: the coach advises on your own moves. "Show suggestions" switches to Coach mode (from Play mode too) with suggested moves; "Stop suggestions" (or "No suggestions") turns them off. There is no Play mode with suggestions.
   - **Puzzle mode**: tap the title "Go Coach". Puzzles at the player's grade, one after another, with a streak of days.
 - **Board only**: the full-screen button beside the prisoners.
   - **Game mode**: the board as large as the screen, with Pass, Resign and New. No coach at all (shrink the board to reach

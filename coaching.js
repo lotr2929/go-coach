@@ -296,7 +296,7 @@
   function coachAuto() {
     refreshEstimate();
     if (G.mapTerritory) G.mapTerritory();
-    if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true, settings.suggest === false);
+    if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true, settings.suggest !== true);
   }
   /* Switching to Coach mode is quiet (Boon, 30 Nov 2026): the first time in a session the coach says one short line and points
      to Teach me; after that nothing is said and nothing is analysed until the next turn. */
@@ -309,23 +309,31 @@
       if (G.mapTerritory) G.mapTerritory();
     } else say(T('play-mode'));
   }
-  /* "No suggestions" / "Show suggestions" typed in the chat (Boon, 30 Nov 2026): Coach mode then only comments on your moves. */
+  /* Suggestions (Boon, 1 Dec 2026): Coach mode starts without them and advises on your own moves. "Show suggestions" switches
+     to Coach mode with suggestions (there is no Play mode with suggestions); "Stop suggestions" turns them off again. */
   function suggestWord(q) { /* 'on', 'off' or null */
     const t = q.trim().toLowerCase().replace(/[.!]+$/, '');
-    if (/^((no|stop|hide|turn off)( the)?( move)? suggestions?|suggestions? off)( please)?$/.test(t)) return 'off';
-    if (/^((show|give)( me)?( the)?( move)? suggestions?|turn on( the)?( move)? suggestions?|suggestions? on)( please)?$/.test(t)) return 'on';
+    if (/^((no|stop|hide|turn off|switch off)( the)?( move)? suggestions?|suggestions? off)( please)?$/.test(t)) return 'off';
+    if (/^((show|give)( me)?( the)?( move)? suggestions?|(turn|switch) on( the)?( move)? suggestions?|suggestions? on)( please)?$/.test(t)) return 'on';
     return null;
   }
   function suggestAsk(q) {
     const w = suggestWord(q);
     if (!w) return false;
-    const on = w === 'on';
-    settings.suggest = on; saveSettings(); renderPlay();
-    say(T(on ? 'suggest-on' : 'suggest-off'));
+    setSuggest(w === 'on');
     return true;
+  }
+  function setSuggest(on) {
+    settings.suggest = on;
+    if (on) { settings.mode = 'coach'; coachToldOnce = true; }
+    saveSettings();
+    if (last) last.quiet = !on; /* the letters on the board go or come with them */
+    say(T(on ? 'suggest-on' : 'suggest-off'));
+    renderPlay();
+    if (on) { last = null; coachAuto(); } /* suggestions for this position now, when it is your turn */
   }
   $('#btnAnalyse').onclick = () => analyse(false);
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest });
 })();

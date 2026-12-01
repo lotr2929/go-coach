@@ -162,7 +162,7 @@
         Coach mode brings them back. In Play mode, Analyse (help when asked) still shows them. */
   let marksOff = (G.settings.mode || 'play') !== 'coach';
   const marks = G.anaMarks;
-  G.anaMarks = () => (marksOff ? {} : marks());
+  G.anaMarks = () => (marksOff && G.settings.mode !== 'coach' ? {} : marks()); /* "Show suggestions" switches to Coach mode without the button */
   const modeBtn = document.getElementById('btnMode'), anaBtn = document.getElementById('btnAnalyse');
   if (modeBtn) modeBtn.addEventListener('click', () => { marksOff = G.settings.mode !== 'coach'; G.renderPlay(); });
   if (anaBtn) anaBtn.addEventListener('click', () => { marksOff = false; }, true);
