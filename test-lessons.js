@@ -57,4 +57,13 @@ module.exports = async t => {
     for (const m of libs(s, p)) assert(!white(play(s, m, 1), p, 10, false), 'an atari must let White escape');
     assert.strictEqual(LS.handle(L, LS.setup(L), P(x, y)).status, 'win');
   });
+  await t('lessons: where to start shows three 4-point areas (corner, side, centre); the first move takes corners or the centre', () => {
+    const { s } = lesson('opening'), terr = E.scoreArea(9, s.board).terr;
+    const count = c => terr.filter(v => v === c).length;
+    assert.strictEqual(count(1), 8); assert.strictEqual(count(2), 4);
+    for (const [x, y, want] of [[2, 6, 'win'], [3, 5, 'win'], [2, 5, 'win'], [4, 4, 'win'], [0, 0, 'fail'], [4, 1, 'fail']]) {
+      const f = lesson('firstmove');
+      assert.strictEqual(LS.handle(f.L, f.s, P(x, y)).status, want, `first move at ${x},${y}`);
+    }
+  });
 };

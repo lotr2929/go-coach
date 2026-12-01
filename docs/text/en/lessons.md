@@ -12,7 +12,7 @@ Do not change the order of the quiz options: the app knows which one is right by
 Basic training
 
 ## chapter.basics.intro
-Know your troops: how stones stand on the board, breathe and are captured.
+Know your troops: how stones stand on the board, breathe and are captured, and where to place the first one.
 
 ## chapter.tactics.title
 Tactics
@@ -490,7 +490,21 @@ Keep your stones connected, and look for chances to cut your opponent’s stones
 
 Before every move, check for atari: is one of your groups down to a single liberty? Can you put one of your opponent’s groups into atari? And aim for two eyes in any group that is in danger.
 
-The four stars mark good first points on a 9×9 board. Next, you will choose a first move.
+The four stars mark good first points on a 9×9 board.
+
+## opening.title
+Where to start
+
+## opening.text
+Now that you know how stones are captured, the next question is where to put your first stone. On an empty board some points really are better than others: corners first, then the sides, and the centre last.
+
+The reason is territory. A corner is cheapest to fence in, because two edges of the board already wall it in. The shading on the board shows three areas of the same size, 4 points each. Black's corner (lower left) needs only 4 stones. White's area on the side (top) needs 6. Black's area in the centre needs 8.
+
+How far from the edge? Count the lines in from the edge. A stone on the third line is best for taking territory. A stone on the fourth line builds strength facing the centre, called influence. The first and second lines are too low: stones there have little room and gain very little. The fifth line and above are too high to hold territory.
+
+On a big 19×19 board, the favourite first points are in the corners: the 4-4 point (four lines in from both edges; the star point), the 3-4 point and the 3-3 point. On this 9×9 board they are C3 (3-3), C4 or D3 (3-4) and D4 (4-4), and the same in each corner. The board is so small that the centre point, E5, is also a strong start: from there a stone reaches every part of the board.
+
+Do not worry about finding the perfect point. Any of these is a good start, and strong Go programs rate them almost equally. Press Next and choose your first move.
 
 ## firstmove.title
 Your first move
@@ -502,7 +516,10 @@ On an empty 9×9 board, Black plays first. Where would you start? Ask me to expl
 Place your first stone on a good point.
 
 ## firstmove.done
-A good first move: a corner point on the third or fourth line balances territory and safety. Now you are ready to play a game.
+A good first move: a corner point on the third or fourth line balances territory and safety.
+
+## firstmove.centre
+A good first move: the centre point. On a small 9×9 board a stone here reaches every corner and side. On bigger boards, start in a corner.
 
 ## firstmove.low
 That is on the first or second line: the stone has little room and few liberties. Press Reset and try a point nearer the third line, close to a corner.
