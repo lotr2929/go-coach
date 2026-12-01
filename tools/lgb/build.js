@@ -18,7 +18,10 @@ fs.rmSync(out, { recursive: true, force: true });
 [...scripts, 'style.css', 'logo-mark.svg'].forEach(copy);
 ['kifu', 'lessons', 'puzzles', 'docs/text/en/pages'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
 ['lgb.js', 'mock.js', 'course.js'].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
-const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).trimEnd();
+let body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).trimEnd();
+/* When the board was built (Boon, 1 Dec 2026: so he can see when it was updated), in Perth time, under the title. */
+const built = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Perth', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+body = body.replace('<div id="verStamp" class="verStamp"></div>', '$&<div class="verStamp">Board updated ' + built + '</div>');
 fs.writeFileSync(path.join(out, 'index.html'),
   '<title>Live Go Board</title>\n<link rel="stylesheet" href="style.css">\n' + body + '\n<script src="lgb.js"></script>\n<script src="mock.js"></script>\n<script src="course.js"></script>\n');
 console.log('Built', walk(path.relative(root, out) || '.').length, 'files in', out);
