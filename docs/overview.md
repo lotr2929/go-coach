@@ -93,6 +93,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Explanations**: `commentary.js` (what a move does, in plain words), `reading.js` (reading a fight when stones are short of
   liberties: weak stones, your safety, the best move against the opponent's best answer), `explain.js` (plays two moves out
   and says why one beats the other, with points), `proverbs.js` (one real, attributed saying at the end). **Live.**
+  The line under each suggestion A to E, `suggestwhy.js` (Boon, 3 Dec 2026: the old lines were vague and the same for every
+  move): what is particular to that move (a capture, atari, rescue, connection or cut; else its shape next to the nearest
+  stone, such as a one-point jump, knight's move, contact or shoulder hit, or the 3-3, 3-4 or 4-4 point of a corner), then
+  its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Board only** (PR #70).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
@@ -199,6 +203,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
+| #70 | Suggestions A to E: a specific explanation for each move, with points compared with A | On the board; waiting for Boon |
 | #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
