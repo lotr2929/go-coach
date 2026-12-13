@@ -198,7 +198,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - `tools/katago/`: measuring the computer's ranks and building and ranking puzzles with KataGo (developer's computer only).
 - `tools/lessons/`: the capture-and-escape reader that checks lesson and puzzle answers.
 - `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`) and the trials
-  (`mock.js`, `course.js`, `rules.js`, `basics.js`).
+  (`mock.js`, `course.js`, `rules.js`, `basics.js`), and a Refresh button ↻ beside the gear (`refresh.js`; keeps the
+  game in progress).
 - `_retired/`: old files kept for reference, not loaded.
 
 ## The Live Go Board

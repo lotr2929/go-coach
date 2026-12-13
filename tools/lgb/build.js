@@ -17,8 +17,8 @@ const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }
 fs.rmSync(out, { recursive: true, force: true });
 [...scripts, 'style.css', 'logo-mark.svg'].forEach(copy);
 ['kifu', 'lessons', 'puzzles', 'docs/text/en/pages'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
-['lgb.js', 'mock.js', 'course.js', 'rules.js', 'basics.js'].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
+['lgb.js', 'mock.js', 'course.js', 'rules.js', 'basics.js', 'refresh.js'].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).trimEnd();
 fs.writeFileSync(path.join(out, 'index.html'),
-  '<title>Live Go Board</title>\n<link rel="stylesheet" href="style.css">\n' + body + '\n<script src="lgb.js"></script>\n<script src="mock.js"></script>\n<script src="course.js"></script>\n<script src="rules.js"></script>\n<script src="basics.js"></script>\n');
+  '<title>Live Go Board</title>\n<link rel="stylesheet" href="style.css">\n' + body + '\n<script src="lgb.js"></script>\n<script src="mock.js"></script>\n<script src="course.js"></script>\n<script src="rules.js"></script>\n<script src="basics.js"></script>\n<script src="refresh.js"></script>\n');
 console.log('Built', walk(path.relative(root, out) || '.').length, 'files in', out);
