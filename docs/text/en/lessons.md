@@ -67,7 +67,10 @@ Stones are not placed inside the squares. They go on the points where two lines 
 Black always plays first. After that, the players take turns, one stone each. Once a stone is on the board it is not moved. The only way it leaves the board is when it is captured. Stones are captured when they are completely surrounded.
 
 ## board.task
-Tap any four empty points to place four stones. The colours take turns to play: black, white, black, white. Tap once to place the stone and tap a second time to confirm the placement of the stone. Note how the score changes depending on where you place the stone. How this scoring works will be explained later.
+Tap any four empty points to place four stones. The colours take turns to play: black, white, black, white.{confirm} Note how the score changes depending on where you place the stone. How this scoring works will be explained later.
+
+## board.task-confirm
+Tap once to place the stone and tap a second time to confirm the placement of the stone.
 
 ## board.done
 Well done. You placed four stones playing both sides, black and white. This is how every game of Go starts. Next you will learn what keeps a stone safe: its liberties.

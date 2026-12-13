@@ -7,7 +7,7 @@
   const T = (k, v) => window.GoText.T('learn.' + k, v); /* wording: docs/text/en/learn.md */
   const CHIPS = ['Explain more', 'Hint', 'Why is that?', 'Next lesson', 'Lessons', 'Back to game'];
 
-  const Lesson = { on: false, idx: -1, s: null, status: null, answered: false, hintPts: [], hist: [], fwd: [], line: [], ahead: [], done: new Set(load(KEY.done, [])) };
+  const Lesson = { on: false, idx: -1, pending: -1, s: null, status: null, answered: false, hintPts: [], hist: [], fwd: [], line: [], ahead: [], done: new Set(load(KEY.done, [])) };
   const isPuzzle = () => Lesson.on && !!(LS.list[Lesson.idx] && LS.list[Lesson.idx].puzzle);
   /* Puzzle mode's suggestion buttons run their action directly (chat.js setChips accepts { label, run }). */
   const puzzleChips = () => [
@@ -58,13 +58,16 @@
     if (G.lessonFiles) items.push(...G.lessonFiles.menuItems()); /* the lessons by grade, from the lessons/ folder */
     G.chatMenu(items, T('menu-title'));
   }
+  /* A task as the player should read it: the sentence about tapping twice only while that setting is on (Boon, 13 Dec 2026:
+     the lessons must show how the app works). */
+  const taskText = L => (L.task || '').replace('{confirm}', G.settings.confirm && L.taskConfirm ? ' ' + L.taskConfirm : '');
   function openLesson(i) {
     if (Play.thinking) return say(window.GoText.T('app.busy-thinking'));
     if (G.kifu && G.kifu.on) G.exitKifu(true);
     if (G.setupOn && G.setupOn()) G.leaveSetup();
     keepPuzzle();
     const L = LS.list[i];
-    Lesson.on = true; Lesson.idx = i; Lesson.s = LS.setup(L); Lesson.status = null; Lesson.answered = false; Lesson.hintPts = []; Lesson.hinted = false; Lesson.hist = []; Lesson.fwd = []; Lesson.line = []; Lesson.ahead = [];
+    Lesson.on = true; Lesson.idx = i; Lesson.s = LS.setup(L); Lesson.status = null; Lesson.pending = -1; Lesson.answered = false; Lesson.hintPts = []; Lesson.hinted = false; Lesson.hist = []; Lesson.fwd = []; Lesson.line = []; Lesson.ahead = [];
     const k = L.puzzle && kept.get(L.id);
     if (k) { apply(k.now); Object.assign(Lesson, { hist: k.hist, fwd: k.fwd, hinted: k.hinted, line: k.line, ahead: k.ahead }); }
     const q = $('#quizOptions'); q.innerHTML = '';
@@ -82,7 +85,7 @@
     const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
       : T(ch ? 'heading-chapter' : 'heading', { count: i + 1, total: LS.CORE, title: L.title, chapter: ch ? ch.title : '' });
-    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: L.task }) + '\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
+    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
   }
   function exitLesson() {
@@ -103,7 +106,7 @@
     $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
     playView.set({
       n: s.n, board: s.board, last: s.last, ko: s.ko, coords: false, libs: !!L.libs,
-      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: -1, hoverColor: 0, terr, dead: null, own: null, shapes: null
+      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null, own: null, shapes: null
     });
     $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
@@ -133,6 +136,9 @@
   function onLessonTap(i) {
     const L = LS.list[Lesson.idx];
     if (!L || L.type || Lesson.status === 'win' || Lesson.status === 'fail') return;
+    /* "Tap twice to place" (Settings) works in lessons as in a game: the first tap shows the stone, the second places it. */
+    if (G.settings.confirm && Lesson.pending !== i && !Lesson.s.board[i]) { Lesson.pending = i; renderLesson(); return; }
+    Lesson.pending = -1;
     Lesson.hintPts = [];
     if (L.puzzle) { Lesson.hist.push(snap()); Lesson.fwd = []; }
     const r = LS.handle(L, Lesson.s, i);
@@ -169,7 +175,7 @@
   function lessonReset() {
     const L = LS.list[Lesson.idx];
     if (L.puzzle) { puzzleFirst(); return; }
-    Lesson.s = LS.setup(L); Lesson.status = null; Lesson.hintPts = [];
+    Lesson.s = LS.setup(L); Lesson.status = null; Lesson.hintPts = []; Lesson.pending = -1;
     say(T('reset'));
     renderLesson();
   }
@@ -188,7 +194,7 @@
     if (!Lesson.on) return null;
     const L = LS.list[Lesson.idx], s = Lesson.s, shown = LS.marksFor(L, s), marks = {};
     for (const k of Object.keys(shown)) if (/^[A-F]$/.test(shown[k])) marks[shown[k]] = +k;
-    return { id: L.id, n: s.n, s, marks, task: L.task, hasHint: !L.type && LS.hintPoints(L, s).length > 0 };
+    return { id: L.id, n: s.n, s, marks, task: taskText(L), hasHint: !L.type && LS.hintPoints(L, s).length > 0 };
   }
 
   Object.assign(G, { Lesson, renderLesson, showMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
