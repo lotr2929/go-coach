@@ -34,6 +34,7 @@
 
   /* An app request (it names an action Go Coach runs) stays with Go Coach; anything else goes to Claude. */
   function isAppRequest(q) {
+    if (G.suggestWord && G.suggestWord(q)) return true; /* "No suggestions" / "Show suggestions" (coaching.js) */
     try { const r = C.reply(q, { n: (G.Play && G.Play.s && G.Play.s.n) || 9 }); return !!(r && r.action); } catch (e) { return false; }
   }
   const local = G.askCoach;
@@ -68,6 +69,6 @@
     if (!comments) return;
     try { ok = (await comments.canSendToClaude()) === 'available'; } catch (e) { ok = false; }
     const input = document.querySelector('.chatInput');
-    if (ok && input) input.placeholder = 'Ask Claude, your coach\u2026';
+    if (ok && input) input.placeholder = 'Ask Claude\u2026';
   })();
 })();

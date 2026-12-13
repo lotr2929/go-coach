@@ -43,4 +43,4 @@ Researched 25 November 2026 from App Store listings and SmartGo's own pages. No 
 
 ## Other apps (notes only)
 
-- BadukPop: a learning app at about US$5–7 a month or US$40–50 a year (from the partnership research in decisions.md).
+- BadukPop: a learning app at about US$5–7 a month or US$40–50 a year (from the partnership research in docs/code-journal/decisions-until-2026-12-01.md).

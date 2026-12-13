@@ -1,9 +1,11 @@
-/* Plays one game: Go Coach's computer (level) against KataGo imitating a human rank.
-   Usage: node tools/katago/match.js <level> <rank e.g. 15k> <gocoachColour b|w> <handicap> <size>
-   Prints one JSON line with the result. Measurement only; not part of the app. */
+/* Plays one game: Go Coach's computer against KataGo imitating a human rank.
+   Usage: node tools/katago/match.js <Go Coach: a rank e.g. 20k (rank.js), x0.35 (a strength setting), or easy|medium|hard|expert>
+                                     <KataGo rank e.g. 15k> <gocoachColour b|w> <handicap> <size>
+   The computer resigns and passes first through endgame.js, as in play.js. Prints one JSON line with the result.
+   Measurement only; not part of the app. */
 const { spawn } = require('child_process');
 const path = require('path');
-const E = require('../../engine.js');
+const E = require('../../engine.js'), R = require('../../rank.js'), S = require('../../search.js'), END = require('../../endgame.js');
 const KG = process.env.KATAGO_DIR || '/opt/katago', LOGS = process.env.KATAGO_LOGS || '/tmp/katago-logs';
 const [level, rank, gcCol, hcap, size] = [process.argv[2], process.argv[3], process.argv[4], +process.argv[5] || 0, +process.argv[6] || 9];
 
@@ -36,12 +38,20 @@ const fromGtp = (n, v) => {
   }
   for (const p of E.handicapPoints(n, hcap)) await kg.send(`play B ${E.coord(n, p)}`);
   let result = null, moves = 0;
+  const mem = {};
+  let wouldResign = 0;
   while (!result) {
     const col = s.turn;
     if (moves >= n * n * 2) break;
     if (col === gc) {
-      const r = await E.chooseMove(s, col, { level });
-      const m = r ? r.move : -1;
+      const r = /^\d+k$/.test(level) ? await R.choose(E, S, s, col, { rank: parseInt(level, 10) })
+        : /^x[\d.]+$/.test(level) ? await R.choose(E, S, s, col, { x: parseFloat(level.slice(1)) })
+        : await E.chooseMove(s, col, { level });
+      let m = r ? r.move : -1;
+      const end = END.decide(E, s, col, m, mem);
+      if (end === 'resign' && !process.env.NORESIGN) { result = { winner: 3 - gc, how: 'gocoach resigned' }; break; }
+      if (end === 'resign' && !wouldResign) wouldResign = moves; /* NORESIGN=1: note it, play on (checks the resign rule) */
+      if (end === 'pass') m = -1;
       if (m < 0) E.pass(s); else if (!E.play(s, m).ok) { result = { error: 'gocoach illegal' }; break; }
       const a = await kg.send(`play ${col === 1 ? 'B' : 'W'} ${m < 0 ? 'pass' : E.coord(n, m)}`);
       if (!a.startsWith('=')) { result = { error: 'katago refused ' + a }; break; }
@@ -60,6 +70,6 @@ const fromGtp = (n, v) => {
     result = { winner: w, how: fs };
   }
   kg.kill();
-  console.log(JSON.stringify(Object.assign({ level, rank, gc: gcCol, hcap, n, moves, gcWon: result.winner === gc }, result)));
+  console.log(JSON.stringify(Object.assign({ level, rank, gc: gcCol, hcap, n, moves, gcWon: result.winner === gc }, wouldResign ? { wouldResign } : {}, result)));
   process.exit(0);
 })().catch(e => { console.log(JSON.stringify({ level, rank, error: String(e) })); process.exit(1); });

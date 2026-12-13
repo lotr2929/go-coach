@@ -30,7 +30,7 @@ Start in a corner, then the sides, then the centre: corners make territory with 
 Why the first move usually goes in a corner:
 1. A corner stone has two edges to help it, so it takes fewer stones to claim territory there than anywhere else.
 2. The sides come next. The centre is the hardest area to hold, so it is usually left until later.
-3. Which point? On a 9×9 board the favourite points are the 3-3 points (C3, G3, C7, G7): they are safe and claim a corner quickly. The centre point (E5) is also played, but it is harder to use. On 13×13 and 19×19 the star points (the dots) near the corners do the same job.
+3. Which point? Count the lines in from the edges: the third line takes territory, the fourth builds influence. On a 9×9 board good points are the 3-3 points (C3, G3, C7, G7), the 3-4 points (such as C4 or D3) and the 4-4 points (D4, F4, D6, F6). The centre point (E5) is also strong on so small a board. On 13×13 and 19×19 the favourites are the 4-4 point (the star point), the 3-4 point and the 3-3 point in each corner.
 4. Avoid the first line (the edge) and usually the second line: a stone there has few liberties and little room for territory.
 5. After your move your opponent replies. You can then take another corner, or press the stone that came near yours.
 

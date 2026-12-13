@@ -8,9 +8,9 @@
 
   const LETTERS = 'ABCDEFGHJKLMNOPQRST';
   /* In the order of the lessons menu (the chapters in lessons.js), so "lesson 12" means the twelfth one listed. */
-  const LESSON_IDS = ['board', 'liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'scoring', 'border', 'dame', 'ending', 'race', 'ladder', 'net', 'strategy', 'firstmove', 'handicap'];
+  const LESSON_IDS = ['board', 'liberties', 'capture', 'groups', 'opening', 'firstmove', 'atari', 'suicide', 'exception', 'ko', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'scoring', 'border', 'dame', 'ending', 'race', 'ladder', 'net', 'strategy', 'handicap'];
   const LESSON_WORDS = [['ladder', ['ladder']], ['net', ['the net', 'geta']], ['dame', ['dame', 'neutral point']], ['border', ['border', 'seal']], ['tiger', ['tiger']], ['triangle', ['empty triangle', 'bad shape']], ['race', ['capturing race', 'semeai']], ['liberties', ['liberty', 'liberties']], ['capture', ['capturing', 'capture']], ['groups', ['group', 'groups']], ['atari', ['atari', 'escape']],
-    ['suicide', ['suicide']], ['ko', ['ko']], ['eyes', ['eye', 'eyes', 'alive']], ['scoring', ['counting', 'scoring', 'score']], ['strategy', ['strategy', 'first ideas']],
+    ['suicide', ['suicide']], ['ko', ['ko']], ['eyes', ['eye', 'eyes', 'alive']], ['scoring', ['counting', 'scoring', 'score']], ['strategy', ['strategy', 'first ideas']], ['opening', ['where to start', 'first stone']],
     ['connect', ['connect', 'connecting']], ['cut', ['cut', 'cutting']], ['ending', ['ending', 'passing', 'finish']], ['handicap', ['handicap', 'komi']], ['firstmove', ['first move', 'opening']]];
 
   /* The welcome (docs/text/en/welcome.md): the first message in the chat, shown again by "help". welcome.js knows its five choices,
@@ -276,7 +276,7 @@
     const m = String(text).match(/\b(?:[Aa]t|[Aa]bout|[Pp]oint|[Oo]n|[Pp]lays?|[Pp]laying|[Tt]ry|[Mm]ove)\s+([A-F])\b(?:\s*(?:,|or|and|&)\s*([A-F])\b)?/);
     const asked = m ? [m[1], m[2]].filter(Boolean) : [];
     if (has(/\b(explain|more detail|in detail|don'?t understand|do not understand|confus|not sure|elaborate|clarify|don'?t get|what does this mean|what is going on)\b/)) return out(LESSON_MORE[info.id] || T('lesson-help.ask-point'));
-    if ((info.id === 'strategy' || info.id === 'firstmove') && FIRST_MOVE_RE.test(t) && has(/\b(detail|explain|elaborate|more|why|reasoning|reason)\b/)) return out(FIRST_MOVE_DETAIL);
+    if ((info.id === 'strategy' || info.id === 'opening' || info.id === 'firstmove') && FIRST_MOVE_RE.test(t) && has(/\b(detail|explain|elaborate|more|why|reasoning|reason)\b/)) return out(FIRST_MOVE_DETAIL);
     if (info.id === 'strategy' && has(/\b(where|first move|start|begin|open)\b/)) return out(T('lesson-help.strategy-where'));
     if (has(/\b(hint|stuck|what should i do|what do i do)\b/)) {
       if (info.hasHint === false) return out((LESSON_MORE[info.id] || '') + '\n' + T('lesson-help.no-ring'));

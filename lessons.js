@@ -248,6 +248,12 @@
       marks: { '2,2': '★', '6,2': '★', '2,6': '★', '6,6': '★' }
     },
     {
+      /* Where to start: the same 4 points fenced in a corner (4 stones), on a side (6) and in the centre (8), shown with the territory shading. */
+      id: 'opening', n: N, type: 'info', terr: true,
+      black: [[0, 6], [1, 6], [2, 7], [2, 8], [4, 3], [5, 3], [3, 4], [6, 4], [3, 5], [6, 5], [4, 6], [5, 6]],
+      white: [[2, 0], [2, 1], [5, 0], [5, 1], [3, 2], [4, 2]]
+    },
+    {
       id: 'firstmove', n: N, turn: 1,
       hint: [[2, 2]],
       solution: [[2, 2]],
@@ -256,6 +262,7 @@
         const n = s.n, x = ev.point % n, y = (ev.point / n) | 0;
         const edge = Math.min(x, y, n - 1 - x, n - 1 - y);
         const corner = Math.min(x, n - 1 - x) <= 3 && Math.min(y, n - 1 - y) <= 3;
+        if (x === (n - 1) / 2 && y === x) return win(T('lessons.firstmove.centre'));
         if (edge >= 2 && edge <= 3 && corner) return win(T('lessons.firstmove.done'));
         if (edge <= 1) return fail(T('lessons.firstmove.low'));
         if (!corner) return fail(T('lessons.firstmove.away'));
@@ -275,12 +282,12 @@
   /* The lessons in chapters that follow the skills in "What is Go?", from the simplest to the most complex.
      The list is put in chapter order, which is also the order of the lessons menu and of "lesson 12" (coach.js LESSON_IDS). */
   const CHAPTERS = [
-    { key: 'basics', ids: ['board', 'liberties', 'capture', 'groups'] },
+    { key: 'basics', ids: ['board', 'liberties', 'capture', 'groups', 'opening', 'firstmove'] },
     { key: 'tactics', ids: ['atari', 'suicide', 'exception', 'ko', 'eyes'] },
     { key: 'formations', ids: ['connect', 'cut', 'tiger', 'triangle'] },
     { key: 'terrain', ids: ['scoring', 'border', 'dame', 'ending'] },
     { key: 'reading', ids: ['race', 'ladder', 'net'] },
-    { key: 'campaign', ids: ['strategy', 'firstmove', 'handicap'] }
+    { key: 'campaign', ids: ['strategy', 'handicap'] }
   ];
   for (const c of CHAPTERS) { c.title = T(`lessons.chapter.${c.key}.title`); c.intro = T(`lessons.chapter.${c.key}.intro`); }
   const order = CHAPTERS.flatMap(c => c.ids);

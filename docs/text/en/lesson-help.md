@@ -36,6 +36,9 @@ A and B are two separate empty points, each completely surrounded by black stone
 ## scoring
 Each side scores its stones plus the empty points that only it surrounds. Black has 9 stones and the 27 empty points on its left; White has 9 stones and the 36 points on its right, so White is ahead by 9 before komi.
 
+## opening
+Each shaded area is 4 points. In the corner two edges do part of the fencing, so 4 stones are enough; on the side one edge helps, so it takes 6; in the centre nothing helps, so it takes 8. That is why games start in the corners. Early on, play on the third line (territory) or the fourth line (influence).
+
 ## strategy
 Corners are efficient because two edges help your stones, sides come next, and the centre is hardest to hold. Early on, play on the third and fourth lines.
 
