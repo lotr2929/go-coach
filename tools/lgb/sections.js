@@ -28,7 +28,11 @@
     '.chatLog .sec:not(.shut) .msg.clip:not([data-head="1"]) { display: block; -webkit-line-clamp: unset; overflow: visible; font-style: normal; padding: 9px 13px; margin: 8px 0; }',
     '.chatLog .sec:not(.shut) .msg.clip:not([data-head="1"])::before { content: none; }',
     '.chatLog .sec:not(.shut) .msg.menu.clip > * { display: revert; }',
-    '.chatLog .sec:not(.shut) .msg.clip .welcomeChoices { display: revert; }'
+    '.chatLog .sec:not(.shut) .msg.clip .welcomeChoices { display: revert; }',
+    /* no dotted underline and no folding by a tap inside an open section: the dotted underline means "tap to open" */
+    '.chatLog .sec:not(.shut) .msg.coach:not([data-head="1"]) { text-decoration: none; cursor: default; }',
+    /* an open section's bar shows only its state: its first line (what you asked, or the lesson's heading) is just below */
+    '.chatLog .sec:not(.shut) > .secHead .t { visibility: hidden; }'
   ].join('\n');
   document.head.append(css);
 
@@ -70,9 +74,9 @@
       if (n.classList && n.classList.contains('user')) { begin(n, 'ask', '“' + text + '”'); cur.nodes.push(n); continue; }
       const h = coach ? (n.innerText || text).match(HEAD_RE) : null;
       if (h) {
-        const title = plain(h[1]).replace(/^Lesson \d+ of \d+ \(([^)]*)\): /, '$1 · ').replace(/^Step (\d+) of \d+: [^.·]*[.·]\s*Lesson \d+ of \d+: /, 'Step $1 · ');
-        /* "Teach me" followed straight away by its lesson: one section, named after the lesson */
-        if (cur && cur.kind === 'ask' && cur.nodes.length === 1) { cur.kind = 'lesson'; cur.title = title; cur.lesson = lessonOf(n); }
+        const title = plain(h[1]);
+        /* "Teach me" followed straight away by its lesson: one section, starting with what you asked */
+        if (cur && cur.kind === 'ask' && cur.nodes.length === 1) { cur.kind = 'lesson'; cur.lesson = lessonOf(n); }
         else if (cur && cur.kind === 'lesson' && !cur.lesson) { cur.title = title; cur.lesson = lessonOf(n); } /* a course or step introduction, then its lesson */
         else { begin(n, 'lesson', title); cur.lesson = lessonOf(n); }
         cur.nodes.push(n); continue;
@@ -145,5 +149,10 @@
   obs.observe(box, { childList: true, subtree: true });
   /* A lesson won or a lesson opened changes a heading's state without a new message. */
   document.addEventListener('click', () => setTimeout(later, 0), true);
+  /* A tap on a message in an open section does not fold it (buttons and links inside it still work). */
+  box.addEventListener('click', e => {
+    const m = e.target.closest('.sec:not(.shut) .msg.coach');
+    if (m && m.dataset.head !== '1' && !e.target.closest('button, a')) e.stopPropagation();
+  }, true);
   organise();
 })();

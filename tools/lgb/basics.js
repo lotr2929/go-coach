@@ -129,13 +129,13 @@
   function progress() {
     return STEPS.map((st, k) => {
       const ids = st.ids.map(id => 'file:basic-' + id), n = ids.filter(done).length;
-      return `${n === ids.length ? '✓' : '•'} Step ${k + 1}: ${st.title} (${n} of ${ids.length})`;
+      return `${n === ids.length ? '✓' : '•'} Step ${k + 1}: ${st.title} (${ids.length} lesson${ids.length === 1 ? '' : 's'}${n && n < ids.length ? ', ' + n + ' done' : ''})`;
     }).join('\n');
   }
   /* "Teach me": the five steps, ticked as they are done, then the first lesson not yet done. */
   function start() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    sayRaw(`**The Basic course**\nFive steps that take you from your first stone to a finished, counted game:\n${progress()}\n\nEach step is a few short lessons on the board. At the end you play a whole game against the computer, counted at the end. Type "Course" at any time to see this list again.`);
+    sayRaw(`**The Basic course**\nFive steps that take you from your first stone to a finished, scored game:\n${progress()}\n\nEach step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.`);
     const next = ORDER.find(cid => !done(cid)) || ORDER[0];
     open(next);
   }
@@ -148,7 +148,7 @@
         if (L) items.push({ label: `${done(cid) ? '✓' : '•'}  ${L.title}`, done: done(cid), run: () => open(cid) });
       }
     });
-    items.push({ head: true, label: 'Then: a whole game', note: 'A real game against the computer, counted at the end.' });
+    items.push({ head: true, label: 'Then: a whole game', note: 'A real game against the computer, scored at the end.' });
     items.push({ label: '•  Play a whole game', run: wholeGame });
     G.chatMenu(items, 'The Basic course');
   }
@@ -190,9 +190,13 @@
   const showMenu = G.showMenu;
   G.showMenu = () => (inPuzzles() ? showMenu() : inCourse() ? menu() : start());
   const lessonAsk = q => { try { const r = window.GoCoach.reply(q, { n: 9 }); return !!(r && ['teach', 'menu'].includes(r.action)); } catch (e) { return false; } };
+  const COURSE_RE = /^\s*((the |show (me )?the )?(basic )?course|course list)\s*[?.!]*\s*$/i;
+  /* inside a lesson the chat asks lessonReply, not askCoach: "Course" there shows the list too */
+  const C = window.GoCoach, lessonReply = C && C.lessonReply;
+  if (lessonReply) C.lessonReply = (E, q, info) => (COURSE_RE.test(q) && inCourse() ? { action: 'menu' } : lessonReply(E, q, info));
   const ask = G.askCoach;
   G.askCoach = q => {
-    if (/^\s*((the |show (me )?the )?(basic )?course|course list)\s*[?.!]*\s*$/i.test(q)) { menu(); return true; }
+    if (COURSE_RE.test(q)) { menu(); return true; }
     if (!inPuzzles() && !(G.teaching && G.teaching.on) && !/\b(level\s*(1|one)|learn(ing)? by playing)\b/i.test(q) && lessonAsk(q)) { start(); return true; }
     return ask ? ask(q) : false;
   };
