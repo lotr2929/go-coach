@@ -25,10 +25,14 @@
     const head = document.createElement('div'); head.className = 'lgbMovesHead';
     const title = document.createElement('span'); title.className = 'computerHead'; title.textContent = 'Moves:';
     const list = document.createElement('ol'); list.className = 'computerLog';
-    head.append(title); box.append(head, list); log.before(box);
+    /* (Boon, 13 Dec 2026) a tapped move is explained under the list: what that move did (or, for a move further on in the game
+       after Undo, what it will do). Only when you tap a move, so the panel stays silent otherwise. */
+    const note = document.createElement('div'); note.className = 'lgbMoveNote';
+    head.append(title); box.append(head, list, note); log.before(box);
     css.textContent += ' body:not(.lgbMovesOn) #lgbMoves { display: none; } body.lgbMovesOn #chat .chatLog:not(#lgbMoves) { display: none; }' +
       ' #lgbMoves { display: flex; flex-direction: column; } #lgbMoves .computerLog { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-content: start; }' +
       ' #lgbMoves .colHead { font-weight: 600; padding: 1px 4px; color: var(--mute); } #lgbMoves .wide { grid-column: 1 / -1; }' +
+      ' #lgbMoves .computerLog { flex: 1 1 auto; min-height: 3.5em; overflow: auto; } .lgbMoveNote { flex: 0 1 auto; min-height: 0; max-height: 70%; overflow: auto; white-space: pre-line; border-top: 1px solid var(--line, #0002); padding: 6px 4px 2px; font-size: .9rem; } .lgbMoveNote:empty { display: none; } .lgbMoveNote b { display: block; }' +
       ' .lgbMovesHead { display: flex; justify-content: space-between; align-items: center; padding-right: 30px; }';
     const E = G.E;
     let showChat = false, seen = -1;
@@ -37,7 +41,7 @@
     const line = () => { const P = G.Play, out = P.s.moves.slice(); for (let r = P.redo.length - 1; r >= 0; r--) out.push(...P.redo[r]); return out; };
     function paint() {
       const P = G.Play;
-      if (P && P.s && P.s.moves.length !== seen) { seen = P.s.moves.length; showChat = false; }
+      if (P && P.s && P.s.moves.length !== seen) { if (P.s.moves.length !== noteAt) note.textContent = ''; seen = P.s.moves.length; showChat = false; }
       const on = (G.settings.mode || 'play') !== 'coach' && ownGame() && !showChat;
       document.body.classList.toggle('lgbMovesOn', on);
       if (!on) return;
@@ -57,7 +61,7 @@
         b.textContent = (k + 1) + '. ' + (m.i < 0 ? 'pass' : E.coord(s.n, m.i));
         b.title = 'Go to move ' + (k + 1);
         if (k >= now) li.className = 'later';
-        b.addEventListener('click', () => G.jumpTo(all.slice(0, k + 1)));
+        b.addEventListener('click', () => { const later = k >= P.s.moves.length; G.jumpTo(all.slice(0, k + 1)); explain(k, later); });
         li.append(b); list.append(li);
         col = 1 - col;
         if (k < now) cur = li;
@@ -66,6 +70,20 @@
       if (!all.length) { const li = document.createElement('li'); li.className = 'note wide'; li.textContent = 'No moves yet.'; list.append(li); }
       if (P.thinking && P.phase === 'play' && s.turn !== P.human && !P.both) { const li = document.createElement('li'); li.className = 'note wide'; li.textContent = 'Computer thinking…'; list.append(li); cur = li; }
       if (cur) list.scrollTop = Math.max(0, cur.offsetTop + cur.offsetHeight - list.clientHeight + 4);
+    }
+    let noteAt = -1; /* the move the note explains: a new move, Undo or Redo clears it */
+    /* what move k did: Go Coach's own description of a move (commentary.js), as the coach gives it in Coach mode */
+    function explain(k, later) {
+      const P = G.Play, s = P.s, m = s.moves[k];
+      noteAt = s.moves.length;
+      if (!m) { note.textContent = ''; return; }
+      const who = m.c === 1 ? 'Black' : 'White', where = m.i < 0 ? 'passes' : E.coord(s.n, m.i);
+      const b = document.createElement('b');
+      b.textContent = 'Move ' + (k + 1) + ': ' + who + ' ' + where + (later ? ' (further on in this game)' : '');
+      let text = '';
+      if (m.i < 0) text = who + ' passed: ' + (k > 0 && s.moves[k - 1].i < 0 ? 'two passes in a row end the game, and it is scored.' : 'if the other player passes too, the game ends and is scored.');
+      else try { text = window.GoCommentary.render(window.GoCommentary.describeMove(E, E.stateAt(s, k), m.i, m.c, P.both ? m.c : P.human), { bullets: 3 }).replace(/\*\*/g, ''); } catch (e) { text = ''; }
+      note.textContent = ''; note.append(b, document.createTextNode(text));
     }
     const chatBack = () => { showChat = true; paint(); };
     document.querySelector('#chat .chatForm').addEventListener('submit', chatBack, true);
