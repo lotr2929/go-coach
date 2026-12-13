@@ -104,7 +104,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   The line under each suggestion A to E, `suggestwhy.js` (Boon, 3 Dec 2026: the old lines were vague and the same for every
   move): what is particular to that move (a capture, atari, rescue, connection or cut; else its shape next to the nearest
   stone, such as a one-point jump, knight's move, contact or shoulder hit, or the 3-3, 3-4 or 4-4 point of a corner), then
-  its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Board only** (PR #70).
+  its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Live** (14 Dec 2026).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
