@@ -4,7 +4,10 @@
       exploring, a famous game or while a reading page (such as Why Play Go?) is open it only shows a notice, so nothing is
       interrupted (Boon, 28 Nov 2026: a reload had closed a page he had just opened).
    2. Settings has a "Check for updates" button that always reloads the newest files.
-   3. The version date shows under the title and in Settings. */
+   3. The version date shows under the title and in Settings.
+   4. A Refresh button ↻ beside the Settings gear does the same as "Check for updates" (Boon, 13 Dec 2026).
+   A reload would lose a guest's game (account.js wipes a guest's data when the app opens), so the game in progress is carried
+   across every reload made here in sessionStorage and put back straight after. */
 (() => {
   'use strict';
   const G = window.GC, { $, toast } = G;
@@ -13,7 +16,17 @@
 
   const busy = () => (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on) || (G.setupOn && G.setupOn()) || (G.pageOpen && G.pageOpen());
   let hadController = !!navigator.serviceWorker.controller, reloading = false;
-  const reload = () => { if (!reloading) { reloading = true; location.reload(); } };
+  const KEEP = 'gocoach.reloadGame';
+  const reload = () => {
+    if (reloading) return;
+    reloading = true;
+    try { const P = G.Play; if (P && P.s && P.s.moves.length) sessionStorage.setItem(KEEP, JSON.stringify(G.gameRecord())); } catch (e) { /* nothing kept */ }
+    location.reload();
+  };
+  try { /* straight after one of our reloads: the game comes back */
+    const rec = sessionStorage.getItem(KEEP);
+    if (rec) { sessionStorage.removeItem(KEEP); G.store(G.KEY.game, JSON.parse(rec)); G.restoreGame(); }
+  } catch (e) { /* the game could not be put back */ }
 
   /* A new service worker takes over only when sw.js has changed, i.e. a new version was published. */
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -41,10 +54,18 @@
   $('#btnSettings').addEventListener('click', showVersion);
   navigator.serviceWorker.ready.then(showVersion);
 
-  if (btn) btn.onclick = () => {
+  const refresh = () => {
     if (!navigator.onLine) { toast(window.GoText.T('app.offline'), 4000); return; }
     toast(window.GoText.T('app.checking'));
     /* The app always loads its files from the internet when it can, so a reload gives the newest version either way. */
     Promise.race([check(), new Promise(r => setTimeout(r, 4000))]).then(reload);
   };
+  if (btn) btn.onclick = refresh;
+  const gear = $('#btnSettings');
+  if (gear) {
+    const r = Object.assign(document.createElement('button'), { type: 'button', id: 'btnRefresh', className: 'icon', textContent: '↻' });
+    r.title = window.GoText.T('screen.refresh.aria'); r.setAttribute('aria-label', r.title);
+    r.addEventListener('click', refresh);
+    gear.before(r);
+  }
 })();

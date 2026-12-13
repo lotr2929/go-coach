@@ -8,6 +8,9 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 ## settings.aria
 Settings
 
+## refresh.aria
+Refresh: load the newest version (your game is kept)
+
 ## undo-arrow.aria
 Undo
 

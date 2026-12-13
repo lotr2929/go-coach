@@ -337,7 +337,8 @@ h1.gcOn { color: #2b1d0e; line-height: 1; padding: 0 10px 0 4px; margin-left: -4
   background: repeating-linear-gradient(178deg, transparent 0 7px, rgba(90, 58, 16, .06) 7px 8px), linear-gradient(135deg, #edcd92, #dfb470); }
 .userName:empty + .userGrade:not(:empty) { margin-left: auto; }
 #btnFlag { margin-left: 0; width: 30px; }
-#btnFlag + #btnSettings { width: auto; padding: 0 6px 0 0; margin-left: -2px; } /* envelope and Settings sit close together */
+#btnFlag + #btnSettings, #btnRefresh + #btnSettings { width: auto; padding: 0 6px 0 0; margin-left: -2px; } /* envelope, Refresh and Settings sit close together */
+#btnRefresh { width: auto; padding: 0 6px; } /* Refresh (update.js) */
 .userName:not(:empty) + #btnFlag { margin-left: 0; }
 .userGrade:not(:empty) + #btnFlag { margin-left: 0; }
 .nameInput { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 0; border-bottom: 1px solid var(--mute); border-radius: 0; padding: 6px 2px; }

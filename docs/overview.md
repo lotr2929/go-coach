@@ -196,6 +196,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 ## Tools and checks (never loaded by the app)
 
+  A Refresh button ↻ beside the Settings gear does the same as Check for updates; every reload made by update.js keeps the
+  game in progress, a guest's too (Boon, 13 Dec 2026). **Waiting** (PR #72).
 - Tests: `node test.js` runs everything (`test-*.js`). Version: `node bump-version.js`. Wording: `node make-text.js`. Lessons
   and puzzles: `node make-lessons.js`. Famous games: `node make-kifu.js`. Icons: `node make-icons.js`.
 - `deploy.bat`: the laptop's only way to put a change live (tests, version, merge into `main`, push).

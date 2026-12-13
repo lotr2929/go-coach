@@ -994,6 +994,7 @@
   "save.delete-confirm": "Delete \"{name}\" from your saved games?",
   "save.action-failed": "That did not work. Check your connection and try again.",
   "screen.settings.aria": "Settings",
+  "screen.refresh.aria": "Refresh: load the newest version (your game is kept)",
   "screen.undo-arrow.aria": "Undo",
   "screen.undo-arrow.tip": "Take back your last move",
   "screen.redo-arrow.aria": "Redo",
