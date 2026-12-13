@@ -103,7 +103,7 @@
   const cur = () => (G.Lesson && G.Lesson.on ? LS.list[G.Lesson.idx] : null);
   const inCourse = () => { const L = cur(); return !!(L && L.basic); };
   const done = cid => G.Lesson.done.has(cid);
-  const heading = L => `**Step ${L.basic.step + 1} of 5: ${STEPS[L.basic.step].title} · Lesson ${L.basic.pos + 1} of ${L.basic.of}: ${L.title}**`; /* a whole line in ** is bold (chatlog.js) */
+  const heading = L => `**Step ${L.basic.step + 1}: Lesson ${L.basic.pos + 1} – ${L.title}**`; /* a whole line in ** is bold (chatlog.js) */
 
   /* The lesson runner's own heading ("Lesson 30 of 23 ...") is replaced by the course's. */
   let opening = false;
@@ -121,7 +121,7 @@
   function open(cid) {
     const L = LS.list[idx(cid)];
     if (!L) return;
-    if (L.basic.pos === 0) sayRaw(`**Step ${L.basic.step + 1} of 5: ${STEPS[L.basic.step].title}**\n${STEPS[L.basic.step].intro}`);
+    if (L.basic.pos === 0) sayRaw(`**Step ${L.basic.step + 1}: ${STEPS[L.basic.step].title}**\n${STEPS[L.basic.step].intro}`);
     opening = true;
     G.openLesson(idx(cid));
     opening = false;

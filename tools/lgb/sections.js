@@ -2,7 +2,7 @@
    The chat used to fold message by message: only the newest coach's message stayed open, so an explanation folded away as soon
    as the task after it arrived, and nothing showed what was finished. Now it folds by topic:
    - A section starts with each thing you start: something you type, or a lesson, puzzle or course that opens. It has a heading
-     bar with its title and its state: "Your turn", "✓ Done", "✓ Answered".
+     bar with its title and its state: "✓ Done", "✓ Answered".
    - The section you are in stays open in full (only the coach's "Position" and "Your move" notes in a game still fold).
    - Earlier sections fold to their heading bar, greyed once dealt with; tap a bar to open or close it. A section still
      waiting for you ("Your turn") stays open until you move on.
@@ -36,10 +36,10 @@
   ].join('\n');
   document.head.append(css);
 
-  const HEAD_RE = /^\**(Step \d+ of \d+[^\n]*|Lesson \d+ of \d+[^\n]*|Lesson by grade:[^\n]*|Puzzle:[^\n]*|The Basic course[^\n]*|Learn by playing[^\n]*|Teaching mode[^\n]*)/;
+  const HEAD_RE = /^\**(Step \d+:[^\n]*|Lesson \d+ of \d+[^\n]*|Lesson by grade:[^\n]*|Puzzle:[^\n]*|The Basic course[^\n]*|Learn by playing[^\n]*|Teaching mode[^\n]*)/;
   const plain = t => t.replace(/\*\*/g, '').replace(/[.:]\s*$/, '').trim();
   /* Only a lesson's own heading names a lesson (a course's or a step's introduction does not). */
-  const LESSON_RE = /^\**(Step \d+ of \d+[^\n]*Lesson \d+ of \d+|Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
+  const LESSON_RE = /^\**(Step \d+: Lesson \d+|Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
   const lessonOf = node => {
     if (node.dataset.lesson) return node.dataset.lesson;
     const t = (node.textContent || '').slice(0, 200);
@@ -92,7 +92,7 @@
       if (L && L.done && L.done.has(s.lesson)) return ['✓ Done', 'done'];
       const now = L && L.on && G.LS.list[L.idx];
       if (now && now.id === s.lesson && now.type === 'info') return ['', ''];
-      if (now && now.id === s.lesson && L.status !== 'win') return ['Your turn', 'turn'];
+      if (now && now.id === s.lesson && L.status !== 'win') return ['', 'turn']; /* still open for you, with no label (Boon found "Your turn" confusing) */
       return [last ? '' : 'Not finished', ''];
     }
     if (s.kind === 'ask') return s.nodes.some(n => n.classList && n.classList.contains('coach')) ? ['✓ Answered', 'done'] : ['Waiting for the coach', ''];
