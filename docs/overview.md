@@ -112,6 +112,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **How it is kept**: `chatlog.js`. One list under the session's date and time, oldest first; only the newest coach's message
   shows in full, earlier lines fold to one line (tap to open). Only New starts a new session; pull down for earlier sessions,
   folded by day. The last 100 sessions are kept on the device. **Live.**
+- **The chat in sections** (Boon, 13 Dec 2026: "the folding away is badly planned"): the chat folds by topic, not by message.
+  Each thing you start (something typed, a lesson, a puzzle, the course) is a section with a heading bar and its state ("Your
+  turn", "✓ Done", "✓ Answered"); the section you are in stays open in full; earlier ones fold to their bar, greyed once dealt
+  with (tap to open); a new section is shown from its heading. **Board only** (`tools/lgb/sections.js`).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
