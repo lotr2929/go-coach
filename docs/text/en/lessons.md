@@ -60,17 +60,17 @@ Illegal move.
 Stones and the board
 
 ## board.text
-Welcome to Go. You play with black and white stones on a grid of lines. This board has 9 lines across and 9 lines down.
+Welcome to Go. You play with black and white stones on a grid of lines. This board has 9 lines across and 9 lines down. There are two other board sizes: 13×13 and 19×19.
 
-Stones are not placed inside the squares. They go on the points where two lines cross. These crossing points are called intersections, or simply points. A 9×9 board has 81 points.
+Stones are not placed inside the squares. They go on the points where two lines cross. These crossing points are called intersections, or simply points. A 9×9 board has 81 points, a 13×13 board has 169 points and a 19×19 board has 361 points.
 
-Black always plays first. After that, the players take turns, one stone each. Once a stone is on the board it never moves. The only way it leaves the board is by being captured, which you will learn soon.
+Black always plays first. After that, the players take turns, one stone each. Once a stone is on the board it is not moved. The only way it leaves the board is when it is captured. Stones are captured when they are completely surrounded.
 
 ## board.task
-Tap any four empty points to place four stones. The colours take turns by themselves: black, white, black, white.
+Tap any four empty points to place four stones. The colours take turns to play: black, white, black, white. Tap once to place the stone and tap a second time to confirm the placement of the stone. Note how the score changes depending on where you place the stone. How this scoring works will be explained later.
 
 ## board.done
-Well done. You placed four stones and the colours took turns. That is how every game of Go starts. Next you will learn what keeps a stone safe: its liberties.
+Well done. You placed four stones playing both sides, black and white. This is how every game of Go starts. Next you will learn what keeps a stone safe: its liberties.
 
 ## board.progress
 {count} of 4 stones placed. Tap another empty point.

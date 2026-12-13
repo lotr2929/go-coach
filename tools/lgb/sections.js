@@ -70,7 +70,7 @@
       if (n.classList && n.classList.contains('user')) { begin(n, 'ask', '“' + text + '”'); cur.nodes.push(n); continue; }
       const h = coach ? (n.innerText || text).match(HEAD_RE) : null;
       if (h) {
-        const title = plain(h[1]).replace(/^Lesson \d+ of \d+ \(([^)]*)\): /, '$1 · ').replace(/^Step (\d+) of \d+: ([^.]*)\. Lesson \d+ of \d+: /, 'Step $1 · ');
+        const title = plain(h[1]).replace(/^Lesson \d+ of \d+ \(([^)]*)\): /, '$1 · ').replace(/^Step (\d+) of \d+: [^.·]*[.·]\s*Lesson \d+ of \d+: /, 'Step $1 · ');
         /* "Teach me" followed straight away by its lesson: one section, named after the lesson */
         if (cur && cur.kind === 'ask' && cur.nodes.length === 1) { cur.kind = 'lesson'; cur.title = title; cur.lesson = lessonOf(n); }
         else if (cur && cur.kind === 'lesson' && !cur.lesson) { cur.title = title; cur.lesson = lessonOf(n); } /* a course or step introduction, then its lesson */

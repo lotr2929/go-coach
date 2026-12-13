@@ -21,7 +21,7 @@ Chapter {count}: {title}
 Your task: {task}
 
 ## ask-me
-Ask me if anything is unclear, or say "back to game" to return to your game.
+(Ask me if anything is unclear, or say "back to game" to return to your game.)
 
 ## play-a-game
 Play a game
