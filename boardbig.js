@@ -1,4 +1,7 @@
-/* Go Coach — the board full screen (Boon, 28 Nov 2026): a simple board to play on.
+/* Go Coach — the board panel full screen. Since Boon's decision of 28 Nov 2026 there is no Game mode: the button only shows
+   while a reading page has replaced the board, and enlarges the page (see the end of this file). What follows describes the
+   board full screen, which the code still supports.
+   Originally (Boon, 28 Nov 2026): a simple board to play on.
    The button beside the prisoners (index.html #btnBoardSize) puts the class boardBig on the body. style.css then hides the
    title bar, the chat and the move tree, keeps only Pass, Resign and New of the game buttons (lessons, famous games and puzzles
    keep their own bars), and makes the board as large as the screen allows. Nothing is moved or rebuilt: shrinking back only
@@ -50,6 +53,11 @@
   document.addEventListener('gc:chat-show', () => { if (big) setBig(false); });
   /* Escape leaves full screen, unless an open page used it first (page.js). */
   document.addEventListener('keydown', e => { if (big && e.key === 'Escape' && !e.defaultPrevented) setBig(false); });
+
+  /* No Game mode (Boon, 28 Nov 2026): the board's expand arrow shows only while a reading page (such as "Why Play Go?") has
+     replaced the board (style.css hides it otherwise), and the full screen ends when the page closes. */
+  new MutationObserver(() => { if (big && !document.body.classList.contains('paging')) setBig(false); })
+    .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   setBig(false);
   Object.assign(G, { boardBig: () => big, setBoardBig: setBig, syncFullscreen: syncFull });

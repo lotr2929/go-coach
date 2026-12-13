@@ -474,6 +474,7 @@ async function t(name, fn) {
   await require('./test-text.js')(t); /* the app's wording in docs/text */
   await require('./test-lessons.js')(t); /* the lesson diagrams do what their words say */
   await require('./test-reading.js')(t); /* reading the fight */
+  await require('./test-suggestwhy.js')(t); /* the line under each suggestion A to E */
   await require('./test-grade.js')(t); /* the Go Coach grade */
   await require('./test-endgame.js')(t); /* when the computer passes first or resigns */
   await require('./test-problems.js')(t); /* lessons from the lessons/ folder */

@@ -276,6 +276,8 @@
     L.title = w('title');
     L.text = w('text').split(/\n\n+/);
     L.task = TX.has(`lessons.${L.id}.task`) ? w('task') : '';
+    /* {confirm} in a task: the sentence about tapping twice, put in only while "Tap twice to place" is on (learn.js taskText). */
+    L.taskConfirm = TX.has(`lessons.${L.id}.task-confirm`) ? w('task-confirm') : '';
     if (L.type === 'quiz') { L.options = w('options').split('\n'); L.wrong = w('wrong'); L.explain = w('explain'); }
   }
 

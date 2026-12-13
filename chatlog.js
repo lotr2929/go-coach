@@ -49,8 +49,8 @@
   function fill(el, text) {
     const lines = String(text).split('\n');
     lines.forEach((ln, i) => {
-      const m = ln.match(/^\*\*(.+?)\*\*$/);
-      if (m) { const b = document.createElement('strong'); b.textContent = m[1]; el.append(b); }
+      const m = ln.match(/^\*\*(.+?)\*\*(.*)$/); /* a bold start: the whole line, or a heading such as "Your task:" before plain text */
+      if (m) { const b = document.createElement('strong'); b.textContent = m[1]; el.append(b); if (m[2]) el.append(document.createTextNode(m[2])); }
       else el.append(document.createTextNode(ln));
       if (i < lines.length - 1) el.append(document.createTextNode('\n'));
     });
@@ -143,6 +143,14 @@
     box.scrollTop = Math.max(0, box.scrollHeight - before - box.clientHeight * .6);
   }
 
+  /* Hide the earlier sessions again, so the chat shows only the current one (pull down or tap the hint to see them again). */
+  function collapse() {
+    if (!revealed) return;
+    revealed = false;
+    pastEl.textContent = ''; pastEl.hidden = true;
+    hintEl.hidden = !past.length;
+  }
+
   /* ---------- pulling down from the top ---------- */
   let y0 = null;
   box.addEventListener('touchstart', e => { y0 = box.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
@@ -154,6 +162,7 @@
     if (!text) return;
     const last = cur.log[cur.log.length - 1];
     if (who === 'coach' && last && last.who === 'coach' && last.text === text) return;
+    collapse(); /* anything new in the chat folds the history away again */
     cur.log.push({ who, text });
     if (cur.log.length > MAX) cur.log.shift();
     cur.last = Date.now();
@@ -199,5 +208,5 @@
   save(); render();
 
   function changed() { document.dispatchEvent(new Event('gc:chat-changed')); }
-  Object.assign(G, { chatRecord: record, chatShow: show, chatBusy: busy, newChatSession: newSession, clearChat: clearNow });
+  Object.assign(G, { chatCollapse: collapse, chatRecord: record, chatShow: show, chatBusy: busy, newChatSession: newSession, clearChat: clearNow });
 })();

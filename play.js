@@ -79,7 +79,10 @@
     if (s === Play.s && (playSilent() || !myTurn(s))) return square;
     const who = (G.kifu && G.kifu.on) ? 3 : Play.human; /* in a game record nobody is "you" */
     const d = CM.describeMove(E, s, i, s.turn, who);
-    const note = d.ok ? `${E.coord(s.n, i)}: ${CM.headline(E, s, i, s.turn, who)}` : d.points[0];
+    /* A lettered point shows the same line as its suggestion (suggestwhy.js, with its points); any other point what the move does. */
+    const c = s === Play.s && G.coachPrev ? G.coachPrev() : null, k = c && c.res.why ? c.res.moves.slice(0, 5).findIndex(m => m.move === i) : -1;
+    const what = k >= 0 && c.res.why[k] ? c.res.why[k] : window.GoSuggestWhy.what(E, s, i, s.turn, who);
+    const note = d.ok ? `${E.coord(s.n, i)}: ${what}` : d.points[0];
     return square ? note + '\n' + square : note;
   }
   function showTip(i, x, y) { placeTip(i >= 0 ? moveTip(i) : '', x, y); }

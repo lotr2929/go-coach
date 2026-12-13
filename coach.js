@@ -51,7 +51,7 @@
     { id: 'ko', w: ['ko'] },
     { id: 'suicide', w: ['suicide'] },
     { id: 'territory', w: ['territory'] },
-    { id: 'scoring', w: ['scoring', 'area scoring', 'area'] },
+    { id: 'scoring', w: ['scoring', 'scored', 'area scoring', 'area', 'count the score', 'counting the score', 'counted', 'the count'] }, /* "How is it scored?" (Boon, 13 Dec 2026) */
     { id: 'komi', w: ['komi'] },
     { id: 'handicap', w: ['handicap'] },
     { id: 'pass', w: ['pass', 'passing'] },

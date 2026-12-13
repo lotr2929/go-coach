@@ -57,7 +57,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Full-screen board** (the button beside the prisoners): the board as large as the screen, with Pass, Resign and New, and
   no coach; in a game against the computer the Computer panel lists its moves (`boardbig.js`, `computer.js`). **Live.**
   Boon's later decision (28 Nov 2026): **three modes only, Play, Coach and Puzzles, no Game mode**: the board's expand arrow
-  shows only while a reading page is open. **Board only** (mock.js item 1).
+  shows only while a reading page is open, and the full screen ends when the page closes (boardbig.js). **Waiting** (PR #72).
 - **The chat full screen**: the button at the top right of the chat, or swiping up on the chat. Covers the app (not the
   phone's full screen, so Chrome shows no notice); only the button shrinks it; the Ask row stays above the keyboard.
   `chat.js`, `style.css`. **Live** (1 Dec 2026).
@@ -101,6 +101,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Explanations**: `commentary.js` (what a move does, in plain words), `reading.js` (reading a fight when stones are short of
   liberties: weak stones, your safety, the best move against the opponent's best answer), `explain.js` (plays two moves out
   and says why one beats the other, with points), `proverbs.js` (one real, attributed saying at the end). **Live.**
+  The line under each suggestion A to E, `suggestwhy.js` (Boon, 3 Dec 2026: the old lines were vague and the same for every
+  move): what is particular to that move (a capture, atari, rescue, connection or cut; else its shape next to the nearest
+  stone, such as a one-point jump, knight's move, contact or shoulder hit, or the 3-3, 3-4 or 4-4 point of a corner), then
+  its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Board only** (PR #70).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
@@ -112,6 +116,16 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **How it is kept**: `chatlog.js`. One list under the session's date and time, oldest first; only the newest coach's message
   shows in full, earlier lines fold to one line (tap to open). Only New starts a new session; pull down for earlier sessions,
   folded by day. The last 100 sessions are kept on the device. **Live.**
+- **Stage 1 of putting the artifact's trials into Go Coach (Boon, 13 Dec 2026: "all of them"), Waiting (PR #72):** the metal
+  board switch beside the stone counts (board.js, style.css, index.html); reasons for the suggestions A to E (suggestwhy.js, from
+  PR #70); earlier chat sessions fold away when something new arrives (chatlog.js); no Game mode (boardbig.js); the game buttons
+  in Boon's order with New and Set up as a pair (index.html); the Clear button under the board, undone by Undo (clearboard.js);
+  the message row at the buttons' size (style.css). Stage 2 (the Moves panel, reactions, A to E off in Play mode, the computer's
+  rank) and stage 3 (Learn by playing, the Basic course, the rules, the chat in sections) follow.
+- **The chat in sections** (Boon, 13 Dec 2026: "the folding away is badly planned"): the chat folds by topic, not by message.
+  Each thing you start (something typed, a lesson, a puzzle, the course) is a section with a heading bar and its state ("Your
+  turn", "✓ Done", "✓ Answered"); the section you are in stays open in full; earlier ones fold to their bar, greyed once dealt
+  with (tap to open); a new section is shown from its heading. **Board only** (`tools/lgb/sections.js`).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
@@ -192,6 +206,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 ## Tools and checks (never loaded by the app)
 
+  A Refresh button ↻ beside the Settings gear does the same as Check for updates; every reload made by update.js keeps the
+  game in progress, a guest's too (Boon, 13 Dec 2026). **Waiting** (PR #72).
 - Tests: `node test.js` runs everything (`test-*.js`). Version: `node bump-version.js`. Wording: `node make-text.js`. Lessons
   and puzzles: `node make-lessons.js`. Famous games: `node make-kifu.js`. Icons: `node make-icons.js`.
 - `deploy.bat`: the laptop's only way to put a change live (tests, version, merge into `main`, push).
@@ -211,6 +227,11 @@ coach and new ideas are tried first, because Claude can change it in seconds. Wh
 Go Coach properly. Anything that relies on Claude answering freely must become text written in advance first. Go Coach has no
 link to the board.
 
+**From the artifact straight to the website (Boon, 13 Dec 2026):** changes are tried on the artifact, then go live on the
+website on Boon's yes. The Cloudflare preview links are no longer offered to Boon (he finds them clumsy; they are still made
+automatically). For this to work the artifact must be the website plus the trials: after every merge, rebuild the artifact
+from `main` (`tools/lgb/build.js`) so the two never drift apart.
+
 The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoever publishes to the board updates it in the
 same publish, so Boon can see after ↻ Refresh that he has the latest version.
 
@@ -220,6 +241,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
+| #70 | Suggestions A to E: a specific explanation for each move, with points compared with A | On the board; waiting for Boon |
 | #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |

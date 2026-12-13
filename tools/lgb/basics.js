@@ -77,7 +77,7 @@
 
   /* ---------- the course ---------- */
   const STEPS = [
-    { title: 'How to play', intro: 'The board, the stones, taking turns, and what you are trying to do.', ids: ['board', 'b-aim'] },
+    { title: 'How to play', intro: 'The board, the stones, taking turns, and how the game is scored.', ids: ['board', 'b-aim'] },
     { title: 'How to capture stones', intro: 'Liberties, capturing, atari, the moves you may not play (suicide) and ko.', ids: ['liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko'] },
     { title: 'How to capture and protect territory', intro: 'Where territory is cheapest, closing your borders, and dealing with an invader.', ids: ['opening', 'firstmove', 'border', 'b-invade'] },
     { title: 'How to score', intro: 'Counting stones and territory, neutral points, dead stones, komi, and the rules.', ids: ['scoring', 'dame', 'b-dead', 'b-count', 'b-rules'] },
@@ -103,7 +103,9 @@
   const cur = () => (G.Lesson && G.Lesson.on ? LS.list[G.Lesson.idx] : null);
   const inCourse = () => { const L = cur(); return !!(L && L.basic); };
   const done = cid => G.Lesson.done.has(cid);
-  const heading = L => `**Step ${L.basic.step + 1} of 5: ${STEPS[L.basic.step].title}**. Lesson ${L.basic.pos + 1} of ${L.basic.of}: ${L.title}`;
+  /* "Step 1: How to play", then on the next line "Lesson 1 – Stones and the board" (Boon, 13 Dec 2026). A step's first lesson
+     also gives the step's introduction between the two. A whole line in ** is bold (chatlog.js). */
+  const heading = L => { const st = STEPS[L.basic.step]; return `**Step ${L.basic.step + 1}: ${st.title}**\n` + (L.basic.pos === 0 ? st.intro + '\n\n' : '') + `**Lesson ${L.basic.pos + 1} – ${L.title}**`; };
 
   /* The lesson runner's own heading ("Lesson 30 of 23 ...") is replaced by the course's. */
   let opening = false;
@@ -121,7 +123,6 @@
   function open(cid) {
     const L = LS.list[idx(cid)];
     if (!L) return;
-    if (L.basic.pos === 0) sayRaw(`**Step ${L.basic.step + 1} of 5: ${STEPS[L.basic.step].title}.** ${STEPS[L.basic.step].intro}`);
     opening = true;
     G.openLesson(idx(cid));
     opening = false;
@@ -129,13 +130,13 @@
   function progress() {
     return STEPS.map((st, k) => {
       const ids = st.ids.map(id => 'file:basic-' + id), n = ids.filter(done).length;
-      return `${n === ids.length ? '✓' : '•'} Step ${k + 1}: ${st.title} (${n} of ${ids.length})`;
+      return `${n === ids.length ? '✓' : '•'} Step ${k + 1}: ${st.title} (${ids.length} lesson${ids.length === 1 ? '' : 's'}${n && n < ids.length ? ', ' + n + ' done' : ''})`;
     }).join('\n');
   }
   /* "Teach me": the five steps, ticked as they are done, then the first lesson not yet done. */
   function start() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    sayRaw(`**The Basic course.** Five steps that take you from your first stone to a finished, counted game:\n${progress()}\n\nEach step is a few short lessons on the board. At the end you play a whole game against the computer, counted at the end. Type "Course" at any time to see this list again.`);
+    sayRaw(`**The Basic course**\nThe Basic course consists of five steps that take you from your first stone to a finished, scored game:\n${progress()}\n\nEach step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.`);
     const next = ORDER.find(cid => !done(cid)) || ORDER[0];
     open(next);
   }
@@ -148,13 +149,13 @@
         if (L) items.push({ label: `${done(cid) ? '✓' : '•'}  ${L.title}`, done: done(cid), run: () => open(cid) });
       }
     });
-    items.push({ head: true, label: 'Then: a whole game', note: 'A real game against the computer, counted at the end.' });
+    items.push({ head: true, label: 'Then: a whole game', note: 'A real game against the computer, scored at the end.' });
     items.push({ label: '•  Play a whole game', run: wholeGame });
     G.chatMenu(items, 'The Basic course');
   }
   function wholeGame() {
     if (G.Lesson && G.Lesson.on) G.exitLesson();
-    sayRaw('**Basic course complete.** Now put it all together in a whole game against the computer, played to the count. The coach will point out captures, atari and territory as they come up.');
+    sayRaw('**Basic course complete**\nNow put it all together in a whole game against the computer, played to the count. The coach will point out captures, atari and territory as they come up.');
     if (G.courseLevel1) G.courseLevel1(); else G.startNewGame();
   }
   /* Next: the next lesson of the course; after the last one, the whole game. */
@@ -190,9 +191,13 @@
   const showMenu = G.showMenu;
   G.showMenu = () => (inPuzzles() ? showMenu() : inCourse() ? menu() : start());
   const lessonAsk = q => { try { const r = window.GoCoach.reply(q, { n: 9 }); return !!(r && ['teach', 'menu'].includes(r.action)); } catch (e) { return false; } };
+  const COURSE_RE = /^\s*((the |show (me )?the )?(basic )?course|course list)\s*[?.!]*\s*$/i;
+  /* inside a lesson the chat asks lessonReply, not askCoach: "Course" there shows the list too */
+  const C = window.GoCoach, lessonReply = C && C.lessonReply;
+  if (lessonReply) C.lessonReply = (E, q, info) => (COURSE_RE.test(q) && inCourse() ? { action: 'menu' } : lessonReply(E, q, info));
   const ask = G.askCoach;
   G.askCoach = q => {
-    if (/^\s*((the |show (me )?the )?(basic )?course|course list)\s*[?.!]*\s*$/i.test(q)) { menu(); return true; }
+    if (COURSE_RE.test(q)) { menu(); return true; }
     if (!inPuzzles() && !(G.teaching && G.teaching.on) && !/\b(level\s*(1|one)|learn(ing)? by playing)\b/i.test(q) && lessonAsk(q)) { start(); return true; }
     return ask ? ask(q) : false;
   };

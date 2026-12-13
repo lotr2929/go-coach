@@ -163,6 +163,7 @@
   const ICON_SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h10v10M23 11H13V1M13 11l8-8M3 21l8-8"/></svg>';
   function setBig(big) {
     document.body.classList.toggle('chatBig', big);
+    if (G.chatCollapse) G.chatCollapse(); /* enlarging or shrinking shows only the current session */
     sizeBtn.innerHTML = big ? ICON_SMALL : ICON_BIG;
     sizeBtn.setAttribute('aria-pressed', String(big));
     sizeBtn.title = sizeBtn.ariaLabel = T(big ? 'shrink' : 'enlarge');

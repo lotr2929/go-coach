@@ -8,6 +8,21 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 ## settings.aria
 Settings
 
+## metal-board.tip
+Switch the board between timber and metal
+
+## metal-board.aria
+Metal board
+
+## clear-board
+Clear
+
+## clear-board.tip
+Clear the board for a new game with the same settings (Undo brings it back)
+
+## refresh.aria
+Refresh: load the newest version (your game is kept)
+
 ## undo-arrow.aria
 Undo
 

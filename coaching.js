@@ -65,7 +65,8 @@
   function suggestions(s, res) {
     const top = res.moves.slice(0, 5);
     const intro = top.length ? T(s.moves.length ? 'options' : 'options-first', { count: top.length, player: colourName(s.turn), letters: top.length > 1 ? 'A to ' + LETS[top.length - 1] : 'A' }) + '\n' : '';
-    return intro + top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
+    /* res.why: what each move does and how it compares with A (suggestwhy.js); an analysis read back after a reload has none. */
+    return intro + top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
   }
   function positionLine(s) {
     const m = s.moves[s.moves.length - 1];
@@ -112,6 +113,8 @@
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n), () => tok !== Play.token);
     if (tok !== Play.token || !res) return;
+    if (!quiet && res.moves.length) res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token });
+    if (tok !== Play.token) return;
     Play.thinking = false;
     last = { s, res, sig: sigOf(s), quiet: !!quiet };
     store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });

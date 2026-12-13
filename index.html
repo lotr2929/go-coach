@@ -20,7 +20,7 @@
 <main>
   <section id="playView" class="stage">
     <div class="boardCol">
-      <div id="statusBar"><span id="whoTurn"></span><span id="posInfo" class="pos" hidden><i id="posB"></i><b id="posL"></b><b id="posR"></b></span><span data-t-title="screen.prisoners.tip" id="capsInfo" title="Prisoners: stones each colour has lost"></span><button data-t-aria="screen.board-size.aria" data-t-title="screen.board-size.tip" type="button" id="btnBoardSize" class="boardSize" aria-label="Show the board full screen" aria-pressed="false" title="Show the board full screen"></button></div>
+      <div id="statusBar"><span class="turnSide"><span id="whoTurn"></span><label class="greySwitch" data-t-title="screen.metal-board.tip" title="Switch the board between timber and metal"><input type="checkbox" id="setGreyBoard" data-t-aria="screen.metal-board.aria" aria-label="Metal board"><span class="swatch" aria-hidden="true"></span></label></span><span id="posInfo" class="pos" hidden><i id="posB"></i><b id="posL"></b><b id="posR"></b></span><span data-t-title="screen.prisoners.tip" id="capsInfo" title="Prisoners: stones each colour has lost"></span><button data-t-aria="screen.board-size.aria" data-t-title="screen.board-size.tip" type="button" id="btnBoardSize" class="boardSize" aria-label="Show the board full screen" aria-pressed="false" title="Show the board full screen"></button></div>
       <div class="boardWrap"><canvas id="playBoard"></canvas></div>
       <div id="boardBar" class="boardBar">
         <div class="barSide">
@@ -46,12 +46,11 @@
         <!-- Undo and Redo are the triangles under the board; these hidden buttons hold their state (boardbar.js) and serve the chat's "undo". -->
         <button data-t="screen.undo" id="btnUndo" hidden>Undo</button>
         <button data-t="screen.redo" id="btnRedo" hidden>Redo</button>
-        <button data-t="screen.analyse" id="btnAnalyse">Analyse</button>
         <button data-t="screen.resign" id="btnResign">Resign</button>
-        <button data-t="screen.setup" id="btnSetup">Set up</button>
-        <button data-t="screen.setup-cancel" id="btnSCancel" hidden>Cancel</button>
+        <button data-t="screen.analyse" id="btnAnalyse">Analyse</button>
         <button data-t="screen.save" id="btnSave">Save</button>
-        <button data-t="screen.new" id="btnNew" class="primary">New</button>
+        <!-- New and Set up stay together, so on a phone they wrap to the second row as a pair (Boon, 28 Nov 2026). -->
+        <span class="btnPair"><button data-t="screen.new" id="btnNew" class="primary">New</button><button data-t="screen.setup" id="btnSetup">Set up</button><button data-t="screen.setup-cancel" id="btnSCancel" hidden>Cancel</button></span>
       </div>
       <div data-t-aria="screen.move-tree.aria" data-t-title="screen.move-tree.tip" id="moveTree" class="moveTree" role="group" aria-label="Moves of this game" title="Every move of this game. Tap one to go back to it; moves you tried before stay as branches."></div>
       <div class="row controls" id="lessonBar" hidden>
@@ -175,6 +174,7 @@
 <script src="parallel.js"></script>
 <script src="proverbs.js"></script>
 <script src="explain.js"></script>
+<script src="suggestwhy.js"></script>
 <script src="shapes.js"></script>
 <script src="lessons.js"></script>
 <script src="coach.js"></script>
@@ -223,5 +223,7 @@
 <script src="computer.js"></script>
 <script src="main.js"></script>
 <script src="update.js"></script>
+<script src="clearboard.js"></script>
+<script src="lessonscore.js"></script>
 </body>
 </html>
