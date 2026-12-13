@@ -136,7 +136,7 @@
   /* "Teach me": the five steps, ticked as they are done, then the first lesson not yet done. */
   function start() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    sayRaw(`**The Basic course**\nFive steps that take you from your first stone to a finished, scored game:\n${progress()}\n\nEach step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.`);
+    sayRaw(`**The Basic course**\nThe Basic course consists of five steps that take you from your first stone to a finished, scored game:\n${progress()}\n\nEach step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.`);
     const next = ORDER.find(cid => !done(cid)) || ORDER[0];
     open(next);
   }
