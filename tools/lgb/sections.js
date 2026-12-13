@@ -39,7 +39,7 @@
   const HEAD_RE = /^\**(Step \d+:[^\n]*|Lesson \d+ of \d+[^\n]*|Lesson by grade:[^\n]*|Puzzle:[^\n]*|The Basic course[^\n]*|Learn by playing[^\n]*|Teaching mode[^\n]*)/;
   const plain = t => t.replace(/\*\*/g, '').replace(/[.:]\s*$/, '').trim();
   /* Only a lesson's own heading names a lesson (a course's or a step's introduction does not). */
-  const LESSON_RE = /^\**(Step \d+: Lesson \d+|Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
+  const LESSON_RE = /^\**(Step \d+:[^\n]*\n(?:[^\n]*\n)*?\**Lesson \d+ – |Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
   const lessonOf = node => {
     if (node.dataset.lesson) return node.dataset.lesson;
     const t = (node.textContent || '').slice(0, 200);
@@ -74,7 +74,8 @@
       if (n.classList && n.classList.contains('user')) { begin(n, 'ask', '“' + text + '”'); cur.nodes.push(n); continue; }
       const h = coach ? (n.innerText || text).match(HEAD_RE) : null;
       if (h) {
-        const title = plain(h[1]);
+        const les = coach && /^Step \d+:/.test(h[1]) && (n.innerText || text).match(/\n\**(Lesson \d+ – [^\n]*)/); /* the course: "Step 1: … / Lesson 1 – …" */
+        const title = les ? plain(h[1]).replace(/:.*/, '') + ' · ' + plain(les[1]) : plain(h[1]);
         /* "Teach me" followed straight away by its lesson: one section, starting with what you asked */
         if (cur && cur.kind === 'ask' && cur.nodes.length === 1) { cur.kind = 'lesson'; cur.lesson = lessonOf(n); }
         else if (cur && cur.kind === 'lesson' && !cur.lesson) { cur.title = title; cur.lesson = lessonOf(n); } /* a course or step introduction, then its lesson */
