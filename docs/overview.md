@@ -129,7 +129,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **The basic course must teach the whole game, scoring included (Boon, 13 Dec 2026).** Five steps, in order: 1 How to play;
   2 How to capture stones (with atari and suicide); 3 How to capture and protect territory; 4 How to score; 5 When to pass
   and when to resign. Advanced strategy comes after these. Boon's reason: most books teach 1, 2 and strategy, few teach 3, 4
-  and 5, yet a beginner cannot finish a game without them. Not built yet; to be tried on the Live Go Board first.
+  and 5, yet a beginner cannot finish a game without them. **Board only** (`tools/lgb/basics.js`): "Teach me" starts the
+  Basic course: 20 short lessons in the five steps (the fitting built-in lessons reused, plus "The aim of the game", "Capture
+  the invader", "Dead stones", "Count a whole game", "Other ways of counting", "Is it time to pass?", "When to resign"), then a
+  whole game to the count (Learn by playing Level 1). "Course" lists the steps with ticks. Boon goes through it step by step.
 - **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in chapters, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
@@ -195,7 +198,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - `tools/katago/`: measuring the computer's ranks and building and ranking puzzles with KataGo (developer's computer only).
 - `tools/lessons/`: the capture-and-escape reader that checks lesson and puzzle answers.
 - `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`) and the trials
-  (`mock.js`, `course.js`, `rules.js`).
+  (`mock.js`, `course.js`, `rules.js`, `basics.js`).
 - `_retired/`: old files kept for reference, not loaded.
 
 ## The Live Go Board
@@ -219,7 +222,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |
-| #57 | Live Go Board: moves panel in Play mode; choosing the rules by typing | Board trials |
+| #57 | Live Go Board: moves panel in Play mode; choosing the rules by typing; the Basic course | Board trials |
 | #31 | Saved games on the device, with Export and Import | Old; may clash with newer code |
 | #25 | Score bar in Play both sides; lesson steps in the folded chat | Old; may clash with newer code |
 
