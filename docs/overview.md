@@ -57,7 +57,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Full-screen board** (the button beside the prisoners): the board as large as the screen, with Pass, Resign and New, and
   no coach; in a game against the computer the Computer panel lists its moves (`boardbig.js`, `computer.js`). **Live.**
   Boon's later decision (28 Nov 2026): **three modes only, Play, Coach and Puzzles, no Game mode**: the board's expand arrow
-  shows only while a reading page is open. **Board only** (mock.js item 1).
+  shows only while a reading page is open, and the full screen ends when the page closes (boardbig.js). **Waiting** (PR #72).
 - **The chat full screen**: the button at the top right of the chat, or swiping up on the chat. Covers the app (not the
   phone's full screen, so Chrome shows no notice); only the button shrinks it; the Ask row stays above the keyboard.
   `chat.js`, `style.css`. **Live** (1 Dec 2026).
@@ -116,6 +116,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **How it is kept**: `chatlog.js`. One list under the session's date and time, oldest first; only the newest coach's message
   shows in full, earlier lines fold to one line (tap to open). Only New starts a new session; pull down for earlier sessions,
   folded by day. The last 100 sessions are kept on the device. **Live.**
+- **Stage 1 of putting the artifact's trials into Go Coach (Boon, 13 Dec 2026: "all of them"), Waiting (PR #72):** the metal
+  board switch beside the stone counts (board.js, style.css, index.html); reasons for the suggestions A to E (suggestwhy.js, from
+  PR #70); earlier chat sessions fold away when something new arrives (chatlog.js); no Game mode (boardbig.js); the game buttons
+  in Boon's order with New and Set up as a pair (index.html); the Clear button under the board, undone by Undo (clearboard.js);
+  the message row at the buttons' size (style.css). Stage 2 (the Moves panel, reactions, A to E off in Play mode, the computer's
+  rank) and stage 3 (Learn by playing, the Basic course, the rules, the chat in sections) follow.
 - **The chat in sections** (Boon, 13 Dec 2026: "the folding away is badly planned"): the chat folds by topic, not by message.
   Each thing you start (something typed, a lesson, a puzzle, the course) is a section with a heading bar and its state ("Your
   turn", "✓ Done", "✓ Answered"); the section you are in stays open in full; earlier ones fold to their bar, greyed once dealt

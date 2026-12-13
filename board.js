@@ -3,6 +3,20 @@
   'use strict';
   const { E, LETTERS } = window.GC;
 
+  /* Grey board (Settings > Board): remembered on this device; every board redraws when it changes. */
+  const BOARDS = [], GREY_KEY = 'gc.greyBoard';
+  let grey = false;
+  try { grey = localStorage.getItem(GREY_KEY) === '1'; } catch (e) {}
+  const greyBox = document.getElementById('setGreyBoard');
+  if (greyBox) {
+    greyBox.checked = grey;
+    greyBox.addEventListener('change', () => {
+      grey = greyBox.checked;
+      try { localStorage.setItem(GREY_KEY, grey ? '1' : '0'); } catch (e) {}
+      for (const b of BOARDS) b.draw();
+    });
+  }
+
   /* ---------- board view ---------- */
   class BoardView {
     constructor(canvas, onTap) {
@@ -13,6 +27,7 @@
       this.ghost = -1; this.ghostColor = 1; this.hover = -1; this.hoverColor = 0; this.shapes = null; this.markColor = 0;
       this.shapeHover = 0; this.badges = []; /* the shape whose number the mouse is over, and where the numbers are drawn */
       this.W = 0; this.dpr = 1; this.cell = 1; this.pad = 1;
+      BOARDS.push(this);
       canvas.addEventListener('click', e => {
         /* A tap on a shape's number shows (or hides) that shape's explanation instead of playing a move: for phones, which have no hover. */
         const label = this.badgeAt(e);
@@ -128,9 +143,27 @@
       const px = v => (pad + v) * cell;
       // wood
       const bg = ctx.createLinearGradient(0, 0, W, W);
-      bg.addColorStop(0, '#edcd92'); bg.addColorStop(1, '#dfb470'); /* a lighter, cleaner wood (redesign, 25 Nov 2026) */
+      if (grey) { /* brushed steel: soft bands of light and shade */
+        bg.addColorStop(0, '#d4d7d8'); bg.addColorStop(.22, '#b3b8ba'); bg.addColorStop(.45, '#dfe2e3');
+        bg.addColorStop(.7, '#a9aeb0'); bg.addColorStop(1, '#c6cacb');
+      }
+      else { bg.addColorStop(0, '#edcd92'); bg.addColorStop(1, '#dfb470'); } /* a lighter, cleaner wood (redesign, 25 Nov 2026) */
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W);
-      ctx.save(); ctx.globalAlpha = .05; ctx.strokeStyle = '#5a3a10'; ctx.lineWidth = 1;
+      const ink = grey ? '#2a2d2c' : '#33220c';
+      if (grey) {
+        /* fine horizontal brush lines, light and dark, then a faint diagonal sheen */
+        ctx.save(); ctx.lineWidth = 1;
+        for (let k = 0, y = 0; y < W; k++, y += 1.6) {
+          const s = Math.sin(k * 12.9898) * 43758.5453, r = s - Math.floor(s);
+          ctx.globalAlpha = .03 + r * .07; ctx.strokeStyle = r > .5 ? '#ffffff' : '#3a3f41';
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        ctx.restore();
+        const sh = ctx.createLinearGradient(0, W, W, 0);
+        sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.48, 'rgba(255,255,255,.22)'); sh.addColorStop(.56, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sh; ctx.fillRect(0, 0, W, W);
+      }
+      ctx.save(); ctx.globalAlpha = grey ? 0 : .05; ctx.strokeStyle = '#5a3a10'; ctx.lineWidth = 1;
       for (let k = 0; k < 26; k++) {
         const y = (k + .5) * W / 26;
         ctx.beginPath(); ctx.moveTo(0, y);
@@ -139,17 +172,17 @@
       }
       ctx.restore();
       // grid
-      ctx.strokeStyle = '#33220c'; ctx.lineWidth = Math.max(1, cell * .035);
+      ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, cell * .035);
       ctx.beginPath();
       for (let i = 0; i < n; i++) {
         ctx.moveTo(px(0), px(i)); ctx.lineTo(px(n - 1), px(i));
         ctx.moveTo(px(i), px(0)); ctx.lineTo(px(i), px(n - 1));
       }
       ctx.stroke();
-      ctx.fillStyle = '#33220c';
+      ctx.fillStyle = ink;
       for (const [x, y] of E.stars(n)) { ctx.beginPath(); ctx.arc(px(x), px(y), cell * .09, 0, 7); ctx.fill(); }
       if (this.coords) {
-        ctx.fillStyle = 'rgba(51,34,12,.75)';
+        ctx.fillStyle = grey ? 'rgba(42,45,44,.75)' : 'rgba(51,34,12,.75)';
         ctx.font = Math.round(cell * .36) + 'px system-ui, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         const o = (pad - 0.55) * cell;

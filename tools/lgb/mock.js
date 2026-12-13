@@ -7,71 +7,13 @@
   'use strict';
   const G = window.GC;
   const css = document.createElement('style');
-  css.textContent = 'body:not(.paging) #btnBoardSize { display: none !important; }';
+  css.textContent = '';
   document.head.append(css);
   /* (29 Nov 2026) claude.ai's own page frame pads the top and bottom by the phone's safe areas, and Go Coach's body does the
      same, so on a phone the page was taller than the screen and the message box sat below it. The frame's padding is removed. */
   css.textContent += ' :root { padding: 0 !important; }';
-  new MutationObserver(() => {
-    if (!document.body.classList.contains('paging') && G.boardBig && G.boardBig()) G.setBoardBig(false);
-  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
-  /* 2. (Boon, 28 Nov 2026) The game buttons in this order: the mode switch, Pass, Resign, Analyse, Save, then New and Set up.
-        New and Set up are kept together, so when the row wraps they go to the second row as a pair. */
-  const bar = document.getElementById('controls');
-  const id = x => document.getElementById(x);
-  if (bar) {
-    const pair = document.createElement('span');
-    pair.className = 'btnPair';
-    pair.append(id('btnNew'), id('btnSetup'), id('btnSCancel'));
-    bar.append(id('btnMode'), id('btnPass'), id('btnUndo'), id('btnRedo'), id('btnResign'), id('btnAnalyse'), id('btnSave'), pair);
-    css.textContent += ' .btnPair { display: inline-flex; gap: 10px; flex: 0 0 auto; }';
-  }
-
-  /* 3. (Boon, 28 Nov 2026) A Clear button in the middle of the row under the board (the Shapes and Territory row): it clears
-        the board for a new game with the same settings (size, handicap, colour), without the New game box. A slip would lose
-        the game, so the first tap asked "Sure?" (removed, see below). Shown only in an ordinary game: not
-        in a famous game or while exploring a move (lessons, puzzles and the teacher hide the whole row already). */
-  /* 4. (Boon, 28 Nov 2026) The message row under the chat was larger than the rest (16px against the chat's 15.2px and the
-        buttons' 13.6px). Its typing and placeholder now match the chat text (--text), and Clear and Send match the other
-        buttons (.85rem). Note for Go Coach: on an iPhone, a typing box under 16px makes Safari zoom in when tapped. */
-  /* (29 Nov 2026) The rule above never took effect: style.css comes after this style and its "font: inherit" won, so the box
-     stayed at 16px. Now with #chat in front, so it wins, and at the buttons' size (.85rem), as Boon asked. */
-  css.textContent += ' #chat .chatInput { font-size: .85rem; } .chatForm button { font-size: .85rem; }';
-
-  const row = document.getElementById('boardBar');
-  if (row) {
-    const clear = document.createElement('button');
-    clear.type = 'button'; clear.className = 'tab'; clear.id = 'btnClearBoard'; clear.textContent = 'Clear';
-    clear.title = 'Clear the board for a new game with the same settings';
-    row.lastElementChild.before(clear);
-    row.style.position = 'relative';
-    css.textContent += ' #btnClearBoard { position: absolute; left: 50%; transform: translateX(-50%); }';
-    /* (Boon, 29 Nov 2026) No "Sure?": Clear clears at once, and Undo brings the cleared game back (until a move of yours is
-       played in the new game, or another game starts). */
-    let stash = null;
-    clear.addEventListener('click', () => {
-      const P = G.Play;
-      const rec = P.s && P.s.moves.length ? G.gameRecord() : null;
-      G.startNewGame();
-      stash = rec ? { rec, game: G.Play.s } : null;
-      G.renderPlay();
-    });
-    const canBack = () => { const P = G.Play; return !!(stash && P.s === stash.game && P.phase === 'play' && !P.s.moves.some(m => m.c === P.human)); };
-    const undo = G.undoMove;
-    G.undoMove = () => {
-      if (!canBack() || G.Play.s.moves.length) return undo();
-      G.store(G.KEY.game, stash.rec); stash = null;
-      G.restoreGame();
-    };
-    document.getElementById('btnUndo').onclick = () => G.undoMove();
-    /* Undo is normally greyed out on an empty board; it stays on while the cleared game can come back. */
-    document.addEventListener('gc:play-changed', () => setTimeout(() => { if (canBack()) document.getElementById('btnUndo').disabled = false; }, 0));
-    const show = () => { clear.hidden = !!((G.kifu && G.kifu.on) || (G.exploring && G.exploring.on) || (G.setupOn && G.setupOn())); };
-    new MutationObserver(show).observe(row, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
-    document.addEventListener('click', () => setTimeout(show, 0), true);
-    show();
-  }
+  /* Items 1 to 4 (no Game mode, the button order, the Clear button, the message row's text size) are now in Go Coach itself
+     (boardbig.js, index.html, clearboard.js, style.css; 13 Dec 2026), so they are no longer tried here. */
   /* 5. (Boon, 28 Nov 2026) Play mode: the chat panel becomes the moves panel. In your own game in Play mode, the chat's
         messages are hidden and the panel lists every move in two columns, Black then White, numbered (a tap goes back or forward to that
         move, as on the Computer panel). The message row stays: sending a message or Analyse brings the chat back until the

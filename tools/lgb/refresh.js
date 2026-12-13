@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const gear = document.getElementById('btnSettings');
-  if (!gear) return;
+  if (!gear || document.getElementById('btnRefresh')) return; /* Go Coach's own ↻ (update.js) is there already */
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'icon'; b.id = 'btnRefresh'; b.textContent = '↻';
   b.title = 'Refresh the board (your game is kept)'; b.setAttribute('aria-label', b.title);
