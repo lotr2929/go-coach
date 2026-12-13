@@ -1,5 +1,5 @@
 /* Live Go Board: choosing the rules by typing (Boon, 1 Dec 2026). Being tried here before it goes into Go Coach.
-   - "What rules are we using?" (or "which rules", "rule set") answers with the rules in force and a list to tap.
+   - "Rules", "What rules are we using?" (or "which rules", "rule set") answers with the rules in force and a list to tap.
    - "Use Japanese rules", "Play by Korean rules", "Japanese rules", "Switch to Chinese rules"... sets them at once, mid-game too.
    What follows the choice: the count at the end of the game, the komi, the coach's estimate (the +4.8 bar and Analyse),
    suicide moves (allowed under New Zealand and Ing rules) and the game record (RU[...]).
@@ -125,6 +125,7 @@
   const NAMES = { chinese: 'chinese', japanese: 'japanese', korean: 'korean', aga: 'aga', american: 'aga', ing: 'ing', 'new zealand': 'nz', nz: 'nz' };
   function read(q) {
     const t = q.trim().toLowerCase().replace(/[?.!]+$/, '').replace(/\s+/g, ' ');
+    if (/^(the )?rules?$/.test(t)) return 'ask'; /* Boon, 13 Dec 2026: "rules" alone answers with the rules in force and how to change them */
     if (/^((what|which) (rules?|rule set|ruleset)( are we| do we| am i| are you)?( using| use| playing( by| with| under)?| on)?( now| here| in this game)?|(show|list)( me)?( the)? (rules|rule sets) (options|to choose from|choices)|(what|which) rules? (is|are) (this|in use|being used))$/.test(t)) return 'ask';
     const m = t.match(/^(?:(?:please )?(?:use|play by|play with|play under|switch to|change to|set|let'?s use|i want) )?(?:the )?(chinese|japanese|korean|aga|american|ing|new zealand|nz)(?: (?:rules?|rule set|ruleset|scoring|counting))?(?: please)?$/);
     if (m && (/rule|scoring|counting/.test(t) || /^(use|play|switch|change|set|let|i want|please)/.test(t))) return NAMES[m[1]];

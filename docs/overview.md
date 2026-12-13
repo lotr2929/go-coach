@@ -67,7 +67,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Rules and scoring**: `engine.js` (rules, captures, ko, area scoring with dead stones, SGF of the game).
 - **Choosing the rules by typing** (Boon, 1 Dec 2026): "What rules are we using?" lists the rules in force and six to tap
   (Chinese, Japanese, Korean, AGA, Ing, New Zealand); "Use Japanese rules" (or "Japanese rules", "Play by ...") changes them at
-  once, mid-game too. The count at the end, the komi, the coach's estimate (the bar, Analyse) and the game record follow; suicide
+  once, mid-game too. "Rules" alone also shows the rules in force and how to change them (the teacher stays on
+  "teach me the rules" and "basic rules"). The count at the end, the komi, the coach's estimate (the bar, Analyse) and the game record follow; suicide
   of two or more stones is allowed under New Zealand and Ing rules. Two ways of counting underneath: area (Chinese, AGA, Ing, New
   Zealand) and territory (Japanese, Korean: surrounded points plus prisoners); over a game they differ by exactly the stones
   Black placed minus those White placed, so the estimate converts by that. **Board only** (`tools/lgb/rules.js`); in Go Coach
@@ -125,6 +126,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   games in which the computer is set up to teach a lesson ("Learn by playing"). Learn by playing Level 1: **Board only**
   (`tools/lgb/course.js`); in the app: **Waiting** (PR #66, and Lesson 5 "Where to play" in PR #65). Lesson games of one whole
   game: **Waiting**, unfinished (PR #58).
+- **The basic course must teach the whole game, scoring included (Boon, 13 Dec 2026).** Five steps, in order: 1 How to play;
+  2 How to capture stones (with atari and suicide); 3 How to capture and protect territory; 4 How to score; 5 When to pass
+  and when to resign. Advanced strategy comes after these. Boon's reason: most books teach 1, 2 and strategy, few teach 3, 4
+  and 5, yet a beginner cannot finish a game without them. Not built yet; to be tried on the Live Go Board first.
 - **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in chapters, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
