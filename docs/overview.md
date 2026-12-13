@@ -202,7 +202,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   game in progress).
 - `_retired/`: old files kept for reference, not loaded.
 
-## The Live Go Board
+## The Live Go Board (Boon calls it "the artifact")
+
+Boon, 13 Dec 2026: call it **the artifact**, not the Live Go Board (that name belonged to an earlier, separate board).
 
 Boon's private claude.ai page (https://claude.ai/artifact/LDuvdwuhbf6FRxBQDKcXEd): a copy of Go Coach where Claude is the
 coach and new ideas are tried first, because Claude can change it in seconds. When Boon is happy with an idea, it is built into
