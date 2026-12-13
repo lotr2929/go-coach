@@ -217,6 +217,11 @@ coach and new ideas are tried first, because Claude can change it in seconds. Wh
 Go Coach properly. Anything that relies on Claude answering freely must become text written in advance first. Go Coach has no
 link to the board.
 
+**From the artifact straight to the website (Boon, 13 Dec 2026):** changes are tried on the artifact, then go live on the
+website on Boon's yes. The Cloudflare preview links are no longer offered to Boon (he finds them clumsy; they are still made
+automatically). For this to work the artifact must be the website plus the trials: after every merge, rebuild the artifact
+from `main` (`tools/lgb/build.js`) so the two never drift apart.
+
 The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoever publishes to the board updates it in the
 same publish, so Boon can see after ↻ Refresh that he has the latest version.
 
