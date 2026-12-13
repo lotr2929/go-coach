@@ -17,16 +17,28 @@
     $('#posB').style.width = p + '%'; $('#posL').textContent = black ? '● +' + pts : '●'; $('#posR').textContent = black ? '○' : '+' + pts + ' ○';
     el.title = T('estimate', { side: G.colourName(black ? 1 : 2), points: pts });
   }
+  /* Each position's estimate is worked out once and kept, so the bar and anything that quotes it (a note on a stone) agree. */
+  const known = new Map(), sigOf = s => s.n + ':' + s.board.join('') + ':' + s.turn;
+  async function estimate(s, cancelled) {
+    const sig = sigOf(s);
+    if (known.has(sig)) return known.get(sig);
+    const o = await window.GoSearch.ownership(E.clone(s), { ms: s.n <= 9 ? 600 : 900, cancelled });
+    if (!o) return null;
+    if (known.size > 200) known.clear();
+    known.set(sig, o.diff);
+    return o.diff;
+  }
   async function refresh() {
     if (!on()) return;
-    const s = G.Lesson.s, sig = s.n + ':' + s.board.join('') + ':' + s.turn;
+    const s = G.Lesson.s, sig = sigOf(s);
     if (sig === lastSig) { if (last) paint(last.lead, last.n); return; }
     last = null;
     lastSig = sig;
     const mine = ++tok;
-    const o = await window.GoSearch.ownership(E.clone(s), { ms: s.n <= 9 ? 600 : 900, cancelled: () => mine !== tok || !on() });
-    if (o && mine === tok && on()) { last = { lead: o.diff, n: s.n }; paint(o.diff, s.n); }
+    const lead = await estimate(s, () => mine !== tok || !on());
+    if (lead !== null && mine === tok && on()) { last = { lead, n: s.n }; paint(lead, s.n); }
   }
+  G.lessonEstimate = s => estimate(s, () => false);
   /* The lesson redraws its turn line on every change (learn.js renderLesson): a sign to look again. */
   new MutationObserver(() => { if (on()) setTimeout(refresh, 0); else lastSig = ''; })
     .observe($('#whoTurn'), { childList: true, characterData: true, subtree: true });
