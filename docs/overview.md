@@ -65,6 +65,14 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 ## The game against the computer
 
 - **Rules and scoring**: `engine.js` (rules, captures, ko, area scoring with dead stones, SGF of the game).
+- **Choosing the rules by typing** (Boon, 1 Dec 2026): "What rules are we using?" lists the rules in force and six to tap
+  (Chinese, Japanese, Korean, AGA, Ing, New Zealand); "Use Japanese rules" (or "Japanese rules", "Play by ...") changes them at
+  once, mid-game too. "Rules" alone also shows the rules in force and how to change them (the teacher stays on
+  "teach me the rules" and "basic rules"). The count at the end, the komi, the coach's estimate (the bar, Analyse) and the game record follow; suicide
+  of two or more stones is allowed under New Zealand and Ing rules. Two ways of counting underneath: area (Chinese, AGA, Ing, New
+  Zealand) and territory (Japanese, Korean: surrounded points plus prisoners); over a game they differ by exactly the stones
+  Black placed minus those White placed, so the estimate converts by that. **Board only** (`tools/lgb/rules.js`); in Go Coach
+  its wording goes in docs/text and the engine changes in `engine.js`.
 - **The computer's strength**: `search.js` (tree search over fast random games), `rank.js` (the computer plays at a kyu rank,
   30 kyu up to 8 kyu on 9×9, 11 kyu on 13×13, 14 kyu on 19×19, measured against KataGo; no more Easy, Medium and Hard). The New
   game box offers "Computer's rank", starting at the player's grade. **Live.** A Settings choice "Computer's rank" with Auto (at
@@ -118,6 +126,13 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   games in which the computer is set up to teach a lesson ("Learn by playing"). Learn by playing Level 1: **Board only**
   (`tools/lgb/course.js`); in the app: **Waiting** (PR #66, and Lesson 5 "Where to play" in PR #65). Lesson games of one whole
   game: **Waiting**, unfinished (PR #58).
+- **The basic course must teach the whole game, scoring included (Boon, 13 Dec 2026).** Five steps, in order: 1 How to play;
+  2 How to capture stones (with atari and suicide); 3 How to capture and protect territory; 4 How to score; 5 When to pass
+  and when to resign. Advanced strategy comes after these. Boon's reason: most books teach 1, 2 and strategy, few teach 3, 4
+  and 5, yet a beginner cannot finish a game without them. **Board only** (`tools/lgb/basics.js`): "Teach me" starts the
+  Basic course: 20 short lessons in the five steps (the fitting built-in lessons reused, plus "The aim of the game", "Capture
+  the invader", "Dead stones", "Count a whole game", "Other ways of counting", "Is it time to pass?", "When to resign"), then a
+  whole game to the count (Learn by playing Level 1). "Course" lists the steps with ticks. Boon goes through it step by step.
 - **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in chapters, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
@@ -183,7 +198,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - `tools/katago/`: measuring the computer's ranks and building and ranking puzzles with KataGo (developer's computer only).
 - `tools/lessons/`: the capture-and-escape reader that checks lesson and puzzle answers.
 - `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`) and the trials
-  (`mock.js`, `course.js`).
+  (`mock.js`, `course.js`, `rules.js`, `basics.js`), and a Refresh button ↻ beside the gear (`refresh.js`; keeps the
+  game in progress).
 - `_retired/`: old files kept for reference, not loaded.
 
 ## The Live Go Board
@@ -192,6 +208,9 @@ Boon's private claude.ai page (https://claude.ai/artifact/LDuvdwuhbf6FRxBQDKcXEd
 coach and new ideas are tried first, because Claude can change it in seconds. When Boon is happy with an idea, it is built into
 Go Coach properly. Anything that relies on Claude answering freely must become text written in advance first. Go Coach has no
 link to the board.
+
+The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoever publishes to the board updates it in the
+same publish, so Boon can see after ↻ Refresh that he has the latest version.
 
 ## Work waiting in pull requests (1 Dec 2026)
 
@@ -207,7 +226,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |
-| #57 | Live Go Board: moves panel in Play mode | Board trial |
+| #57 | Live Go Board: moves panel in Play mode; choosing the rules by typing; the Basic course | Board trials |
 | #31 | Saved games on the device, with Export and Import | Old; may clash with newer code |
 | #25 | Score bar in Play both sides; lesson steps in the folded chat | Old; may clash with newer code |
 
