@@ -209,6 +209,9 @@ coach and new ideas are tried first, because Claude can change it in seconds. Wh
 Go Coach properly. Anything that relies on Claude answering freely must become text written in advance first. Go Coach has no
 link to the board.
 
+The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoever publishes to the board updates it in the
+same publish, so Boon can see after ↻ Refresh that he has the latest version.
+
 ## Work waiting in pull requests (1 Dec 2026)
 
 Each needs Boon's decision: try it, merge it, or drop it.
