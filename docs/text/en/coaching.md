@@ -166,6 +166,12 @@ Ask "why A?" or "compare A and B" for more.
 ## estimate
 {side} is ahead by about {points} points (komi included). A rough estimate from random games played out from this position.
 
+## komi-bar
+Komi
+
+## komi-tip
+No stones yet: White starts with {points} points of komi for moving second. Once a stone is placed, the bar shows the estimate.
+
 ## coach-mode
 Hi, I'm your Coach. I will advise you on each of your moves as you play. Type "Show suggestions" if you would also like me to suggest moves, and "Stop suggestions" to turn them off. To learn Go step by step, type "Teach me".
 

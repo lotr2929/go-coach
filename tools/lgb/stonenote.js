@@ -37,7 +37,9 @@
       if (a === null || b === null || !wanted()) return;
       const what = explained === m.i ? '' : does(prev, m.i, m.c);
       explained = -1;
-      G.say('**' + colour(m.c) + ' placed.**\n' + (what ? what + '\n' : '') + 'The score went from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, false) + '.');
+      const first = !prev.board.some(x => x); /* the bar showed komi until now (lessonscore.js) */
+      G.say('**' + colour(m.c) + ' placed.**\n' + (what ? what + '\n' : '') + (first ? 'From now on the bar shows Go Coach\'s estimate instead of komi: ' + score(b) + '.'
+        : 'The score went from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, false) + '.'));
       return;
     }
     if (L.pending >= 0 && L.pending !== seenPending) { /* a point was selected */
@@ -48,7 +50,8 @@
       const [a, b] = await Promise.all([G.lessonEstimate(s), G.lessonEstimate(next)]);
       if (a === null || b === null || G.Lesson.pending !== i || !wanted()) return;
       explained = i;
-      G.say('**You selected a point for ' + colour(c) + '.**\n' + does(s, i, c) + '\nIf you place it there, the score will go from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, true) + '. Tap the same point again to place it, or tap another point.');
+      G.say('**You selected a point for ' + colour(c) + '.**\n' + does(s, i, c) + '\n' + (s.board.some(x => x) ? 'If you place it there, the score will go from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, true) + '.'
+        : 'If you place it there, the bar will switch from komi to Go Coach\'s estimate: ' + score(b) + '.') + ' Tap the same point again to place it, or tap another point.');
     }
   }
   new MutationObserver(() => setTimeout(look, 0)).observe(who, { childList: true, characterData: true, subtree: true });

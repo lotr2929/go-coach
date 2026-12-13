@@ -28,9 +28,17 @@
     known.set(sig, o.diff);
     return o.diff;
   }
+  /* An empty board shows White's komi itself ("Komi +6.5 ○"), which a beginner can follow; the estimate starts with the first
+     stone (Boon, 14 Dec 2026). */
+  function paintKomi(k, n) {
+    paint(-k, n);
+    $('#posR').textContent = T('komi-bar') + ' +' + k + ' ○';
+    $('#posInfo').title = T('komi-tip', { points: k });
+  }
   async function refresh() {
     if (!on()) return;
     const s = G.Lesson.s, sig = sigOf(s);
+    if (!s.board.some(x => x)) { lastSig = sig; last = null; tok++; paintKomi(s.komi, s.n); return; }
     if (sig === lastSig) { if (last) paint(last.lead, last.n); return; }
     last = null;
     lastSig = sig;
