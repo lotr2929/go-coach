@@ -49,8 +49,8 @@
   function fill(el, text) {
     const lines = String(text).split('\n');
     lines.forEach((ln, i) => {
-      const m = ln.match(/^\*\*(.+?)\*\*$/);
-      if (m) { const b = document.createElement('strong'); b.textContent = m[1]; el.append(b); }
+      const m = ln.match(/^\*\*(.+?)\*\*(.*)$/); /* a bold start: the whole line, or a heading such as "Your task:" before plain text */
+      if (m) { const b = document.createElement('strong'); b.textContent = m[1]; el.append(b); if (m[2]) el.append(document.createTextNode(m[2])); }
       else el.append(document.createTextNode(ln));
       if (i < lines.length - 1) el.append(document.createTextNode('\n'));
     });

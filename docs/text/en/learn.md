@@ -18,7 +18,7 @@ Lesson {count} of {total} ({chapter}): {title}
 Chapter {count}: {title}
 
 ## task
-**Your task: {task}**
+**Your task:** {task}
 
 ## ask-me
 (Ask me if anything is unclear, or say "back to game" to return to your game.)
