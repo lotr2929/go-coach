@@ -85,7 +85,7 @@
     const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
       : T(ch ? 'heading-chapter' : 'heading', { count: i + 1, total: LS.CORE, title: L.title, chapter: ch ? ch.title : '' });
-    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
+    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
   }
   function exitLesson() {

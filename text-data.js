@@ -557,7 +557,7 @@
   "learn.heading": "Lesson {count} of {total}: {title}",
   "learn.heading-chapter": "Lesson {count} of {total} ({chapter}): {title}",
   "learn.chapter-head": "Chapter {count}: {title}",
-  "learn.task": "Your task: {task}",
+  "learn.task": "**Your task: {task}**",
   "learn.ask-me": "(Ask me if anything is unclear, or say \"back to game\" to return to your game.)",
   "learn.play-a-game": "Play a game",
   "learn.next": "Next",

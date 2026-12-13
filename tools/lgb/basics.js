@@ -77,7 +77,7 @@
 
   /* ---------- the course ---------- */
   const STEPS = [
-    { title: 'How to play', intro: 'The board, the stones, taking turns, and what you are trying to do.', ids: ['board', 'b-aim'] },
+    { title: 'How to play', intro: 'The board, the stones, taking turns, and how the game is scored.', ids: ['board', 'b-aim'] },
     { title: 'How to capture stones', intro: 'Liberties, capturing, atari, the moves you may not play (suicide) and ko.', ids: ['liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko'] },
     { title: 'How to capture and protect territory', intro: 'Where territory is cheapest, closing your borders, and dealing with an invader.', ids: ['opening', 'firstmove', 'border', 'b-invade'] },
     { title: 'How to score', intro: 'Counting stones and territory, neutral points, dead stones, komi, and the rules.', ids: ['scoring', 'dame', 'b-dead', 'b-count', 'b-rules'] },
