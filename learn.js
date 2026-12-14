@@ -129,6 +129,8 @@
     const pz = !!L.puzzle;
     for (const id of ['#btnLHint', '#btnLReset', '#btnLNext', '#btnLMenu']) if (pz) $(id).hidden = true; else if (id === '#btnLNext' || id === '#btnLMenu') $(id).hidden = false;
     $('#btnLBack').hidden = !pz; $('#puzzleBar').hidden = !pz;
+    /* A lesson is taught by the coach, so the row says Coach mode where a game shows the mode button (Boon, 14 Dec 2026). */
+    const lm = $('#lessonMode'); lm.hidden = pz; lm.textContent = window.GoText.T('play.coach-mode');
     if (pz) {
       $('#btnPFirst').disabled = $('#btnPUndo').disabled = !Lesson.hist.length;
       $('#btnPRedo').disabled = $('#btnPLast').disabled = !Lesson.fwd.length;

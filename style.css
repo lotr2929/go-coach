@@ -61,7 +61,8 @@ button { font: inherit; color: var(--ink); background: none; border: 0; border-r
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button.primary { font-weight: 700; }
 /* The mode word (Play mode or Coach mode) is the one underlined button, so the current mode stands out from the rest. */
-#btnMode { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+#lessonMode { align-self: center; padding: 0 6px; font-weight: 600; }
+#btnMode, #lessonMode { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 button:disabled { opacity: .38; cursor: default; }
 
 .row { display: flex; gap: 8px; margin-top: 10px; }
