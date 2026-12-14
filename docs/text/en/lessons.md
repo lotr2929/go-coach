@@ -12,7 +12,7 @@ Do not change the order of the quiz options: the app knows which one is right by
 How to play
 
 ## step.play.intro
-The board, the stones, taking turns, and how the game is scored.
+The board, the stones and taking turns.
 
 ## step.capture.title
 How to capture stones
@@ -24,7 +24,7 @@ Liberties, capturing, atari, the moves you may not play (suicide) and ko.
 How to capture and protect territory
 
 ## step.territory.intro
-Where territory is cheapest, closing your borders, and dealing with an invader.
+What you are playing for, where territory is cheapest, closing your borders, and dealing with an invader.
 
 ## step.score.title
 How to score
@@ -534,11 +534,11 @@ Close, but a point on the third or fourth line works better. Press Reset and try
 The aim of the game
 
 ## aim.text
-Go has very few rules. Black plays first, then the players take turns, one stone at a time. Once placed, a stone never moves; it leaves the board only if it is captured.
+Now you know how stones are captured. But capturing is not the aim of the game: it is a way to get what you really want, which is ground.
 
 The aim is to surround more of the board than your opponent. The empty points you fence in are your territory. Stones are your fence posts: they do not need to touch, as long as the gaps are too small for the opponent to get through.
 
-Instead of playing a stone you may pass. When both players pass one after the other, the game is over and is counted. You will learn all of that, step by step.
+So every stone you play should help to fence in ground, or stop your opponent fencing in theirs. Where do you think fencing is cheapest: in a corner, on a side or in the middle? The next lesson shows you.
 
 ## invade.title
 Capture the invader

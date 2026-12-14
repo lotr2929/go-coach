@@ -76,7 +76,7 @@ A player may pass instead of playing. Two passes in a row end the game. Before c
 Handicap stones go on the star points, so a weaker player can take Black with an advantage. White then moves first and komi is reduced to half a point. On a 9×9 board two stones go on opposite corners, three add a third corner, and so on up to five.
 
 ## aim
-Go is a game of fencing in the board. You take turns placing stones, they stay where they are unless they are captured, and at the end each side counts the area it has surrounded. When neither player has a useful move left, both pass and the game is counted.
+Go is a game of fencing in the board. You take turns placing stones, they stay where they are unless they are captured, and at the end each side counts the area it has surrounded. Capturing is useful because it takes away the opponent's fence posts and gives you room.
 
 ## invade
 The white stone at B2 is inside your wall, with only two empty points beside it. Fill one and it is in atari; fill the other and it is captured. You play both moves in this lesson.

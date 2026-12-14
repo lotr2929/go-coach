@@ -298,9 +298,9 @@
      Boon's order (most books teach only the first two and strategy). Each step is a few short lessons; the lessons menu, "Teach me"
      and "lesson 12" follow this order. The lessons in EXTRA are not part of the course; they stay after it in the list. */
   const STEPS = [
-    { key: 'play', ids: ['board', 'aim'] },
+    { key: 'play', ids: ['board'] }, /* "The aim of the game" opens the territory step, after capturing (Boon, 14 Dec 2026) */
     { key: 'capture', ids: ['liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko'] },
-    { key: 'territory', ids: ['opening', 'firstmove', 'border', 'invade'] },
+    { key: 'territory', ids: ['aim', 'opening', 'firstmove', 'border', 'invade'] },
     { key: 'score', ids: ['scoring', 'dame', 'dead', 'count', 'counting'] },
     { key: 'end', ids: ['ending', 'pass', 'resign'] }
   ];

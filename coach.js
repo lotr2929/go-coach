@@ -9,7 +9,7 @@
   const LETTERS = 'ABCDEFGHJKLMNOPQRST';
   /* In the order of the lessons menu (the chapters in lessons.js), so "lesson 12" means the twelfth one listed. */
   /* In the order of the lessons menu: the Basic course's five steps, then the lessons outside it (lessons.js STEPS and EXTRA). */
-  const LESSON_IDS = ['board', 'aim', 'liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko', 'opening', 'firstmove', 'border', 'invade',
+  const LESSON_IDS = ['board', 'liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko', 'aim', 'opening', 'firstmove', 'border', 'invade',
     'scoring', 'dame', 'dead', 'count', 'counting', 'ending', 'pass', 'resign', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
   /* "Course": the Basic course's list of steps and lessons (learn.js courseMenu). */
   const COURSE_RE = /^((the |show (me )?the )?(basic )?course|course list)$/;
