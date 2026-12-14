@@ -166,7 +166,7 @@ async function t(name, fn) {
     assert.deepStrictEqual(ask('start a 13x13 hard game').arg, { size: 13, level: 'hard' });
     assert.strictEqual(ask('lesson 4').arg.id, 'groups');
     assert(/one liberty/.test(ask('what is atari').text));
-    assert(/rule-based/.test(ask('blah blah').text));
+    assert(/outside the scope of my programming/.test(ask('blah blah').text));
     assert.strictEqual(ask('Teach me').action, 'teach');
     assert.strictEqual(ask('teach me the basics of go').action, 'rules');
     assert.strictEqual(ask('I am a beginner').action, 'teach');
@@ -479,6 +479,7 @@ async function t(name, fn) {
   await require('./test-endgame.js')(t); /* when the computer passes first or resigns */
   await require('./test-problems.js')(t); /* lessons from the lessons/ folder */
   await require('./test-faq.js')(t); /* the coach's questions and answers */
+  await require('./test-library.js')(t); /* the library search */
   console.log(failed ? failed + ' FAILED, ' + passed + ' passed' : 'all ' + passed + ' tests passed');
   process.exit(failed ? 1 : 0);
 })();

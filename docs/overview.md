@@ -99,7 +99,19 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   word matches the start of a word) and `docs/text/en/faq.md` (the answer, and optionally a longer ".more" one for "tell me
   more"). Checked straight after "what does X mean", so key words must never be only a request's words (test-faq.js checks the
   requests still work). 39 questions: how Go Coach works, the rules, playing well, and Go's world (etiquette, equipment,
-  AlphaGo, players, clubs, books). Monte Carlo: **Live** (14 Dec 2026). The other 38 and the key-word matching: **Waiting** (PR #76, on the artifact).
+  AlphaGo, players, clubs, books). **Live** (14 Dec 2026).
+- **The library** (Boon, 14 Dec 2026: "route 2", the furthest the coach can go without AI): `library.js` searches the articles in
+  `docs/text/en/library.md` (28 so far: rules, liberties, atari, ko, eyes, eye shapes, seki, ladder, net, snapback, races,
+  connecting, shape, opening, joseki, influence, middle game, sente, endgame, counting, komi, ranks, time, history, computers,
+  players, proverbs, learning) by word matching (BM25 with Go synonyms; no AI) and shows the best paragraph; "tell me more"
+  gives the whole article, also after a Go term. It is the coach's last resort before "I don't know", except that a very
+  good match for a question (such as "ladder breaker") comes straight after the question store. A new article needs no code.
+  **Waiting** (on the artifact, PR #77).
+- **When the coach cannot answer** (Boon, 14 Dec 2026): "I'm sorry, this question is outside the scope of my programming. Can I
+  send a copy of it to the developer so that they can improve the app?" with "Yes, send it" / "No, thanks" (`unanswered.js`);
+  yes sends it as an envelope message with the position and chat (`messages.js` G.sendToDeveloper). **Waiting** (PR #77).
+- **On the artifact**, only a message starting "Ask Claude" goes to Claude (tools/lgb/lgb.js, Boon, 14 Dec 2026): alone, it
+  sends the previous question; "Ask Claude <question>" sends that one. Everything else is Go Coach's own coach.
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
@@ -257,7 +269,6 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
-| #76 | The coach's questions and answers: 38 more, matched by key words | On the artifact; waiting for Boon |
 | #70 | Suggestions A to E: a specific explanation for each move, with points compared with A | On the board; waiting for Boon |
 | #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
