@@ -187,8 +187,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in the Basic course's steps, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
-  Lessons ask rather than show (Boon, 14 Dec 2026): Lesson 3, Capturing a stone, shows no liberty dots, names atari and has the
-  learner find the last liberty (the Hint button still shows it). **Waiting** (on the artifact).
+  Lessons ask rather than show (Boon, 14 Dec 2026): no lesson in the Basic course shows liberty dots, and Liberties, Groups,
+  Atari, No suicide, Capture beats suicide, Ko, Capture the invader (and Connecting, Cutting, Tiger's mouth) no longer mark the
+  answer with a letter: the text asks a question and the not-yet messages nudge without giving the point away. The Hint button
+  still shows it. Capturing a stone: **Live** (#83). The rest: **Waiting** (on the artifact).
 - **The teacher of the rules**: `curriculum.js`, `teach.js`, `teachui.js` (scripted steps; "basic rules"). **Live.**
 - **Guided first game**: `guide.js`. **Live** (still uses the old easy level).
 - **Explore a move**: `explore.js`, `exploreui.js` (follow a move through a few replies on a copy of the game). **Live.**
@@ -298,7 +300,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
-| #83 | Lesson 3 asks instead of showing; the artifact's trials built into Go Coach (the Basic course, Learn by playing, rules by typing, the chat in sections, the moves panel, the coach's reactions, the Computer's rank) | On the artifact; waiting for Boon |
+| #84 | Every lesson asks rather than shows: no liberty dots, no answer letters | On the artifact; waiting for Boon |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |

@@ -19,16 +19,16 @@ To capture, fill the last empty point beside the enemy stone. Look up, down, lef
 Two stones that touch along a line are one group. The white pair shares its liberties, and only one is left, at the bottom. Fill it and the whole group comes off the board at once.
 
 ## atari
-The black stone has white stones on three sides and one liberty left. If you do nothing, White plays there and captures it. Extending to that point joins your new stone to the old one and gives the group more liberties, so it is no longer in atari.
+The black stone has white stones on three sides and one liberty left. If you do nothing, White plays there and captures it. A black stone on that point joins the old one, and the group gets the new stone's liberties too, so it is no longer in atari. This is called extending.
 
 ## suicide
-At A all four neighbours are white stones, so a black stone there would have no liberties. It would also capture nothing, because each white stone still has liberties of its own. A move like that is suicide and is not allowed.
+The middle point is surrounded by four white stones, so a black stone there would have no liberties. It would also capture nothing, because each white stone still has liberties of its own. A move like that is suicide and is not allowed.
 
 ## exception
-This time the white stone at the top has black stones on three sides, so A is its last liberty. Playing at A fills that liberty and captures the stone first. Once it is removed, your new stone has a liberty, so the move is legal.
+This time the white stone at the top has black stones on three sides, so the middle point is its last liberty. Playing there fills that liberty and captures the stone first. Once it is removed, your new stone has a liberty, so the move is legal.
 
 ## ko
-In the starting position Black can capture the white stone by playing A. That leaves one black stone with a single liberty, and White could capture it straight back at B, then Black could capture again, for ever. The ko rule stops that: White must play somewhere else first.
+In the starting position Black can capture the white stone that has only one liberty. That leaves the capturing black stone with a single liberty, where the white stone stood, so White could capture it straight back, then Black could capture again, for ever. The ko rule stops that: White must play somewhere else first.
 
 ## eyes
 A and B are two separate empty points, each completely surrounded by black stones. If White plays at A, the stone has no liberties, and Black still has the other eye at B, so Black is not captured and the white move is suicide. The same is true at B. White could only fill an eye if the other one were already gone, which is why two eyes make a group safe.
@@ -43,10 +43,10 @@ Each shaded area is 4 points. In the corner two edges do part of the fencing, so
 Corners are efficient because two edges help your stones, sides come next, and the centre is hardest to hold. Early on, play on the third and fourth lines.
 
 ## connect
-Stones are connected only if they touch along a line, up, down, left or right. Two stones that meet at a corner (diagonally) can be cut: White plays at A or B and splits them into two weaker groups. Playing at A or B joins your stones into one group that shares its liberties.
+Stones are connected only if they touch along a line, up, down, left or right. Two stones that meet at a corner (diagonally) can be cut: White plays on one of the two points that touch both stones and splits them into two weaker groups. A black stone on either of those points joins your stones into one group that shares its liberties.
 
 ## cut
-The two black stones touch only at a corner, so the points A and B are both cutting points. A white stone on either one stands between them. Black can still connect with the other point, but the cut forces Black to spend a move on it, and that is how cuts win tempo and make groups weak.
+The two black stones touch only at a corner, so the two points that touch both of them are cutting points. A white stone on either one stands between them. Black can still connect with the other point, but the cut forces Black to spend a move on it, and that is how cuts win tempo and make groups weak.
 
 ## tiger
 A tiger’s mouth is three stones around one empty point, with the fourth side open. A stone played inside has only one liberty, so it is captured at once. That is why the tiger’s mouth counts as connected without filling the point, and why it is lighter and covers more ground than a solid connection.
