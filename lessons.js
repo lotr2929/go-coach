@@ -45,7 +45,7 @@
       }
     },
     {
-      id: 'liberties', n: N, turn: 1, solo: true, libs: true,
+      id: 'liberties', n: N, turn: 1, solo: true, /* no liberty dots in the course: the learner counts (Boon, 14 Dec 2026) */
       hint: [[0, 0]],
       solution: [[2, 2], [0, 0]],
       check(s, ev) {
@@ -66,7 +66,7 @@
       }
     },
     {
-      id: 'groups', n: N, turn: 1, solo: true, libs: true,
+      id: 'groups', n: N, turn: 1, solo: true,
       black: M.pts([[2, 1], [1, 2], [3, 2], [1, 3], [3, 3]]), white: M.pts([[2, 2], [2, 3]]),
       hint: M.pts([[2, 4]]),
       solution: M.pts([[2, 4]]),
@@ -76,7 +76,7 @@
       }
     },
     {
-      id: 'atari', n: N, turn: 1, solo: true, libs: true,
+      id: 'atari', n: N, turn: 1, solo: true,
       black: M.pts([[2, 2]]), white: M.pts([[2, 1], [1, 2], [3, 2]]),
       hint: M.pts([[2, 3]]),
       solution: M.pts([[2, 3]]),
@@ -90,7 +90,6 @@
     {
       id: 'suicide', n: N, turn: 1,
       white: M.pts([[2, 1], [1, 2], [3, 2], [2, 3]]),
-      marks: M.key({ '2,2': 'A' }),
       hint: M.pts([[2, 2]]),
       solution: M.pts([[2, 2]]),
       check(s, ev) {
@@ -102,7 +101,6 @@
     {
       id: 'exception', n: N, turn: 1, solo: true,
       black: M.pts([[2, 0], [1, 1], [3, 1]]), white: M.pts([[2, 1], [1, 2], [3, 2], [2, 3]]),
-      marks: M.key({ '2,2': 'A' }),
       hint: M.pts([[2, 2]]),
       solution: M.pts([[2, 2]]),
       check(s, ev) {
@@ -113,13 +111,12 @@
     {
       id: 'ko', n: N, turn: 1,
       black: M.pts([[2, 1], [2, 3], [1, 2]]), white: M.pts([[2, 2], [3, 1], [3, 3], [4, 2]]),
-      marks(s) { return s.moves.length === 0 ? M.key({ '3,2': 'A' }) : M.key({ '2,2': 'B' }); },
       hint(s) { return M.pts(s.moves.length === 0 ? [[3, 2]] : [[2, 2]]); },
       solution: M.pts([[3, 2], [2, 2]]),
       check(s, ev) {
         if (ev.type === 'illegal' && ev.reason === 'ko') return win(T('lessons.ko.done'));
         if (ev.type === 'move' && s.moves.length === 1 && ev.point === M.i(3, 2)) return say(T('lessons.ko.captured'));
-        if (ev.type === 'move') return say(T('lessons.ko.elsewhere'));
+        if (ev.type === 'move') return say(T(s.moves.length === 1 ? 'lessons.ko.not-yet' : 'lessons.ko.elsewhere'));
         return null;
       }
     },
@@ -144,7 +141,6 @@
     {
       id: 'connect', n: N, turn: 1, solo: true,
       black: M.pts([[1, 1], [2, 2]]), white: M.pts([[3, 1], [1, 3]]),
-      marks: M.key({ '2,1': 'A', '1,2': 'B' }),
       hint: M.pts([[2, 1]]),
       solution: M.pts([[2, 1]]),
       check(s, ev) {
@@ -156,7 +152,6 @@
     {
       id: 'cut', n: N, turn: 2, solo: true,
       black: M.pts([[1, 1], [2, 2]]), white: M.pts([[3, 1], [1, 3]]),
-      marks: M.key({ '2,1': 'A', '1,2': 'B' }),
       hint: M.pts([[2, 1]]),
       solution: M.pts([[2, 1]]),
       check(s, ev) {
@@ -168,7 +163,7 @@
     {
       id: 'tiger', n: N, turn: 1, solo: true,
       black: M.pts([[1, 2], [3, 2]]), white: M.pts([[2, 4]]),
-      marks: M.key({ '2,1': 'A', '2,2': 'B' }),
+      marks: M.key({ '2,2': 'B' }), /* B, the point White wants; the learner finds the tiger's mouth */
       hint: M.pts([[2, 1]]),
       solution: M.pts([[2, 1]]),
       check(s, ev) {
@@ -273,7 +268,7 @@
        The counts in "count" were worked out with E.scoreArea. */
     { id: 'aim', n: N, type: 'info' },
     {
-      id: 'invade', n: N, turn: 1, solo: true, libs: true,
+      id: 'invade', n: N, turn: 1, solo: true,
       black: wall(4, 4, 8).concat([[0, 4], [1, 4], [2, 4], [3, 4], [1, 6], [2, 7]]), white: [[1, 7]].concat(wall(6, 0, 8)),
       hint: [[0, 7]], solution: [[0, 7], [1, 8]],
       check(s, ev) {

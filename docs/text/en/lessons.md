@@ -78,25 +78,23 @@ Well done. You placed four stones playing both sides, black and white. This is h
 Liberties
 
 ## liberties.text
-Every stone needs room to breathe. The empty points directly next to a stone are called its liberties. A liberty is the point straight above, straight below, to the left or to the right of the stone. Points touching only at a corner (diagonals) do not count.
+Every stone needs room to breathe. The empty points directly next to a stone are called its liberties: the point straight above it, straight below, to the left and to the right. Points touching only at a corner (diagonally) do not count.
 
-The small green dots on the board show each stone’s liberties. Count the dots to count the liberties.
+Liberties matter because a stone with no liberties left is captured. So whenever you look at a stone, ask: how many liberties does it have?
 
-A stone in the middle of the board has 4 liberties. A stone on an edge has 3, because one side is the edge of the board. A stone in a corner has only 2.
-
-Liberties matter because a stone with no liberties left is captured. You will see that in the next lesson.
+A stone in the open has four. But the edge of the board takes liberties away too: what happens to a stone placed right on the edge, or in a corner?
 
 ## liberties.task
-Place a Black stone that has exactly two liberties. Hint: where does the board run out on two sides at once?
+Place a Black stone that has exactly two liberties.
 
 ## liberties.done
-Yes. Count the green dots: this stone has exactly two liberties, because it sits in a corner. A corner stone has 2, an edge stone has 3 and a stone in the middle has 4.
+Yes: two liberties, because the board ends on two sides of a corner stone. Did you see the pattern? In the middle a stone has 4, on an edge 3, in a corner only 2. Stones near the edges are easier to capture.
 
 ## liberties.middle
-That stone has {count} liberties (count its green dots). A stone in the middle of the board has four. Try a corner, where the board ends on two sides.
+Count the empty points straight up, down, left and right of that stone: {count}. Where could the board itself take some of those away?
 
 ## liberties.edge
-That stone has {count} liberties (count its green dots). A stone on an edge has three. Try a corner.
+That stone has {count}: the edge took one away. Can you find a place where the board ends on two sides?
 
 ## capture.title
 Capturing a stone
@@ -125,52 +123,52 @@ Stones of the same colour that touch each other along a line (up, down, left or 
 
 A group acts as one unit. Its stones share all their liberties, and if the group loses its last liberty, every stone in it is captured at the same moment.
 
-The two white stones here touch, so they are one group. Black surrounds them on every side except one, so the group has a single liberty. Find the green dot.
+The two white stones here touch, so they are one group. Count the liberties of the whole group, not of each stone. How many are left?
 
 ## groups.task
 Capture both white stones with one move.
 
 ## groups.done
-Both stones were captured at once, because they were one group. You now hold two prisoners.
+Both stones were captured at once, because they were one group with one shared liberty, and you took it. The pair was in atari. You now hold two prisoners.
 
 ## groups.not-yet
-The white group has one liberty left. Place your stone on the green dot.
+Both white stones are still there. Look at the empty points beside the pair as a whole: which one is still open?
 
 ## atari.title
 Atari and escape
 
 ## atari.text
-You met atari in Capturing a stone: when a stone or group has only one liberty left, it is in atari. This is the Go word for “you are about to be captured”. If it is the opponent’s turn, they can capture it with their next move.
+You met atari in Capturing a stone: a stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move.
 
-Here the black stone is in atari. White has stones on three sides. The red dot shows its last liberty (a green dot is a normal liberty, a red dot means only one is left).
+Now it is the other way round. White has stones on three sides of the black stone. Count its liberties: it is in atari, and it is your turn.
 
-You can save a stone in atari by extending: place another stone of your colour on the last liberty. The two stones join into one group, and the group gets new liberties of its own.
+You cannot take back a stone, and you cannot remove White’s stones. So how could one more black stone give this stone more room to breathe?
 
 ## atari.task
-Save the black stone by extending it onto its last liberty (the red dot).
+Save the black stone, so that White cannot capture it next move.
 
 ## atari.done
-Saved. The two black stones are now one group with several liberties, so White cannot capture it next move.
+Saved. Your new stone joined the old one, so they are one group and share their liberties: now it has three, and White cannot capture it next move. This is called extending. When one of your stones is in atari, look first for a way to extend.
 
 ## atari.failed
-That did not help: White captures the stone next move. Press Reset and try the red dot.
+That did not help: the black stone still has only one liberty, so White captures it next move. Press Reset. Where would a new stone join the black stone and bring it new liberties?
 
 ## suicide.title
 No suicide
 
 ## suicide.text
-There is one more rule about liberties. You may not place a stone where it would have no liberties at all. This is called suicide, and the game does not allow it.
+There is one more rule about liberties. You may not place a stone where it would have no liberties at all, unless that move captures something. A move like that is called suicide, and it is not allowed.
 
-Here, the empty point marked A is surrounded by four white stones. A black stone at A would have no liberties. It would capture nothing either, because each white stone still has a liberty of its own somewhere else.
+Look at the four white stones. Is there an empty point where a black stone would have no liberties at all? Would it capture anything there? Each white stone has liberties of its own on its other sides.
 
 ## suicide.task
-Try to play Black at A, and see what the game says.
+Find the point where Black may not play, and try to play there.
 
 ## suicide.done
-Correct: the game refuses it. A stone that would have no liberties, and captures nothing, is suicide, and suicide is not allowed.
+Correct: the game refuses it. A stone there would have no liberties and would capture nothing, so it is suicide, and suicide is not allowed.
 
 ## suicide.legal
-That move is legal, but try the middle point A.
+That move is legal: your stone has a liberty. Look for a point where all four sides are already white.
 
 ## exception.title
 Capture beats suicide
@@ -178,18 +176,18 @@ Capture beats suicide
 ## exception.text
 There is an exception to the suicide rule: a move that captures is always allowed.
 
-This is the same shape as the last lesson, but now the white stone at the top has black stones on three sides, so point A is its last liberty.
+This is nearly the same shape as the last lesson. But look at the white stone at the top: how many liberties does it have now?
 
-If Black plays at A, the white stone loses its last liberty and is captured first. Once it is removed, your new stone has a liberty again, so the move is legal.
+When you play, the stones you capture are removed first. Only then does the game check whether your own stone has any liberties.
 
 ## exception.task
-Play Black at A and capture the white stone.
+Capture a white stone, even if the move looks like suicide.
 
 ## exception.done
-Legal, because it captures. The captured stone is removed first, so your stone is left with a liberty. Capture comes before suicide.
+Legal, because it captures. The white stone at the top had only one liberty, the point in the middle. Your stone took it, the white stone was removed, and that left your stone with a liberty. Capture comes before suicide.
 
 ## exception.not-yet
-Play at A.
+That does not capture. Which white stone has black stones on three sides? Where is its last liberty?
 
 ## ko.title
 Ko
@@ -197,21 +195,24 @@ Ko
 ## ko.text
 Sometimes two players could capture the same stone back and forth for ever. The ko rule stops this: you may not make a move that brings the board back to exactly how it was after your opponent’s last move. (“Ko” is Japanese for “eternity”.)
 
-Here Black can capture the white stone by playing at A. But then White could capture Black’s new stone straight back by playing at B, and Black could take it again, and so on for ever.
+Here one white stone is in atari. Black can capture it. But look at the black stone that does the capturing: how many liberties will it have afterwards?
 
-So after a ko capture, the other player must play somewhere else first. Only after a move elsewhere may they retake.
+In this lesson you play both colours: first Black, then White.
 
 ## ko.task
-First play Black at A to capture. Then it is White’s turn: try to retake at B and see what happens.
+Capture the white stone with Black. Then, as White, try to take your stone back straight away.
 
 ## ko.done
-That is ko. White is not allowed to retake at once and must play somewhere else first, ideally a move that Black has to answer.
+That is ko. Retaking at once would put the board back exactly as it was, so White must play somewhere else first, ideally a move that Black has to answer. Then White may retake.
 
 ## ko.captured
-Captured. Now it is White’s turn: try to retake at B straight away.
+Captured. Your black stone now has only one liberty: the point where the white stone stood. Now play White and try to take it back straight away.
+
+## ko.not-yet
+That does not capture. Press Reset: which white stone has only one liberty?
 
 ## ko.elsewhere
-Try the marked point.
+That is a move somewhere else, which is exactly what White must do in a ko. But first try to retake straight away: where did the white stone stand? Press Reset to start again.
 
 ## eyes.title
 Two eyes
@@ -243,32 +244,32 @@ Your stones are connected when they touch along a line: up, down, left or right.
 
 Connection matters because connected stones form one strong group that shares its liberties. Stones that are not connected can be separated by your opponent.
 
-The two black stones here touch only at a corner. White has stones waiting nearby to push in between them, at A or at B.
+The two black stones here touch only at a corner, and White has stones nearby, waiting to push in between them. Which points would join them?
 
 ## connect.task
-Connect the two black stones by playing at A or at B.
+Connect the two black stones with one move.
 
 ## connect.done
-Connected. The two stones now touch along a line, so they are one group and share their liberties.
+Connected. The two stones now touch along a line, so they are one group and share their liberties. There were two points that work: can you see the other one?
 
 ## connect.not-yet
-Not connected yet: the stones still meet only at a corner. Play at A or B.
+Not connected yet: the stones still meet only at a corner. Find an empty point that touches both of them.
 
 ## cut.title
 Cutting
 
 ## cut.text
-The opposite of connecting is cutting. When two enemy stones touch only at a corner, you can place a stone on one of the two points between them. That separates them.
+The opposite of connecting is cutting. When two enemy stones touch only at a corner, a stone on one of the two points between them separates them.
 
-It is White’s turn in the same position. The black stones touch only at a corner, so A and B are cutting points.
+It is White’s turn in the same position. The black stones touch only at a corner.
 
-After a cut, Black has to spend a move to reconnect at the other point, and separated stones are easier to attack than one strong group.
+After a cut, Black has to spend a move to reconnect, and separated stones are easier to attack than one strong group.
 
 ## cut.task
-You play White. Cut the two black stones apart by playing at A or at B.
+You play White. Cut the two black stones apart.
 
 ## cut.not-yet
-Those stones are still joined. Play at A or B.
+Those stones are still joined. Find a point between them that touches both.
 
 ## cut.done
 Cut. Black must now spend a move to reconnect at the other point, and a divided group is weaker.
@@ -281,19 +282,19 @@ Formations matter as much as single stones. Here two black stones stand one poin
 
 You could fill B yourself: a solid connection. It is safe, but it uses a stone on a point that claims nothing new.
 
-The stronger formation is the tiger’s mouth: play at A. Now three black stones surround B like an open mouth. If White pushes in at B, that stone has only one liberty, and you capture it with your next move. The two stones are as good as connected, and A also reaches out to claim more ground.
+There is a stronger formation, the tiger’s mouth: three black stones around an empty point, open on one side. A white stone pushed into the mouth would have only one liberty, so you capture it at once. Your stones are as good as connected, and the third stone reaches out to claim more ground.
 
 ## tiger.task
-Make a tiger’s mouth by playing at A.
+Make a tiger’s mouth around B with one stone.
 
 ## tiger.done
 A tiger’s mouth. A white stone pushed in at B would be captured at once, so your stones are safe, and your formation covers more ground than a solid connection. As Edward Lasker wrote in Go and Go-Moku: “A premature tightening of the connection between the members of a chain is evidently a waste of time which the opponent can utilize to his advantage.” Turn on Shapes in Coach mode and I will point these out in your own games.
 
 ## tiger.solid
-That connects solidly: safe, but slower, because the stone at B claims nothing new. Press Reset and try A.
+That connects solidly: safe, but slower, because the stone at B claims nothing new. Press Reset and look for a point that guards B without filling it.
 
 ## tiger.not-yet
-That leaves B open for White to split your stones. Press Reset and try A.
+That leaves B open for White to split your stones. Press Reset: put a stone so that three black stones surround B.
 
 ## triangle.title
 Bad shape: the empty triangle
@@ -351,13 +352,13 @@ Territory only counts when it is sealed. Here Black has built a wall down the bo
 Through the gap, the empty points on Black’s side join up with the empty column between the two walls, and that column touches White’s stones too. Ground that touches both colours belongs to nobody, so at the moment none of Black’s side counts as Black’s territory, and White could walk in.
 
 ## border.task
-Seal the gap so that Black’s side becomes Black’s territory.
+With one stone, make Black’s side count as Black’s territory.
 
 ## border.done
 Sealed. Every empty point on Black’s side now touches only black stones, so it all counts as Black’s territory. One stone in the right place turned a whole area into points.
 
 ## border.not-yet
-Black’s side still leaks through the gap. Press Reset and close the gap in the wall.
+Black’s side still leaks. Press Reset: where does the empty ground on Black’s side meet the column between the walls?
 
 ## dame.title
 Neutral points
@@ -545,7 +546,7 @@ Capture the invader
 ## invade.text
 Black has walled in the bottom-left corner: everything inside the wall is Black's territory. But White has played a stone inside it, at B2. That is called an invasion.
 
-An invading stone is not dangerous if it cannot make a living group. This one has only two liberties (they show as dots), and it is surrounded by your stones. Take away both liberties and it is captured, and your territory is safe again.
+An invading stone is not dangerous if it cannot make a living group. Count this one’s liberties. It has no friends nearby, and it is surrounded by your stones. What do you need to do to capture it?
 
 ## invade.task
 Capture the white stone at B2. (In this lesson you play twice in a row.)
@@ -554,10 +555,10 @@ Capture the white stone at B2. (In this lesson you play twice in a row.)
 Captured. The invader has gone, and the corner is all yours again. When your opponent invades, ask: can this stone live? If it cannot, you can capture it, or simply make sure it can never escape.
 
 ## invade.atari
-Atari: one liberty left. Now take the last one.
+Atari: one liberty left. Where is it?
 
 ## invade.not-yet
-Take away the white stone's liberties: the empty points right beside it.
+The white stone still has its liberties. Which empty points touch it?
 
 ## dead.title
 Dead stones
