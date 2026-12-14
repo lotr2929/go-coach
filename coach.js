@@ -27,7 +27,7 @@
   const FIRST_MOVE_SHORT = T('coach.first-move');
   const FIRST_MOVE_DETAIL = T('coach.first-move-detail');
   const RULES = T('coach.rules');
-  const FIRST_MOVE_RE = /\b(first move|opening move|first stone|where to start|where do i start|how (do|should) i (start|open|begin)|why (the )?corners?|start(ing)? in (a |the )?corner)\b/;
+  const FIRST_MOVE_RE = /\b(first move|opening move|first stone|where to start|where do i start|how (do|should) i (start|open|begin)(?! (a |the )?(puzzles?|lessons?|tour|course))|why (the )?corners?|start(ing)? in (a |the )?corner)\b/;
   const SQUARES = T('coach.squares');
   const TOPIC_MORE = {
     territory: SQUARES,
@@ -130,14 +130,17 @@
     /* "What does kifu mean?" or "what is joseki?": the meaning of a Go term, before any request the same word would start
        (so "what is kifu?" explains the word, while "kifu" alone still opens the famous games). Only clear questions about a
        word count: "what does X mean", "meaning of X", "define X", or "what is" followed by a single word. */
-    if (has(DEFINE_RE)) { const term = findTerm(t); if (term) return out(term.t, { topic: term.w[0] }); }
-    /* A question the coach has an answer for (faq.js), before "tell me more", so "tell me more about X" gets X's longer answer. */
+    /* A question the coach has an answer for (faq.js), before "tell me more", so "tell me more about X" gets X's longer answer,
+       and before the Go terms, so "what does the score +4.8 mean?" is about the score bar, not the word "score". */
     { const f = faq().reply(t); if (f) return out(f.text, { topic: f.topic }); }
+    if (has(DEFINE_RE)) { const term = findTerm(t); if (term) return out(term.t, { topic: term.w[0] }); }
     /* For a question (not a request), a very good match in the library, such as "ladder breaker" or "ko threat", beats the
        short Go-term answers below; a named shape ("false eye", "empty triangle", not "shape" itself) keeps its own answer. */
     if ((question || /^(which|who|when|where|are)\b/.test(t)) && !shapeTerms().filter(x => x.w[0] !== 'shape').includes(findTerm(t))) {
-      const lib = library().reply(t, true); if (lib) return out(lib.text, { topic: lib.topic });
+      const lib = library().reply(t, true, /^(can|could|would|will) you\b/.test(t)); if (lib) return out(lib.text, { topic: lib.topic }); /* "could you teach me…" is a request, not a question about the app */
     }
+    /* "What does undo do?" or "what is the Save button?" asks about a button: the help explains it, rather than pressing it. */
+    if (has(/^(what|how|why)\b.*\b(do|does|mean|means|work|works|for|button|buttons|tab|switch)$/)) { const h = library().reply(t, false, false, true); if (h) return out(h.text, { topic: h.topic }); }
     /* Play both sides: on the other side's turn the coach marks its best moves and you choose (play.js). */
     if (has(/\b(play (both|two) sides|both sides|let me (choose|pick|play) (the )?(computer'?s|white'?s|black'?s|opponent'?s|other side'?s|its|both) moves?)\b/)) return out('', { action: 'both', arg: true });
     if (has(/^(the )?computer plays?( again)?$|\blet the computer play\b|\bstop (playing )?both sides\b/)) return out('', { action: 'both', arg: false });

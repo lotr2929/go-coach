@@ -16,11 +16,14 @@
 
   const ENTRIES = [
     /* How Go Coach works */
+    ['how-to-use', ['how & use|start using|get started & app|go coach|this app', 'how does & app|this app & work', 'what can i|what can you & ask|type|say', 'what can you do']],
+    ['score-bar', ['score bar|bar at the top|bar above|the bar|win bar', 'score|lead|ahead|white|black & \\d \\d\\b', 'empty board|no stones|first stone & white|komi|score|ahead|\\d']],
     ['monte-carlo', ['monte carlo|montecarlo|mcts|tree search|playouts|play outs', 'random|quick & games|play outs',
-      'score & bar|estimat|calculat|work out', 'how & computer|go coach|the coach & think|work|decide|choose|calculat']],
+      'score & estimat|calculat|work out', 'how & computer|go coach|the coach & think|work|decide|choose|calculat']],
     ['is-ai', ['are you & an ai|a bot|a robot|a computer|human|a person|a real|chatgpt|claude', 'is this|is go coach|does go coach|does the app|do you|does it & use & ai|artificial|neural|internet',
       'artificial intelligence|neural network|chatgpt']],
     ['computer-strength', ['how & strong|good & computer|opponent|bot', 'computer & rank|level|strength|difficulty', 'make & computer & easier|harder|stronger|weaker']],
+    ['grade-credible', ['grade|grading|ranking|rank|kyu & credib|accura|reliab|trust|real|official|sure|correct|valid|compare|believ|honest']],
     ['grade', ['go coach grade|my grade|what grade', 'grade & how|what|work|mean|go up|change']],
     ['offline', ['offline|without internet|no internet|without wifi|install|home screen|app store|play store']],
     /* The rules */
@@ -28,7 +31,8 @@
     ['game-end', ['when|how & game & end|over|finish', 'when & stop playing|game over']],
     ['who-won', ['who & won|winner', 'how & know|tell|decide & won|wins|winner|result']],
     ['dead-stones', ['dead & stones|group & end|remove|decide|agree|count|know', 'how & know & dead|alive']],
-    ['rules-sets', ['japanese|chinese|korean|aga|ing & rules|scoring|counting', 'which|what & rules & use|follow|go coach', 'area & territory & scoring|counting|difference']],
+    ['rules-sets', ['japanese|chinese|korean|aga|ing|international|new zealand|tromp & rule|scoring|counting', 'rule system|rule set|ruleset|other rules|different rules',
+      'which|what & rules & use|follow|go coach', 'area & territory & scoring|counting|difference']],
     ['board-size', ['why|which|best|differen|what & board size|board sizes|size board|9x9|13x13|19x19|9 9|13 13|19 19', 'why & 19|nineteen & lines']],
     ['move-stone', ['move|moving & stone|stones & after|once|placed|already|can i|allowed']],
     ['edge-play', ['can i|allowed|ok|okay & edge|first line|side line|corner']],
@@ -44,7 +48,8 @@
     ['weak-group', ['weak & group|stones & what|how & do|save|help|handle|deal']],
     ['big-points', ['big point|big move|biggest move|biggest point|largest move', 'where & big|biggest|largest']],
     ['reading', ['read ahead|think ahead|look ahead|calculate ahead|visualis|visualiz', 'what & reading & mean|is', 'how & read & moves|ahead|fight']],
-    ['count-during', ['count|counting & during|while|middle|as i play', 'positional judg']],
+    ['count-during', ['count|counting & during|while|middle|as i play|as you play|before the end', 'positional judg']],
+    ['counting', ['how & count|counted|score|scored & the score|points|a game|the game|winner|who won', 'count|counting & along the way|as you go|as we go', 'how & win$|win a game|win the game|win at go|win in go']],
     ['invasion', ['invade|invasion|reduce|reduction|reducing']],
     ['shodan', ['how long & dan|shodan|strong|black belt|kyu', 'how long & learn|master|get good']],
     ['game-length', ['how long & game|games|take|last']],
