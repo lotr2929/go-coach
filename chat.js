@@ -141,6 +141,7 @@
     if (exploring && G.exploring.ask(q)) return;
     if (kifu && G.kifu.ask(q)) return;
     const held = teaching || exploring || kifu || setup;
+    if (!info && !held && G.rulesAsk && G.rulesAsk(q)) return; /* "Rules", "Use Japanese rules" (rulesets.js) */
     if (!info && !held && G.welcomeAsk && G.welcomeAsk(q)) return; /* 1 to 5, help, and the welcome's requests in words */
     if (!info && !held && G.askCoach && G.askCoach(q)) return;
     if (!info && !held && G.focus === 'move' && G.lastExplain && MORE_RE.test(q)) return say(deepDive(G.lastExplain));
