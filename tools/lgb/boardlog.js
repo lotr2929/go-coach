@@ -6,7 +6,7 @@
 (() => {
   'use strict';
   const G = window.GC;
-  if (!G || !G.chatRecord || !window.claude) return;
+  if (!G || !G.chatRecord) return;
   const LETTERS = 'ABCDEFGHJKLMNOPQRST', MAX = 400; /* items per document, so none grows too big */
   const now = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Perth', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
@@ -15,7 +15,7 @@
   const path = () => 'log/' + day + (part > 1 ? '-' + part : '');
   /* (14 Dec 2026) On the phone a write can reach the database without the board ever hearing back, which used to stop the log
      for good. Each call now gets ten seconds; Settings shows how the log is doing (boardplace.js). */
-  const LIMIT = 10000, state = window.lgbLog = { written: '', slow: 0 };
+  const LIMIT = 10000, state = window.lgbLog = { stage: 'starting', written: '', slow: 0, waiting: 0 };
   const within = (p, what) => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error(what + ' had no answer in 10 s')), LIMIT))]);
   const write = async () => {
     try { await within(db.doc(path()).set({ items }), 'saving'); state.written = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
@@ -25,6 +25,7 @@
     text = String(text == null ? '' : text).trim();
     if (!text) return;
     const p = now();
+    state.waiting = queue.length + 1;
     queue.push({ d: p.year + '-' + p.month + '-' + p.day, item: { at: p.hour + ':' + p.minute, who, text: text.slice(0, 2000) } });
     if (db) { clearTimeout(timer); timer = setTimeout(save, 1500); }
   }
@@ -42,6 +43,7 @@
     if (writing) { clearTimeout(timer); timer = setTimeout(save, 1500); return; }
     writing = true;
     try {
+      state.stage = 'writing';
       while (queue.length) {
         if (queue[0].d !== day) { day = queue[0].d; items = await load(); }
         while (queue.length && queue[0].d === day) {
@@ -49,7 +51,9 @@
           if (items.length >= MAX) { await write(); part++; items = []; }
         }
         if (items.length) await write();
+        state.waiting = queue.length;
       }
+      state.stage = 'ready';
     } catch (e) { day = ''; window.lgbLogError = String(e && e.message || e); /* read again next time, so nothing is written over; not signed in, or no permission: the board works as before; Settings shows it (boardplace.js) */ }
     writing = false;
   }
@@ -86,7 +90,12 @@
   }, 1000);
 
   (async () => {
-    try { db = await window.claude.use('db'); } catch (e) { window.lgbLogError = 'no database (' + (e && e.message || e) + ')'; }
+    /* One database handle for the whole board (window.lgbDb, shared with boardplace.js), opened with a time limit too. */
+    if (!window.claude) { state.stage = 'no claude.ai connection'; return; }
+    state.stage = 'opening the database';
+    try { db = await within(window.lgbDb = window.lgbDb || window.claude.use('db'), 'opening the database'); }
+    catch (e) { window.lgbLogError = String(e && e.message || e); }
+    state.stage = db ? 'ready' : 'no database';
     if (db && queue.length) timer = setTimeout(save, 500);
   })();
 })();

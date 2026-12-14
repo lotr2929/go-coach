@@ -25,22 +25,25 @@
     if (!p) return;
     p.textContent = 'Board memory. This device: ' + state.device + (state.since ? ' (since ' + state.since + ')' : '') +
       '. Board database: ' + state.db + (state.saved ? ', place saved ' + state.saved : '') + (state.back ? ', ' + state.back : '') +
-      '. Log: ' + (window.lgbLog && window.lgbLog.written ? 'written ' + window.lgbLog.written : 'nothing written yet') +
+      '. Log: ' + (!window.lgbLog ? 'not started' : window.lgbLog.written ? 'written ' + window.lgbLog.written : window.lgbLog.stage) +
+      (window.lgbLog && window.lgbLog.waiting ? ', ' + window.lgbLog.waiting + ' waiting' : '') +
       (window.lgbLogError ? ' (' + window.lgbLogError + ')' : '') + '.';
   }
   const gear = document.getElementById('btnSettings');
   if (gear) gear.addEventListener('click', () => setTimeout(show, 0));
+  setInterval(() => { if (document.getElementById('lgbMemory')) show(); }, 2000); /* kept up to date while Settings is open */
+  const within = p => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error('no answer in 10 s')), 10000))]);
 
   (async () => {
     let db = null;
-    try { db = window.claude && await window.claude.use('db'); } catch (e) { state.db = 'no (' + (e && e.message || e) + ')'; }
+    try { db = window.claude && await within(window.lgbDb = window.lgbDb || window.claude.use('db')); } catch (e) { state.db = 'no (' + (e && e.message || e) + ')'; }
     if (!db) { if (state.db === 'not reached') state.db = 'no'; show(); return; }
     const doc = db.doc('place/now');
     state.db = 'yes';
     try {
       if (G.place.fresh()) await doc.set({ at: 0, place: {} }); /* "Start again from the beginning" */
       else if (!G.place.restored()) {
-        const snap = await doc.get();
+        const snap = await within(doc.get());
         const kept = snap.exists && snap.data();
         const empty = !(G.Lesson && G.Lesson.on) && !(G.Play && G.Play.s && G.Play.s.moves.length);
         if (kept && kept.at && Date.now() - kept.at < G.place.FRESH_FOR && empty) { G.place.apply(kept.place || {}); state.back = 'your place was put back from it'; }
@@ -52,7 +55,7 @@
         const body = JSON.stringify(G.place.now());
         if (body === last) return;
         last = body; /* sent; on the phone the answer may never come (boardlog.js), so it is not waited for long */
-        await Promise.race([doc.set({ at: Date.now(), place: JSON.parse(body) }), new Promise((ok, no) => setTimeout(() => no(new Error('no answer in 10 s')), 10000))]);
+        await within(doc.set({ at: Date.now(), place: JSON.parse(body) }));
         state.saved = at();
       } catch (e) { last = ''; state.db = 'yes, but saving failed (' + (e && e.message || e) + ')'; }
     }, 5000);
