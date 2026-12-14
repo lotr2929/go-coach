@@ -67,7 +67,11 @@
       }
       if (!best || score > best.score) best = { d, score };
     }
-    return best && best.score >= (min || MIN) ? Object.assign({ score: best.score }, best.d) : null;
+    if (!best || best.score < (min || MIN)) return null;
+    /* A question naming just the article's subject ("what is Puzzle mode?") gets its first paragraph, the introduction. */
+    const title = new Set(words(best.d.a.title));
+    const d = q.every(w => (synOf[w] || [w]).some(f => title.has(f))) ? docs.find(x => x.a === best.d.a && x.i === 0) : best.d;
+    return Object.assign({ score: best.score }, d);
   }
   const show = d => '**' + d.a.title + '**\n' + d.a.paras[d.i] + '\n\n' + T(d.a.help ? 'coach.help-more' : 'coach.library-more');
   const whole = a => '**' + a.title + '**\n' + a.paras.join('\n\n');

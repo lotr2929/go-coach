@@ -18,13 +18,11 @@ To see everything you can type, type "commands". Resting the mouse on a button, 
 
 ## modes
 **Play mode and Coach mode**
-The button at the left of the row under the board switches between Play mode and Coach mode. Play mode is a normal, quiet game of Go: the coach says nothing unless you ask, and there is no score bar, Territory, Shapes or suggestions.
+The button at the left of the row under the board switches between Play mode and Coach mode. Play mode is a normal, quiet game of Go: the coach says nothing unless you ask. Coach mode helps all the time: it suggests moves, tells you how each of your moves went and shows who is ahead. (Puzzle mode, the third, starts when you tap the title Go Coach.)
 
-In Coach mode the coach helps all the time: it marks its best moves A to E, tells you how each of your moves went and why, and shows the score bar, Territory and Shapes. Asking for a hint or pressing Analyse switches to Coach mode.
+In Play mode there is no score bar, Territory, Shapes or suggestions. In Coach mode the coach marks its best moves A to E, says how each of your moves went and why, and shows the score bar, Territory and Shapes. Asking for a hint or pressing Analyse switches to Coach mode.
 
-Games in Coach mode do not count towards your Go Coach grade. Play in Play mode, without hints, Analyse or Undo, to build it.
-
-Puzzle mode is the third mode: tap the title Go Coach at the top to start it, and again to stop.
+Only games without help count towards your grade: to build it, play in Play mode, without hints, Analyse or Undo.
 
 ## score-bar
 **The score bar**
