@@ -13,6 +13,7 @@ module.exports = async function (t) {
       'is-ai': ['Are you an AI?', 'does go coach use AI', 'are you human'],
       'computer-strength': ['How strong is the computer?', "what is the computer's rank"],
       grade: ['How does my grade work?', 'what is the go coach grade'],
+      'go-bodies': ['Is there an international body for Go? If not, which Go body is the most influential?', 'what is the IGF', 'who governs go'],
       'grade-credible': ['How can you be sure your kyu ranking is credible?', 'is my grade accurate', 'is the go coach grade an official rank'],
       'how-to-use': ['How do I use the app?', 'how does this app work', 'what can you do'],
       'score-bar': ['What does the score +4.8 mean?', 'What is the score bar?', 'Why does the empty board show White +3.2?', 'why is white ahead before the first stone'],

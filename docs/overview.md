@@ -98,9 +98,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   seems more intelligent): `faq.js` (each question's key words: words joined by "&" must all appear, "|" gives alternatives, a
   word matches the start of a word) and `docs/text/en/faq.md` (the answer, and optionally a longer ".more" one for "tell me
   more"). Checked first, before "what does X mean", so key words must never be only a request's words (test-faq.js checks the
-  requests still work). 44 questions: how Go Coach works (including the score bar, how to use the app and how credible the
+  requests still work). 45 questions: how Go Coach works (including the score bar, how to use the app and how credible the
   grade is), the rules (including counting and the other rule systems), playing well, and Go's world (etiquette, equipment,
-  AlphaGo, players, clubs, books). **Live** (14 Dec 2026); the newest ones Live on 14 Dec 2026 (PR #78).
+  AlphaGo, players, Go's governing bodies, clubs, books). **Live** (14 Dec 2026); Go's governing bodies **Waiting** (PR #81).
 - **The library** (Boon, 14 Dec 2026: "route 2", the furthest the coach can go without AI): `library.js` searches the articles in
   `docs/text/en/library.md` (28 so far: rules, liberties, atari, ko, eyes, eye shapes, seki, ladder, net, snapback, races,
   connecting, shape, opening, joseki, influence, middle game, sente, endgame, counting, komi, ranks, time, history, computers,
@@ -273,8 +273,10 @@ same publish, so Boon can see after ↻ Refresh that he has the latest version. 
 **The board log** (Boon, 14 Dec 2026: "store every conversation and interaction so that you can see it and respond to it", readable
 as md): `tools/lgb/boardlog.js` saves everything typed on the board, every coach reply, each button pressed and each move in the
 board's database, one document a day (`log/<YYYY-MM-DD>`, Perth date; a busy day goes on in `-2`, `-3`). Board only. When Boon
-asks Claude to look at it, Claude reads it (db_get), writes `docs/board-log/<date>.md` with `tools/lgb/log2md.js`, and improves
-the coach from the questions it missed or answered badly.
+asks Claude to look at it, Claude reads it (db_get), makes the day's page with `tools/lgb/log2md.js` and saves it in Boon's Google
+Drive, folder "Go Coach board log" (Boon, 14 Dec 2026), with Claude's notes at the end, and improves the coach from the questions
+it missed or answered badly. On the board, "Yes, send it" (unanswered.js) goes to Claude (`tools/lgb/lgb.js`), since the
+envelope's server cannot be reached from inside claude.ai.
 
 ## Work waiting in pull requests (1 Dec 2026)
 
