@@ -67,6 +67,9 @@
     if (G.setupOn && G.setupOn()) G.leaveSetup();
     keepPuzzle();
     const L = LS.list[i];
+    /* There is no separate lessons mode: the coach teaches the lessons, so a lesson puts you in Coach mode, quietly, and your game is
+       in Coach mode when you go back to it (Boon, 14 Dec 2026). Puzzles are Puzzle mode's own. */
+    if (!L.puzzle && G.settings.mode !== 'coach') { G.settings.mode = 'coach'; G.saveSettings(); }
     Lesson.on = true; Lesson.idx = i; Lesson.s = LS.setup(L); Lesson.status = null; Lesson.pending = -1; Lesson.answered = false; Lesson.hintPts = []; Lesson.hinted = false; Lesson.hist = []; Lesson.fwd = []; Lesson.line = []; Lesson.ahead = [];
     const k = L.puzzle && kept.get(L.id);
     if (k) { apply(k.now); Object.assign(Lesson, { hist: k.hist, fwd: k.fwd, hinted: k.hinted, line: k.line, ahead: k.ahead }); }

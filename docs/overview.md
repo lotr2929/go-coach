@@ -107,6 +107,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Live** (14 Dec 2026).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
+- **There is no separate lessons mode** (Boon, 14 Dec 2026): "The Lessons are taught by Coach so the mode remains the same. The only
+  difference is what Coach does. Along the way, the user will also become familiar with the Coach mode." Opening a lesson
+  switches to Coach mode quietly (learn.js openLesson), and the game is in Coach mode afterwards. Puzzles stay Puzzle mode's own.
 - **Lessons have the Coach mode board** (Boon, 14 Dec 2026: "the board should remain the same in both Coach and Lessons mode"):
   Shapes and Territory under the board work on the lesson's position (terr.js, shapesui.js, boardbar.js; the undo arrows and Clear
   are left out, the lesson has Reset), letters and numbers follow Settings, the first tap on a point shows the same short note
