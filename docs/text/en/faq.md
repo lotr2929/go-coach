@@ -170,6 +170,11 @@ Some of the greatest players in history: Honinbo Dosaku (17th century), Honinbo 
 ## play-online
 Popular free places to play people online include OGS (online-go.com), KGS and Fox Weiqi. To play a friend on this device, ask the coach to "play both sides": you choose both colours' moves.
 
+## go-bodies
+Yes. The International Go Federation (IGF), founded in 1982, links the national Go associations of more than 70 countries and runs international amateur events such as the World Amateur Go Championship. It does not set one set of rules or ranks for everyone.
+
+The most influential bodies are the professional associations of East Asia, which train and certify professional players and run the biggest tournaments: the Nihon Ki-in (Japan, founded 1924), the Korea Baduk Association and the Chinese Weiqi Association. Outside Asia, the European Go Federation and the American Go Association organise most play.
+
 ## clubs
 National Go associations list clubs and tournaments, for example the Australian Go Association, the British Go Association and the American Go Association. Club players are usually happy to teach beginners.
 

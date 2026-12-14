@@ -63,6 +63,8 @@
     ['how-many-play', ['how many & people|players & play|world']],
     ['best-players', ['best|greatest|strongest|famous|top & player|players|professional|pros', 'who & lee sedol|shusaku|go seigen|ke jie|shin jinseo|lee changho|dosaku']],
     ['play-online', ['online|internet|real people|other people|humans|human opponents & play|game|games|opponent', 'play & against & people|person|friend|friends']],
+    ['go-bodies', ['international|world|global|governing|official|influential & body|bodies|federation|association|organisation|organization',
+      'governing body|igf|baduk association|weiqi association|go federation', 'who & govern|in charge of go|runs go']],
     ['clubs', ['club|clubs|association|tournament|tournaments|teacher|lessons near']],
     ['books', ['book|books']]
   ].map(([id, ask]) => ({ id, ask: ask.map(compile) }));

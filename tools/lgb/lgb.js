@@ -53,6 +53,11 @@
     return true;
   };
 
+  /* "Yes, send it" after a question Go Coach could not answer (unanswered.js): on the board it goes to Claude, as the website's
+     envelope message (messages.js) cannot reach its server from inside claude.ai (Boon, 14 Dec 2026). */
+  G.sendToDeveloper = q => ok ? sendToClaude('Go Coach could not answer this question; please improve the coach so it can: "' + q + '"')
+    : Promise.reject(new Error('Claude cannot be reached here'));
+
   /* Claude's answers: coach/replies holds { items: [{ id, text }] }. Show each new one once. */
   function listen() {
     let seen = null;
