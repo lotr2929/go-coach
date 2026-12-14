@@ -49,29 +49,25 @@
   const place = L => (L && !L.file && !L.puzzle ? LS.placeOf(L.id) : null);
   const courseIdx = id => LS.list.findIndex(L => L.id === id);
   const inCourse = () => Lesson.on && !!place(LS.list[Lesson.idx]);
-  function progress() {
-    return LS.STEPS.map((st, k) => {
-      const n = st.ids.filter(id => Lesson.done.has(id)).length, all = n === st.ids.length;
-      return T('progress-line', { mark: all ? '✓' : '•', step: k + 1, title: st.title,
-        lessons: T(st.ids.length === 1 ? 'lessons-one' : 'lessons-many', { count: st.ids.length }) + (n && !all ? T('lessons-done', { count: n }) : '') });
-    }).join('\n');
-  }
-  /* "Teach me": the five steps, ticked as they are done, then the first lesson not yet done. */
+  /* "Teach me": a few words about the course, then the course itself as a list to choose from (Boon, 14 Dec 2026). */
   function startCourse() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    say(T('course-intro', { progress: progress() }));
-    const next = LS.COURSE.find(id => !Lesson.done.has(id)) || LS.COURSE[0];
-    openLesson(courseIdx(next));
+    say(T('course-intro'));
+    courseMenu();
   }
-  /* The lessons menu: the course step by step, the whole game, then the lessons by grade (lessonfiles.js). */
+  /* The lessons menu (Boon, 14 Dec 2026: "the user can see immediately how the course is organised and go straight to the lesson
+     they want"): the lesson to start or carry on with, each step with its numbered lessons under it, the whole game, then the
+     lessons by grade (lessonfiles.js). */
   function courseMenu() {
     if (isPuzzle()) return G.gcMode.list(); /* in Puzzle mode the list is the puzzles already solved */
-    const items = [];
+    const items = [], name = id => T('menu-lesson', { count: LS.placeOf(id).at + 1, title: LS.list[courseIdx(id)].title });
+    const next = LS.COURSE.find(id => !Lesson.done.has(id));
+    if (next) items.push({ label: '▶  ' + T(next === LS.COURSE[0] ? 'menu-start' : 'menu-carry-on', { lesson: name(next) }), run: () => openLesson(courseIdx(next)) });
     LS.STEPS.forEach((st, k) => {
-      items.push({ head: true, label: T('menu-step', { step: k + 1, title: st.title }), note: st.intro });
+      items.push({ head: true, label: T('menu-step', { step: k + 1, title: st.title }) });
       for (const id of st.ids) {
-        const i = courseIdx(id), L = LS.list[i];
-        items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${LS.placeOf(id).at + 1}. ${L.title}`, done: Lesson.done.has(id), run: () => openLesson(i) });
+        const i = courseIdx(id);
+        items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${name(id)}`, done: Lesson.done.has(id), run: () => openLesson(i) });
       }
     });
     items.push({ head: true, label: T('menu-then'), note: T('menu-then-note') });
@@ -235,7 +231,7 @@
     if (pl) { /* the course: the next lesson, a word at the end of each step, and the whole game after the last */
       if (pl.at === LS.COURSE.length - 1) return wholeGame();
       const id = LS.COURSE[pl.at + 1];
-      if (LS.placeOf(id).pos === 0) say(T('step-done', { step: pl.step + 1, progress: progress() }));
+      if (LS.placeOf(id).pos === 0) say(T('step-done', { step: pl.step + 1 }));
       return openLesson(courseIdx(id));
     }
     if (Lesson.idx === LS.CORE - 1) {

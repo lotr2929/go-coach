@@ -189,8 +189,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   them back. Settings > "Start again from the beginning" reloads with nothing kept. Opening the app afresh still starts new.
   update.js and the board's refresh.js no longer keep the game themselves. **Waiting** (on the artifact).
 - **One numbering for the lessons** (Boon, 14 Dec 2026): headings, the lessons menu and "lesson 3" all count through the whole
-  course (1 to 20), with the step shown above; "step 3" or "go to step 3" opens a step's first lesson (coach.js STEP_RE, learn.js
-  openStep). **Waiting** (on the artifact).
+  course (1 to 21), with the step shown above; "step 3" or "go to step 3" opens a step's first lesson (coach.js STEP_RE, learn.js
+  openStep). "Teach me", "Lessons" and "Course" show the course as a list to tap: a "Start with" or "Carry on with" button, then
+  each step as a heading with its numbered lessons under it, then the whole game and the lessons by grade. **Waiting** (on the
+  artifact).
   The lessons menu is the course, then the whole game, then the lessons by grade. The ten built-in lessons outside the course
   (eyes, connect, cut, tiger, triangle, race, ladder, net, strategy, handicap; lessons.js EXTRA) are no longer in the menu, as on
   the artifact; "lesson 22" and up still opens them. In Lesson 1 the coach says what each stone does and how the score moved

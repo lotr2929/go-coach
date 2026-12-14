@@ -20,6 +20,15 @@ Lesson {count} of {total}: {title}
 ## who-step
 Step {step}: {title}
 
+## menu-lesson
+Lesson {count} – {title}
+
+## menu-start
+Start with {lesson}
+
+## menu-carry-on
+Carry on with {lesson}
+
 ## menu-step
 Step {step}: {title}
 
@@ -34,29 +43,13 @@ Play a whole game
 
 ## course-intro
 **The Basic course**
-The Basic course consists of five steps that take you from your first stone to a finished, scored game:
-{progress}
-
-Each step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.
-
-## progress-line
-{mark} Step {step}: {title} ({lessons})
-
-## lessons-one
-1 lesson
-
-## lessons-many
-{count} lessons
-
-## lessons-done
-, {count} done
+Five steps take you from your first stone to a finished, scored game, and then you play a whole game against the computer. Tap a lesson to open it. Type "Lessons" at any time to see this list again.
 
 ## skipped
 Skipped. This lesson is not ticked and does not count towards your grade. You can come back to it from the lessons menu.
 
 ## step-done
-Step {step} done.
-{progress}
+Step {step} done. Type "Lessons" to see the whole course.
 
 ## course-complete
 **Basic course complete**
