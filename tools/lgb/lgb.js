@@ -1,6 +1,6 @@
 /* Live Go Board: Go Coach with Claude as the coach. Only in the claude.ai copy (the mock-up), never in Go Coach itself.
-   What you type in "Ask your coach" goes to Claude, with the board position; Claude's answers appear in the chat.
-   Requests the app itself runs (new game, hint, teach me, the numbered welcome choices...) still go to Go Coach. */
+   What you type in "Ask your coach" goes to Claude, with the board position, when Go Coach's own coach cannot answer it;
+   Claude's answers appear in the chat. Everything Go Coach answers itself (requests, terms, questions, library) stays local. */
 (() => {
   'use strict';
   const G = window.GC, C = window.GoCoach;
@@ -32,14 +32,24 @@
     try { localStorage.setItem('lgbThread', threadId); } catch (e) {}
   }
 
-  /* An app request (it names an action Go Coach runs) stays with Go Coach; anything else goes to Claude. */
+  /* What Go Coach's own coach can answer stays with Go Coach (Boon, 14 Dec 2026, so the question store and the library can be
+     tried here): a request it runs, a Go term, a question from faq.js, a library article, and "tell me more" after one of its
+     own answers. Only what it cannot answer goes to Claude. */
+  const T = k => window.GoText.T(k);
+  const MORE = /\b(tell me more|more detail|in detail|elaborate|go on|in more depth|explain (that|it|more))\b/i;
+  let lastLocal = false;
   function isAppRequest(q) {
     if (G.suggestWord && G.suggestWord(q)) return true; /* "No suggestions" / "Show suggestions" (coaching.js) */
-    try { const r = C.reply(q, { n: (G.Play && G.Play.s && G.Play.s.n) || 9 }); return !!(r && r.action); } catch (e) { return false; }
+    if (lastLocal && MORE.test(q)) return true;
+    try {
+      const r = C.reply(q, { n: (G.Play && G.Play.s && G.Play.s.n) || 9 });
+      return !!(r && (r.action || (r.text && r.text !== T('coach.fallback') && r.text !== T('coach.more-what'))));
+    } catch (e) { return false; }
   }
   const local = G.askCoach;
   G.askCoach = q => {
-    if (!ok || isAppRequest(q)) return local ? local(q) : false;
+    if (!ok || isAppRequest(q)) { lastLocal = true; return local ? local(q) : false; }
+    lastLocal = false;
     sendToClaude(q).then(() => toast('Sent to Claude. The answer will appear in the chat.'))
       .catch(e => {
         G.chatRecord('coach', e && e.code === 'consent_required'
