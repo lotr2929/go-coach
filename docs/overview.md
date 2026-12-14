@@ -246,7 +246,8 @@ automatically). For this to work the artifact must be the website plus the trial
 from `main` (`tools/lgb/build.js`) so the two never drift apart.
 
 The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoever publishes to the board updates it in the
-same publish, so Boon can see after ↻ Refresh that he has the latest version.
+same publish, so Boon can see after ↻ Refresh that he has the latest version. The same stamp shows under "Go Coach" on the board itself
+(Boon, 14 Dec 2026: the title is cut short on a phone); `tools/lgb/build.js` writes it at every build, so rebuild before publishing.
 
 ## Work waiting in pull requests (1 Dec 2026)
 
