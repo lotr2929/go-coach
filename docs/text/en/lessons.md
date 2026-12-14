@@ -556,13 +556,25 @@ An invading stone is not dangerous if it cannot make a living group. This one is
 You are Black. Capture the white invader. White answers each move.
 
 ## invade.done
-Captured. The invader has gone, and the corner is all yours again. When your opponent invades, ask: can this stone live? If it cannot, you can capture it, or simply make sure it can never escape.
+{move} captures it. The invader has gone, and the corner is all yours again. When your opponent invades, ask: can this stone live? If it cannot, you can capture it, or simply make sure it can never escape.
 
 ## invade.atari
-Atari: one liberty left. Where is it?
+White answers at {reply}, but that leaves only one liberty: {libs}. Capture it.
 
-## invade.not-yet
-White ran. The white stones have {count} liberties now. Which one would you take next, to keep them inside your fence?
+## invade.ran
+White answers at {reply}. The white stones now have {count} liberties: {libs}. Which one keeps them inside your fence?
+
+## invade.took
+Good: {move} takes one of its liberties.
+
+## invade.away
+{move} does not touch the white stones, so they keep their liberties.
+
+## invade.stuck
+White cannot run any more: playing at {libs} would be suicide, so White passes. That is atari. Capture it.
+
+## invade.and
+and
 
 ## dead.title
 Dead stones

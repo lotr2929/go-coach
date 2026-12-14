@@ -297,11 +297,17 @@
       black: GAME.black.concat([D4, [1, 6], [2, 7]]), white: GAME.white.concat([[1, 7]]),
       hint(s) { const w = invader(s); return w ? w.libs.slice(0, 1).map(i => [i % N, (i / N) | 0]) : []; },
       solution: [[0, 7], [2, 8], [0, 8]], /* White runs to B1, cannot go on, passes; A1 captures */
+      /* Each turn is described (Boon, 14 Dec 2026: "Coach didn't comment on my moves"): the learner's move, then White's answer. */
       check(s, ev) {
         if (ev.type !== 'move') return null;
-        if (s.caps[1] >= 1) return win(T('lessons.invade.done'));
-        const w = invader(s), l = w ? w.libs.length : 0;
-        return say(T(l === 1 ? 'lessons.invade.atari' : 'lessons.invade.not-yet', { count: l }));
+        if (s.caps[1] >= 1) return win(T('lessons.invade.done', { move: E.coord(N, ev.point) }));
+        if (!ev.answered) return null; /* said once White has answered (handle) */
+        const w = invader(s), l = w ? w.libs.length : 0, libs = w ? w.libs.map(i => E.coord(N, i)).join(' ' + T('lessons.invade.and') + ' ') : '';
+        const touched = !!w && E.geom(N).nb[ev.point].some(j => w.stones.includes(j));
+        const mine = T(touched ? 'lessons.invade.took' : 'lessons.invade.away', { move: E.coord(N, ev.point) });
+        const theirs = ev.reply == null ? T('lessons.invade.stuck', { libs })
+          : T(l === 1 ? 'lessons.invade.atari' : 'lessons.invade.ran', { reply: E.coord(N, ev.reply), count: l, libs });
+        return say(mine + ' ' + theirs);
       }
     },
     { id: 'dead', n: N, type: 'info', black: GAME.black.concat([D4]), white: GAME.white.concat([[2, 7]]), marks: { '2,7': 'A' } },
@@ -366,6 +372,7 @@
     if (ev.type === 'move' && L.reply && out.status !== 'win' && out.status !== 'fail') {
       const j = L.reply(s);
       if (j == null) E.pass(s); else { E.play(s, j); ev.reply = j; }
+      ev.answered = true;
       out = L.check(s, ev) || out;
     }
     if (!out.msg && ev.type === 'illegal') out.msg = REASONS[ev.reason] || T('lessons.reason.illegal');
