@@ -94,6 +94,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   message", a point such as "D4", a letter A to E). Boon's rule: anything the app has, asked for in plain words, should take the
   player there; add the obvious phrasings and a test with every feature. **Live.** Forgiving spelling slips and "Did you mean"
   buttons: **Waiting** (PR #62, `understand.js`).
+- **The coach's questions and answers** (Boon, 14 Dec 2026: no FAQ page; the questions are kept and the coach uses them, so it
+  seems more intelligent): `faq.js` (the words the coach listens for, one entry per question) and `docs/text/en/faq.md` (a short
+  answer and a longer one for "tell me more"). Checked before "tell me more", so "tell me more about X" gets X's longer answer.
+  First entry: the Monte Carlo method (the score estimate and how the computer chooses). **Waiting** (on the branch).
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js

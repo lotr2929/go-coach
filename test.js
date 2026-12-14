@@ -181,6 +181,14 @@ async function t(name, fn) {
     assert.strictEqual(C.reply('what is ko?', { n: 9 }).topic, 'ko');
     assert.strictEqual(ask('lesson 6').arg.id, 'firstmove'); /* numbered in the chapter order of the lessons menu */
   });
+  await t('coach answers its questions (faq.js, faq.md)', () => {
+    const TX = require('./text.js'), FAQ = require('./faq.js');
+    for (const id of FAQ.IDS) for (const k of ['faq.' + id, 'faq.' + id + '.more']) assert(TX.T(k) && TX.T(k) !== k, k + ' is missing from faq.md');
+    assert(/How the Monte Carlo method works/.test(C.reply('Tell me more about the Monte Carlo method?', { n: 9 }).text));
+    for (const q of ['What is Monte Carlo?', 'How is the score estimated?']) assert.strictEqual(C.reply(q, { n: 9 }).topic, 'monte-carlo', q);
+    assert(/How the Monte Carlo method works/.test(C.reply('tell me more', { n: 9, topic: 'monte-carlo' }).text));
+    assert.strictEqual(C.reply('How is it scored?', { n: 9 }).topic, 'scoring'); /* the finished-game count stays a Go term */
+  });
   await t('coach describes points and weak groups', () => {
     const s = LS.setup(LS.list.find(l => l.id === 'capture'));
     assert(/captures 1 stone/.test(C.describePoint(E, s, LS.P(9, 4, 5), 1)));
