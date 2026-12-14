@@ -1,0 +1,19 @@
+/* The chat in sections (chatsections.js; Boon, 13 Dec 2026). */
+.chatLog .sec { margin: 6px 0; }
+.chatLog .secHead { display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; padding: 4px 0 3px; border: 0; border-bottom: 1px solid var(--line, #0002); border-radius: 0; background: none; box-shadow: none; font: inherit; color: inherit; cursor: pointer; }
+.chatLog .secHead .t { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chatLog .secHead .st { flex: none; font-size: .8rem; color: var(--mute); }
+.chatLog .secHead .st.turn { color: var(--accent); font-weight: 600; }
+.chatLog .secHead .car { flex: none; color: var(--mute); font-size: .8rem; }
+.chatLog .sec.shut > .secBody { display: none; }
+.chatLog .sec.shut.done > .secHead { opacity: .6; }
+.chatLog .sec.shut > .secHead .t { font-weight: 400; }
+/* inside an open section every message shows in full, apart from a game's "Position" and "Your move" notes */
+.chatLog .sec:not(.shut) .msg.clip:not([data-head="1"]) { display: block; -webkit-line-clamp: unset; overflow: visible; font-style: normal; padding: 9px 13px; margin: 8px 0; }
+.chatLog .sec:not(.shut) .msg.clip:not([data-head="1"])::before { content: none; }
+.chatLog .sec:not(.shut) .msg.menu.clip > * { display: revert; }
+.chatLog .sec:not(.shut) .msg.clip .welcomeChoices { display: revert; }
+/* no dotted underline and no folding by a tap inside an open section: the dotted underline means "tap to open" */
+.chatLog .sec:not(.shut) .msg.coach:not([data-head="1"]) { text-decoration: none; cursor: default; }
+/* an open section's bar shows only its state: its first line (what you asked, or the lesson's heading) is just below */
+.chatLog .sec:not(.shut) > .secHead .t { visibility: hidden; }
