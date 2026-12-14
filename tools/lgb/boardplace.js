@@ -27,7 +27,9 @@
       '. Board database: ' + state.db + (state.saved ? ', place saved ' + state.saved : '') + (state.back ? ', ' + state.back : '') +
       '. Log: ' + (!window.lgbLog ? 'not started' : window.lgbLog.written ? 'written ' + window.lgbLog.written : window.lgbLog.stage) +
       (window.lgbLog && window.lgbLog.waiting ? ', ' + window.lgbLog.waiting + ' waiting' : '') +
-      (window.lgbLogError ? ' (' + window.lgbLogError + ')' : '') + '.';
+      (window.lgbLogError ? ' (' + window.lgbLogError + ')' : '') +
+      (window.lgbDrive ? '. Google Drive: ' + (window.lgbDrive.state.saved && window.lgbDrive.state.stage === 'saved' ? 'saved ' + window.lgbDrive.state.saved : window.lgbDrive.state.stage) +
+        (window.lgbDrive.state.error ? ' (' + window.lgbDrive.state.error + ')' : '') : '') + '.';
   }
   const gear = document.getElementById('btnSettings');
   if (gear) gear.addEventListener('click', () => setTimeout(show, 0));

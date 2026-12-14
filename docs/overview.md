@@ -304,7 +304,7 @@ same publish, so Boon can see after ↻ Refresh that he has the latest version. 
 
 **The board log** (Boon, 14 Dec 2026: "store every conversation and interaction so that you can see it and respond to it", readable
 as md): `tools/lgb/boardlog.js` saves everything typed on the board, every coach reply, each button pressed and each move in the
-board's database, one document a day (`log/<YYYY-MM-DD>`, Perth date; a busy day goes on in `-2`, `-3`). Board only. When Boon
+board's database, one document a day (`log/<YYYY-MM-DD>`, Perth date; a busy day goes on in `-2`, `-3`). Board only. Since 14 Dec 2026 (Boon: "log to my Google Drive") `tools/lgb/boarddrive.js` also writes it straight into that Drive folder through Boon's own Google Drive connector (the board's mcp capability): "Board log <date> <start>.md", rewritten about once a minute (the older copy goes to Drive's bin). When Boon
 asks Claude to look at it, Claude reads it (db_get), makes the day's page with `tools/lgb/log2md.js` and saves it in Boon's Google
 Drive, folder "Go Coach board log" (Boon, 14 Dec 2026), with Claude's notes at the end, and improves the coach from the questions
 it missed or answered badly. On the board, "Yes, send it" (unanswered.js) goes to Claude (`tools/lgb/lgb.js`), since the

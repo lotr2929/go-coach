@@ -26,7 +26,9 @@
     if (!text) return;
     const p = now();
     state.waiting = queue.length + 1;
-    queue.push({ d: p.year + '-' + p.month + '-' + p.day, item: { at: p.hour + ':' + p.minute, who, text: text.slice(0, 2000) } });
+    const entry = { d: p.year + '-' + p.month + '-' + p.day, item: { at: p.hour + ':' + p.minute, who, text: text.slice(0, 2000) } };
+    queue.push(entry);
+    if (window.lgbDrive) window.lgbDrive.add(entry); /* the copy in Google Drive (boarddrive.js) */
     if (db) { clearTimeout(timer); timer = setTimeout(save, 1500); }
   }
   /* The day's last document that still has room, and what it holds. */
