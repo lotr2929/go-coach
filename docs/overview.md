@@ -100,7 +100,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   more"). Checked first, before "what does X mean", so key words must never be only a request's words (test-faq.js checks the
   requests still work). 44 questions: how Go Coach works (including the score bar, how to use the app and how credible the
   grade is), the rules (including counting and the other rule systems), playing well, and Go's world (etiquette, equipment,
-  AlphaGo, players, clubs, books). **Live** (14 Dec 2026); the five new ones **Waiting** (PR #78).
+  AlphaGo, players, clubs, books). **Live** (14 Dec 2026); the newest ones Live on 14 Dec 2026 (PR #78).
 - **The library** (Boon, 14 Dec 2026: "route 2", the furthest the coach can go without AI): `library.js` searches the articles in
   `docs/text/en/library.md` (28 so far: rules, liberties, atari, ko, eyes, eye shapes, seki, ladder, net, snapback, races,
   connecting, shape, opening, joseki, influence, middle game, sente, endgame, counting, komi, ranks, time, history, computers,
@@ -113,7 +113,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   Resign, New game, the Clear buttons, Undo, Set up, Save, the board's look, the chat, Puzzle mode, lessons, Kifu, reading pages,
   review, the grade, signing in, Settings, messages, updates, what goes over the internet), searched by `library.js` like the
   library. A question about the app needs a less close match than a Go question; "what does undo do?" explains the button
-  instead of pressing it. Describe only what is Live; when a feature changes, change its help page. **Waiting** (PR #78).
+  instead of pressing it. Describe only what is Live; when a feature changes, change its help page. **Live** (14 Dec 2026, PR #78).
 - **When the coach cannot answer** (Boon, 14 Dec 2026): "I'm sorry, this question is outside the scope of my programming. Can I
   send a copy of it to the developer so that they can improve the app?" with "Yes, send it" / "No, thanks" (`unanswered.js`);
   yes sends it as an envelope message with the position and chat (`messages.js` G.sendToDeveloper). **Live** (14 Dec 2026).
@@ -276,7 +276,6 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
-| #78 | The coach answers questions about the app (help.md) and the wrong answers Boon found (score bar, counting, rule systems, grade) | On the board; waiting for Boon |
 | #70 | Suggestions A to E: a specific explanation for each move, with points compared with A | On the board; waiting for Boon |
 | #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
