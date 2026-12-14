@@ -24,7 +24,8 @@
 
   /* The scores to draw, or null when the map is off or does not apply. */
   function own() {
-    const s = live();
+    const s = live(), lp = G.learnMap && G.learnMap(); /* Learn by playing's own map, in "Where to play" (learnplay.js) */
+    if (lp) return lp;
     return settings.terr && map && s && !idle() && map.n === s.n && map.lesson === lessonOn() ? map.own : null; /* a lesson's map never shows on the game, nor the game's on a lesson */
   }
   /* The hover note for one point: its score from 0 to 1. */
