@@ -42,7 +42,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 ## Modes and layouts
 
 - **Play mode**: a normal, silent game against the computer, like a real game of Go. The stone counts and prisoners show; no
-  move notes, Territory, Shapes or score bar (`play.js` `playSilent()`). There is no Analyse or hint in Play mode: the Analyse
+  move notes, Territory, Shapes or score bar (`play.js` `playSilent()`); the Territory and Shapes tabs are hidden, not greyed (Boon, 14 Dec 2026). There is no Analyse or hint in Play mode: the Analyse
   button is hidden, and typing "analyse", asking for a hint or anything else that needs the coach switches to Coach mode
   first (Boon, 1 Dec 2026; `coaching.js` `toCoach`, `play.js`). **Live.**
 - **Coach mode**: the same game with the coach advising on every move you make, hover notes, Territory, Shapes and the score
@@ -107,6 +107,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Live** (14 Dec 2026).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
+- **Lessons have the Coach mode board** (Boon, 14 Dec 2026: "the board should remain the same in both Coach and Lessons mode"):
+  Shapes and Territory under the board work on the lesson's position (terr.js, shapesui.js, boardbar.js; the undo arrows and Clear
+  are left out, the lesson has Reset), letters and numbers follow Settings, the first tap on a point shows the same short note
+  as in Coach mode (play.js moveTip, learn.js), and the score bar starts at **Komi +6.5** on an empty board, in lessons and in
+  Coach mode games alike, with the estimate from the first stone (lessonscore.js, coaching.js paintPos). Puzzles keep their
+  own bar and give no notes. **Waiting** (on the branch; tried on the artifact).
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
   last; quotes must be real and attributed ("attributed to" until checked against a book); war vocabulary welcome, with the Go
   term in brackets. British English.

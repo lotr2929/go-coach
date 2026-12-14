@@ -14,16 +14,18 @@
 
   const secs = () => (STEPS.includes(+settings.terrSecs) ? +settings.terrSecs : 2);
   /* The map belongs to the game board, so it waits while a lesson, the teacher or an exploration has the board, and during scoring.
-     It is also off in silent Play mode (play.js playSilent): the tab is greyed out until Coach mode is on. */
+     It is also off in silent Play mode (play.js playSilent): the tab is hidden until Coach mode is on (Boon, 14 Dec 2026). */
   const kifuOn = () => !!(G.kifu && G.kifu.on);
   /* The position the map is about: the game record being studied (Kifu), or the learner's own game. */
-  const live = () => (kifuOn() ? G.kifu.state() : Play.s);
-  const idle = () => !kifuOn() && (!Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on));
+  /* A lesson (not a puzzle) has the same board as Coach mode: Territory and Shapes work on the lesson's position (Boon, 14 Dec 2026). */
+  const lessonOn = () => !!(G.Lesson && G.Lesson.on && G.Lesson.s && !(G.isPuzzle && G.isPuzzle()));
+  const live = () => (kifuOn() ? G.kifu.state() : lessonOn() ? G.Lesson.s : Play.s);
+  const idle = () => !kifuOn() && !lessonOn() && (!Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on));
 
   /* The scores to draw, or null when the map is off or does not apply. */
   function own() {
     const s = live();
-    return settings.terr && map && s && !idle() && map.n === s.n ? map.own : null;
+    return settings.terr && map && s && !idle() && map.n === s.n && map.lesson === lessonOn() ? map.own : null; /* a lesson's map never shows on the game, nor the game's on a lesson */
   }
   /* The hover note for one point: its score from 0 to 1. */
   function info(i) {
@@ -33,8 +35,8 @@
     return 'Territory ' + Math.abs(o[i]).toFixed(2) + (fresh ? '' : ' (updating)');
   }
   function syncButton() {
-    const b = $('#btnTerr'), on = !!settings.terr, silent = G.playSilent();
-    b.disabled = silent;
+    const b = $('#btnTerr'), on = !!settings.terr, silent = G.playSilent() && !lessonOn() && !kifuOn();
+    b.disabled = silent; b.hidden = silent; /* Play mode shows neither tab at all (Boon, 14 Dec 2026) */
     b.setAttribute('aria-pressed', String(on && !silent));
     b.classList.toggle('busy', on && working && !silent);
     b.title = window.GoText.T(silent ? 'app.terr-silent' : on && map ? (map.done ? 'app.terr-tip' : 'app.terr-tip-working') : 'app.terr-off-tip', { count: map ? map.sims : 0 });
@@ -47,21 +49,21 @@
     if (!settings.terr || idle()) { syncButton(); return; }
     /* The computer or the coach is busy with its own search: try again soon. Without this, switching Territory on during the
        coach's analysis left the map off until a few moves later (Boon, 25 Nov 2026). */
-    if (!kifuOn() && Play.thinking) { retry = setTimeout(update, 500); syncButton(); return; }
+    if (!kifuOn() && !lessonOn() && Play.thinking) { retry = setTimeout(update, 500); syncButton(); return; }
     const s = E.clone(live()), sig = sigOf(s);
-    if (map && (map.n !== s.n || Math.abs(s.moves.length - map.moves) > 2)) map = null; /* a new game: start clean */
+    if (map && (map.n !== s.n || map.lesson !== lessonOn() || Math.abs(s.moves.length - map.moves) > 2)) map = null; /* a new game: start clean */
     if (map && map.sig === sig && map.done && map.secs === secs()) { syncButton(); return; }
     working = true; syncButton();
     const r = await E.territory(s, 0, () => mine !== tok, {
       ms: secs() * 1000,
       progress: (o, sims) => {
-        map = { n: s.n, moves: s.moves.length, sig, own: o, sims, done: false, secs: secs() };
+        map = { n: s.n, moves: s.moves.length, sig, own: o, sims, done: false, secs: secs(), lesson: lessonOn() };
         G.playView.set({ own: own() });
         syncButton();
       }
     });
     if (!r || mine !== tok) return;
-    map = { n: s.n, moves: s.moves.length, sig, own: r.own, sims: r.sims, done: true, secs: secs() };
+    map = { n: s.n, moves: s.moves.length, sig, own: r.own, sims: r.sims, done: true, secs: secs(), lesson: lessonOn() };
     working = false; syncButton();
     G.renderPlay();
   }

@@ -105,9 +105,13 @@
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
     $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
     playView.set({
-      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: false, libs: !!L.libs,
-      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null, own: null, shapes: null
+      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle ? false : G.settings.coords, libs: !!L.libs,
+      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null,
+      own: L.puzzle ? null : G.terrOwn(), shapes: L.puzzle ? null : G.shapeMarks() /* the same board as Coach mode (Boon, 14 Dec 2026) */
     });
+    if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
+    if (G.syncBar) G.syncBar();
+    if (!L.puzzle && G.mapTerritory) G.mapTerritory();
     $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
@@ -137,7 +141,9 @@
     const L = LS.list[Lesson.idx];
     if (!L || L.type || Lesson.status === 'win' || Lesson.status === 'fail') return;
     /* "Tap twice to place" (Settings) works in lessons as in a game: the first tap shows the stone, the second places it. */
-    if (G.settings.confirm && Lesson.pending !== i && !Lesson.s.board[i]) { Lesson.pending = i; renderLesson(); return; }
+    if (!L.puzzle && G.shapeTap && G.shapeTap(i)) return; /* a tap on a marked shape's stone explains it, as in a game */
+    /* The first tap also shows the short note on that point, as in Coach mode (play.js moveTip); not in a puzzle, where it would give the answer away. */
+    if (G.settings.confirm && Lesson.pending !== i && !Lesson.s.board[i]) { Lesson.pending = i; renderLesson(); if (!L.puzzle) { const p = playView.clientPos(i); G.showTip(i, p.x, p.y); } return; }
     Lesson.pending = -1;
     Lesson.hintPts = [];
     if (L.puzzle) { Lesson.hist.push(snap()); Lesson.fwd = []; }

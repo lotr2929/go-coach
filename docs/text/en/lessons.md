@@ -66,7 +66,7 @@ Stones are not placed inside the squares. They go on the points where two lines 
 
 Black always plays first. After that, the players take turns, one stone each. Once a stone is on the board it is not moved. The only way it leaves the board is when it is captured. Stones are captured when they are completely surrounded.
 
-**Go Coach scoring:** On an empty board the score above the board shows White's komi, 6.5 extra points for moving second. Once a stone is placed, it shows the score based on the Monte Carlo method which estimates the relative strength of the position played. This is calculated by the computer playing hundreds of quick random games from the position to the end and averaging the results. Black's first move will earn some of it back. A later lesson will explain how a finished game is scored, using the standard Chinese rules.
+**Go Coach scoring:** On an empty board the score above the board shows White's komi, 6.5 extra points for moving second. Once a stone is placed, it shows the score based on the Monte Carlo method which estimates the relative strength of the position played. This is calculated by the computer playing hundreds of quick random games from the position to the end and averaging the results. A later lesson will explain how a finished game is scored, using the standard Chinese rules.
 
 ## board.task
 Tap any four empty points to place four stones. The colours take turns to play: black, white, black, white.{confirm} Note how the score changes depending on where you place the stone.

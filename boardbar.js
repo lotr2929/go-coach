@@ -13,7 +13,10 @@
   /* In a Kifu game, and while exploring a move, the arrows step back and forward instead of undoing and redoing. */
   function sync() {
     const kifu = kifuOn(), ex = exploringOn(), stepping = kifu || ex, undo = $('#btnUndoArrow'), redo = $('#btnRedoArrow');
-    bar.hidden = $('#controls').hidden && !stepping;
+    /* A lesson (not a puzzle) keeps Shapes and Territory, as in Coach mode (Boon, 14 Dec 2026); its own Reset replaces the arrows. */
+    const lesson = !!(G.Lesson && G.Lesson.on && !(G.isPuzzle && G.isPuzzle()));
+    bar.hidden = $('#controls').hidden && !stepping && !lesson;
+    bar.querySelector('.barSide').style.visibility = lesson && !stepping ? 'hidden' : ''; /* kept in place, so Shapes and Territory stay on the right */
     bar.querySelector('.barSide:last-child').hidden = ex; /* Shapes and Territory have nothing to show on the exploring copy */
     /* The arrows are triangles drawn in CSS (.tri); their words are the spoken labels. */
     undo.setAttribute('aria-label', T(stepping ? 'screen.back-arrow' : 'screen.undo-arrow.aria')); redo.setAttribute('aria-label', T(stepping ? 'screen.next-arrow' : 'screen.redo-arrow.aria'));

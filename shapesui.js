@@ -18,11 +18,13 @@
   let focus = null;  /* after a tap: { sig, keys } of the shapes being explained; only they are drawn until the board changes */
 
   /* Same rules as the Territory tab: the board belongs to a lesson, the teacher or an exploration while they run,
-     and silent Play mode (play.js playSilent) shows no shapes: the tab is greyed out until Coach mode is on. */
+     and silent Play mode (play.js playSilent) shows no shapes: the tab is hidden until Coach mode is on (Boon, 14 Dec 2026). */
   const kifuOn = () => !!(G.kifu && G.kifu.on);
-  const live = () => (kifuOn() ? G.kifu.state() : Play.s);
-  const idle = () => !kifuOn() && (!Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on));
-  const viewer = () => (kifuOn() ? 0 : Play.human);
+  /* A lesson (not a puzzle) has the same board as Coach mode: Territory and Shapes work on the lesson's position (Boon, 14 Dec 2026). */
+  const lessonOn = () => !!(G.Lesson && G.Lesson.on && G.Lesson.s && !(G.isPuzzle && G.isPuzzle()));
+  const live = () => (kifuOn() ? G.kifu.state() : lessonOn() ? G.Lesson.s : Play.s);
+  const idle = () => !kifuOn() && !lessonOn() && (!Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on));
+  const viewer = () => (kifuOn() ? 0 : G.Lesson && G.Lesson.on ? 0 : Play.human);
   /* Possible shapes are shown for the side to move when that is the learner (or anyone, in a famous game). */
   const showPossible = s => kifuOn() || (s.turn === Play.human && !Play.thinking);
 
@@ -94,8 +96,8 @@
   }
 
   function syncButton() {
-    const b = $('#btnShapes'), on = !!settings.shapes, silent = G.playSilent();
-    b.disabled = silent;
+    const b = $('#btnShapes'), on = !!settings.shapes, silent = G.playSilent() && !lessonOn() && !kifuOn();
+    b.disabled = silent; b.hidden = silent; /* Play mode shows neither tab at all (Boon, 14 Dec 2026) */
     b.setAttribute('aria-pressed', String(on && !silent));
     b.title = T(silent ? 'tab-silent' : on ? 'tab-on' : 'tab-off');
   }
