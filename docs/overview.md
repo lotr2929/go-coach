@@ -71,12 +71,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   "teach me the rules" and "basic rules"). The count at the end, the komi, the coach's estimate (the bar, Analyse) and the game record follow; suicide
   of two or more stones is allowed under New Zealand and Ing rules. Two ways of counting underneath: area (Chinese, AGA, Ing, New
   Zealand) and territory (Japanese, Korean: surrounded points plus prisoners); over a game they differ by exactly the stones
-  Black placed minus those White placed, so the estimate converts by that. **Board only** (`tools/lgb/rules.js`); in Go Coach
-  its wording goes in docs/text and the engine changes in `engine.js`.
+  Black placed minus those White placed, so the estimate converts by that. `rulesets.js` (laid over the engine's own functions; wording in
+  `rulesets.md`). **Waiting** (on the branch; on the artifact).
 - **The computer's strength**: `search.js` (tree search over fast random games), `rank.js` (the computer plays at a kyu rank,
   30 kyu up to 8 kyu on 9×9, 11 kyu on 13×13, 14 kyu on 19×19, measured against KataGo; no more Easy, Medium and Hard). The New
   game box offers "Computer's rank", starting at the player's grade. **Live.** A Settings choice "Computer's rank" with Auto (at
-  your grade): **Board only** (mock.js item 8).
+  your grade): `computerrank.js` (Settings > Computer). **Waiting** (on the branch; on the artifact).
 - **Resigning and passing**: the computer resigns when clearly lost and passes first when nothing is left (`endgame.js`).
   **Live.**
 - **Playing**: `play.js` (new game box, turns, undo and redo, hints, scoring, result), `movetree.js` (every move as a dot; tap
@@ -85,8 +85,6 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Board sizes**: 9×9, 13×13, 19×19, with handicap. **Live.**
 - **Problem**: the engine misjudges whether a big group lives; its losses are large. On a slow phone the computer plays
   somewhat weaker than measured (it thinks for a fixed time). 19×19 strength is partly estimated.
-- **Board only**: a Clear button under the board (clears for a new game with the same settings; Undo brings the cleared game
-  back) and the game buttons in the order mode, Pass, Resign, Analyse, Save, then New and Set up together (mock.js items 2, 3).
 
 ## The coach
 
@@ -121,8 +119,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   sends the previous question; "Ask Claude <question>" sends that one. Everything else is Go Coach's own coach.
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
-  strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
-  item 6).
+  strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly, and the A to E
+  marks off in Play mode: `coachreact.js`. **Waiting** (on the branch; on the artifact).
 - **Explanations**: `commentary.js` (what a move does, in plain words), `reading.js` (reading a fight when stones are short of
   liberties: weak stones, your safety, the best move against the opponent's best answer), `explain.js` (plays two moves out
   and says why one beats the other, with points), `proverbs.js` (one real, attributed saying at the end). **Live.**
@@ -159,29 +157,34 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **The chat in sections** (Boon, 13 Dec 2026: "the folding away is badly planned"): the chat folds by topic, not by message.
   Each thing you start (something typed, a lesson, a puzzle, the course) is a section with a heading bar and its state ("Your
   turn", "✓ Done", "✓ Answered"); the section you are in stays open in full; earlier ones fold to their bar, greyed once dealt
-  with (tap to open); a new section is shown from its heading. **Board only** (`tools/lgb/sections.js`).
+  with (tap to open); a new section is shown from its heading. `chatsections.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
   5 How to use the app. "Help" brings it back. It starts with a sentence saying Go Coach is in beta. **Live.**
 - **The tour** ("How to use the app"): `tour.js`, a moving highlight over each part of the screen. **Live.**
-- **Board only**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go to a
-  move); sending a message brings the chat back (mock.js item 5). The message row at the same text size as the rest (item 4).
+- **The moves panel**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go
+  to a move); sending a message or Analyse brings the chat back. `movespanel.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
 
 ## Learning
 
 - **Teach me** goes to the lessons. Boon's decision (28 Nov 2026): **no separate lessons in future**; the coach teaches through
-  games in which the computer is set up to teach a lesson ("Learn by playing"). Learn by playing Level 1: **Board only**
-  (`tools/lgb/course.js`); in the app: **Waiting** (PR #66, and Lesson 5 "Where to play" in PR #65). Lesson games of one whole
+  games in which the computer is set up to teach a lesson ("Learn by playing"). Learn by playing Level 1: `learnplay.js`,
+  the whole game at the end of the Basic course, or on its own ("level 1", "learn by playing"). **Waiting** (on the branch; on the artifact). (PR #66 and #65 were
+  earlier versions of it.) Lesson games of one whole
   game: **Waiting**, unfinished (PR #58).
 - **The basic course must teach the whole game, scoring included (Boon, 13 Dec 2026).** Five steps, in order: 1 How to play;
   2 How to capture stones (with atari and suicide); 3 How to capture and protect territory; 4 How to score; 5 When to pass
   and when to resign. Advanced strategy comes after these. Boon's reason: most books teach 1, 2 and strategy, few teach 3, 4
-  and 5, yet a beginner cannot finish a game without them. **Board only** (`tools/lgb/basics.js`): "Teach me" starts the
+  and 5, yet a beginner cannot finish a game without them. `lessons.js` (STEPS, the new lessons), `learn.js` (the course menu, headings, Next); **Waiting** (on the branch; on the artifact): "Teach me" starts the
   Basic course: 20 short lessons in the five steps (the fitting built-in lessons reused, plus "The aim of the game", "Capture
   the invader", "Dead stones", "Count a whole game", "Other ways of counting", "Is it time to pass?", "When to resign"), then a
   whole game to the count (Learn by playing Level 1). "Course" lists the steps with ticks. Boon goes through it step by step.
-- **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in chapters, run on the main board), `problems.js` and
+  The lessons menu is the course, then the whole game, then the lessons by grade. The ten built-in lessons outside the course
+  (eyes, connect, cut, tiger, triangle, race, ladder, net, strategy, handicap; lessons.js EXTRA) are no longer in the menu, as on
+  the artifact; "lesson 22" and up still opens them. In Lesson 1 the coach says what each stone does and how the score moved
+  (`stonenote.js`).
+- **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in the Basic course's steps, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
   Lessons ask rather than show (Boon, 14 Dec 2026): Lesson 3, Capturing a stone, shows no liberty dots, names atari and has the
@@ -252,8 +255,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - `deploy.bat`: the laptop's only way to put a change live (tests, version, merge into `main`, push).
 - `tools/katago/`: measuring the computer's ranks and building and ranking puzzles with KataGo (developer's computer only).
 - `tools/lessons/`: the capture-and-escape reader that checks lesson and puzzle answers.
-- `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`) and the trials
-  (`mock.js`, `course.js`, `rules.js`, `basics.js`), and a Refresh button ↻ beside the gear (`refresh.js`; keeps the
+- `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`), the board log
+  (`boardlog.js`), trials while they are tried (none on 14 Dec 2026: all were built into Go Coach), and a Refresh button ↻ beside the gear (`refresh.js`; keeps the
   game in progress).
 - `_retired/`: old files kept for reference, not loaded.
 
@@ -295,11 +298,10 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
-| new | Lesson 3 (Capturing a stone): no liberty dots; the learner finds the last liberty; atari named (`claude/optimistic-edison-p1lm78`) | On the artifact; waiting for Boon |
+| #83 | Lesson 3 asks instead of showing; the artifact's trials built into Go Coach (the Basic course, Learn by playing, rules by typing, the chat in sections, the moves panel, the coach's reactions, the Computer's rank) | On the artifact; waiting for Boon |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |
-| #57 | Live Go Board: moves panel in Play mode; choosing the rules by typing; the Basic course | Board trials |
 | #31 | Saved games on the device, with Export and Import | Old; may clash with newer code |
 | #25 | Score bar in Play both sides; lesson steps in the folded chat | Old; may clash with newer code |
 

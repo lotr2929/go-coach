@@ -4,6 +4,9 @@
 (() => {
   'use strict';
   const G = window.GC, C = window.GoCoach;
+  /* (29 Nov 2026) claude.ai's own page frame pads the top and bottom by the phone's safe areas, and Go Coach's body does the
+     same, so on a phone the page was taller than the screen and the message box sat below it. The frame's padding is removed. */
+  const css = document.createElement('style'); css.textContent = ':root { padding: 0 !important; }'; document.head.append(css);
   let comments = null, db = null, ok = false, threadId = null;
   try { threadId = localStorage.getItem('lgbThread'); } catch (e) {}
   const toast = m => { if (G.toast) G.toast(m, 4000); };
