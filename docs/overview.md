@@ -185,8 +185,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   not count towards the grade. "Where to start" names each fence by its points and asks the learner to count the stones; lessons
   that are only read show no score bar (lessonscore.js). **Waiting** (on the artifact).
 - **Your place is kept across a reload** (Boon, 14 Dec 2026): `place.js` writes the open lesson (built-in lessons, opened again at
-  their start) and the game in progress to sessionStorage when the page goes away (↻, an update, a new artifact version) and puts
-  them back. Settings > "Start again from the beginning" reloads with nothing kept. Opening the app afresh still starts new.
+  their start) and the game in progress to localStorage (key gcplace, which account.js does not wipe) every two seconds and when
+  the page goes away, and puts them back if less than five minutes old. sessionStorage did not survive a new artifact version.
+  Settings > "Start again from the beginning" reloads with nothing kept. Opening the app later still starts new.
   update.js and the board's refresh.js no longer keep the game themselves. **Waiting** (on the artifact).
 - **One numbering for the lessons** (Boon, 14 Dec 2026): headings, the lessons menu and "lesson 3" all count through the whole
   course (1 to 21), with the step shown above; "step 3" or "go to step 3" opens a step's first lesson (coach.js STEP_RE, learn.js
