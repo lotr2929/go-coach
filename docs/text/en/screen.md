@@ -185,6 +185,9 @@ Start
 ## settings
 Settings
 
+## swap-sides
+Swap board and chat (sideways screen)
+
 ## coords
 Show coordinates
 

@@ -1164,6 +1164,7 @@
   "screen.cancel": "Cancel",
   "screen.start": "Start",
   "screen.settings": "Settings",
+  "screen.swap-sides": "Swap board and chat (sideways screen)",
   "screen.coords": "Show coordinates",
   "screen.libs": "Show liberties (green dots, red when in atari)",
   "screen.coach-tips": "Coach tips",

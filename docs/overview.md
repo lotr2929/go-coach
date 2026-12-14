@@ -232,6 +232,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 - `style.css` (all colours as tokens at the top; light and dark), `fontsize.js` (Settings > Text size), `pagetext.js` and
   `text.js` (the wording), `index.html`. Design: calm and light, square corners, no borders, buttons as plain words. **Live.**
+- **Board side** (`boardside.js`): with the screen on its side, the chat is on the left and the board on the right (Boon,
+  14 Dec 2026); Settings > Board > "Swap board and chat" puts the board on the left, remembered on the device. The full-screen
+  board (boardbig.js) is unchanged. **Waiting** (on the branch).
 - **Wording**: every sentence the app shows is in `docs/text/en/*.md`; run `node make-text.js` after changing one (it rebuilds
   `text-data.js`). **Live.**
 - **Logo**: two realistic overlapping stones on a grid cross (`logo-mark.svg`, `docs/logo.svg`, icons by `make-icons.js`).
@@ -290,6 +293,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
+| new | Board on the right, chat on the left, with a Swap button in Settings (`claude/optimistic-edison-p1lm78`) | Waiting for Boon |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |
