@@ -6,16 +6,58 @@ Words in curly brackets, such as {count}, are filled in by the app: keep them.
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 
 ## menu-title
-The lessons
+Lessons
 
 ## heading
 Lesson {count} of {total}: {title}
 
-## heading-chapter
-Lesson {count} of {total} ({chapter}): {title}
+## step-heading
+**Step {step}: {title}**
 
-## chapter-head
-Chapter {count}: {title}
+## lesson-heading
+**Lesson {count} – {title}**
+
+## who-step
+Step {step}: {title}
+
+## menu-step
+Step {step}: {title}
+
+## menu-then
+Then: a whole game
+
+## menu-then-note
+A real game against the computer, scored at the end.
+
+## play-whole-game
+Play a whole game
+
+## course-intro
+**The Basic course**
+The Basic course consists of five steps that take you from your first stone to a finished, scored game:
+{progress}
+
+Each step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.
+
+## progress-line
+{mark} Step {step}: {title} ({lessons})
+
+## lessons-one
+1 lesson
+
+## lessons-many
+{count} lessons
+
+## lessons-done
+, {count} done
+
+## step-done
+Step {step} done.
+{progress}
+
+## course-complete
+**Basic course complete**
+Now put it all together in a whole game against the computer, played to the count. The coach will point out captures, atari and territory as they come up.
 
 ## task
 **Your task:** {task}

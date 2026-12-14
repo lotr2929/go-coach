@@ -268,7 +268,25 @@
         if (!corner) return fail(T('lessons.firstmove.away'));
         return fail(T('lessons.firstmove.close'));
       }
-    }
+    },
+    /* The Basic course's own lessons (Boon, 13 Dec 2026; tried on the artifact first). Points are given on the whole 9×9 board.
+       The counts in "count" were worked out with E.scoreArea. */
+    { id: 'aim', n: N, type: 'info' },
+    {
+      id: 'invade', n: N, turn: 1, solo: true, libs: true,
+      black: wall(4, 4, 8).concat([[0, 4], [1, 4], [2, 4], [3, 4], [1, 6], [2, 7]]), white: [[1, 7]].concat(wall(6, 0, 8)),
+      hint: [[0, 7]], solution: [[0, 7], [1, 8]],
+      check(s, ev) {
+        if (ev.type !== 'move') return null;
+        if (s.caps[1] >= 1) return win(T('lessons.invade.done'));
+        return say(T(H.libsAt(s, 1, 7) === 1 ? 'lessons.invade.atari' : 'lessons.invade.not-yet'));
+      }
+    },
+    { id: 'dead', n: N, type: 'info', black: wall(3, 0, 8), white: wall(4, 0, 8).concat([[1, 4]]), marks: { '1,4': 'A' } },
+    { id: 'count', n: N, type: 'quiz', answer: 1, black: wall(4, 0, 4).concat(wall(3, 4, 8)), white: wall(5, 0, 4).concat(wall(4, 5, 8)) },
+    { id: 'counting', n: N, type: 'info' },
+    { id: 'pass', n: N, type: 'quiz', answer: 0, black: wall(3, 0, 3).concat(wall(3, 5, 8)), white: wall(4, 0, 8), marks: { '3,4': 'A' } },
+    { id: 'resign', n: N, type: 'info' }
   ];
   /* Each lesson's title, explanation (one paragraph per blank line), task and, for a quiz, its options, from lessons.md. */
   for (const L of list) {
@@ -281,20 +299,26 @@
     if (L.type === 'quiz') { L.options = w('options').split('\n'); L.wrong = w('wrong'); L.explain = w('explain'); }
   }
 
-  /* The lessons in chapters that follow the skills in "What is Go?", from the simplest to the most complex.
-     The list is put in chapter order, which is also the order of the lessons menu and of "lesson 12" (coach.js LESSON_IDS). */
-  const CHAPTERS = [
-    { key: 'basics', ids: ['board', 'liberties', 'capture', 'groups', 'opening', 'firstmove'] },
-    { key: 'tactics', ids: ['atari', 'suicide', 'exception', 'ko', 'eyes'] },
-    { key: 'formations', ids: ['connect', 'cut', 'tiger', 'triangle'] },
-    { key: 'terrain', ids: ['scoring', 'border', 'dame', 'ending'] },
-    { key: 'reading', ids: ['race', 'ladder', 'net'] },
-    { key: 'campaign', ids: ['strategy', 'handicap'] }
+  /* The Basic course (Boon, 13 Dec 2026): five steps that take a beginner from the first stone to a finished, scored game, in
+     Boon's order (most books teach only the first two and strategy). Each step is a few short lessons; the lessons menu, "Teach me"
+     and "lesson 12" follow this order. The lessons in EXTRA are not part of the course; they stay after it in the list. */
+  const STEPS = [
+    { key: 'play', ids: ['board', 'aim'] },
+    { key: 'capture', ids: ['liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko'] },
+    { key: 'territory', ids: ['opening', 'firstmove', 'border', 'invade'] },
+    { key: 'score', ids: ['scoring', 'dame', 'dead', 'count', 'counting'] },
+    { key: 'end', ids: ['ending', 'pass', 'resign'] }
   ];
-  for (const c of CHAPTERS) { c.title = T(`lessons.chapter.${c.key}.title`); c.intro = T(`lessons.chapter.${c.key}.intro`); }
-  const order = CHAPTERS.flatMap(c => c.ids);
+  const EXTRA = ['eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
+  for (const c of STEPS) { c.title = T(`lessons.step.${c.key}.title`); c.intro = T(`lessons.step.${c.key}.intro`); }
+  const COURSE = STEPS.flatMap(c => c.ids);
+  const order = COURSE.concat(EXTRA);
   list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-  const chapterOf = id => CHAPTERS.find(c => c.ids.includes(id));
+  /* Where a lesson sits in the course: its step (0 to 4), its place in the step and in the whole course; null outside it. */
+  const placeOf = id => {
+    const k = STEPS.findIndex(c => c.ids.includes(id));
+    return k < 0 ? null : { step: k, pos: STEPS[k].ids.indexOf(id), of: STEPS[k].ids.length, at: COURSE.indexOf(id) };
+  };
 
   function setup(L) {
     const s = E.newState(L.n, 0);
@@ -326,5 +350,5 @@
   }
 
   /* CORE: how many lessons are built in; lessons from the lessons/ folder are added after them when opened (lessonfiles.js). */
-  return { list, CORE: list.length, CHAPTERS, chapterOf, setup, handle, hintPoints, marksFor, P };
+  return { list, CORE: list.length, STEPS, EXTRA, COURSE, placeOf, setup, handle, hintPoints, marksFor, P };
 });

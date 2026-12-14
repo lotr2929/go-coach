@@ -108,11 +108,27 @@ async function t(name, fn) {
     assert(/^A false eye/.test(C.reply('what is a false eye', { n: 9 }).text));
     assert(/^An eye is/.test(C.reply('what is an eye', { n: 9 }).text));
   });
-  await t('lessons: every lesson sits in exactly one chapter, in menu order', () => {
-    const ids = LS.CHAPTERS.flatMap(c => c.ids);
-    assert.deepStrictEqual(ids.slice().sort(), LS.list.map(L => L.id).sort(), 'a lesson is missing from the chapters, or listed twice');
-    assert.deepStrictEqual(LS.list.map(L => L.id), ids, 'the list must follow the chapter order');
+  await t('lessons: every lesson sits once in the Basic course or after it, in menu order', () => {
+    const ids = LS.COURSE.concat(LS.EXTRA);
+    assert.deepStrictEqual(ids.slice().sort(), LS.list.map(L => L.id).sort(), 'a lesson is missing from the course and the extras, or listed twice');
+    assert.deepStrictEqual(LS.list.map(L => L.id), ids, 'the list must follow the course order');
+    assert.deepStrictEqual(C.LESSON_IDS, ids, 'coach.js LESSON_IDS must follow the menu order');
+    assert.strictEqual(LS.STEPS.length, 5);
+    assert.deepStrictEqual(LS.placeOf('aim'), { step: 0, pos: 1, of: 2, at: 1 });
+    assert.strictEqual(LS.placeOf('eyes'), null);
+    assert.strictEqual(C.reply('Course', { n: 9 }).action, 'course');
     assert.strictEqual(C.reply('lesson 12', { n: 9 }).arg.id, LS.list[11].id, '"lesson 12" must open the twelfth lesson in the menu');
+  });
+  await t('the Basic course: the invader is captured and the counting quiz adds up', () => {
+    const L = LS.list.find(l => l.id === 'invade'), s = LS.setup(L);
+    const [a, b] = L.solution.map(([x, y]) => LS.P(9, x, y));
+    assert.strictEqual(LS.handle(L, s, a).status, null);
+    assert.strictEqual(LS.handle(L, s, b).status, 'win');
+    const q = LS.list.find(l => l.id === 'count'), sc = E.scoreArea(9, LS.setup(q).board);
+    assert.strictEqual(sc.white + 6.5 - sc.black, 5.5);
+    assert.strictEqual(q.options[q.answer], 'White by 5.5');
+    const p = LS.list.find(l => l.id === 'pass');
+    assert(/^No/.test(p.options[p.answer]));
   });
   await t('lessons: in the tiger’s mouth, a white stone pushed in is in atari', () => {
     const L = LS.list.find(l => l.id === 'tiger'), s = LS.setup(L);
@@ -164,7 +180,7 @@ async function t(name, fn) {
     assert.strictEqual(ask('can I play D4?').arg, 48);
     assert.strictEqual(ask('play e5').action, 'play');
     assert.deepStrictEqual(ask('start a 13x13 hard game').arg, { size: 13, level: 'hard' });
-    assert.strictEqual(ask('lesson 4').arg.id, 'groups');
+    assert.strictEqual(ask('lesson 4').arg.id, 'capture'); /* the Basic course's order: board, aim, liberties, capture */
     assert(/one liberty/.test(ask('what is atari').text));
     assert(/outside the scope of my programming/.test(ask('blah blah').text));
     assert.strictEqual(ask('Teach me').action, 'teach');
@@ -179,7 +195,7 @@ async function t(name, fn) {
     assert(/corner/.test(ask("what's the first move?").text));
     assert(/Atari is a warning/.test(C.reply('tell me more', { n: 9, topic: 'atari' }).text));
     assert.strictEqual(C.reply('what is ko?', { n: 9 }).topic, 'ko');
-    assert.strictEqual(ask('lesson 6').arg.id, 'firstmove'); /* numbered in the chapter order of the lessons menu */
+    assert.strictEqual(ask('lesson 6').arg.id, 'atari'); /* numbered in the Basic course's order, as in the lessons menu */
   });
   await t('coach describes points and weak groups', () => {
     const s = LS.setup(LS.list.find(l => l.id === 'capture'));

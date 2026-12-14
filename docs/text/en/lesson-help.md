@@ -75,6 +75,27 @@ A player may pass instead of playing. Two passes in a row end the game. Before c
 ## handicap
 Handicap stones go on the star points, so a weaker player can take Black with an advantage. White then moves first and komi is reduced to half a point. On a 9×9 board two stones go on opposite corners, three add a third corner, and so on up to five.
 
+## aim
+Go is a game of fencing in the board. You take turns placing stones, they stay where they are unless they are captured, and at the end each side counts the area it has surrounded. When neither player has a useful move left, both pass and the game is counted.
+
+## invade
+The white stone at B2 is inside your wall, with only two empty points beside it. Fill one and it is in atari; fill the other and it is captured. You play both moves in this lesson.
+
+## dead
+A dead stone is one that could never make a living group, however many moves its owner played. You do not have to capture it: at the count it is taken off and the point counts for the side around it.
+
+## count
+Count each side in turn: the stones on the board, then the empty points that only that side surrounds. White adds 6.5 komi. Compare the two totals.
+
+## counting
+Area scoring counts stones plus surrounded points; territory scoring counts surrounded points plus prisoners. Type "Rules" to see the rules in use and "Use Japanese rules" (or Chinese, Korean, AGA, Ing, New Zealand) to change them.
+
+## pass
+Pass only when every border is closed. A gap in your wall next to the opponent's wall is still worth a move, because the opponent could push in through it.
+
+## resign
+Resign when you are clearly behind late in the game and see no weak enemy group to attack. While you are learning, play to the end and count: that is how you learn to judge the score.
+
 ## ask-point
 Ask me about a particular point, or press Hint.
 

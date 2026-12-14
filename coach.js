@@ -8,7 +8,11 @@
 
   const LETTERS = 'ABCDEFGHJKLMNOPQRST';
   /* In the order of the lessons menu (the chapters in lessons.js), so "lesson 12" means the twelfth one listed. */
-  const LESSON_IDS = ['board', 'liberties', 'capture', 'groups', 'opening', 'firstmove', 'atari', 'suicide', 'exception', 'ko', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'scoring', 'border', 'dame', 'ending', 'race', 'ladder', 'net', 'strategy', 'handicap'];
+  /* In the order of the lessons menu: the Basic course's five steps, then the lessons outside it (lessons.js STEPS and EXTRA). */
+  const LESSON_IDS = ['board', 'aim', 'liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko', 'opening', 'firstmove', 'border', 'invade',
+    'scoring', 'dame', 'dead', 'count', 'counting', 'ending', 'pass', 'resign', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
+  /* "Course": the Basic course's list of steps and lessons (learn.js courseMenu). */
+  const COURSE_RE = /^((the |show (me )?the )?(basic )?course|course list)$/;
   const LESSON_WORDS = [['ladder', ['ladder']], ['net', ['the net', 'geta']], ['dame', ['dame', 'neutral point']], ['border', ['border', 'seal']], ['tiger', ['tiger']], ['triangle', ['empty triangle', 'bad shape']], ['race', ['capturing race', 'semeai']], ['liberties', ['liberty', 'liberties']], ['capture', ['capturing', 'capture']], ['groups', ['group', 'groups']], ['atari', ['atari', 'escape']],
     ['suicide', ['suicide']], ['ko', ['ko']], ['eyes', ['eye', 'eyes', 'alive']], ['scoring', ['counting', 'scoring', 'score']], ['strategy', ['strategy', 'first ideas']], ['opening', ['where to start', 'first stone']],
     ['connect', ['connect', 'connecting']], ['cut', ['cut', 'cutting']], ['ending', ['ending', 'passing', 'finish']], ['handicap', ['handicap', 'komi']], ['firstmove', ['first move', 'opening']]];
@@ -180,6 +184,7 @@
     if (has(/\b(set ?up|arrange|place) (the |a |my )?(board|position|stones)\b|^(set ?up|setup)( mode)?$/)) return out('', { action: 'setup' });
     if (has(/\b(back to (the )?game|exit (the )?lesson|leave (the )?lesson|stop (the )?lesson|end (the )?lesson|return to (the )?game|resume (the )?game)\b/)) return out('', { action: 'exit' });
     /* The step-by-step teacher (teachui.js) and the guided first game (play.js), asked for in your own words. */
+    if (has(COURSE_RE)) return out('', { action: 'course' });
     if (has(/\bbasic rules\b/) || has(/^((can|could|would) you |please )*(teach me (the )?(basics|rules|game|how to play( go)?)( of go)?|(the )?basics( of go)?|learn (the )?(basics|game|rules)( of go)?)( please)?$/)) return out('', { action: 'rules' });
     if (has(/\b(guided (first )?game|(my |a )?first game|play (a game )?with (your |the )?(help|guidance))\b/)) return out('', { action: 'guided' });
     if (has(/^((can|could|would) you |please )*(teach me|teach me (go|something)( about go)?|teaching mode|start (the )?(teaching|tutorial|lessons?)( mode)?|learn go|(i am|i'?m) (a )?beginner|new to go|(i want|i would like|i'?d like) to learn( go| how to play( go)?)?)( please)?$/)) return out('', { action: 'teach' });
@@ -293,6 +298,7 @@
     const point = L => relabel(describePoint(E, info.s, info.marks[L], info.s.turn));
     const m = String(text).match(/\b(?:[Aa]t|[Aa]bout|[Pp]oint|[Oo]n|[Pp]lays?|[Pp]laying|[Tt]ry|[Mm]ove)\s+([A-F])\b(?:\s*(?:,|or|and|&)\s*([A-F])\b)?/);
     const asked = m ? [m[1], m[2]].filter(Boolean) : [];
+    if (has(COURSE_RE)) return out('', { action: 'course' });
     if (has(/\b(explain|more detail|in detail|don'?t understand|do not understand|confus|not sure|elaborate|clarify|don'?t get|what does this mean|what is going on)\b/)) return out(LESSON_MORE[info.id] || T('lesson-help.ask-point'));
     if ((info.id === 'strategy' || info.id === 'opening' || info.id === 'firstmove') && FIRST_MOVE_RE.test(t) && has(/\b(detail|explain|elaborate|more|why|reasoning|reason)\b/)) return out(FIRST_MOVE_DETAIL);
     if (info.id === 'strategy' && has(/\b(where|first move|start|begin|open)\b/)) return out(T('lesson-help.strategy-where'));
