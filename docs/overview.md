@@ -184,6 +184,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in chapters, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
+  Lessons ask rather than show (Boon, 14 Dec 2026): Lesson 3, Capturing a stone, shows no liberty dots, names atari and has the
+  learner find the last liberty (the Hint button still shows it). **Waiting** (on the artifact).
 - **The teacher of the rules**: `curriculum.js`, `teach.js`, `teachui.js` (scripted steps; "basic rules"). **Live.**
 - **Guided first game**: `guide.js`. **Live** (still uses the old easy level).
 - **Explore a move**: `explore.js`, `exploreui.js` (follow a move through a few replies on a copy of the game). **Live.**
@@ -234,7 +236,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   `text.js` (the wording), `index.html`. Design: calm and light, square corners, no borders, buttons as plain words. **Live.**
 - **Board side** (`boardside.js`): with the screen on its side, the chat is on the left and the board on the right (Boon,
   14 Dec 2026); Settings > Board > "Swap board and chat" puts the board on the left, remembered on the device. The full-screen
-  board (boardbig.js) is unchanged. **Waiting** (on the branch).
+  board (boardbig.js) is unchanged. **Live** (14 Dec 2026).
 - **Wording**: every sentence the app shows is in `docs/text/en/*.md`; run `node make-text.js` after changing one (it rebuilds
   `text-data.js`). **Live.**
 - **Logo**: two realistic overlapping stones on a grid cross (`logo-mark.svg`, `docs/logo.svg`, icons by `make-icons.js`).
@@ -293,7 +295,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
-| new | Board on the right, chat on the left, with a Swap button in Settings (`claude/optimistic-edison-p1lm78`) | Waiting for Boon |
+| new | Lesson 3 (Capturing a stone): no liberty dots; the learner finds the last liberty; atari named (`claude/optimistic-edison-p1lm78`) | On the artifact; waiting for Boon |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |

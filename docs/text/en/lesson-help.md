@@ -13,7 +13,7 @@ Each stone sits on a crossing of two lines, so a 9×9 board has 81 points. Black
 Count liberties by looking up, down, left and right of a stone. A stone in the middle has 4, on an edge 3, in a corner 2. Connected stones share their liberties, and the number matters because a group with none is captured.
 
 ## capture
-To capture, fill the last empty point beside the enemy stone. The white stone already has black stones on three sides, so the one green dot is the capture point.
+To capture, fill the last empty point beside the enemy stone. Look up, down, left and right of the white stone: black stones are on three sides, so only one of those points is empty. The white stone is in atari, and that empty point is where you capture it.
 
 ## groups
 Two stones that touch along a line are one group. The white pair shares its liberties, and only one is left, at the bottom. Fill it and the whole group comes off the board at once.

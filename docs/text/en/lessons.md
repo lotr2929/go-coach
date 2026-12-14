@@ -110,18 +110,18 @@ Capturing a stone
 ## capture.text
 You capture an enemy stone by taking away its last liberty. When a stone has no liberties left, it is captured: it is removed from the board, and you keep it as a prisoner.
 
-Look at the white stone in the middle of the board. Black stones are on three of its sides, so it has only one liberty left. The green dot shows where.
+Look at the white stone in the middle of the board. Count its liberties: look straight up, down, left and right of it. How many of those points are still empty?
 
-If you place a black stone on that last liberty, the white stone has nowhere left to breathe, and you capture it.
+A stone with only one liberty left is in atari. Atari is a warning: “you can be captured next move.” This white stone is in atari, and it is your turn.
 
 ## capture.task
-Capture the white stone by placing a Black stone on its last liberty (the green dot).
+Find the white stone’s last liberty and play a Black stone there to capture it.
 
 ## capture.done
-Captured. The white stone was removed and you now hold one prisoner. Capturing stones is how you win fights.
+Captured. The white stone was in atari, and you took its last liberty, so it was removed and you now hold one prisoner. Whenever an enemy stone is in atari, look whether you can capture it.
 
 ## capture.not-yet
-Not yet. Place your stone on the green dot: that is the white stone’s last liberty.
+Not yet: the white stone still has a liberty. Look straight up, down, left and right of it. Three sides are already black. Which side is still empty?
 
 ## groups.title
 Groups
@@ -146,7 +146,7 @@ The white group has one liberty left. Place your stone on the green dot.
 Atari and escape
 
 ## atari.text
-When a stone or group has only one liberty left, it is in atari. This is the Go word for “you are about to be captured”. If it is the opponent’s turn, they can capture it with their next move.
+You met atari in Capturing a stone: when a stone or group has only one liberty left, it is in atari. This is the Go word for “you are about to be captured”. If it is the opponent’s turn, they can capture it with their next move.
 
 Here the black stone is in atari. White has stones on three sides. The red dot shows its last liberty (a green dot is a normal liberty, a red dot means only one is left).
 

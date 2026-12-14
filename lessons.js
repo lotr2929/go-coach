@@ -56,7 +56,7 @@
       }
     },
     {
-      id: 'capture', n: N, turn: 1, solo: true, libs: true,
+      id: 'capture', n: N, turn: 1, solo: true, /* no liberty dots: the learner finds the last liberty (Boon, 14 Dec 2026) */
       black: M.pts([[1, 2], [2, 1], [3, 2]]), white: M.pts([[2, 2]]),
       hint: M.pts([[2, 3]]),
       solution: M.pts([[2, 3]]),
