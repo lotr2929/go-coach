@@ -55,3 +55,6 @@ Could not send the message. Check your connection and try again.
 
 ## too-many
 That is the most messages for today. Please try again tomorrow.
+
+## unanswered
+Go Coach could not answer this question: {question}

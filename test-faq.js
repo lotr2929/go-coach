@@ -60,6 +60,9 @@ module.exports = async function (t) {
       'who is winning': 'analyse', 'review my game': 'review', 'show my mistakes': 'review', 'new game 13x13': 'new', 'start a 19x19 game as white': 'new',
       'am I in danger?': 'weak', 'play both sides': 'both', 'why did you play there?': 'why', 'famous games': 'kifu' };
     for (const [q, a] of Object.entries(acts)) assert.strictEqual(ask(q).action, a, '"' + q + '"');
+    const miss = ask('banana bread recipe');
+    assert(miss.unanswered && /outside the scope of my programming/.test(miss.text) && /send a copy of it to the developer/.test(miss.text), 'unanswered: the offer to send it on');
+    assert(!ask('what is ko?').unanswered && !ask('hint').unanswered);
     for (const q of ['what is ko?', 'How is it scored?', 'what is a ladder', 'do my stones have enough liberties?']) assert(!FAQ.IDS.includes(ask(q).topic), '"' + q + '" is not a question for faq.js');
   });
 };

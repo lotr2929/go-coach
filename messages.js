@@ -94,6 +94,11 @@
     return [...document.querySelectorAll('#chat .chatLog .now .msg')].slice(-8)
       .map(n => (n.classList.contains('user') ? 'You: ' : 'Coach: ') + (n.textContent || '').trim().slice(0, 300));
   }
+  /* When the coach cannot answer, it offers to pass the question on (unanswered.js, Boon, 14 Dec 2026): it arrives here as a
+     message, with the board position and the last chat lines, and the reply comes back in the envelope like any other. */
+  G.sendToDeveloper = q => rpc('gocoach_msg_send', {
+    p_owner: owner(), p_name: G.userName ? G.userName() : '', p_body: T('unanswered', { question: q }), p_sgf: position(), p_chat: chatLines()
+  }).then(() => { checkUnread(); });
   sendBtn.onclick = async () => {
     const body = box.value.trim();
     if (!body) { box.focus(); return; }

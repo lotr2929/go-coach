@@ -45,3 +45,18 @@ Pull down to see earlier sessions
 
 ## welcome-head
 Welcome
+
+## unanswered-yes
+Yes, send it
+
+## unanswered-no
+No, thanks
+
+## unanswered-sent
+Sent. Thank you: it will help improve Go Coach. If there is a reply, it will appear in the envelope at the top.
+
+## unanswered-failed
+It could not be sent just now. Check your connection, or write it in the envelope at the top.
+
+## unanswered-declined
+All right. Ask me something else whenever you like.

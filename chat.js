@@ -129,6 +129,7 @@
     const q = text.trim();
     if (!q) return;
     G.chatRecord('user', q); /* your question heads the exchange; the coach's answers go under it */
+    if (G.unansweredAsk && G.unansweredAsk(q)) return; /* yes or no to "send it to the developer?" (unanswered.js) */
     const info = G.lessonInfo();
     const teaching = !!(G.teaching && G.teaching.on), exploring = !!(G.exploring && G.exploring.on), kifu = !!(G.kifu && G.kifu.on), setup = !!(G.setupOn && G.setupOn());
     if (teaching && G.teaching.ask(q)) return;
@@ -144,6 +145,7 @@
     const f = r.action ? (info ? LESSON_ACTIONS : held ? TEACH_ACTIONS : PLAY_ACTIONS)[r.action] : null;
     if (r.action && !f) return say(T('game-only'));
     if (r.text) say(r.text);
+    if (r.unanswered && G.offerToDeveloper) G.offerToDeveloper(q);
     if (f && !['history', 'kifu'].includes(r.action) && G.pageOpen()) G.closePage();
     if (f) f(r.arg);
   }

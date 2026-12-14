@@ -205,7 +205,7 @@
     const term = findTerm(t);
     if (term) return out(term.t, { topic: term.w[0] });
     const lib = library().reply(t); if (lib) return out(lib.text, { topic: lib.topic });
-    return out(FALLBACK);
+    return out(FALLBACK, { unanswered: true }); /* the chat offers to send it to the developer (unanswered.js) */
   }
 
   /* What would a move at idx do? Uses the engine E and the game state s. */

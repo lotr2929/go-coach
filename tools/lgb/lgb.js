@@ -1,6 +1,6 @@
 /* Live Go Board: Go Coach with Claude as the coach. Only in the claude.ai copy (the mock-up), never in Go Coach itself.
-   What you type in "Ask your coach" goes to Claude, with the board position, when Go Coach's own coach cannot answer it;
-   Claude's answers appear in the chat. Everything Go Coach answers itself (requests, terms, questions, library) stays local. */
+   Only a message starting "Ask Claude" goes to Claude, with the board position; Claude's answers appear in the chat.
+   Everything else is answered by Go Coach's own coach, as on the website. */
 (() => {
   'use strict';
   const G = window.GC, C = window.GoCoach;
@@ -32,25 +32,19 @@
     try { localStorage.setItem('lgbThread', threadId); } catch (e) {}
   }
 
-  /* What Go Coach's own coach can answer stays with Go Coach (Boon, 14 Dec 2026, so the question store and the library can be
-     tried here): a request it runs, a Go term, a question from faq.js, a library article, and "tell me more" after one of its
-     own answers. Only what it cannot answer goes to Claude. */
-  const T = k => window.GoText.T(k);
-  const MORE = /\b(tell me more|more detail|in detail|elaborate|go on|in more depth|explain (that|it|more))\b/i;
-  let lastLocal = false;
-  function isAppRequest(q) {
-    if (G.suggestWord && G.suggestWord(q)) return true; /* "No suggestions" / "Show suggestions" (coaching.js) */
-    if (lastLocal && MORE.test(q)) return true;
-    try {
-      const r = C.reply(q, { n: (G.Play && G.Play.s && G.Play.s.n) || 9 });
-      return !!(r && (r.action || (r.text && r.text !== T('coach.fallback') && r.text !== T('coach.more-what'))));
-    } catch (e) { return false; }
-  }
+  /* Only "Ask Claude" goes to Claude (Boon, 14 Dec 2026); everything else is Go Coach's own coach, exactly as on the website.
+     "Ask Claude <question>" sends that question. "Ask Claude" alone sends the previous question (not counting a yes or no to
+     the coach's "send it to the developer?" offer, so after that it is the question Go Coach could not answer). */
+  const ASK = /^\s*ask claude\b[\s:,.\-]*(.*)$/i, YESNO = /^(y|yes|yeah|yep|sure|ok|okay|please|yes please|send|send it|go ahead|n|no|nope|no thanks|no thank you|yes, send it|no, thanks)\W*$/i;
+  let lastQ = '';
   const local = G.askCoach;
   G.askCoach = q => {
-    if (!ok || isAppRequest(q)) { lastLocal = true; return local ? local(q) : false; }
-    lastLocal = false;
-    sendToClaude(q).then(() => toast('Sent to Claude. The answer will appear in the chat.'))
+    const m = ASK.exec(q);
+    if (!m) { if (!YESNO.test(q.trim())) lastQ = q.trim(); return local ? local(q) : false; }
+    const text = m[1].trim() || lastQ;
+    if (!text) { G.chatRecord('coach', 'Type your question after "Ask Claude", or ask Go Coach first and then type "Ask Claude".'); return true; }
+    if (!ok) { G.chatRecord('coach', 'Claude can only be asked inside claude.ai.'); return true; }
+    sendToClaude(text).then(() => toast('Sent to Claude. The answer will appear in the chat.'))
       .catch(e => {
         G.chatRecord('coach', e && e.code === 'consent_required'
           ? 'Allow this page to comment for you (the prompt at the top), then ask again.'

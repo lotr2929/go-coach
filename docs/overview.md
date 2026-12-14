@@ -107,8 +107,11 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   gives the whole article, also after a Go term. It is the coach's last resort before "I don't know", except that a very
   good match for a question (such as "ladder breaker") comes straight after the question store. A new article needs no code.
   **Waiting** (on the artifact, PR #77).
-- **On the artifact**, typed messages go to Claude only when Go Coach's own coach cannot answer them (tools/lgb/lgb.js, Boon,
-  14 Dec 2026), so the question store and the library can be tried there.
+- **When the coach cannot answer** (Boon, 14 Dec 2026): "I'm sorry, this question is outside the scope of my programming. Can I
+  send a copy of it to the developer so that they can improve the app?" with "Yes, send it" / "No, thanks" (`unanswered.js`);
+  yes sends it as an envelope message with the position and chat (`messages.js` G.sendToDeveloper). **Waiting** (PR #77).
+- **On the artifact**, only a message starting "Ask Claude" goes to Claude (tools/lgb/lgb.js, Boon, 14 Dec 2026): alone, it
+  sends the previous question; "Ask Claude <question>" sends that one. Everything else is Go Coach's own coach.
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
