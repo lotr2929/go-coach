@@ -151,7 +151,10 @@
     });
     items.push({ head: true, label: 'Then: a whole game', note: 'A real game against the computer, scored at the end.' });
     items.push({ label: '•  Play a whole game', run: wholeGame });
-    G.chatMenu(items, 'The Basic course');
+    /* Lessons and the Basic course are one list (Boon, 14 Dec 2026): the course, then the lessons by grade. Learn by playing's
+       Level 1 is left out: it is the course's whole game. */
+    if (G.lessonFiles) items.push(...G.lessonFiles.menuItems().filter(x => x.label !== 'Learn by playing' && !/Level 1 \(30 kyu\)/.test(x.label)));
+    G.chatMenu(items, 'Lessons');
   }
   function wholeGame() {
     if (G.Lesson && G.Lesson.on) G.exitLesson();
@@ -172,7 +175,7 @@
   const nextBtn = document.getElementById('btnLNext'), menuBtn = document.getElementById('btnLMenu');
   if (nextBtn) nextBtn.onclick = () => G.lessonNext();
   const menuOld = menuBtn && menuBtn.onclick;
-  if (menuBtn) menuBtn.onclick = e => (inCourse() ? menu() : menuOld && menuOld(e));
+  if (menuBtn) menuBtn.onclick = e => (inPuzzles() ? menuOld && menuOld(e) : menu());
   /* The last lesson's button says what comes next. */
   if (nextBtn) new MutationObserver(() => {
     const L = cur();
