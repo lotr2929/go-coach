@@ -105,6 +105,8 @@
     return (n - row) * n + col;
   }
   const DEFINE_RE = /\b(what (does|do) .+ mean|what is meant by|meaning of|definition of|define)\b|^(what('s| is| are)|whats) (a |an |the )?[a-z']+$/;
+  /* The coach's questions and answers (faq.js, answers in faq.md). */
+  const faq = () => (typeof GoFAQ !== 'undefined' ? GoFAQ : typeof require === 'function' ? require('./faq.js') : { reply: () => null, more: () => null });
   const coordName = (n, i) => LETTERS[i % n] + (n - ((i / n) | 0));
   const out = (text, extra) => Object.assign({ text }, extra || {});
 
@@ -127,6 +129,8 @@
        (so "what is kifu?" explains the word, while "kifu" alone still opens the famous games). Only clear questions about a
        word count: "what does X mean", "meaning of X", "define X", or "what is" followed by a single word. */
     if (has(DEFINE_RE)) { const term = findTerm(t); if (term) return out(term.t, { topic: term.w[0] }); }
+    /* A question the coach has an answer for (faq.js), before "tell me more", so "tell me more about X" gets X's longer answer. */
+    { const f = faq().reply(t); if (f) return out(f.text, { topic: f.topic }); }
     /* Play both sides: on the other side's turn the coach marks its best moves and you choose (play.js). */
     if (has(/\b(play (both|two) sides|both sides|let me (choose|pick|play) (the )?(computer'?s|white'?s|black'?s|opponent'?s|other side'?s|its|both) moves?)\b/)) return out('', { action: 'both', arg: true });
     if (has(/^(the )?computer plays?( again)?$|\blet the computer play\b|\bstop (playing )?both sides\b/)) return out('', { action: 'both', arg: false });
@@ -140,6 +144,7 @@
     if (has(/\b(squares?|ownership)\b/)) return out(SQUARES, { topic: 'territory' });
     if (has(/\b(more detail|in detail|tell me more|elaborate|expand|go on|in more depth|explain (that|it|more))\b/)) {
       if (ctx.topic && TOPIC_MORE[ctx.topic]) return out(TOPIC_MORE[ctx.topic], { topic: ctx.topic });
+      const fm = ctx.topic && faq().more(ctx.topic); if (fm) return out(fm, { topic: ctx.topic });
       return out(T('coach.more-what'));
     }
     if (has(/\b(undo|take back|takeback|go back)\b/)) return out(T('coach.undo'), { action: 'undo' });

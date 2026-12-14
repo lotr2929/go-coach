@@ -94,6 +94,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   message", a point such as "D4", a letter A to E). Boon's rule: anything the app has, asked for in plain words, should take the
   player there; add the obvious phrasings and a test with every feature. **Live.** Forgiving spelling slips and "Did you mean"
   buttons: **Waiting** (PR #62, `understand.js`).
+- **The coach's questions and answers** (Boon, 14 Dec 2026: no FAQ page; the questions are kept and the coach uses them, so it
+  seems more intelligent): `faq.js` (the words the coach listens for, one entry per question) and `docs/text/en/faq.md` (a short
+  answer and a longer one for "tell me more"). Checked before "tell me more", so "tell me more about X" gets X's longer answer.
+  First entry: the Monte Carlo method (the score estimate and how the computer chooses). **Waiting** (PR #75).
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
@@ -242,7 +246,8 @@ automatically). For this to work the artifact must be the website plus the trial
 from `main` (`tools/lgb/build.js`) so the two never drift apart.
 
 The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoever publishes to the board updates it in the
-same publish, so Boon can see after ↻ Refresh that he has the latest version.
+same publish, so Boon can see after ↻ Refresh that he has the latest version. The same stamp shows under "Go Coach" on the board itself
+(Boon, 14 Dec 2026: the title is cut short on a phone); `tools/lgb/build.js` writes it at every build, so rebuild before publishing.
 
 ## Work waiting in pull requests (1 Dec 2026)
 
@@ -250,6 +255,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
+| #75 | The coach's questions and answers (faq.js, faq.md); first entry the Monte Carlo method | Waiting for Boon |
 | #70 | Suggestions A to E: a specific explanation for each move, with points compared with A | On the board; waiting for Boon |
 | #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
