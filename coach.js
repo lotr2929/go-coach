@@ -107,6 +107,8 @@
   const DEFINE_RE = /\b(what (does|do) .+ mean|what is meant by|meaning of|definition of|define)\b|^(what('s| is| are)|whats) (a |an |the )?[a-z']+$/;
   /* The coach's questions and answers (faq.js, answers in faq.md). */
   const faq = () => (typeof GoFAQ !== 'undefined' ? GoFAQ : typeof require === 'function' ? require('./faq.js') : { reply: () => null, more: () => null });
+  /* The library search (library.js, articles in library.md): the coach's last resort before saying it does not know. */
+  const library = () => (typeof GoLibrary !== 'undefined' ? GoLibrary : typeof require === 'function' ? require('./library.js') : { reply: () => null, more: () => null });
   const coordName = (n, i) => LETTERS[i % n] + (n - ((i / n) | 0));
   const out = (text, extra) => Object.assign({ text }, extra || {});
 
@@ -131,6 +133,11 @@
     if (has(DEFINE_RE)) { const term = findTerm(t); if (term) return out(term.t, { topic: term.w[0] }); }
     /* A question the coach has an answer for (faq.js), before "tell me more", so "tell me more about X" gets X's longer answer. */
     { const f = faq().reply(t); if (f) return out(f.text, { topic: f.topic }); }
+    /* For a question (not a request), a very good match in the library, such as "ladder breaker" or "ko threat", beats the
+       short Go-term answers below; a named shape ("false eye", "empty triangle", not "shape" itself) keeps its own answer. */
+    if ((question || /^(which|who|when|where|are)\b/.test(t)) && !shapeTerms().filter(x => x.w[0] !== 'shape').includes(findTerm(t))) {
+      const lib = library().reply(t, true); if (lib) return out(lib.text, { topic: lib.topic });
+    }
     /* Play both sides: on the other side's turn the coach marks its best moves and you choose (play.js). */
     if (has(/\b(play (both|two) sides|both sides|let me (choose|pick|play) (the )?(computer'?s|white'?s|black'?s|opponent'?s|other side'?s|its|both) moves?)\b/)) return out('', { action: 'both', arg: true });
     if (has(/^(the )?computer plays?( again)?$|\blet the computer play\b|\bstop (playing )?both sides\b/)) return out('', { action: 'both', arg: false });
@@ -145,6 +152,8 @@
     if (has(/\b(more detail|in detail|tell me more|elaborate|expand|go on|in more depth|explain (that|it|more))\b/)) {
       if (ctx.topic && TOPIC_MORE[ctx.topic]) return out(TOPIC_MORE[ctx.topic], { topic: ctx.topic });
       const fm = ctx.topic && faq().more(ctx.topic); if (fm) return out(fm, { topic: ctx.topic });
+      /* The whole library article: about what was just answered, or about the subject named ("tell me more about ladders"). */
+      const lm = library().more(ctx.topic) || library().more(t); if (lm) return out(lm.text, { topic: lm.topic });
       return out(T('coach.more-what'));
     }
     if (has(/\b(undo|take back|takeback|go back)\b/)) return out(T('coach.undo'), { action: 'undo' });
@@ -195,6 +204,7 @@
     if (has(/^(help|\?)$|\bwhat can (you|i)\b|\bhow do i use (you|this|the coach)\b/)) return out(HELP);
     const term = findTerm(t);
     if (term) return out(term.t, { topic: term.w[0] });
+    const lib = library().reply(t); if (lib) return out(lib.text, { topic: lib.topic });
     return out(FALLBACK);
   }
 

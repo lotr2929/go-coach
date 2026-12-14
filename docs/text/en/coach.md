@@ -65,6 +65,9 @@ One eye is not enough. The opponent fills the outside liberties until your group
 ## more.komi
 Black moves first, which is worth roughly 6 to 7 points on a normal board, so White receives komi as compensation. The half point (6.5 or 7.5) means a draw is impossible.
 
+## library-more
+From the Go Coach library. Say "tell me more" for the whole article.
+
 ## more-what
 More detail about what? Ask about a Go term (for example "what is ko?"), the first move, or a point on the board.
 

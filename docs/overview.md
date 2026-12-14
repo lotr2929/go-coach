@@ -100,6 +100,13 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   more"). Checked straight after "what does X mean", so key words must never be only a request's words (test-faq.js checks the
   requests still work). 39 questions: how Go Coach works, the rules, playing well, and Go's world (etiquette, equipment,
   AlphaGo, players, clubs, books). **Live** (14 Dec 2026).
+- **The library** (Boon, 14 Dec 2026: "route 2", the furthest the coach can go without AI): `library.js` searches the articles in
+  `docs/text/en/library.md` (28 so far: rules, liberties, atari, ko, eyes, eye shapes, seki, ladder, net, snapback, races,
+  connecting, shape, opening, joseki, influence, middle game, sente, endgame, counting, komi, ranks, time, history, computers,
+  players, proverbs, learning) by word matching (BM25 with Go synonyms; no AI) and shows the best paragraph; "tell me more"
+  gives the whole article, also after a Go term. It is the coach's last resort before "I don't know", except that a very
+  good match for a question (such as "ladder breaker") comes straight after the question store. A new article needs no code.
+  **Waiting** (on the artifact, PR #77).
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
