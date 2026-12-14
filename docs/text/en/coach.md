@@ -68,6 +68,9 @@ Black moves first, which is worth roughly 6 to 7 points on a normal board, so Wh
 ## library-more
 From the Go Coach library. Say "tell me more" for the whole article.
 
+## help-more
+From Go Coach's help. Say "tell me more" for the whole page, or "5" for the tour of the screen.
+
 ## more-what
 More detail about what? Ask about a Go term (for example "what is ko?"), the first move, or a point on the board.
 
