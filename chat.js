@@ -83,6 +83,8 @@
       G.openNewDialog();
     },
     menu: () => G.showMenu(),
+    course: () => G.courseMenu(),
+    learnplay: () => G.learnByPlaying(),
     lesson: arg => { const i = lessonIndex(arg); if (i >= 0) G.openLesson(i); else G.showMenu(); },
     teach: () => G.showMenu(), /* "Teach me" goes straight to the lessons (Boon, 25 Nov 2026) */
     rules: () => G.startTeaching(),
@@ -106,6 +108,8 @@
     play: idx => G.onLessonTap(idx),
     set: arg => { Object.assign(settings, arg); saveSettings(); },
     menu: () => G.showMenu(),
+    course: () => G.courseMenu(),
+    learnplay: () => G.learnByPlaying(),
     lesson: arg => { const i = lessonIndex(arg); if (i >= 0) G.openLesson(i); else G.showMenu(); },
     exit: () => G.exitLesson(),
     teach: () => G.showMenu(),
@@ -137,6 +141,7 @@
     if (exploring && G.exploring.ask(q)) return;
     if (kifu && G.kifu.ask(q)) return;
     const held = teaching || exploring || kifu || setup;
+    if (!info && !held && G.rulesAsk && G.rulesAsk(q)) return; /* "Rules", "Use Japanese rules" (rulesets.js) */
     if (!info && !held && G.welcomeAsk && G.welcomeAsk(q)) return; /* 1 to 5, help, and the welcome's requests in words */
     if (!info && !held && G.askCoach && G.askCoach(q)) return;
     if (!info && !held && G.focus === 'move' && G.lastExplain && MORE_RE.test(q)) return say(deepDive(G.lastExplain));

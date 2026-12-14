@@ -1,40 +1,20 @@
-/* The artifact: the chat in sections (Boon, 13 Dec 2026). Being tried here before it goes into Go Coach.
+/* Go Coach — the chat in sections (Boon, 13 Dec 2026; tried on the artifact first).
    The chat used to fold message by message: only the newest coach's message stayed open, so an explanation folded away as soon
    as the task after it arrived, and nothing showed what was finished. Now it folds by topic:
    - A section starts with each thing you start: something you type, or a lesson, puzzle or course that opens. It has a heading
      bar with its title and its state: "✓ Done", "✓ Answered".
    - The section you are in stays open in full (only the coach's "Position" and "Your move" notes in a game still fold).
    - Earlier sections fold to their heading bar, greyed once dealt with; tap a bar to open or close it. A section still
-     waiting for you ("Your turn") stays open until you move on.
+     waiting for you stays open until you move on.
    - When a new section starts, the chat shows it from its heading, so you read the explanation first.
-   It only arranges what chatlog.js draws (the current session, .now); the history and what is kept are unchanged. */
+   It only arranges what chatlog.js draws (the current session, .now); the history and what is kept are unchanged.
+   Its look is in panels.css; its words in docs/text/en/sections.md. The headings it recognises (HEAD_RE) are the coach's own. */
 (() => {
   'use strict';
   const G = window.GC;
-  const box = document.querySelector('#chat .chatLog:not(#lgbMoves)'); /* not the moves panel (mock.js), which shares the class */
+  const T = (k, v) => window.GoText.T('sections.' + k, v);
+  const box = document.querySelector('#chat .chatLog:not(#movesPanel)'); /* not the moves panel (movespanel.js), which shares the class */
   if (!box) return;
-  const css = document.createElement('style');
-  css.textContent = [
-    '.chatLog .sec { margin: 6px 0; }',
-    '.chatLog .secHead { display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; padding: 4px 0 3px; border: 0; border-bottom: 1px solid var(--line, #0002); border-radius: 0; background: none; box-shadow: none; font: inherit; color: inherit; cursor: pointer; }',
-    '.chatLog .secHead .t { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
-    '.chatLog .secHead .st { flex: none; font-size: .8rem; color: var(--mute); }',
-    '.chatLog .secHead .st.turn { color: var(--accent); font-weight: 600; }',
-    '.chatLog .secHead .car { flex: none; color: var(--mute); font-size: .8rem; }',
-    '.chatLog .sec.shut > .secBody { display: none; }',
-    '.chatLog .sec.shut.done > .secHead { opacity: .6; }',
-    '.chatLog .sec.shut > .secHead .t { font-weight: 400; }',
-    /* inside an open section every message shows in full, apart from a game's "Position" and "Your move" notes */
-    '.chatLog .sec:not(.shut) .msg.clip:not([data-head="1"]) { display: block; -webkit-line-clamp: unset; overflow: visible; font-style: normal; padding: 9px 13px; margin: 8px 0; }',
-    '.chatLog .sec:not(.shut) .msg.clip:not([data-head="1"])::before { content: none; }',
-    '.chatLog .sec:not(.shut) .msg.menu.clip > * { display: revert; }',
-    '.chatLog .sec:not(.shut) .msg.clip .welcomeChoices { display: revert; }',
-    /* no dotted underline and no folding by a tap inside an open section: the dotted underline means "tap to open" */
-    '.chatLog .sec:not(.shut) .msg.coach:not([data-head="1"]) { text-decoration: none; cursor: default; }',
-    /* an open section's bar shows only its state: its first line (what you asked, or the lesson's heading) is just below */
-    '.chatLog .sec:not(.shut) > .secHead .t { visibility: hidden; }'
-  ].join('\n');
-  document.head.append(css);
 
   const HEAD_RE = /^\**(Step \d+:[^\n]*|Lesson \d+ of \d+[^\n]*|Lesson by grade:[^\n]*|Puzzle:[^\n]*|The Basic course[^\n]*|Learn by playing[^\n]*|Teaching mode[^\n]*)/;
   const plain = t => t.replace(/\*\*/g, '').replace(/[.:]\s*$/, '').trim();
@@ -82,7 +62,8 @@
         else { begin(n, 'lesson', title); cur.lesson = lessonOf(n); }
         cur.nodes.push(n); continue;
       }
-      if (!cur || cur.kind === 'start') begin(n, coach && /Welcome/.test(text.slice(0, 20)) ? 'welcome' : 'note', coach && /Welcome/.test(text.slice(0, 20)) ? 'Welcome' : plain(text.split('\n')[0]).slice(0, 60));
+      const welcome = coach && text.slice(0, 20).includes(T('welcome'));
+      if (!cur || cur.kind === 'start') begin(n, welcome ? 'welcome' : 'note', welcome ? T('welcome') : plain(text.split('\n')[0]).slice(0, 60));
       cur.nodes.push(n);
     }
     return out;
@@ -90,13 +71,13 @@
   function status(s, last) {
     const L = G.Lesson;
     if (s.kind === 'lesson' && s.lesson) {
-      if (L && L.done && L.done.has(s.lesson)) return ['✓ Done', 'done'];
+      if (L && L.done && L.done.has(s.lesson)) return [T('done'), 'done'];
       const now = L && L.on && G.LS.list[L.idx];
       if (now && now.id === s.lesson && now.type === 'info') return ['', ''];
       if (now && now.id === s.lesson && L.status !== 'win') return ['', 'turn']; /* still open for you, with no label (Boon found "Your turn" confusing) */
-      return [last ? '' : 'Not finished', ''];
+      return [last ? '' : T('not-finished'), ''];
     }
-    if (s.kind === 'ask') return s.nodes.some(n => n.classList && n.classList.contains('coach')) ? ['✓ Answered', 'done'] : ['Waiting for the coach', ''];
+    if (s.kind === 'ask') return s.nodes.some(n => n.classList && n.classList.contains('coach')) ? [T('answered'), 'done'] : [T('waiting'), ''];
     return ['', 'done'];
   }
   function organise() {
@@ -118,7 +99,7 @@
       w.className = 'sec' + (cls === 'done' ? ' done' : '');
       const head = document.createElement('button');
       head.type = 'button'; head.className = 'secHead';
-      head.append(Object.assign(document.createElement('span'), { className: 't', textContent: s.title || 'Chat' }),
+      head.append(Object.assign(document.createElement('span'), { className: 't', textContent: s.title || T('chat') }),
         Object.assign(document.createElement('span'), { className: 'st' + (cls === 'turn' ? ' turn' : ''), textContent: st }),
         Object.assign(document.createElement('span'), { className: 'car', textContent: '▾' }));
       const body = document.createElement('div'); body.className = 'secBody';

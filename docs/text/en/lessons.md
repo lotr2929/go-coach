@@ -1,6 +1,6 @@
 # Lessons
 
-The step-by-step 9×9 lessons, in six chapters ("chapter.<name>": the chapter's title and one-line introduction in the lessons menu). For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
+The step-by-step 9×9 lessons. The Basic course puts them in five steps ("step.<name>": the step's title and one-line introduction in the lessons menu). For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
 and what the coach says when the learner plays (".done" when the task is solved, the others when it is not yet).
 Quiz lessons also have their answer options (".options", one per line, in the same order), ".wrong" and ".explain".
 
@@ -8,41 +8,35 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 Words in curly brackets, such as {count}, are filled in by the app: keep them.
 Do not change the order of the quiz options: the app knows which one is right by its place in the list.
 
-## chapter.basics.title
-Basic training
+## step.play.title
+How to play
 
-## chapter.basics.intro
-Know your troops: how stones stand on the board, breathe and are captured, and where to place the first one.
+## step.play.intro
+The board, the stones, taking turns, and how the game is scored.
 
-## chapter.tactics.title
-Tactics
+## step.capture.title
+How to capture stones
 
-## chapter.tactics.intro
-The skirmish: threats, forbidden moves, and the two eyes that keep a group alive.
+## step.capture.intro
+Liberties, capturing, atari, the moves you may not play (suicide) and ko.
 
-## chapter.formations.title
-Formations
+## step.territory.title
+How to capture and protect territory
 
-## chapter.formations.intro
-Judging formations (shape): how stones stand together, where they can be cut, and which shapes waste stones.
+## step.territory.intro
+Where territory is cheapest, closing your borders, and dealing with an invader.
 
-## chapter.terrain.title
-Reading the terrain
+## step.score.title
+How to score
 
-## chapter.terrain.intro
-Mapping: who owns which ground, and when the battle is over.
+## step.score.intro
+Counting stones and territory, neutral points, dead stones, komi, and the rules.
 
-## chapter.reading.title
-Calculating the engagement
+## step.end.title
+When to pass and when to resign
 
-## chapter.reading.intro
-Reading: count the moves before you fight.
-
-## chapter.campaign.title
-Developing strategies
-
-## chapter.campaign.intro
-Strategy: where to begin, and how to give or take a head start.
+## step.end.intro
+How a game ends, when there is nothing left to play, and when to give up gracefully.
 
 ## reason.occupied
 That point is already taken. Stones can only go on empty points.
@@ -110,18 +104,18 @@ Capturing a stone
 ## capture.text
 You capture an enemy stone by taking away its last liberty. When a stone has no liberties left, it is captured: it is removed from the board, and you keep it as a prisoner.
 
-Look at the white stone in the middle of the board. Black stones are on three of its sides, so it has only one liberty left. The green dot shows where.
+Look at the white stone in the middle of the board. Count its liberties: look straight up, down, left and right of it. How many of those points are still empty?
 
-If you place a black stone on that last liberty, the white stone has nowhere left to breathe, and you capture it.
+A stone with only one liberty left is in atari. Atari is a warning: “you can be captured next move.” This white stone is in atari, and it is your turn.
 
 ## capture.task
-Capture the white stone by placing a Black stone on its last liberty (the green dot).
+Find the white stone’s last liberty and play a Black stone there to capture it.
 
 ## capture.done
-Captured. The white stone was removed and you now hold one prisoner. Capturing stones is how you win fights.
+Captured. The white stone was in atari, and you took its last liberty, so it was removed and you now hold one prisoner. Whenever an enemy stone is in atari, look whether you can capture it.
 
 ## capture.not-yet
-Not yet. Place your stone on the green dot: that is the white stone’s last liberty.
+Not yet: the white stone still has a liberty. Look straight up, down, left and right of it. Three sides are already black. Which side is still empty?
 
 ## groups.title
 Groups
@@ -146,7 +140,7 @@ The white group has one liberty left. Place your stone on the green dot.
 Atari and escape
 
 ## atari.text
-When a stone or group has only one liberty left, it is in atari. This is the Go word for “you are about to be captured”. If it is the opponent’s turn, they can capture it with their next move.
+You met atari in Capturing a stone: when a stone or group has only one liberty left, it is in atari. This is the Go word for “you are about to be captured”. If it is the opponent’s turn, they can capture it with their next move.
 
 Here the black stone is in atari. White has stones on three sides. The red dot shows its last liberty (a green dot is a normal liberty, a red dot means only one is left).
 
@@ -534,3 +528,102 @@ That is a point away from the corners. It can work, but corners make territory w
 
 ## firstmove.close
 Close, but a point on the third or fourth line works better. Press Reset and try again.
+
+## aim.title
+The aim of the game
+
+## aim.text
+Go has very few rules. Black plays first, then the players take turns, one stone at a time. Once placed, a stone never moves; it leaves the board only if it is captured.
+
+The aim is to surround more of the board than your opponent. The empty points you fence in are your territory. Stones are your fence posts: they do not need to touch, as long as the gaps are too small for the opponent to get through.
+
+Instead of playing a stone you may pass. When both players pass one after the other, the game is over and is counted. You will learn all of that, step by step.
+
+## invade.title
+Capture the invader
+
+## invade.text
+Black has walled in the bottom-left corner: everything inside the wall is Black's territory. But White has played a stone inside it, at B2. That is called an invasion.
+
+An invading stone is not dangerous if it cannot make a living group. This one has only two liberties (they show as dots), and it is surrounded by your stones. Take away both liberties and it is captured, and your territory is safe again.
+
+## invade.task
+Capture the white stone at B2. (In this lesson you play twice in a row.)
+
+## invade.done
+Captured. The invader has gone, and the corner is all yours again. When your opponent invades, ask: can this stone live? If it cannot, you can capture it, or simply make sure it can never escape.
+
+## invade.atari
+Atari: one liberty left. Now take the last one.
+
+## invade.not-yet
+Take away the white stone's liberties: the empty points right beside it.
+
+## dead.title
+Dead stones
+
+## dead.text
+At the end of a game there are sometimes stones left inside the other side's territory that could never survive: the white stone at A is one. It has no friends nearby and no room to make a living group. Such stones are called dead.
+
+Nobody needs to spend moves capturing them. When the game is counted, dead stones are simply taken off the board and count as prisoners, and the point they stood on counts for the side that surrounds it. Here A is Black's territory.
+
+In Go Coach, after both players pass, the coach marks the stones it thinks are dead. You can tap a group to change that before you confirm the result.
+
+## count.title
+Count a whole game
+
+## count.text
+Here is a finished game on the 9×9 board. Count it the way Go Coach does: each side has its stones on the board plus the empty points that only it surrounds. Then add komi for White: 6.5 points on this board.
+
+## count.task
+Who wins, and by how much?
+
+## count.options
+Black by 1
+White by 5.5
+White by 7.5
+
+## count.wrong
+Not quite. Count Black's stones and Black's empty points, then White's, and remember to add 6.5 to White.
+
+## count.explain
+Black: 10 stones + 31 empty points = 41. White: 9 stones + 31 empty points = 40, plus 6.5 komi = 46.5. White wins by 5.5. Black has more on the board, but not enough to make up the komi for moving first.
+
+## counting.title
+Other ways of counting
+
+## counting.text
+Go Coach counts the way the Chinese rules do (area scoring): stones on the board plus surrounded points. Japanese and Korean rules count differently (territory scoring): only the surrounded points, plus the prisoners you captured. The two ways almost always give the same winner, and differ by a point at most.
+
+You can choose: type "Rules" to see which rules you are playing by, and, for example, "Use Japanese rules" to change. The count at the end of the game follows your choice.
+
+## pass.title
+Is it time to pass?
+
+## pass.text
+Passing says "I have nothing useful left to play". Pass too early and your opponent gets the last useful moves.
+
+Look at Black's wall. It is almost finished, but there is a gap at A, right next to White's wall.
+
+## pass.task
+It is Black's turn. Should Black pass now?
+
+## pass.options
+No: close the gap at A first
+Yes: nothing useful is left
+
+## pass.wrong
+Not yet. What could White do at A if Black passes?
+
+## pass.explain
+If Black passes, White plays A and pushes into Black's side: the shading shows that Black's area is not yet sealed. After Black plays A, every border is closed and nothing useful is left. Now both players should pass.
+
+## resign.title
+When to resign
+
+## resign.text
+You may also end a game early by resigning: you accept that you have lost. Resigning is a normal, polite part of Go, not a failure. Strong players resign when they are clearly behind and see no way back, and the opponent will understand.
+
+How do you know you are clearly behind? Count roughly: your stones and your safe territory against your opponent's. In Coach mode, the bar at the top of the board shows the coach's estimate, for example "+12 ○" when White is about 12 points ahead. Behind by a lot late in the game, with no weak enemy group left to attack, is a good time to resign.
+
+While you are learning, though, it is better to play to the end: counting finished games is how you learn to count. To resign, press Resign.

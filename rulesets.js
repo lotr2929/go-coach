@@ -1,4 +1,4 @@
-/* Live Go Board: choosing the rules by typing (Boon, 1 Dec 2026). Being tried here before it goes into Go Coach.
+/* Go Coach — choosing the rules by typing (Boon, 1 Dec 2026; tried on the artifact first).
    - "Rules", "What rules are we using?" (or "which rules", "rule set") answers with the rules in force and a list to tap.
    - "Use Japanese rules", "Play by Korean rules", "Japanese rules", "Switch to Chinese rules"... sets them at once, mid-game too.
    What follows the choice: the count at the end of the game, the komi, the coach's estimate (the +4.8 bar and Analyse),
@@ -6,18 +6,21 @@
    Two ways of counting lie underneath. Area (Chinese, AGA, Ing, New Zealand): stones on the board plus surrounded points.
    Territory (Japanese, Korean): surrounded points plus prisoners. Over a whole game the two differ by exactly the number of
    stones Black has placed minus those White has placed (handicap stones included), so the estimate converts by that.
-   The wording is in this file only while it is being tried; in Go Coach it goes in docs/text (CLAUDE.md rule 9). */
+   The rules are laid over the engine's own functions here (it counts by area), so the engine itself is unchanged.
+   Wording: docs/text/en/rulesets.md; what the coach recognises in typed messages stays in code (CLAUDE.md rule 9). */
 (() => {
   'use strict';
   const G = window.GC, E = G.E;
+  const T = (k, v) => window.GoText.T('rulesets.' + k, v);
   const RULES = {
-    chinese: { name: 'Chinese', count: 'area', komi: n => (n >= 19 ? 7.5 : 6.5), suicide: false },
-    japanese: { name: 'Japanese', count: 'territory', komi: () => 6.5, suicide: false },
-    korean: { name: 'Korean', count: 'territory', komi: () => 6.5, suicide: false },
-    aga: { name: 'AGA (American)', count: 'area', komi: n => (n >= 19 ? 7.5 : 6.5), suicide: false },
-    ing: { name: 'Ing', count: 'area', komi: n => (n >= 19 ? 7.5 : 6.5), suicide: true },
-    nz: { name: 'New Zealand', count: 'area', komi: n => (n >= 19 ? 7 : 6.5), suicide: true }
+    chinese: { name: T('name.chinese'), count: 'area', komi: n => (n >= 19 ? 7.5 : 6.5), suicide: false },
+    japanese: { name: T('name.japanese'), count: 'territory', komi: () => 6.5, suicide: false },
+    korean: { name: T('name.korean'), count: 'territory', komi: () => 6.5, suicide: false },
+    aga: { name: T('name.aga'), count: 'area', komi: n => (n >= 19 ? 7.5 : 6.5), suicide: false },
+    ing: { name: T('name.ing'), count: 'area', komi: n => (n >= 19 ? 7.5 : 6.5), suicide: true },
+    nz: { name: T('name.nz'), count: 'area', komi: n => (n >= 19 ? 7 : 6.5), suicide: true }
   };
+  const SGF_RU = { chinese: 'Chinese', japanese: 'Japanese', korean: 'Korean', aga: 'AGA', ing: 'Ing', nz: 'NZ' }; /* the SGF names, not wording */
   const ORDER = ['chinese', 'japanese', 'korean', 'aga', 'ing', 'nz'];
   const cur = () => RULES[G.settings.rules] ? G.settings.rules : 'chinese';
   const R = () => RULES[cur()];
@@ -31,7 +34,7 @@
 
   /* ---------- the game record names the rules ---------- */
   const toSGF = E.toSGF;
-  E.toSGF = (s, extra) => toSGF(s, extra).replace('RU[Chinese]', 'RU[' + (cur() === 'nz' ? 'NZ' : cur() === 'aga' ? 'AGA' : R().name) + ']');
+  E.toSGF = (s, extra) => toSGF(s, extra).replace('RU[Chinese]', 'RU[' + SGF_RU[cur()] + ']');
 
   /* ---------- counting ---------- */
   /* Stones placed: Black's minus White's, handicap stones included. Territory result = area result minus this. */
@@ -90,20 +93,19 @@
   /* ---------- the words ---------- */
   function describe(k) {
     const r = RULES[k], s = G.Play && G.Play.s, n = (s && s.n) || G.settings.size || 9;
-    const how = r.count === 'territory' ? 'your surrounded points plus your prisoners count' : 'your stones on the board plus your surrounded points count';
     const komi = s && s.handicap ? 0.5 : r.komi(n);
-    return r.name + ' rules: ' + how + '; komi ' + komi + (r.suicide ? '; suicide moves are allowed' : '') + '.';
+    return T(r.count === 'territory' ? 'describe-territory' : 'describe-area', { name: r.name, komi }) + (r.suicide ? T('describe-suicide') : '') + '.';
   }
   function list() {
-    say('We are playing by ' + describe(cur()) + '\n\nTo change, tap one below or type, for example, "Use Japanese rules". The change applies at once, even in the middle of a game: the score at the end, the komi and the coach\'s estimate all follow it.');
+    say(T('now', { rules: describe(cur()) }));
     const d = document.createElement('div');
     d.className = 'msg coach menu';
-    d.append(Object.assign(document.createElement('strong'), { className: 'menuTitle', textContent: 'Rules' }));
+    d.append(Object.assign(document.createElement('strong'), { className: 'menuTitle', textContent: T('menu-title') }));
     for (const k of ORDER) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'lcard' + (k === cur() ? ' done' : '');
-      b.textContent = RULES[k].name + (RULES[k].count === 'territory' ? ' (territory)' : ' (area)');
-      b.addEventListener('click', () => { G.chatRecord('user', 'Use ' + RULES[k].name + ' rules'); choose(k); });
+      b.textContent = T(RULES[k].count === 'territory' ? 'menu-territory' : 'menu-area', { name: RULES[k].name });
+      b.addEventListener('click', () => { G.chatRecord('user', T('use', { name: RULES[k].name })); choose(k); });
       d.append(b);
     }
     G.chatShow(d);
@@ -116,9 +118,7 @@
     if (G.saveGame) G.saveGame();
     if (G.renderPlay) G.renderPlay();
     if (G.refreshEstimate) G.refreshEstimate();
-    const midGame = s && s.moves.length ? ' This game too: the count at the end will follow it.' : '';
-    say((k === was ? 'We are already playing by ' : 'From now on: ') + describe(k) + midGame +
-      (k === 'ing' ? ' (Ing rules use 8 points of komi with Black winning a tie, which is the same as 7.5 on 19x19; the counting stones are not used here.)' : ''));
+    say(T(k === was ? 'already' : 'from-now', { rules: describe(k) }) + (s && s.moves.length ? ' ' + T('mid-game') : '') + (k === 'ing' ? ' ' + T('ing-note') : ''));
   }
 
   /* What a typed message asks: 'ask', a rules key, or null. */
@@ -131,15 +131,9 @@
     if (m && (/rule|scoring|counting/.test(t) || /^(use|play|switch|change|set|let|i want|please)/.test(t))) return NAMES[m[1]];
     return null;
   }
-  /* The rules words are taken before the welcome's own words (which send "rules" to the step-by-step teacher). */
-  const welcome = G.welcomeAsk;
-  G.welcomeAsk = q => {
-    const w = read(q);
-    if (w === 'ask') { list(); return true; }
-    if (w) { choose(w); return true; }
-    return welcome ? welcome(q) : false;
-  };
+  /* A typed message about the rules (chat.js asks this before the welcome's own words, which send "rules" to the step-by-step teacher). */
+  const ask = q => { const w = read(q); if (w === 'ask') { list(); return true; } if (w) { choose(w); return true; } return false; };
 
   fixKomi(G.Play && G.Play.s);
-  Object.assign(G, { rulesKey: cur, rulesRead: read });
+  Object.assign(G, { rulesKey: cur, rulesRead: read, rulesAsk: ask });
 })();

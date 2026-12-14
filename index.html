@@ -10,6 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panels.css">
 </head>
 <body>
 <header>
@@ -135,6 +136,8 @@
       <input type="range" id="setTerrSecs" min="0" max="9" step="1" aria-describedby="terrHelp">
       <p data-t="screen.accuracy-help" class="small" id="terrHelp">The Territory tab plays random games after every move. A longer time means more games and a steadier map, but a longer wait.</p>
     </div>
+    <h3 class="grp" data-t="screen.set-computer">Computer</h3>
+    <div class="opt inline"><label class="lbl" for="setComputer" data-t="screen.computer-rank">Computer's rank:</label><select id="setComputer"></select></div>
     <h3 class="grp" data-t="screen.set-general">General</h3>
     <div class="row wrap"><button data-t="screen.copy-sgf" type="button" id="btnSGF">Copy game record (SGF)</button></div>
     <div class="opt inline">
@@ -231,5 +234,12 @@
 <script src="update.js"></script>
 <script src="clearboard.js"></script>
 <script src="lessonscore.js"></script>
+<script src="learnplay.js"></script>
+<script src="rulesets.js"></script>
+<script src="stonenote.js"></script>
+<script src="chatsections.js"></script>
+<script src="movespanel.js"></script>
+<script src="coachreact.js"></script>
+<script src="computerrank.js"></script>
 </body>
 </html>

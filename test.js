@@ -108,12 +108,6 @@ async function t(name, fn) {
     assert(/^A false eye/.test(C.reply('what is a false eye', { n: 9 }).text));
     assert(/^An eye is/.test(C.reply('what is an eye', { n: 9 }).text));
   });
-  await t('lessons: every lesson sits in exactly one chapter, in menu order', () => {
-    const ids = LS.CHAPTERS.flatMap(c => c.ids);
-    assert.deepStrictEqual(ids.slice().sort(), LS.list.map(L => L.id).sort(), 'a lesson is missing from the chapters, or listed twice');
-    assert.deepStrictEqual(LS.list.map(L => L.id), ids, 'the list must follow the chapter order');
-    assert.strictEqual(C.reply('lesson 12', { n: 9 }).arg.id, LS.list[11].id, '"lesson 12" must open the twelfth lesson in the menu');
-  });
   await t('lessons: in the tiger’s mouth, a white stone pushed in is in atari', () => {
     const L = LS.list.find(l => l.id === 'tiger'), s = LS.setup(L);
     const [[x, y]] = L.solution;
@@ -164,7 +158,7 @@ async function t(name, fn) {
     assert.strictEqual(ask('can I play D4?').arg, 48);
     assert.strictEqual(ask('play e5').action, 'play');
     assert.deepStrictEqual(ask('start a 13x13 hard game').arg, { size: 13, level: 'hard' });
-    assert.strictEqual(ask('lesson 4').arg.id, 'groups');
+    assert.strictEqual(ask('lesson 4').arg.id, 'capture'); /* the Basic course's order: board, aim, liberties, capture */
     assert(/one liberty/.test(ask('what is atari').text));
     assert(/outside the scope of my programming/.test(ask('blah blah').text));
     assert.strictEqual(ask('Teach me').action, 'teach');
@@ -179,7 +173,7 @@ async function t(name, fn) {
     assert(/corner/.test(ask("what's the first move?").text));
     assert(/Atari is a warning/.test(C.reply('tell me more', { n: 9, topic: 'atari' }).text));
     assert.strictEqual(C.reply('what is ko?', { n: 9 }).topic, 'ko');
-    assert.strictEqual(ask('lesson 6').arg.id, 'firstmove'); /* numbered in the chapter order of the lessons menu */
+    assert.strictEqual(ask('lesson 6').arg.id, 'atari'); /* numbered in the Basic course's order, as in the lessons menu */
   });
   await t('coach describes points and weak groups', () => {
     const s = LS.setup(LS.list.find(l => l.id === 'capture'));
@@ -473,6 +467,7 @@ async function t(name, fn) {
   });
   await require('./test-text.js')(t); /* the app's wording in docs/text */
   await require('./test-lessons.js')(t); /* the lesson diagrams do what their words say */
+  await require('./test-course.js')(t); /* the Basic course */
   await require('./test-reading.js')(t); /* reading the fight */
   await require('./test-suggestwhy.js')(t); /* the line under each suggestion A to E */
   await require('./test-grade.js')(t); /* the Go Coach grade */
