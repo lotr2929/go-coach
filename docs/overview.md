@@ -95,9 +95,11 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   player there; add the obvious phrasings and a test with every feature. **Live.** Forgiving spelling slips and "Did you mean"
   buttons: **Waiting** (PR #62, `understand.js`).
 - **The coach's questions and answers** (Boon, 14 Dec 2026: no FAQ page; the questions are kept and the coach uses them, so it
-  seems more intelligent): `faq.js` (the words the coach listens for, one entry per question) and `docs/text/en/faq.md` (a short
-  answer and a longer one for "tell me more"). Checked before "tell me more", so "tell me more about X" gets X's longer answer.
-  First entry: the Monte Carlo method (the score estimate and how the computer chooses). **Waiting** (PR #75).
+  seems more intelligent): `faq.js` (each question's key words: words joined by "&" must all appear, "|" gives alternatives, a
+  word matches the start of a word) and `docs/text/en/faq.md` (the answer, and optionally a longer ".more" one for "tell me
+  more"). Checked straight after "what does X mean", so key words must never be only a request's words (test-faq.js checks the
+  requests still work). 39 questions: how Go Coach works, the rules, playing well, and Go's world (etiquette, equipment,
+  AlphaGo, players, clubs, books). Monte Carlo: **Live** (14 Dec 2026). The other 38 and the key-word matching: **Waiting** (PR #76, on the artifact).
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly: **Board only** (mock.js
@@ -255,7 +257,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 
 | PR | What | State |
 |---|---|---|
-| #75 | The coach's questions and answers (faq.js, faq.md); first entry the Monte Carlo method | Waiting for Boon |
+| #76 | The coach's questions and answers: 38 more, matched by key words | On the artifact; waiting for Boon |
 | #70 | Suggestions A to E: a specific explanation for each move, with points compared with A | On the board; waiting for Boon |
 | #69 | Coach me / Show suggestions; no Analyse in Play mode (includes #67) | On the board; waiting for Boon |
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
