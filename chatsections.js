@@ -18,8 +18,9 @@
 
   const HEAD_RE = /^\**(Step \d+:[^\n]*|Lesson \d+ of \d+[^\n]*|Lesson by grade:[^\n]*|Puzzle:[^\n]*|The Basic course[^\n]*|Learn by playing[^\n]*|Teaching mode[^\n]*)/;
   const plain = t => t.replace(/\*\*/g, '').replace(/[.:]\s*$/, '').trim();
-  /* Only a lesson's own heading names a lesson (a course's or a step's introduction does not). */
-  const LESSON_RE = /^\**(Step \d+:[^\n]*\n(?:[^\n]*\n)*?\**Lesson \d+ – |Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
+  /* Only a lesson's own heading names a lesson (the course game's notes do not): a course lesson is headed by its moment in the
+     game, then "Lesson 1 – …" (learn.js). */
+  const LESSON_RE = /^\**([^\n]+\n\**Lesson \d+ – |Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
   const lessonOf = node => {
     if (node.dataset.lesson) return node.dataset.lesson;
     const t = (node.textContent || '').slice(0, 200);
@@ -31,9 +32,9 @@
   };
   /* A lesson that opens: its heading message is tagged with the lesson, so the section knows whether it is done. */
   const open = G.openLesson;
-  if (open) G.openLesson = i => {
+  if (open) G.openLesson = (i, more) => {
     const id = G.LS.list[i] && G.LS.list[i].id;
-    try { return open(i); } finally {
+    try { return open(i, more); } finally {
       /* tag the heading just said, now, before the chat is rearranged */
       const hs = [...box.querySelectorAll('.msg.coach')].filter(n => !n.dataset.lesson && LESSON_RE.test((n.textContent || '').slice(0, 200)));
       if (id && hs.length) hs[hs.length - 1].dataset.lesson = id;

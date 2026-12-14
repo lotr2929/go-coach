@@ -12,16 +12,22 @@ Lessons
 Lesson {count} of {total}: {title}
 
 ## step-heading
-**Step {step}: {title}**
+**{title}**
 
 ## lesson-heading
 **Lesson {count} – {title}**
 
 ## who-step
-Step {step}: {title}
+{moment} · {title}
 
-## menu-step
-Step {step}: {title}
+## menu-game
+The Basic course: one whole game
+
+## menu-game-note
+A game between two beginners, with a lesson at each moment that matters.
+
+## menu-game-start
+The game, from the start
 
 ## menu-then
 Then: a whole game
@@ -31,29 +37,6 @@ A real game against the computer, scored at the end.
 
 ## play-whole-game
 Play a whole game
-
-## course-intro
-**The Basic course**
-The Basic course consists of five steps that take you from your first stone to a finished, scored game:
-{progress}
-
-Each step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.
-
-## progress-line
-{mark} Step {step}: {title} ({lessons})
-
-## lessons-one
-1 lesson
-
-## lessons-many
-{count} lessons
-
-## lessons-done
-, {count} done
-
-## step-done
-Step {step} done.
-{progress}
 
 ## course-complete
 **Basic course complete**

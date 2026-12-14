@@ -1,6 +1,6 @@
 # Lessons
 
-The step-by-step 9×9 lessons. The Basic course puts them in five steps ("step.<name>": the step's title and one-line introduction in the lessons menu). For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
+The step-by-step 9×9 lessons. The Basic course follows one whole game (lessons.js GAME) and teaches the lessons at its key moments ("moment.<name>": its title in the lessons menu, and what the coach says when the game pauses there; the notes on the other moves are in coursegame.md). For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
 and what the coach says when the learner plays (".done" when the task is solved, the others when it is not yet).
 Quiz lessons also have their answer options (".options", one per line, in the same order), ".wrong" and ".explain".
 
@@ -8,36 +8,71 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 Words in curly brackets, such as {count}, are filled in by the app: keep them.
 Do not change the order of the quiz options: the app knows which one is right by its place in the list.
 
-## step.play.title
-How to play
+## moment.start.title
+Before the first move
 
-## step.play.intro
-The board, the stones, taking turns, and how the game is scored.
+## moment.start.intro
+The board is empty. Before Black plays, the basics: the board and the stones, the aim of the game, and where to start.
 
-## step.capture.title
-How to capture stones
+## moment.touch.title
+The stones touch
 
-## step.capture.intro
-Liberties, capturing, atari, the moves you may not play (suicide) and ko.
+## moment.touch.intro
+Black plays C5, right against White's stone at C6. Until now the stones stood apart; from here on, both sides count liberties: the empty points straight next to a stone. White's stone at C6 had four. Black's C5 has taken one, so it has three left: B6, C7 and D6.
 
-## step.territory.title
-How to capture and protect territory
+## moment.atari.title
+Atari
 
-## step.territory.intro
-Where territory is cheapest, closing your borders, and dealing with an invader.
+## moment.atari.intro
+Black plays E5. Count the liberties of White's stone at D5: C5, D4 and E5 are black, so only D6 is left. A stone with one liberty left is in atari: if White does nothing, Black plays D6 next and captures it. It is White's turn, so White can still save it.
 
-## step.score.title
-How to score
+## moment.capture.title
+The first capture
 
-## step.score.intro
-Counting stones and territory, neutral points, dead stones, komi, and the rules.
+## moment.capture.intro
+Black plays E3 and takes away the last liberty of White's stone at E4. The stone is captured: it comes off the board, and Black keeps it as a prisoner. The capture also saved Black's E5, which was in atari: it has liberties again at E4 and F5. Capturing is often the best way to escape.
 
-## step.end.title
-When to pass and when to resign
+## moment.ko.title
+A ko
 
-## step.end.intro
-How a game ends, when there is nothing left to play, and when to give up gracefully.
+## moment.ko.intro
+White plays E4 and captures Black's stone at A (E5). Look at White's new stone: black stones on three sides, and the only empty point next to it is A, where Black's stone was. A stone with no liberties is normally not allowed (suicide), but a move that captures is allowed, because the captured stones come off first.
 
+Now Black would like to take straight back at A. That would capture E4 and put the board back exactly as it was a move ago, and the two sides could go on like that for ever. This is a ko, and the rule says Black must play somewhere else first.
+
+## moment.group.title
+Two stones captured at once
+
+## moment.group.intro
+Black plays A6 and captures two white stones, A5 and B5, with one move. They touched, so they were one group, and they shared their liberties: A6 was the last one. The same move saved Black's B6, which White had just put in atari.
+
+## moment.invade.title
+An invasion
+
+## moment.invade.intro
+White plays C2, deep inside the area Black has walled in at the bottom left. A stone played inside the other side's area is an invasion. The question is always: can it make a living group there? Black's stones are all around it.
+
+## moment.border.title
+Sealing the border
+
+## moment.border.intro
+Black plays J5. Before this move there was a gap at the right edge: the empty points on Black's side at the bottom right ran up past J5 to J6, which touches White's stones, so they counted for nobody, and White could have walked in at J5. One stone seals the border, and the bottom right becomes Black's territory.
+
+## moment.pass.title
+White passes
+
+## moment.pass.intro
+White passes: White thinks nothing useful is left. But look at A (J6). It touches White's stones at J7 and H6, and Black's at J5, so it is a neutral point: it counts for nobody. In area scoring, a stone on it is one more point for whoever plays there. White has left it for Black.
+
+## moment.end.title
+The game ends, and the count
+
+## moment.end.intro
+Black fills the neutral point at J6, White passes, and Black passes too: two passes in a row, so the game is over.
+
+Before counting, dead stones come off the board. White's invader at A (C2) could never make a living group, so it is taken off, and its point counts for Black.
+
+Now each side counts its stones plus the empty points that only it surrounds (the shading shows them): Black 44, White 37. White adds 6.5 points of komi for moving second, which makes 43.5. Black wins by half a point. The neutral point that White left was worth exactly that: passing too early lost White the game. And because it was so close, neither side should have resigned.
 ## reason.occupied
 That point is already taken. Stones can only go on empty points.
 
@@ -138,9 +173,9 @@ Both white stones are still there. Look at the empty points beside the pair as a
 Atari and escape
 
 ## atari.text
-You met atari in Capturing a stone: a stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move.
+A stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move. In the game White was in atari; here it is the other way round.
 
-Now it is the other way round. White has stones on three sides of the black stone. Count its liberties: it is in atari, and it is your turn.
+White has stones on three sides of the black stone. Count its liberties: it is in atari, and it is your turn.
 
 You cannot take back a stone, and you cannot remove White’s stones. So how could one more black stone give this stone more room to breathe?
 
@@ -496,7 +531,7 @@ The four stars mark good first points on a 9×9 board.
 Where to start
 
 ## opening.text
-Now that you know how stones are captured, the next question is where to put your first stone. On an empty board some points really are better than others: corners first, then the sides, and the centre last.
+Before the first stone goes down, the question is where to put it. On an empty board some points really are better than others: corners first, then the sides, and the centre last.
 
 The reason is territory. A corner is cheapest to fence in, because two edges of the board already wall it in. The shading on the board shows three areas of the same size, 4 points each. Black's corner (lower left) needs only 4 stones. White's area on the side (top) needs 6. Black's area in the centre needs 8.
 
@@ -628,3 +663,9 @@ You may also end a game early by resigning: you accept that you have lost. Resig
 How do you know you are clearly behind? Count roughly: your stones and your safe territory against your opponent's. In Coach mode, the bar at the top of the board shows the coach's estimate, for example "+12 ○" when White is about 12 points ahead. Behind by a lot late in the game, with no weak enemy group left to attack, is a good time to resign.
 
 While you are learning, though, it is better to play to the end: counting finished games is how you learn to count. To resign, press Resign.
+
+## game.title
+The course's game
+
+## game.text
+One whole 9×9 game between two beginners, from the first stone to the count.

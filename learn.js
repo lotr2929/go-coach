@@ -6,6 +6,7 @@
   const say = text => { if (G.say && text) G.say(text); };
   const T = (k, v) => window.GoText.T('learn.' + k, v); /* wording: docs/text/en/learn.md */
   const CHIPS = ['Explain more', 'Hint', 'Why is that?', 'Next lesson', 'Lessons', 'Back to game'];
+  const GAME_CHIPS = ['Next', 'Course', 'Back to game']; /* the course's game (coursegame.js) */
 
   const Lesson = { on: false, idx: -1, pending: -1, s: null, status: null, answered: false, hintPts: [], hist: [], fwd: [], line: [], ahead: [], done: new Set(load(KEY.done, [])) };
   const isPuzzle = () => Lesson.on && !!(LS.list[Lesson.idx] && LS.list[Lesson.idx].puzzle);
@@ -44,31 +45,25 @@
   function puzzleFirst() { while (isPuzzle() && Lesson.hist.length) puzzleUndo(); }
   function puzzleLast() { while (isPuzzle() && Lesson.fwd.length) puzzleRedo(); }
 
-  /* The Basic course (lessons.js STEPS; Boon, 13 Dec 2026): five steps from the first stone to a finished, scored game, then a whole
-     game against the computer (Learn by playing, learnplay.js). Its lessons are headed "Step 1: How to play" / "Lesson 1 – …". */
+  /* The Basic course follows one whole game (lessons.js GAME and MOMENTS, coursegame.js; Boon, 14 Dec 2026): at each moment of the
+     game the coach teaches the lessons it needs, then the course goes back to the game; after the count comes a whole game against
+     the computer (Learn by playing, learnplay.js). Its lessons are headed "Move 9: Atari" / "Lesson 1 – …". */
   const place = L => (L && !L.file && !L.puzzle ? LS.placeOf(L.id) : null);
   const courseIdx = id => LS.list.findIndex(L => L.id === id);
-  const inCourse = () => Lesson.on && !!place(LS.list[Lesson.idx]);
-  function progress() {
-    return LS.STEPS.map((st, k) => {
-      const n = st.ids.filter(id => Lesson.done.has(id)).length, all = n === st.ids.length;
-      return T('progress-line', { mark: all ? '✓' : '•', step: k + 1, title: st.title,
-        lessons: T(st.ids.length === 1 ? 'lessons-one' : 'lessons-many', { count: st.ids.length }) + (n && !all ? T('lessons-done', { count: n }) : '') });
-    }).join('\n');
-  }
-  /* "Teach me": the five steps, ticked as they are done, then the first lesson not yet done. */
+  const isGame = L => !!(L && L.type === 'game');
+  const inCourse = () => Lesson.on && (!!place(LS.list[Lesson.idx]) || isGame(LS.list[Lesson.idx]));
+  /* "Teach me": the game, at the first moment whose lessons are not all done. */
   function startCourse() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    say(T('course-intro', { progress: progress() }));
-    const next = LS.COURSE.find(id => !Lesson.done.has(id)) || LS.COURSE[0];
-    openLesson(courseIdx(next));
+    G.courseGame.open();
   }
-  /* The lessons menu: the course step by step, the whole game, then the lessons by grade (lessonfiles.js). */
+  /* The lessons menu: the game, its moments with their lessons, the whole game against the computer, then the lessons by grade
+     (lessonfiles.js). */
   function courseMenu() {
     if (isPuzzle()) return G.gcMode.list(); /* in Puzzle mode the list is the puzzles already solved */
-    const items = [];
-    LS.STEPS.forEach((st, k) => {
-      items.push({ head: true, label: T('menu-step', { step: k + 1, title: st.title }), note: st.intro });
+    const items = [{ head: true, label: T('menu-game'), note: T('menu-game-note') }, { label: '•  ' + T('menu-game-start'), run: () => G.courseGame.open(0) }];
+    LS.MOMENTS.forEach(st => {
+      items.push({ head: true, label: G.courseGame.momentName(st) });
       for (const id of st.ids) {
         const i = courseIdx(id), L = LS.list[i];
         items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${L.title}`, done: Lesson.done.has(id), run: () => openLesson(i) });
@@ -89,7 +84,8 @@
   /* A task as the player should read it: the sentence about tapping twice only while that setting is on (Boon, 13 Dec 2026:
      the lessons must show how the app works). */
   const taskText = L => (L.task || '').replace('{confirm}', G.settings.confirm && L.taskConfirm ? ' ' + L.taskConfirm : '');
-  function openLesson(i) {
+  /* game: for the course's game (coursegame.js), the move to show and how it was reached ({ at, how }). */
+  function openLesson(i, game) {
     if (Play.thinking) return say(window.GoText.T('app.busy-thinking'));
     if (G.kifu && G.kifu.on) G.exitKifu(true);
     if (G.setupOn && G.setupOn()) G.leaveSetup();
@@ -109,13 +105,14 @@
         q.append(b);
       });
     }
-    G.setChips(L.puzzle ? puzzleChips() : CHIPS);
+    G.setChips(L.puzzle ? puzzleChips() : isGame(L) ? GAME_CHIPS : CHIPS);
+    if (isGame(L)) { const g = game || {}; G.courseGame.opened(g.at || 0, g.how); return; }
     const pl = place(L);
     /* The explanation and the task in one message (Boon, 13 Dec 2026): only the newest message shows in full (chatlog.js), so a
        separate task message folded the explanation away before it was read. */
     const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
-      : pl ? T('step-heading', { step: pl.step + 1, title: LS.STEPS[pl.step].title }) + '\n' + (pl.pos === 0 ? LS.STEPS[pl.step].intro + '\n\n' : '') + T('lesson-heading', { count: pl.pos + 1, title: L.title })
+      : pl ? T('step-heading', { title: G.courseGame.momentName(LS.MOMENTS[pl.step]) }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
     say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
@@ -134,17 +131,19 @@
     const L = LS.list[Lesson.idx], s = Lesson.s;
     let terr = null;
     if (L.terr || (L.type === 'quiz' && Lesson.answered)) terr = E.scoreArea(s.n, s.board).terr;
+    const gv = isGame(L) ? G.courseGame.view(s) : null; /* the course's game: its letters, and the count at the end */
+    if (gv) terr = gv.terr;
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
     $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
     playView.set({
       n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle ? false : G.settings.coords, libs: !!L.libs,
-      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null,
+      marks: gv ? gv.marks : LS.marksFor(L, s), markColor: gv ? 0 : s.turn /* the game's letters: plain discs */, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: gv ? gv.dead : null,
       own: L.puzzle ? null : G.terrOwn(), shapes: L.puzzle ? null : G.shapeMarks() /* the same board as Coach mode (Boon, 14 Dec 2026) */
     });
     if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
     if (G.syncBar) G.syncBar();
     if (!L.puzzle && G.mapTerritory) G.mapTerritory();
-    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: place(L).step + 1, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
+    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : gv ? gv.status : place(L) ? T('who-step', { moment: G.courseGame.momentName(LS.MOMENTS[place(L).step]), title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
     const isTask = !L.type;
@@ -152,7 +151,7 @@
     const next = $('#btnLNext');
     const pl = place(L), last = !L.file && (pl ? pl.at === LS.COURSE.length - 1 : Lesson.idx === LS.CORE - 1);
     next.textContent = T(!last ? 'next' : pl ? 'play-whole-game' : 'play-a-game');
-    next.disabled = !(L.type === 'info' || Lesson.status === 'win');
+    next.disabled = !(L.type === 'info' || isGame(L) || Lesson.status === 'win');
     next.classList.toggle('primary', !next.disabled);
     /* A puzzle has only "Back to game" at the top; Hint, Previous, Next and the list are the suggestion buttons, and the icons under the board step through it. */
     const pz = !!L.puzzle;
@@ -223,14 +222,14 @@
   function lessonNext() {
     const L = LS.list[Lesson.idx];
     if (L.puzzle) { G.gcMode.next(L.id); return; }
+    if (isGame(L)) return G.courseGame.next();
     if (L.type === 'info') markDone(L);
     if (L.file) { G.lessonFiles.openNext(L.id); return; }
     const pl = place(L);
-    if (pl) { /* the course: the next lesson, a word at the end of each step, and the whole game after the last */
+    if (pl) { /* the course: the moment's next lesson, then back to the game at that moment, and the whole game after the last */
+      if (pl.pos < pl.of - 1) return openLesson(courseIdx(LS.MOMENTS[pl.step].ids[pl.pos + 1]));
       if (pl.at === LS.COURSE.length - 1) return wholeGame();
-      const id = LS.COURSE[pl.at + 1];
-      if (LS.placeOf(id).pos === 0) say(T('step-done', { step: pl.step + 1, progress: progress() }));
-      return openLesson(courseIdx(id));
+      return G.courseGame.open(LS.MOMENTS[pl.step].at, 'back');
     }
     if (Lesson.idx === LS.CORE - 1) {
       exitLesson();
@@ -245,5 +244,5 @@
     return { id: L.id, n: s.n, s, marks, task: taskText(L), hasHint: !L.type && LS.hintPoints(L, s).length > 0 };
   }
 
-  Object.assign(G, { Lesson, renderLesson, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  Object.assign(G, { Lesson, wholeGame, renderLesson, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();
