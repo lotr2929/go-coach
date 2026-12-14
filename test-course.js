@@ -13,6 +13,7 @@ module.exports = async function (t) {
     assert.deepStrictEqual(LS.placeOf('aim'), { step: 2, pos: 0, of: 5, at: 8 });
     assert.strictEqual(LS.placeOf('eyes'), null);
     assert.strictEqual(C.reply('Course', { n: 9 }).action, 'course');
+    for (const q of ['Step 3', 'Goto step 3.', 'go to step 3']) assert.deepStrictEqual([C.reply(q, { n: 9 }).action, C.reply(q, { n: 9 }).arg], ['step', { n: 3 }], q);
     assert.strictEqual(C.reply('lesson 12', { n: 9 }).arg.id, LS.list[11].id, '"lesson 12" must open the twelfth lesson in the menu');
   });
   await t('the Basic course: the invader is captured and the counting quiz adds up', () => {

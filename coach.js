@@ -13,6 +13,8 @@
     'scoring', 'dame', 'dead', 'count', 'counting', 'ending', 'pass', 'resign', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
   /* "Course": the Basic course's list of steps and lessons (learn.js courseMenu). */
   const COURSE_RE = /^((the |show (me )?the )?(basic )?course|course list)$/;
+  /* "Step 3", "go to step 3": the first lesson of that step of the Basic course (learn.js openStep; Boon, 14 Dec 2026). */
+  const STEP_RE = /^(?:(?:go ?to|open|start|show(?: me)?)\s+)?(?:the\s+)?step\s*(\d+)$/;
   const LESSON_WORDS = [['ladder', ['ladder']], ['net', ['the net', 'geta']], ['dame', ['dame', 'neutral point']], ['border', ['border', 'seal']], ['tiger', ['tiger']], ['triangle', ['empty triangle', 'bad shape']], ['race', ['capturing race', 'semeai']], ['liberties', ['liberty', 'liberties']], ['capture', ['capturing', 'capture']], ['groups', ['group', 'groups']], ['atari', ['atari', 'escape']],
     ['suicide', ['suicide']], ['ko', ['ko']], ['eyes', ['eye', 'eyes', 'alive']], ['scoring', ['counting', 'scoring', 'score']], ['strategy', ['strategy', 'first ideas']], ['opening', ['where to start', 'first stone']],
     ['connect', ['connect', 'connecting']], ['cut', ['cut', 'cutting']], ['ending', ['ending', 'passing', 'finish']], ['handicap', ['handicap', 'komi']], ['firstmove', ['first move', 'opening']]];
@@ -185,6 +187,7 @@
     if (has(/\b(back to (the )?game|exit (the )?lesson|leave (the )?lesson|stop (the )?lesson|end (the )?lesson|return to (the )?game|resume (the )?game)\b/)) return out('', { action: 'exit' });
     /* The step-by-step teacher (teachui.js) and the guided first game (play.js), asked for in your own words. */
     if (has(COURSE_RE)) return out('', { action: 'course' });
+    if (has(STEP_RE)) return out('', { action: 'step', arg: { n: +t.match(STEP_RE)[1] } });
     if (has(/\b(level (1|one)|learn(ing)? by playing|discovering go)\b/)) return out('', { action: 'learnplay' }); /* learnplay.js */
     if (has(/\bbasic rules\b/) || has(/^((can|could|would) you |please )*(teach me (the )?(basics|rules|game|how to play( go)?)( of go)?|(the )?basics( of go)?|learn (the )?(basics|game|rules)( of go)?)( please)?$/)) return out('', { action: 'rules' });
     if (has(/\b(guided (first )?game|(my |a )?first game|play (a game )?with (your |the )?(help|guidance))\b/)) return out('', { action: 'guided' });
@@ -300,6 +303,7 @@
     const m = String(text).match(/\b(?:[Aa]t|[Aa]bout|[Pp]oint|[Oo]n|[Pp]lays?|[Pp]laying|[Tt]ry|[Mm]ove)\s+([A-F])\b(?:\s*(?:,|or|and|&)\s*([A-F])\b)?/);
     const asked = m ? [m[1], m[2]].filter(Boolean) : [];
     if (has(COURSE_RE)) return out('', { action: 'course' });
+    if (has(STEP_RE)) return out('', { action: 'step', arg: { n: +t.match(STEP_RE)[1] } });
     if (has(/\b(explain|more detail|in detail|don'?t understand|do not understand|confus|not sure|elaborate|clarify|don'?t get|what does this mean|what is going on)\b/)) return out(LESSON_MORE[info.id] || T('lesson-help.ask-point'));
     if ((info.id === 'strategy' || info.id === 'opening' || info.id === 'firstmove') && FIRST_MOVE_RE.test(t) && has(/\b(detail|explain|elaborate|more|why|reasoning|reason)\b/)) return out(FIRST_MOVE_DETAIL);
     if (info.id === 'strategy' && has(/\b(where|first move|start|begin|open)\b/)) return out(T('lesson-help.strategy-where'));

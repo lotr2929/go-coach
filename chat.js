@@ -84,6 +84,7 @@
     },
     menu: () => G.showMenu(),
     course: () => G.courseMenu(),
+    step: arg => G.openStep(arg.n),
     learnplay: () => G.learnByPlaying(),
     lesson: arg => { const i = lessonIndex(arg); if (i >= 0) G.openLesson(i); else G.showMenu(); },
     teach: () => G.showMenu(), /* "Teach me" goes straight to the lessons (Boon, 25 Nov 2026) */
@@ -109,6 +110,7 @@
     set: arg => { Object.assign(settings, arg); saveSettings(); },
     menu: () => G.showMenu(),
     course: () => G.courseMenu(),
+    step: arg => G.openStep(arg.n),
     learnplay: () => G.learnByPlaying(),
     lesson: arg => { const i = lessonIndex(arg); if (i >= 0) G.openLesson(i); else G.showMenu(); },
     exit: () => G.exitLesson(),

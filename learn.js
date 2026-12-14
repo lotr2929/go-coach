@@ -71,7 +71,7 @@
       items.push({ head: true, label: T('menu-step', { step: k + 1, title: st.title }), note: st.intro });
       for (const id of st.ids) {
         const i = courseIdx(id), L = LS.list[i];
-        items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${L.title}`, done: Lesson.done.has(id), run: () => openLesson(i) });
+        items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${LS.placeOf(id).at + 1}. ${L.title}`, done: Lesson.done.has(id), run: () => openLesson(i) });
       }
     });
     items.push({ head: true, label: T('menu-then'), note: T('menu-then-note') });
@@ -115,7 +115,7 @@
        separate task message folded the explanation away before it was read. */
     const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
-      : pl ? T('step-heading', { step: pl.step + 1, title: LS.STEPS[pl.step].title }) + '\n' + (pl.pos === 0 ? LS.STEPS[pl.step].intro + '\n\n' : '') + T('lesson-heading', { count: pl.pos + 1, title: L.title })
+      : pl ? T('step-heading', { step: pl.step + 1, title: LS.STEPS[pl.step].title }) + '\n' + (pl.pos === 0 ? LS.STEPS[pl.step].intro + '\n\n' : '') + T('lesson-heading', { count: pl.at + 1, title: L.title }) /* one numbering for the whole course, as "lesson 3" opens (Boon, 14 Dec 2026) */
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
     say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
@@ -220,6 +220,11 @@
     say(T('reset'));
     renderLesson();
   }
+  /* "Step 3": the first lesson of that step; an unknown step shows the course. */
+  function openStep(n) {
+    const st = LS.STEPS[n - 1];
+    return st ? openLesson(courseIdx(st.ids[0])) : courseMenu();
+  }
   function lessonNext() {
     const L = LS.list[Lesson.idx];
     if (L.puzzle) { G.gcMode.next(L.id); return; }
@@ -246,5 +251,5 @@
     return { id: L.id, n: s.n, s, marks, task: taskText(L), hasHint: !L.type && LS.hintPoints(L, s).length > 0 };
   }
 
-  Object.assign(G, { Lesson, renderLesson, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  Object.assign(G, { Lesson, renderLesson, showMenu, courseMenu, startCourse, inCourse, openLesson, openStep, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();
