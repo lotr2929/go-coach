@@ -84,14 +84,18 @@ button:disabled { opacity: .38; cursor: default; }
 #posL { left: 0; }
 #posR { right: 0; }
 
-/* Two panes: board and side panel. Landscape: side by side. Portrait: board above, panel below. */
+/* Two panes: board and side panel. Landscape: side by side, the chat on the left and the board on the right (Boon, 14 Dec 2026);
+   body.boardLeft (boardside.js, the Swap button in Settings) puts the board back on the left. Portrait: board above, panel below. */
 .stage { flex: 1; min-height: 0; width: 100%; max-width: 1280px; display: grid; gap: 14px; }
 .boardCol { min-width: 0; }
 .boardWrap { aspect-ratio: 1; margin: 0 auto; }
 .panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 .panel > * { flex: none; }
 @media (orientation: landscape) {
-  .stage { grid-template-columns: auto minmax(0, 1fr); }
+  .stage { grid-template-columns: minmax(0, 1fr) auto; }
+  .boardCol { order: 2; }
+  body.boardLeft .stage { grid-template-columns: auto minmax(0, 1fr); }
+  body.boardLeft .boardCol { order: 0; }
   .boardWrap, .boardBar { width: min(calc(100vh - 156px), 62vw); width: min(calc(100dvh - 156px), 62vw); }
 }
 @media (orientation: portrait) {
@@ -213,7 +217,8 @@ body.chatBig .chatForm { padding-bottom: 32px; } /* lifted clear of the phone's 
 /* Phone in landscape (short screen): the title bar sits over the top of the chat panel, so the board can use almost the full height. The chips scroll in one row so the chat gets more room. */
 @media (orientation: landscape) and (max-height: 560px) {
   :root { --bw: min(calc(100dvh - 84px), 60vw); }
-  header { position: absolute; z-index: 2; top: 4px; height: 34px; min-height: 0; padding: 0; border-bottom: 0; right: calc(env(safe-area-inset-right) + 8px); left: calc(env(safe-area-inset-left) + var(--bw) + 20px); }
+  header { position: absolute; z-index: 2; top: 4px; height: 34px; min-height: 0; padding: 0; border-bottom: 0; left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + var(--bw) + 20px); }
+  body.boardLeft header { right: calc(env(safe-area-inset-right) + 8px); left: calc(env(safe-area-inset-left) + var(--bw) + 20px); }
   main { padding: 4px 8px 6px; }
   h1 { font-size: 1.05rem; }
   .verStamp { display: none; }
