@@ -13,31 +13,40 @@
   if (!ls) return;
   let last = '';
 
+  /* Where you are now, and putting it back: also used by the Live Go Board, which keeps it in its database too (boardplace.js). */
+  function now() {
+    const place = {};
+    const L = G.Lesson && G.Lesson.on && LS.list[G.Lesson.idx];
+    if (L && !L.puzzle && !L.file) place.lesson = L.id; /* a built-in lesson, opened again at its start */
+    const P = G.Play;
+    if (P && P.s && P.s.moves.length) place.game = G.gameRecord();
+    return place;
+  }
+  function apply(place) {
+    if (place.game) { G.store(G.KEY.game, place.game); G.restoreGame(); }
+    const i = place.lesson ? LS.list.findIndex(L => L.id === place.lesson) : -1;
+    if (i >= 0) G.openLesson(i);
+  }
+  let restored = false;
   function save() {
     if (ls.getItem(FRESH)) return; /* "Start again from the beginning": keep nothing */
     try {
-      const place = {};
-      const L = G.Lesson && G.Lesson.on && LS.list[G.Lesson.idx];
-      if (L && !L.puzzle && !L.file) place.lesson = L.id; /* a built-in lesson, opened again at its start */
-      const P = G.Play;
-      if (P && P.s && P.s.moves.length) place.game = G.gameRecord();
+      const place = now();
       const body = JSON.stringify(place);
       if (body !== last || Date.now() - (save.at || 0) > 60000) { ls.setItem(KEY, JSON.stringify({ at: Date.now(), place })); last = body; save.at = Date.now(); }
     } catch (e) { /* nothing kept */ }
   }
 
   /* Coming back: the game first (the board behind the lesson), then the lesson. */
+  let fresh = null;
   try {
-    const fresh = ls.getItem(FRESH), raw = ls.getItem(KEY);
+    const raw = ls.getItem(KEY);
+    fresh = ls.getItem(FRESH);
     ls.removeItem(FRESH); ls.removeItem(KEY);
     const kept = !fresh && raw && JSON.parse(raw);
-    if (kept && Date.now() - kept.at < FRESH_FOR) {
-      const place = kept.place || {};
-      if (place.game) { G.store(G.KEY.game, place.game); G.restoreGame(); }
-      const i = place.lesson ? LS.list.findIndex(L => L.id === place.lesson) : -1;
-      if (i >= 0) G.openLesson(i);
-    }
+    if (kept && Date.now() - kept.at < FRESH_FOR) { apply(kept.place || {}); restored = true; }
   } catch (e) { /* the place could not be put back: the app starts new, as before */ }
+  G.place = { now, apply, restored: () => restored, fresh: () => !!fresh, FRESH_FOR };
 
   window.addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', save);

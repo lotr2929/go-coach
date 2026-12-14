@@ -187,7 +187,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Your place is kept across a reload** (Boon, 14 Dec 2026): `place.js` writes the open lesson (built-in lessons, opened again at
   their start) and the game in progress to localStorage (key gcplace, which account.js does not wipe) every two seconds and when
   the page goes away, and puts them back if less than five minutes old. sessionStorage did not survive a new artifact version.
-  Settings > "Start again from the beginning" reloads with nothing kept. Opening the app later still starts new.
+  Settings > "Start again from the beginning" reloads with nothing kept. Opening the app later still starts new. On the Live
+  Go Board, tools/lgb/boardplace.js also keeps the place in the board's database (place/now, every five seconds) and Settings
+  shows "Board memory" (whether this device's storage and the database last), because the phone app lost both kinds of storage.
   update.js and the board's refresh.js no longer keep the game themselves. **Waiting** (on the artifact).
 - **One numbering for the lessons** (Boon, 14 Dec 2026): headings, the lessons menu and "lesson 3" all count through the whole
   course (1 to 21), with the step shown above; "step 3" or "go to step 3" opens a step's first lesson (coach.js STEP_RE, learn.js

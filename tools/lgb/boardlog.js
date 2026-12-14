@@ -42,7 +42,7 @@
         }
         if (items.length) await db.doc(path()).set({ items });
       }
-    } catch (e) { /* not signed in, or no permission: the board works as before */ }
+    } catch (e) { window.lgbLogError = String(e && e.message || e); /* not signed in, or no permission: the board works as before; Settings shows it (boardplace.js) */ }
     writing = false;
   }
 
@@ -78,7 +78,7 @@
   }, 1000);
 
   (async () => {
-    db = await window.claude.use('db');
+    try { db = await window.claude.use('db'); } catch (e) { window.lgbLogError = 'no database (' + (e && e.message || e) + ')'; }
     if (db && queue.length) timer = setTimeout(save, 500);
   })();
 })();
