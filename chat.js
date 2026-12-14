@@ -103,7 +103,7 @@
     hint: () => { const info = G.lessonInfo(); if (info && info.hasHint) G.lessonHint(); else say(T('no-ring')); },
     why: () => { const r = C.lessonReply(E, 'explain more', G.lessonInfo()); if (r) say(r.text); },
     reset: () => G.lessonReset(),
-    next: () => { if (!G.isPuzzle() && $('#btnLNext').disabled) say(T('finish-first')); else G.lessonNext(); },
+    next: () => G.lessonNext(),
     point: idx => say(C.describePoint(E, G.Lesson.s, idx, G.Lesson.s.turn)),
     play: idx => G.onLessonTap(idx),
     set: arg => { Object.assign(settings, arg); saveSettings(); },

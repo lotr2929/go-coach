@@ -51,6 +51,9 @@ Each step is a few short lessons on the board. At the end you play a whole game 
 ## lessons-done
 , {count} done
 
+## skipped
+Skipped. This lesson is not ticked and does not count towards your grade. You can come back to it from the lessons menu.
+
 ## step-done
 Step {step} done.
 {progress}

@@ -181,7 +181,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   the invader", "Dead stones", "Count a whole game", "Other ways of counting", "Is it time to pass?", "When to resign"), then a
   whole game to the count (Learn by playing Level 1). "Course" lists the steps with ticks. Boon goes through it step by step.
   "The aim of the game" opens Step 3, not Step 1, and no longer mentions passing (Boon, 14 Dec 2026: too hard that early), so
-  Liberties is the second lesson. **Waiting** (on the artifact).
+  Liberties is the second lesson. Next always works (Boon, 14 Dec 2026): a task left undone is skipped, not ticked, and does
+  not count towards the grade. **Waiting** (on the artifact).
   The lessons menu is the course, then the whole game, then the lessons by grade. The ten built-in lessons outside the course
   (eyes, connect, cut, tiger, triangle, race, ladder, net, strategy, handicap; lessons.js EXTRA) are no longer in the menu, as on
   the artifact; "lesson 22" and up still opens them. In Lesson 1 the coach says what each stone does and how the score moved

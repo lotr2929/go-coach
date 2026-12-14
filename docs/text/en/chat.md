@@ -25,9 +25,6 @@ You are already in your game.
 ## no-ring
 There is no move to play in this lesson, so there is no blue ring.
 
-## finish-first
-Finish the task first, then press Next.
-
 ## busy
 We are already in the middle of something. Say "back to game" to leave it first.
 

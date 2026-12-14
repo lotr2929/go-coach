@@ -152,8 +152,8 @@
     const next = $('#btnLNext');
     const pl = place(L), last = !L.file && (pl ? pl.at === LS.COURSE.length - 1 : Lesson.idx === LS.CORE - 1);
     next.textContent = T(!last ? 'next' : pl ? 'play-whole-game' : 'play-a-game');
-    next.disabled = !(L.type === 'info' || Lesson.status === 'win');
-    next.classList.toggle('primary', !next.disabled);
+    next.disabled = false; /* Next always works; a task left undone is not ticked and does not count for the grade (Boon, 14 Dec 2026) */
+    next.classList.toggle('primary', L.type === 'info' || Lesson.status === 'win');
     /* A puzzle has only "Back to game" at the top; Hint, Previous, Next and the list are the suggestion buttons, and the icons under the board step through it. */
     const pz = !!L.puzzle;
     for (const id of ['#btnLHint', '#btnLReset', '#btnLNext', '#btnLMenu']) if (pz) $(id).hidden = true; else if (id === '#btnLNext' || id === '#btnLMenu') $(id).hidden = false;
@@ -224,6 +224,7 @@
     const L = LS.list[Lesson.idx];
     if (L.puzzle) { G.gcMode.next(L.id); return; }
     if (L.type === 'info') markDone(L);
+    else if (Lesson.status !== 'win') say(T('skipped'));
     if (L.file) { G.lessonFiles.openNext(L.id); return; }
     const pl = place(L);
     if (pl) { /* the course: the next lesson, a word at the end of each step, and the whole game after the last */
