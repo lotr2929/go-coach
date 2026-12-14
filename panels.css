@@ -17,3 +17,12 @@
 .chatLog .sec:not(.shut) .msg.coach:not([data-head="1"]) { text-decoration: none; cursor: default; }
 /* an open section's bar shows only its state: its first line (what you asked, or the lesson's heading) is just below */
 .chatLog .sec:not(.shut) > .secHead .t { visibility: hidden; }
+
+/* Play mode's moves panel (movespanel.js; Boon, 28 Nov 2026). */
+body:not(.movesOn) #movesPanel { display: none; }
+body.movesOn #chat .chatLog:not(#movesPanel) { display: none; }
+#movesPanel { display: flex; flex-direction: column; }
+#movesPanel .computerLog { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-content: start; }
+#movesPanel .colHead { font-weight: 600; padding: 1px 4px; color: var(--mute); }
+#movesPanel .wide { grid-column: 1 / -1; }
+.movesHead { display: flex; justify-content: space-between; align-items: center; padding-right: 30px; }

@@ -296,6 +296,12 @@ Forward to the last move
 ## puzzle-last.tip
 Forward to the last move you played
 
+## set-computer
+Computer
+
+## computer-rank
+Computer's rank:
+
 ## set-board
 Board
 
