@@ -72,12 +72,14 @@
   /* A short note about the move under the pointer, in the same words as the suggestions. */
   const tipEl = $('#boardTip');
   function moveTip(i) {
-    const s = (G.teaching && G.teaching.on) ? G.teaching.state() : (G.exploring && G.exploring.on) ? G.exploring.state() : (G.kifu && G.kifu.on) ? G.kifu.state() : Play.s, CM = window.GoCommentary;
+    const lesson = G.Lesson.on && G.Lesson.s && !(G.isPuzzle && G.isPuzzle()), L = G.Lesson.on && G.LS.list[G.Lesson.idx];
+    if (G.Lesson.on && (!lesson || (L && L.type))) return ''; /* no note in a puzzle (it would give the answer away), a quiz or a page */
+    const s = lesson ? G.Lesson.s : (G.teaching && G.teaching.on) ? G.teaching.state() : (G.exploring && G.exploring.on) ? G.exploring.state() : (G.kifu && G.kifu.on) ? G.kifu.state() : Play.s, CM = window.GoCommentary;
     if (!s || i < 0 || s.board[i]) return '';
     const square = G.squareInfo && !(G.teaching && G.teaching.on) && !(G.exploring && G.exploring.on) ? G.squareInfo(i) : '';
     /* In your own game the move note appears only when Play mode is not silent, and only on your turn. */
     if (s === Play.s && (playSilent() || !myTurn(s))) return square;
-    const who = (G.kifu && G.kifu.on) ? 3 : Play.human; /* in a game record nobody is "you" */
+    const who = (G.kifu && G.kifu.on) ? 3 : lesson ? s.turn : Play.human; /* in a game record nobody is "you" */
     const d = CM.describeMove(E, s, i, s.turn, who);
     /* A lettered point shows the same line as its suggestion (suggestwhy.js, with its points); any other point what the move does. */
     const c = s === Play.s && G.coachPrev ? G.coachPrev() : null, k = c && c.res.why ? c.res.moves.slice(0, 5).findIndex(m => m.move === i) : -1;
@@ -435,5 +437,5 @@
   }
 
 
-  Object.assign(G, { Play, placeTip, gameRecord, saveGame, playView, playSilent, myTurn, setBoth, onPlayTap, renderPlay, chips, chosen, openNewDialog, startNewGame, restoreGame, humanPass, undoMove, redoMove, jumpTo, giveHint, resign, confirmResult, resumePlay, startGuidedGame, resumeTurn: () => { maybeAI(); G.coachAuto(); } });
+  Object.assign(G, { Play, placeTip, showTip, gameRecord, saveGame, playView, playSilent, myTurn, setBoth, onPlayTap, renderPlay, chips, chosen, openNewDialog, startNewGame, restoreGame, humanPass, undoMove, redoMove, jumpTo, giveHint, resign, confirmResult, resumePlay, startGuidedGame, resumeTurn: () => { maybeAI(); G.coachAuto(); } });
 })();

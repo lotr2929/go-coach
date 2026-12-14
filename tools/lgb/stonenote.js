@@ -1,7 +1,6 @@
 /* The artifact: the coach explains each stone in Lesson 1 (Boon, 14 Dec 2026). Being tried here before it goes into Go Coach.
    Lesson 1 asks the player to place four stones and watch the score. Now the coach says, for each stone:
-   - when you select a point (the first tap, with "Tap twice to place" on): what placing it there will do, and how the score
-     will move;
+   - when you select a point (the first tap), the short note beside it, as in Coach mode (learn.js, play.js moveTip);
    - when you place it: how the score moved (and, if you placed it with one tap, what the stone does).
    The score is the same estimate as the bar above the board (lessonscore.js G.lessonEstimate), so the two agree.
    Points are not named: lessons hide the board's letters and numbers. */
@@ -35,21 +34,14 @@
       if (!m || m.i < 0) return;
       const [a, b] = await Promise.all([G.lessonEstimate(prev), G.lessonEstimate(s)]);
       if (a === null || b === null || !wanted()) return;
-      const what = explained === m.i ? '' : does(prev, m.i, m.c);
+      const what = G.settings.confirm ? '' : does(prev, m.i, m.c); /* with tap twice, the note at the first tap said it */
       explained = -1;
-      G.say('**' + colour(m.c) + ' placed.**\n' + (what ? what + '\n' : '') + 'The score went from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, false) + '.');
+      const first = !prev.board.some(x => x); /* the bar showed komi until now (lessonscore.js) */
+      G.say('**' + colour(m.c) + ' placed.**\n' + (what ? what + '\n' : '') + (first ? 'From now on the bar shows Go Coach\'s estimate instead of komi: ' + score(b) + '.'
+        : 'The score went from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, false) + '.'));
       return;
     }
-    if (L.pending >= 0 && L.pending !== seenPending) { /* a point was selected */
-      const i = L.pending, c = s.turn;
-      seenPending = i;
-      const next = E.clone(s);
-      if (!E.play(next, i).ok) return;
-      const [a, b] = await Promise.all([G.lessonEstimate(s), G.lessonEstimate(next)]);
-      if (a === null || b === null || G.Lesson.pending !== i || !wanted()) return;
-      explained = i;
-      G.say('**You selected a point for ' + colour(c) + '.**\n' + does(s, i, c) + '\nIf you place it there, the score will go from ' + score(a) + ' to ' + score(b) + ': ' + change(a, b, true) + '. Tap the same point again to place it, or tap another point.');
-    }
+    /* A selected point gets the same short note as in Coach mode (play.js moveTip, shown by learn.js), so no chat message here. */
   }
   new MutationObserver(() => setTimeout(look, 0)).observe(who, { childList: true, characterData: true, subtree: true });
 })();

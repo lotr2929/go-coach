@@ -67,6 +67,9 @@
     if (G.setupOn && G.setupOn()) G.leaveSetup();
     keepPuzzle();
     const L = LS.list[i];
+    /* There is no separate lessons mode: the coach teaches the lessons, so a lesson puts you in Coach mode, quietly, and your game is
+       in Coach mode when you go back to it (Boon, 14 Dec 2026). Puzzles are Puzzle mode's own. */
+    if (!L.puzzle && G.settings.mode !== 'coach') { G.settings.mode = 'coach'; G.saveSettings(); }
     Lesson.on = true; Lesson.idx = i; Lesson.s = LS.setup(L); Lesson.status = null; Lesson.pending = -1; Lesson.answered = false; Lesson.hintPts = []; Lesson.hinted = false; Lesson.hist = []; Lesson.fwd = []; Lesson.line = []; Lesson.ahead = [];
     const k = L.puzzle && kept.get(L.id);
     if (k) { apply(k.now); Object.assign(Lesson, { hist: k.hist, fwd: k.fwd, hinted: k.hinted, line: k.line, ahead: k.ahead }); }
@@ -105,9 +108,13 @@
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
     $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
     playView.set({
-      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: false, libs: !!L.libs,
-      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null, own: null, shapes: null
+      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle ? false : G.settings.coords, libs: !!L.libs,
+      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null,
+      own: L.puzzle ? null : G.terrOwn(), shapes: L.puzzle ? null : G.shapeMarks() /* the same board as Coach mode (Boon, 14 Dec 2026) */
     });
+    if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
+    if (G.syncBar) G.syncBar();
+    if (!L.puzzle && G.mapTerritory) G.mapTerritory();
     $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
@@ -122,6 +129,8 @@
     const pz = !!L.puzzle;
     for (const id of ['#btnLHint', '#btnLReset', '#btnLNext', '#btnLMenu']) if (pz) $(id).hidden = true; else if (id === '#btnLNext' || id === '#btnLMenu') $(id).hidden = false;
     $('#btnLBack').hidden = !pz; $('#puzzleBar').hidden = !pz;
+    /* A lesson is taught by the coach, so the row says Coach mode where a game shows the mode button (Boon, 14 Dec 2026). */
+    const lm = $('#lessonMode'); lm.hidden = pz; lm.textContent = window.GoText.T('play.coach-mode');
     if (pz) {
       $('#btnPFirst').disabled = $('#btnPUndo').disabled = !Lesson.hist.length;
       $('#btnPRedo').disabled = $('#btnPLast').disabled = !Lesson.fwd.length;
@@ -137,7 +146,9 @@
     const L = LS.list[Lesson.idx];
     if (!L || L.type || Lesson.status === 'win' || Lesson.status === 'fail') return;
     /* "Tap twice to place" (Settings) works in lessons as in a game: the first tap shows the stone, the second places it. */
-    if (G.settings.confirm && Lesson.pending !== i && !Lesson.s.board[i]) { Lesson.pending = i; renderLesson(); return; }
+    if (!L.puzzle && G.shapeTap && G.shapeTap(i)) return; /* a tap on a marked shape's stone explains it, as in a game */
+    /* The first tap also shows the short note on that point, as in Coach mode (play.js moveTip); not in a puzzle, where it would give the answer away. */
+    if (G.settings.confirm && Lesson.pending !== i && !Lesson.s.board[i]) { Lesson.pending = i; renderLesson(); if (!L.puzzle) { const p = playView.clientPos(i); G.showTip(i, p.x, p.y); } return; }
     Lesson.pending = -1;
     Lesson.hintPts = [];
     if (L.puzzle) { Lesson.hist.push(snap()); Lesson.fwd = []; }

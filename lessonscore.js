@@ -21,21 +21,32 @@
   const known = new Map(), sigOf = s => s.n + ':' + s.board.join('') + ':' + s.turn;
   async function estimate(s, cancelled) {
     const sig = sigOf(s);
-    if (known.has(sig)) return known.get(sig);
-    const o = await window.GoSearch.ownership(E.clone(s), { ms: s.n <= 9 ? 600 : 900, cancelled });
-    if (!o) return null;
+    if (known.has(sig)) return known.get(sig); /* a number, or the same work still running, so two askers get one answer */
     if (known.size > 200) known.clear();
-    known.set(sig, o.diff);
-    return o.diff;
+    const job = window.GoSearch.ownership(E.clone(s), { ms: s.n <= 9 ? 600 : 900, cancelled }).then(o => {
+      if (!o) { known.delete(sig); return null; }
+      known.set(sig, o.diff);
+      return o.diff;
+    });
+    known.set(sig, job);
+    return job;
+  }
+  /* An empty board shows White's komi itself ("Komi +6.5 ○"), which a beginner can follow; the estimate starts with the first
+     stone (Boon, 14 Dec 2026). */
+  function paintKomi(k, n) {
+    paint(-k, n);
+    $('#posR').textContent = T('komi-bar') + ' +' + k + ' ○';
+    $('#posInfo').title = T('komi-tip', { points: k });
   }
   async function refresh() {
     if (!on()) return;
     const s = G.Lesson.s, sig = sigOf(s);
+    if (!s.board.some(x => x)) { lastSig = sig; last = null; tok++; paintKomi(s.komi, s.n); return; }
     if (sig === lastSig) { if (last) paint(last.lead, last.n); return; }
     last = null;
     lastSig = sig;
     const mine = ++tok;
-    const lead = await estimate(s, () => mine !== tok || !on());
+    const lead = await estimate(s, () => !on()); /* not cancelled by a newer position: a note may be waiting for this one */
     if (lead !== null && mine === tok && on()) { last = { lead, n: s.n }; paint(lead, s.n); }
   }
   G.lessonEstimate = s => estimate(s, () => false);

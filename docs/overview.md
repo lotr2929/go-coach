@@ -42,7 +42,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 ## Modes and layouts
 
 - **Play mode**: a normal, silent game against the computer, like a real game of Go. The stone counts and prisoners show; no
-  move notes, Territory, Shapes or score bar (`play.js` `playSilent()`). There is no Analyse or hint in Play mode: the Analyse
+  move notes, Territory, Shapes or score bar (`play.js` `playSilent()`); the Territory and Shapes tabs are hidden, not greyed (Boon, 14 Dec 2026). There is no Analyse or hint in Play mode: the Analyse
   button is hidden, and typing "analyse", asking for a hint or anything else that needs the coach switches to Coach mode
   first (Boon, 1 Dec 2026; `coaching.js` `toCoach`, `play.js`). **Live.**
 - **Coach mode**: the same game with the coach advising on every move you make, hover notes, Territory, Shapes and the score
@@ -57,7 +57,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Full-screen board** (the button beside the prisoners): the board as large as the screen, with Pass, Resign and New, and
   no coach; in a game against the computer the Computer panel lists its moves (`boardbig.js`, `computer.js`). **Live.**
   Boon's later decision (28 Nov 2026): **three modes only, Play, Coach and Puzzles, no Game mode**: the board's expand arrow
-  shows only while a reading page is open, and the full screen ends when the page closes (boardbig.js). **Waiting** (PR #72).
+  shows only while a reading page is open, and the full screen ends when the page closes (boardbig.js). **Live** (14 Dec 2026).
 - **The chat full screen**: the button at the top right of the chat, or swiping up on the chat. Covers the app (not the
   phone's full screen, so Chrome shows no notice); only the button shrinks it; the Ask row stays above the keyboard.
   `chat.js`, `style.css`. **Live** (1 Dec 2026).
@@ -104,9 +104,18 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   The line under each suggestion A to E, `suggestwhy.js` (Boon, 3 Dec 2026: the old lines were vague and the same for every
   move): what is particular to that move (a capture, atari, rescue, connection or cut; else its shape next to the nearest
   stone, such as a one-point jump, knight's move, contact or shoulder hit, or the 3-3, 3-4 or 4-4 point of a corner), then
-  its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Board only** (PR #70).
+  its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Live** (14 Dec 2026).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
+- **There is no separate lessons mode** (Boon, 14 Dec 2026): "The Lessons are taught by Coach so the mode remains the same. The only
+  difference is what Coach does. Along the way, the user will also become familiar with the Coach mode." Opening a lesson
+  switches to Coach mode quietly (learn.js openLesson), and the game is in Coach mode afterwards. Puzzles stay Puzzle mode's own.
+- **Lessons have the Coach mode board** (Boon, 14 Dec 2026: "the board should remain the same in both Coach and Lessons mode"):
+  Shapes and Territory under the board work on the lesson's position (terr.js, shapesui.js, boardbar.js; the undo arrows and Clear
+  are left out, the lesson has Reset), letters and numbers follow Settings, the first tap on a point shows the same short note
+  as in Coach mode (play.js moveTip, learn.js), and the score bar starts at **Komi +6.5** on an empty board, in lessons and in
+  Coach mode games alike, with the estimate from the first stone (lessonscore.js, coaching.js paintPos). Puzzles keep their
+  own bar and give no notes. **Waiting** (on the branch; tried on the artifact).
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
   last; quotes must be real and attributed ("attributed to" until checked against a book); war vocabulary welcome, with the Go
   term in brackets. British English.
@@ -116,7 +125,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **How it is kept**: `chatlog.js`. One list under the session's date and time, oldest first; only the newest coach's message
   shows in full, earlier lines fold to one line (tap to open). Only New starts a new session; pull down for earlier sessions,
   folded by day. The last 100 sessions are kept on the device. **Live.**
-- **Stage 1 of putting the artifact's trials into Go Coach (Boon, 13 Dec 2026: "all of them"), Waiting (PR #72):** the metal
+- **Stage 1 of putting the artifact's trials into Go Coach (Boon, 13 Dec 2026: "all of them"), Live (merged 14 Dec 2026):** the metal
   board switch beside the stone counts (board.js, style.css, index.html); reasons for the suggestions A to E (suggestwhy.js, from
   PR #70); earlier chat sessions fold away when something new arrives (chatlog.js); no Game mode (boardbig.js); the game buttons
   in Boon's order with New and Set up as a pair (index.html); the Clear button under the board, undone by Undo (clearboard.js);
@@ -207,7 +216,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 ## Tools and checks (never loaded by the app)
 
   A Refresh button ↻ beside the Settings gear does the same as Check for updates; every reload made by update.js keeps the
-  game in progress, a guest's too (Boon, 13 Dec 2026). **Waiting** (PR #72).
+  game in progress, a guest's too (Boon, 13 Dec 2026). **Live** (14 Dec 2026).
 - Tests: `node test.js` runs everything (`test-*.js`). Version: `node bump-version.js`. Wording: `node make-text.js`. Lessons
   and puzzles: `node make-lessons.js`. Famous games: `node make-kifu.js`. Icons: `node make-icons.js`.
 - `deploy.bat`: the laptop's only way to put a change live (tests, version, merge into `main`, push).

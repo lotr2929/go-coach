@@ -2,7 +2,7 @@
    the board, between the undo arrows and Shapes. It clears the board for a new game with the same settings (size, handicap,
    colour), without the New game box. There is no "Sure?" (Boon, 29 Nov 2026): Undo brings the cleared game back, until a move of
    yours is played in the new game or another game starts. Hidden in a famous game, while exploring a move and in Set up
-   (lessons, puzzles and the teacher hide the whole row already). */
+   (puzzles and the teacher hide the whole row already; a lesson keeps the row for Shapes and Territory, so Clear hides itself there). */
 (() => {
   'use strict';
   const G = window.GC, { $ } = G;
@@ -31,7 +31,10 @@
   $('#btnUndo').onclick = () => G.undoMove();
   /* Undo is normally greyed out on an empty board; it stays on while the cleared game can come back. */
   document.addEventListener('gc:play-changed', () => setTimeout(() => { if (canBack()) $('#btnUndo').disabled = false; }, 0));
-  const show = () => { clear.hidden = !!((G.kifu && G.kifu.on) || (G.exploring && G.exploring.on) || (G.setupOn && G.setupOn())); };
+  const show = () => {
+    const h = !!((G.Lesson && G.Lesson.on) || (G.kifu && G.kifu.on) || (G.exploring && G.exploring.on) || (G.setupOn && G.setupOn()));
+    if (clear.hidden !== h) clear.hidden = h; /* only a real change: setting it again would wake the watcher below, round and round */
+  };
   new MutationObserver(show).observe(row, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
   document.addEventListener('gc:play-changed', () => setTimeout(show, 0));
   document.addEventListener('click', () => setTimeout(show, 0), true);

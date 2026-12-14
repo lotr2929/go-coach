@@ -277,6 +277,14 @@
   function paintPos() {
     /* Silent Play mode (play.js playSilent) shows no estimate, as in a normal game of Go. */
     const el = $('#posInfo'), busy = !Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on);
+    /* An empty board shows White's komi itself, as the lessons do (lessonscore.js); the estimate starts with the first stone (Boon, 14 Dec 2026). */
+    if (!busy && !Play.s.board.some(x => x)) {
+      const k = Play.s.komi, n = Play.s.n, p = Math.round(100 / (1 + Math.exp(k / (n <= 9 ? 4 : n <= 13 ? 7 : 10))));
+      el.hidden = false; el.style.opacity = '1';
+      $('#posB').style.width = Math.max(3, p) + '%'; $('#posL').textContent = '●'; $('#posR').textContent = T('komi-bar') + ' +' + k + ' ○';
+      el.title = T('komi-tip', { points: k });
+      return;
+    }
     const v = busy ? null : blackPct();
     if (!v) { el.hidden = true; return; }
     el.hidden = false; el.style.opacity = v.fresh ? '1' : '.55';
