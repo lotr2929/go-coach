@@ -56,13 +56,11 @@
     courseMenu();
   }
   /* The lessons menu (Boon, 14 Dec 2026: "the user can see immediately how the course is organised and go straight to the lesson
-     they want"): the lesson to start or carry on with, each step with its numbered lessons under it, the whole game, then the
+     they want"): each step with its numbered lessons under it, the whole game, then the
      lessons by grade (lessonfiles.js). */
   function courseMenu() {
     if (isPuzzle()) return G.gcMode.list(); /* in Puzzle mode the list is the puzzles already solved */
     const items = [], name = id => T('menu-lesson', { count: LS.placeOf(id).at + 1, title: LS.list[courseIdx(id)].title });
-    const next = LS.COURSE.find(id => !Lesson.done.has(id));
-    if (next) items.push({ label: '▶  ' + T(next === LS.COURSE[0] ? 'menu-start' : 'menu-carry-on', { lesson: name(next) }), run: () => openLesson(courseIdx(next)) });
     LS.STEPS.forEach((st, k) => {
       items.push({ head: true, label: T('menu-step', { step: k + 1, title: st.title }) });
       for (const id of st.ids) {

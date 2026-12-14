@@ -301,7 +301,8 @@ button.tri.fwd::before { clip-path: polygon(0 0, 0 100%, 100% 50%); }
 .chatLog .msg.clip { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; padding-top: 0; padding-bottom: 0; margin: 2px 0; font-style: italic;
   text-decoration: underline dotted; text-decoration-thickness: 1px; text-decoration-color: var(--mute); text-underline-offset: 3px; }
 .chatLog .msg.clip .welcomeChoices, .chatLog .msg.menu.clip > :not(.menuTitle) { display: none; }
-.msg.menu .menuTitle { margin: 0 2px 4px; }
+.msg.menu .menuTitle { display: block; font-weight: 700; margin: 0 2px 4px; }
+.msg.menu .menuTitle + .menuHead { margin-top: 0; } /* "Lessons", then straight on to "Step 1" (Boon, 14 Dec 2026) */
 .chatLog .msg.menu.clip .menuTitle { font-weight: normal; margin: 0; }
 /* Every earlier line of the chat (a folded coach's message, or what you typed) starts with a dash. The dash hangs in the margin,
    so it is not underlined and the text keeps its single line. A folded "Position" or "Your move" message is not listed. */

@@ -23,12 +23,6 @@ Step {step}: {title}
 ## menu-lesson
 Lesson {count} – {title}
 
-## menu-start
-Start with {lesson}
-
-## menu-carry-on
-Carry on with {lesson}
-
 ## menu-step
 Step {step}: {title}
 

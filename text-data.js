@@ -643,8 +643,6 @@
   "learn.lesson-heading": "**Lesson {count} – {title}**",
   "learn.who-step": "Step {step}: {title}",
   "learn.menu-lesson": "Lesson {count} – {title}",
-  "learn.menu-start": "Start with {lesson}",
-  "learn.menu-carry-on": "Carry on with {lesson}",
   "learn.menu-step": "Step {step}: {title}",
   "learn.menu-then": "Then: a whole game",
   "learn.menu-then-note": "A real game against the computer, scored at the end.",
