@@ -34,7 +34,7 @@ In the starting position Black can capture the white stone that has only one lib
 A and B are two separate empty points, each completely surrounded by black stones. If White plays at A, the stone has no liberties, and Black still has the other eye at B, so Black is not captured and the white move is suicide. The same is true at B. White could only fill an eye if the other one were already gone, which is why two eyes make a group safe.
 
 ## scoring
-Each side scores its stones plus the empty points that only it surrounds. Black has 9 stones and the 27 empty points on its left; White has 9 stones and the 36 points on its right, so White is ahead by 9 before komi.
+Each side scores its stones plus the empty points that only it surrounds. Black has 16 stones and 29 empty points (45); White has 15 stones and 21 empty points (36). Black is ahead by 9 before komi.
 
 ## opening
 Each fence encloses 4 points. In the corner two edges do part of the fencing, so 4 stones are enough; on the side one edge helps, so it takes 6; in the centre nothing helps, so it takes 8. That is why games start in the corners. Early on, play on the third line (territory) or the fourth line (influence).
@@ -79,7 +79,7 @@ Handicap stones go on the star points, so a weaker player can take Black with an
 Go is a game of fencing in the board. You take turns placing stones, they stay where they are unless they are captured, and at the end each side counts the area it has surrounded. Capturing is useful because it takes away the opponent's fence posts and gives you room.
 
 ## invade
-The white stone at B2 is inside your wall, with only two empty points beside it. Fill one and it is in atari; fill the other and it is captured. You play both moves in this lesson.
+The white stone has two liberties. Take one; White runs through the other. Count again after each of White's answers and keep taking liberties: in the corner it soon runs out of room, and then it cannot even move.
 
 ## dead
 A dead stone is one that could never make a living group, however many moves its owner played. You do not have to capture it: at the count it is taken off and the point counts for the side around it.
@@ -91,7 +91,7 @@ Count each side in turn: the stones on the board, then the empty points that onl
 Area scoring counts stones plus surrounded points; territory scoring counts surrounded points plus prisoners. Type "Rules" to see the rules in use and "Use Japanese rules" (or Chinese, Korean, AGA, Ing, New Zealand) to change them.
 
 ## pass
-Pass only when every border is closed. A gap in your wall next to the opponent's wall is still worth a move, because the opponent could push in through it.
+Pass only when every border is closed. A gap in your fence next to the opponent's stones is still worth a move, because the opponent could push in through it.
 
 ## resign
 Resign when you are clearly behind late in the game and see no weak enemy group to attack. While you are learning, play to the end and count: that is how you learn to judge the score.

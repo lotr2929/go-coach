@@ -25,7 +25,8 @@
     if (!p) return;
     p.textContent = 'Board memory. This device: ' + state.device + (state.since ? ' (since ' + state.since + ')' : '') +
       '. Board database: ' + state.db + (state.saved ? ', place saved ' + state.saved : '') + (state.back ? ', ' + state.back : '') +
-      (window.lgbLogError ? '. Log: ' + window.lgbLogError : '') + '.';
+      '. Log: ' + (window.lgbLog && window.lgbLog.written ? 'written ' + window.lgbLog.written : 'nothing written yet') +
+      (window.lgbLogError ? ' (' + window.lgbLogError + ')' : '') + '.';
   }
   const gear = document.getElementById('btnSettings');
   if (gear) gear.addEventListener('click', () => setTimeout(show, 0));
@@ -50,9 +51,10 @@
       try {
         const body = JSON.stringify(G.place.now());
         if (body === last) return;
-        await doc.set({ at: Date.now(), place: JSON.parse(body) });
-        last = body; state.saved = at();
-      } catch (e) { state.db = 'yes, but saving failed (' + (e && e.message || e) + ')'; }
+        last = body; /* sent; on the phone the answer may never come (boardlog.js), so it is not waited for long */
+        await Promise.race([doc.set({ at: Date.now(), place: JSON.parse(body) }), new Promise((ok, no) => setTimeout(() => no(new Error('no answer in 10 s')), 10000))]);
+        state.saved = at();
+      } catch (e) { last = ''; state.db = 'yes, but saving failed (' + (e && e.message || e) + ')'; }
     }, 5000);
     show();
   })();

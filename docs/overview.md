@@ -183,7 +183,13 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   "The aim of the game" opens Step 3, not Step 1, and no longer mentions passing (Boon, 14 Dec 2026: too hard that early), so
   Liberties is the second lesson. Next always works (Boon, 14 Dec 2026): a task left undone is skipped, not ticked, and does
   not count towards the grade. "Where to start" names each fence by its points and asks the learner to count the stones; lessons
-  that are only read show no score bar (lessonscore.js). **Waiting** (on the artifact).
+  that are only read, and quizzes, show no score bar (lessonscore.js: it gave the answer away). **Waiting** (on the artifact).
+  Lessons look like real games (Boon, 14 Dec 2026: two straight walls "isn't that a draw?"; "playing two times in a row is not
+  aligned with the way the game is played"): Sealing the border, Counting the score, Neutral points, Dead stones, Count a whole
+  game, Ending the game and Is it time to pass? all use one finished 9×9 game (lessons.js GAME; Black 45 to 36, and Black by 1.5
+  with komi once D6 is left neutral and the dead stone is taken off). In Capture the invader White answers every move (a lesson's
+  `reply`; it runs to the most liberties). In a one-move task (`solo`) each new try starts from the lesson's position, so the
+  learner never has two stones of their own played in a row. **Waiting** (on the artifact).
 - **Your place is kept across a reload** (Boon, 14 Dec 2026): `place.js` writes the open lesson (built-in lessons, opened again at
   their start) and the game in progress to localStorage (key gcplace, which account.js does not wipe) every two seconds and when
   the page goes away, and puts them back if less than five minutes old. sessionStorage did not survive a new artifact version.

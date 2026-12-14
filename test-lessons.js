@@ -36,13 +36,15 @@ const lesson = id => { const L = LS.list.find(l => l.id === id); return { L, s: 
 module.exports = async t => {
   await t('lessons: the border is sealed only by closing the gap', () => {
     const { L, s } = lesson('border');
-    assert.strictEqual(E.scoreArea(9, s.board).terr[P(1, 4)], 0, 'before: Black’s side leaks');
-    assert.strictEqual(LS.handle(L, s, P(3, 4)).status, 'win');
-    assert.strictEqual(E.scoreArea(9, s.board).terr[P(1, 4)], 1);
+    assert.strictEqual(E.scoreArea(9, s.board).terr[P(1, 6)], 0, 'before: Black’s side leaks');
+    assert.strictEqual(LS.handle(L, s, P(1, 1)).status, null, 'a move elsewhere does not seal it');
+    assert.strictEqual(LS.handle(L, s, P(3, 5)).status, 'win', 'D4 seals it, and the try before is taken back first');
+    assert.strictEqual(E.scoreArea(9, s.board).terr[P(1, 6)], 1);
+    assert.strictEqual(s.board[P(1, 1)], 0, 'a one-move task starts each try from its own position: no playing twice in a row');
   });
   await t('lessons: the neutral point A counts for nobody, B for Black', () => {
     const { s } = lesson('dame'), terr = E.scoreArea(9, s.board).terr;
-    assert.strictEqual(terr[P(4, 4)], 0); assert.strictEqual(terr[P(1, 4)], 1);
+    assert.strictEqual(terr[P(3, 3)], 0); assert.strictEqual(terr[P(1, 6)], 1);
   });
   await t('lessons: the ladder fails because of the breaker, and works without it', () => {
     const { s } = lesson('ladder'), p = P(2, 2);

@@ -18,12 +18,23 @@ module.exports = async function (t) {
   });
   await t('the Basic course: the invader is captured and the counting quiz adds up', () => {
     const L = LS.list.find(l => l.id === 'invade'), s = LS.setup(L);
-    const [a, b] = L.solution.map(([x, y]) => LS.P(9, x, y));
-    assert.strictEqual(LS.handle(L, s, a).status, null);
-    assert.strictEqual(LS.handle(L, s, b).status, 'win');
-    const q = LS.list.find(l => l.id === 'count'), sc = E.scoreArea(9, LS.setup(q).board);
-    assert.strictEqual(sc.white + 6.5 - sc.black, 5.5);
-    assert.strictEqual(q.options[q.answer], 'White by 5.5');
+    const [a, b, c] = L.solution.map(([x, y]) => LS.P(9, x, y));
+    const r = LS.handle(L, s, a);
+    assert.strictEqual(r.status, null);
+    assert.strictEqual(r.ev.reply, LS.P(9, 1, 8), 'White answers by running to B1: the learner never plays twice in a row');
+    assert.strictEqual(s.turn, 1, 'Black to play again after White’s answer');
+    assert.strictEqual(LS.handle(L, s, b).status, null);
+    assert.strictEqual(LS.handle(L, s, c).status, 'win');
+    const fin = l => { const x = LS.list.find(q => q.id === l); return { x, sc: E.scoreArea(9, LS.setup(x).board) }; };
+    const sco = fin('scoring');
+    assert.deepStrictEqual([sco.sc.black, sco.sc.white], [45, 36], 'the finished game: Black 45, White 36');
+    assert.strictEqual(sco.x.options[sco.x.answer], 'Black by 9');
+    const q = LS.list.find(l => l.id === 'count'), cs = LS.setup(q), dead = LS.P(9, 2, 7);
+    assert.strictEqual(cs.board[dead], 2, 'the dead white stone is on the board');
+    cs.board[dead] = 0; /* taken off at the count */
+    const sc = E.scoreArea(9, cs.board);
+    assert.strictEqual(sc.black - (sc.white + 6.5), 1.5);
+    assert.strictEqual(q.options[q.answer], 'Black by 1.5');
     const p = LS.list.find(l => l.id === 'pass');
     assert(/^No/.test(p.options[p.answer]));
   });

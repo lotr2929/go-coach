@@ -13,6 +13,14 @@
 
   let db = null, day = '', part = 1, items = [], queue = [], writing = false, timer = null;
   const path = () => 'log/' + day + (part > 1 ? '-' + part : '');
+  /* (14 Dec 2026) On the phone a write can reach the database without the board ever hearing back, which used to stop the log
+     for good. Each call now gets ten seconds; Settings shows how the log is doing (boardplace.js). */
+  const LIMIT = 10000, state = window.lgbLog = { written: '', slow: 0 };
+  const within = (p, what) => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error(what + ' had no answer in 10 s')), LIMIT))]);
+  const write = async () => {
+    try { await within(db.doc(path()).set({ items }), 'saving'); state.written = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { state.slow++; window.lgbLogError = String(e && e.message || e); } /* sent; the next write carries everything again */
+  };
   function add(who, text) {
     text = String(text == null ? '' : text).trim();
     if (!text) return;
@@ -23,7 +31,7 @@
   /* The day's last document that still has room, and what it holds. */
   async function load() {
     for (part = 1; ; part++) {
-      const snap = await db.doc(path()).get();
+      const snap = await within(db.doc(path()).get(), 'reading');
       if (!snap.exists) return [];
       const it = Array.isArray(snap.data().items) ? snap.data().items : [];
       if (it.length < MAX) return it;
@@ -38,11 +46,11 @@
         if (queue[0].d !== day) { day = queue[0].d; items = await load(); }
         while (queue.length && queue[0].d === day) {
           items.push(queue.shift().item);
-          if (items.length >= MAX) { await db.doc(path()).set({ items }); part++; items = []; }
+          if (items.length >= MAX) { await write(); part++; items = []; }
         }
-        if (items.length) await db.doc(path()).set({ items });
+        if (items.length) await write();
       }
-    } catch (e) { window.lgbLogError = String(e && e.message || e); /* not signed in, or no permission: the board works as before; Settings shows it (boardplace.js) */ }
+    } catch (e) { day = ''; window.lgbLogError = String(e && e.message || e); /* read again next time, so nothing is written over; not signed in, or no permission: the board works as before; Settings shows it (boardplace.js) */ }
     writing = false;
   }
 

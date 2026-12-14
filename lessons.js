@@ -26,7 +26,30 @@
   const win = msg => ({ status: 'win', msg });
   const fail = msg => ({ status: 'fail', msg });
   const say = msg => ({ status: null, msg });
-  const wall = (x, y0, y1) => { const a = []; for (let y = y0; y <= y1; y++) a.push([x, y]); return a; };
+  /* One finished 9×9 game for the territory, scoring and ending lessons (Boon, 14 Dec 2026: two straight walls "isn't that a draw?").
+     Black has the left and the bottom left, White the top right. The border has one gap, D4 (3,5), and one neutral point, D6 (3,3).
+     Counted with E.scoreArea: with D4 and D6 empty, Black 15 stones + 29 = 44, White 15 + 21 = 36 (test-course.js checks). */
+  const GAME = {
+    black: [[3, 0], [3, 1], [2, 2], [3, 2], [2, 3], [1, 4], [2, 4], [3, 4], [3, 6], [4, 6], [5, 6], [6, 6], [6, 7], [6, 8]],
+    white: [[4, 0], [4, 1], [4, 2], [4, 3], [5, 3], [6, 3], [4, 4], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [7, 6], [7, 7], [7, 8]]
+  };
+  const D4 = [3, 5], D6 = [3, 3];
+  /* The invading stones: White's smallest group (White's fence is far bigger). */
+  const invader = s => E.allGroups(s.n, s.board).filter(gr => s.board[gr.stones[0]] === 2).sort((x, y) => x.stones.length - y.stones.length)[0] || null;
+  /* The computer's answer in a lesson where White plays back (invade): the invading stones run to the point that gives them the
+     most liberties, as a beginner's opponent would; null when White has no move (it passes). */
+  function runAway(s) {
+    const g = E.geom(s.n), small = invader(s);
+    if (!small) return null;
+    let best = null, most = 0;
+    for (const i of small.libs) {
+      const r = E.tryPlay(g, s.board, i, 2, s.ko);
+      if (!r.ok) continue;
+      const l = E.flood(g, r.board, i).libs.length;
+      if (l > most) { most = l; best = i; }
+    }
+    return best;
+  }
 
   const REASONS = {
     occupied: T('lessons.reason.occupied'),
@@ -180,30 +203,30 @@
       answer: 0 /* the first option in lessons.md: A */
     },
     {
-      id: 'scoring', n: N, type: 'quiz',
-      black: wall(3, 0, 8), white: wall(4, 0, 8),
-      answer: 1 /* the second option in lessons.md */
+      id: 'scoring', n: N, type: 'quiz', /* the finished game, every border closed: Black 16 + 29 = 45, White 15 + 21 = 36 */
+      black: GAME.black.concat([D4, D6]), white: GAME.white,
+      answer: 0 /* the first option in lessons.md: Black by 9 */
     },
     {
-      /* A black wall with a gap at (3, 4), a white wall two columns away: Black's side counts only once the gap is closed. */
+      /* The finished game with its gap at D4 still open: Black's side counts only once the gap is closed. */
       id: 'border', n: N, turn: 1, solo: true,
-      black: wall(3, 0, 3).concat(wall(3, 5, 8)), white: wall(5, 0, 8),
-      hint: [[3, 4]],
-      solution: [[3, 4]],
+      black: GAME.black.concat([D6]), white: GAME.white,
+      hint: [D4],
+      solution: [D4],
       check(s, ev) {
         if (ev.type !== 'move') return null;
-        return E.scoreArea(s.n, s.board).terr[P(s.n, 1, 4)] === 1 ? win(T('lessons.border.done')) : say(T('lessons.border.not-yet'));
+        return E.scoreArea(s.n, s.board).terr[P(s.n, 1, 6)] === 1 ? win(T('lessons.border.done')) : say(T('lessons.border.not-yet'));
       }
     },
     {
       id: 'dame', n: N, type: 'quiz',
-      black: wall(3, 0, 8), white: wall(5, 0, 8),
-      marks: { '4,4': 'A', '1,4': 'B' },
+      black: GAME.black.concat([D4]), white: GAME.white,
+      marks: { '3,3': 'A', '1,6': 'B' },
       answer: 2 /* the third option in lessons.md: nobody's */
     },
     {
       id: 'ending', n: N, type: 'quiz',
-      black: wall(3, 0, 8), white: wall(5, 0, 8),
+      black: GAME.black.concat([D4, D6]), white: GAME.white,
       answer: 0 /* the first option in lessons.md */
     },
     {
@@ -268,19 +291,24 @@
        The counts in "count" were worked out with E.scoreArea. */
     { id: 'aim', n: N, type: 'info' },
     {
-      id: 'invade', n: N, turn: 1, solo: true,
-      black: wall(4, 4, 8).concat([[0, 4], [1, 4], [2, 4], [3, 4], [1, 6], [2, 7]]), white: [[1, 7]].concat(wall(6, 0, 8)),
-      hint: [[0, 7]], solution: [[0, 7], [1, 8]],
+      /* The finished game before the end: White invades Black's corner at B2 and, after each Black move, runs (runAway). Black, the
+         learner, plays one move at a time, as in a real game (Boon, 14 Dec 2026: no playing twice in a row). */
+      id: 'invade', n: N, turn: 1, reply: runAway,
+      black: GAME.black.concat([D4, [1, 6], [2, 7]]), white: GAME.white.concat([[1, 7]]),
+      hint(s) { const w = invader(s); return w ? w.libs.slice(0, 1).map(i => [i % N, (i / N) | 0]) : []; },
+      solution: [[0, 7], [2, 8], [0, 8]], /* White runs to B1, cannot go on, passes; A1 captures */
       check(s, ev) {
         if (ev.type !== 'move') return null;
         if (s.caps[1] >= 1) return win(T('lessons.invade.done'));
-        return say(T(H.libsAt(s, 1, 7) === 1 ? 'lessons.invade.atari' : 'lessons.invade.not-yet'));
+        const w = invader(s), l = w ? w.libs.length : 0;
+        return say(T(l === 1 ? 'lessons.invade.atari' : 'lessons.invade.not-yet', { count: l }));
       }
     },
-    { id: 'dead', n: N, type: 'info', black: wall(3, 0, 8), white: wall(4, 0, 8).concat([[1, 4]]), marks: { '1,4': 'A' } },
-    { id: 'count', n: N, type: 'quiz', answer: 1, black: wall(4, 0, 4).concat(wall(3, 4, 8)), white: wall(5, 0, 4).concat(wall(4, 5, 8)) },
+    { id: 'dead', n: N, type: 'info', black: GAME.black.concat([D4]), white: GAME.white.concat([[2, 7]]), marks: { '2,7': 'A' } },
+    /* Black 44, White 36 + 6.5 = 42.5 once the dead stone at C2 is off: Black by 1.5; D6 is neutral. */
+    { id: 'count', n: N, type: 'quiz', answer: 0, black: GAME.black.concat([D4]), white: GAME.white.concat([[2, 7]]) },
     { id: 'counting', n: N, type: 'info' },
-    { id: 'pass', n: N, type: 'quiz', answer: 0, black: wall(3, 0, 3).concat(wall(3, 5, 8)), white: wall(4, 0, 8), marks: { '3,4': 'A' } },
+    { id: 'pass', n: N, type: 'quiz', answer: 0, black: GAME.black.concat([D6]), white: GAME.white, marks: { '3,5': 'A' } },
     { id: 'resign', n: N, type: 'info' }
   ];
   /* Each lesson's title, explanation (one paragraph per blank line), task and, for a quiz, its options, from lessons.md. */
@@ -323,7 +351,10 @@
     s.data = { tried: [] };
     return s;
   }
+  /* solo: a one-move task. Each new try starts again from the lesson's position, so the learner never plays twice in a row
+     (Boon, 14 Dec 2026). reply: the computer answers each move as the other side, as in a game. */
   function handle(L, s, i) {
+    if (L.solo && s.moves.length && !s.board[i]) { const data = s.data; Object.assign(s, setup(L)); s.data = data; }
     const r = E.play(s, i);
     let ev;
     if (!r.ok) ev = { type: 'illegal', reason: r.reason, point: i };
@@ -331,7 +362,12 @@
       ev = { type: 'move', point: i, captured: r.captured.length };
       if (L.solo) s.turn = L.turn || 1;
     }
-    const out = (L.check && L.check(s, ev)) || {};
+    let out = (L.check && L.check(s, ev)) || {};
+    if (ev.type === 'move' && L.reply && out.status !== 'win' && out.status !== 'fail') {
+      const j = L.reply(s);
+      if (j == null) E.pass(s); else { E.play(s, j); ev.reply = j; }
+      out = L.check(s, ev) || out;
+    }
     if (!out.msg && ev.type === 'illegal') out.msg = REASONS[ev.reason] || T('lessons.reason.illegal');
     return { ev, status: out.status || null, msg: out.msg || '' };
   }

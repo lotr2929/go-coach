@@ -291,10 +291,10 @@ Make a tiger’s mouth around B with one stone.
 A tiger’s mouth. A white stone pushed in at B would be captured at once, so your stones are safe, and your formation covers more ground than a solid connection. As Edward Lasker wrote in Go and Go-Moku: “A premature tightening of the connection between the members of a chain is evidently a waste of time which the opponent can utilize to his advantage.” Turn on Shapes in Coach mode and I will point these out in your own games.
 
 ## tiger.solid
-That connects solidly: safe, but slower, because the stone at B claims nothing new. Press Reset and look for a point that guards B without filling it.
+That connects solidly: safe, but slower, because the stone at B claims nothing new. Try again: look for a point that guards B without filling it.
 
 ## tiger.not-yet
-That leaves B open for White to split your stones. Press Reset: put a stone so that three black stones surround B.
+That leaves B open for White to split your stones. Try again: put a stone so that three black stones surround B.
 
 ## triangle.title
 Bad shape: the empty triangle
@@ -326,7 +326,7 @@ When the game ends, we count to see who has more. We use area scoring: your scor
 
 White also receives a bonus called komi (usually 6.5 or 7.5 points). Black moves first, which is an advantage, and komi makes up for it. The half point means there are no ties.
 
-In this picture a black wall encloses the empty points on its left, and a white wall encloses the empty points on its right. Ignore komi for this question.
+This is a finished game. Black has the left side and the bottom-left corner; White has the top right. Every border is closed. Ignore komi for this question.
 
 ## scoring.task
 Count stones plus territory for each side. Who is ahead, ignoring komi?
@@ -334,39 +334,39 @@ Count stones plus territory for each side. Who is ahead, ignoring komi?
 ## scoring.options
 Black by 9
 White by 9
-White by 18
+Black by 18
 A tie
 
 ## scoring.wrong
 Not quite. Count each side’s stones, then the empty points that only that side surrounds, and add the two numbers.
 
 ## scoring.explain
-Black: 9 stones + 27 empty points = 36. White: 9 stones + 36 empty points = 45. White is ahead by 9 before komi.
+Black: 16 stones + 29 empty points = 45. White: 15 stones + 21 empty points = 36. Black is ahead by 9 before komi. Notice that White has as many stones as Black: what wins is how much empty ground your stones fence in.
 
 ## border.title
 Sealing the border
 
 ## border.text
-Territory only counts when it is sealed. Here Black has built a wall down the board, and White has a wall of its own. But Black’s wall has a gap.
+Territory only counts when it is sealed. This game is nearly over. Black's stones fence in the left side and the bottom-left corner, and White's fence in the top right.
 
-Through the gap, the empty points on Black’s side join up with the empty column between the two walls, and that column touches White’s stones too. Ground that touches both colours belongs to nobody, so at the moment none of Black’s side counts as Black’s territory, and White could walk in.
+But there is a gap in Black's fence, next to White's stones. Through it, the empty ground on Black's side touches White. Ground that touches both colours belongs to nobody, so at the moment none of it counts for Black, and White could walk in.
 
 ## border.task
-With one stone, make Black’s side count as Black’s territory.
+With one stone, seal Black's side so that it counts as Black's territory.
 
 ## border.done
-Sealed. Every empty point on Black’s side now touches only black stones, so it all counts as Black’s territory. One stone in the right place turned a whole area into points.
+Sealed. Every empty point on Black's side now touches only black stones, so it all counts as Black's territory. One stone in the right place turned a whole area into points.
 
 ## border.not-yet
-Black’s side still leaks. Press Reset: where does the empty ground on Black’s side meet the column between the walls?
+Black's side still leaks. Follow Black's fence from the top edge to the bottom edge: where does it have a hole next to a white stone?
 
 ## dame.title
 Neutral points
 
 ## dame.text
-When two walls face each other with a gap between them, the empty points in the gap touch both colours. In area scoring, an empty point counts only for a side that surrounds it alone, so these points count for nobody. They are called neutral points, or dame (say “dah-meh”).
+Sometimes a black stone and a white stone face each other with one empty point between them. That point touches both colours. In area scoring, an empty point counts only for a side that surrounds it alone, so such a point counts for nobody. It is called a neutral point, or dame (say "dah-meh").
 
-Here a black wall and a white wall face each other across one empty column.
+This is the same finished game.
 
 ## dame.task
 When the game is counted, whose point is A?
@@ -380,7 +380,7 @@ Nobody’s: it is a neutral point
 Not quite. Look at what A touches: which colours are next to it?
 
 ## dame.explain
-A touches a black stone on one side and a white stone on the other, so it counts for nobody. B, on Black’s side, touches only black stones, so it is Black’s territory. Before you pass at the end of a game, fill the neutral points: in area scoring, a stone on a neutral point is one more point for you.
+A touches black stones and a white stone, so it counts for nobody. B, inside Black's side, touches only black stones, so it is Black's territory. Before you pass at the end of a game, fill the neutral points: in area scoring, a stone on a neutral point is one more point for you.
 
 ## ending.title
 Ending the game
@@ -465,10 +465,10 @@ Capture the white stone with a net. Do not give atari: find the move that blocks
 A net. White cannot get out: if it runs to either side, Black closes the net with atari and captures. You read past the obvious atari to the move that really works.
 
 ## net.atari
-That is atari, and White escapes through the other liberty. Press Reset and look for a move that blocks the escape route without touching the stone.
+That is atari, and White escapes through the other liberty. Try again: look for a move that blocks the escape route without touching the stone.
 
 ## net.not-yet
-White can still run out. Press Reset and look one point further along the escape route.
+White can still run out. Try again: look one point further along the escape route.
 
 ## handicap.title
 Handicap and komi
@@ -548,12 +548,12 @@ So every stone you play should help to fence in ground, or stop your opponent fe
 Capture the invader
 
 ## invade.text
-Black has walled in the bottom-left corner: everything inside the wall is Black's territory. But White has played a stone inside it, at B2. That is called an invasion.
+Black has fenced in the left side and the bottom-left corner. But White has played a stone inside, at B2. That is called an invasion.
 
-An invading stone is not dangerous if it cannot make a living group. Count this one’s liberties. It has no friends nearby, and it is surrounded by your stones. What do you need to do to capture it?
+An invading stone is not dangerous if it cannot make a living group. This one is alone, surrounded by your ground. Take its liberties away one at a time: White will answer each of your moves and try to run. Make sure it has nowhere to go.
 
 ## invade.task
-Capture the white stone at B2. (In this lesson you play twice in a row.)
+You are Black. Capture the white invader. White answers each move.
 
 ## invade.done
 Captured. The invader has gone, and the corner is all yours again. When your opponent invades, ask: can this stone live? If it cannot, you can capture it, or simply make sure it can never escape.
@@ -562,13 +562,13 @@ Captured. The invader has gone, and the corner is all yours again. When your opp
 Atari: one liberty left. Where is it?
 
 ## invade.not-yet
-The white stone still has its liberties. Which empty points touch it?
+White ran. The white stones have {count} liberties now. Which one would you take next, to keep them inside your fence?
 
 ## dead.title
 Dead stones
 
 ## dead.text
-At the end of a game there are sometimes stones left inside the other side's territory that could never survive: the white stone at A is one. It has no friends nearby and no room to make a living group. Such stones are called dead.
+At the end of a game there are sometimes stones left inside the other side's territory that could never survive: the white stone at A is one. It is alone, deep in Black's ground, with no room to make a living group. Such stones are called dead.
 
 Nobody needs to spend moves capturing them. When the game is counted, dead stones are simply taken off the board and count as prisoners, and the point they stood on counts for the side that surrounds it. Here A is Black's territory.
 
@@ -578,21 +578,21 @@ In Go Coach, after both players pass, the coach marks the stones it thinks are d
 Count a whole game
 
 ## count.text
-Here is a finished game on the 9×9 board. Count it the way Go Coach does: each side has its stones on the board plus the empty points that only it surrounds. Then add komi for White: 6.5 points on this board.
+Here is the finished game again, as it was really left: one point between the borders is still empty, and a dead white stone sits in Black's corner. Count it the way Go Coach does. Take the dead stone off first. Then each side has its stones plus the empty points that only it surrounds. Add komi for White: 6.5 points on this board.
 
 ## count.task
 Who wins, and by how much?
 
 ## count.options
-Black by 1
-White by 5.5
-White by 7.5
+Black by 1.5
+White by 6.5
+Black by 8
 
 ## count.wrong
-Not quite. Count Black's stones and Black's empty points, then White's, and remember to add 6.5 to White.
+Not quite. Take the dead white stone off, count Black's stones and Black's empty points, then White's, and remember to add 6.5 to White. The empty point between the borders counts for nobody.
 
 ## count.explain
-Black: 10 stones + 31 empty points = 41. White: 9 stones + 31 empty points = 40, plus 6.5 komi = 46.5. White wins by 5.5. Black has more on the board, but not enough to make up the komi for moving first.
+Black: 15 stones + 29 empty points (the dead stone's point included) = 44. White: 15 stones + 21 empty points = 36, plus 6.5 komi = 42.5. Black wins by 1.5. A close game: without the neutral point filled and the gap closed earlier, it could have gone the other way.
 
 ## counting.title
 Other ways of counting
@@ -608,7 +608,7 @@ Is it time to pass?
 ## pass.text
 Passing says "I have nothing useful left to play". Pass too early and your opponent gets the last useful moves.
 
-Look at Black's wall. It is almost finished, but there is a gap at A, right next to White's wall.
+This is the finished game a few moves earlier. Black's fence still has a gap at A, right next to White's stones.
 
 ## pass.task
 It is Black's turn. Should Black pass now?
@@ -621,7 +621,7 @@ Yes: nothing useful is left
 Not yet. What could White do at A if Black passes?
 
 ## pass.explain
-If Black passes, White plays A and pushes into Black's side: the shading shows that Black's area is not yet sealed. After Black plays A, every border is closed and nothing useful is left. Now both players should pass.
+If Black passes, White plays A and pushes into Black's side, and Black's ground is no longer sealed. After Black plays A, every border is closed and nothing useful is left. Now both players should pass.
 
 ## resign.title
 When to resign
