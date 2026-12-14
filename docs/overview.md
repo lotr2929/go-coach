@@ -115,7 +115,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   are left out, the lesson has Reset), letters and numbers follow Settings, the first tap on a point shows the same short note
   as in Coach mode (play.js moveTip, learn.js), and the score bar starts at **Komi +6.5** on an empty board, in lessons and in
   Coach mode games alike, with the estimate from the first stone (lessonscore.js, coaching.js paintPos). Puzzles keep their
-  own bar and give no notes. **Waiting** (on the branch; tried on the artifact).
+  own bar and give no notes. **Live** (14 Dec 2026, PR #73).
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
   last; quotes must be real and attributed ("attributed to" until checked against a book); war vocabulary welcome, with the Go
   term in brackets. British English.
