@@ -17,7 +17,7 @@ const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }
 fs.rmSync(out, { recursive: true, force: true });
 [...scripts, 'style.css', 'logo-mark.svg'].forEach(copy);
 ['kifu', 'lessons', 'puzzles', 'docs/text/en/pages'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
-['lgb.js', 'mock.js', 'course.js', 'rules.js', 'basics.js', 'refresh.js', 'sections.js', 'stonenote.js'].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
+['lgb.js', 'mock.js', 'course.js', 'rules.js', 'basics.js', 'refresh.js', 'sections.js', 'stonenote.js', 'boardlog.js'].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
 /* "Board updated <date, time>" (Boon's time, Perth) under the title, so Boon can see after ↻ that he has the latest board
    (Boon, 14 Dec 2026: the claude.ai title is cut short on a phone). update.js, which fills this on the website, does nothing here. */
 const when = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Perth', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date());
@@ -25,5 +25,5 @@ const STAMP = '<div id="verStamp" class="verStamp"></div>';
 if (!html.includes(STAMP)) { console.error('index.html has no empty verStamp to fill'); process.exit(1); }
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>')).trimEnd().replace(STAMP, STAMP.replace('></div>', '>Board updated ' + when + '</div>'));
 fs.writeFileSync(path.join(out, 'index.html'),
-  '<title>Live Go Board</title>\n<link rel="stylesheet" href="style.css">\n' + body + '\n<script src="lgb.js"></script>\n<script src="mock.js"></script>\n<script src="course.js"></script>\n<script src="rules.js"></script>\n<script src="basics.js"></script>\n<script src="refresh.js"></script>\n<script src="sections.js"></script>\n<script src="stonenote.js"></script>\n');
+  '<title>Live Go Board</title>\n<link rel="stylesheet" href="style.css">\n' + body + '\n<script src="lgb.js"></script>\n<script src="mock.js"></script>\n<script src="course.js"></script>\n<script src="rules.js"></script>\n<script src="basics.js"></script>\n<script src="refresh.js"></script>\n<script src="sections.js"></script>\n<script src="stonenote.js"></script>\n<script src="boardlog.js"></script>\n');
 console.log('Built', walk(path.relative(root, out) || '.').length, 'files in', out);

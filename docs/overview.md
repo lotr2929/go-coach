@@ -270,6 +270,12 @@ The board's title shows "Board updated <date, time>" (Boon's time, Perth): whoev
 same publish, so Boon can see after ↻ Refresh that he has the latest version. The same stamp shows under "Go Coach" on the board itself
 (Boon, 14 Dec 2026: the title is cut short on a phone); `tools/lgb/build.js` writes it at every build, so rebuild before publishing.
 
+**The board log** (Boon, 14 Dec 2026: "store every conversation and interaction so that you can see it and respond to it", readable
+as md): `tools/lgb/boardlog.js` saves everything typed on the board, every coach reply, each button pressed and each move in the
+board's database, one document a day (`log/<YYYY-MM-DD>`, Perth date; a busy day goes on in `-2`, `-3`). Board only. When Boon
+asks Claude to look at it, Claude reads it (db_get), writes `docs/board-log/<date>.md` with `tools/lgb/log2md.js`, and improves
+the coach from the questions it missed or answered badly.
+
 ## Work waiting in pull requests (1 Dec 2026)
 
 Each needs Boon's decision: try it, merge it, or drop it.
