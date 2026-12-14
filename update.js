@@ -6,8 +6,7 @@
    2. Settings has a "Check for updates" button that always reloads the newest files.
    3. The version date shows under the title and in Settings.
    4. A Refresh button ↻ beside the Settings gear does the same as "Check for updates" (Boon, 13 Dec 2026).
-   A reload would lose a guest's game (account.js wipes a guest's data when the app opens), so the game in progress is carried
-   across every reload made here in sessionStorage and put back straight after. */
+   The game in progress and the open lesson are kept across every reload by place.js. */
 (() => {
   'use strict';
   const G = window.GC, { $, toast } = G;
@@ -16,17 +15,11 @@
 
   const busy = () => (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on) || (G.setupOn && G.setupOn()) || (G.pageOpen && G.pageOpen());
   let hadController = !!navigator.serviceWorker.controller, reloading = false;
-  const KEEP = 'gocoach.reloadGame';
   const reload = () => {
     if (reloading) return;
     reloading = true;
-    try { const P = G.Play; if (P && P.s && P.s.moves.length) sessionStorage.setItem(KEEP, JSON.stringify(G.gameRecord())); } catch (e) { /* nothing kept */ }
-    location.reload();
+    location.reload(); /* place.js keeps the game and the open lesson */
   };
-  try { /* straight after one of our reloads: the game comes back */
-    const rec = sessionStorage.getItem(KEEP);
-    if (rec) { sessionStorage.removeItem(KEEP); G.store(G.KEY.game, JSON.parse(rec)); G.restoreGame(); }
-  } catch (e) { /* the game could not be put back */ }
 
   /* A new service worker takes over only when sw.js has changed, i.e. a new version was published. */
   navigator.serviceWorker.addEventListener('controllerchange', () => {

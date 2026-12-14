@@ -184,6 +184,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   Liberties is the second lesson. Next always works (Boon, 14 Dec 2026): a task left undone is skipped, not ticked, and does
   not count towards the grade. "Where to start" names each fence by its points and asks the learner to count the stones; lessons
   that are only read show no score bar (lessonscore.js). **Waiting** (on the artifact).
+- **Your place is kept across a reload** (Boon, 14 Dec 2026): `place.js` writes the open lesson (built-in lessons, opened again at
+  their start) and the game in progress to sessionStorage when the page goes away (↻, an update, a new artifact version) and puts
+  them back. Settings > "Start again from the beginning" reloads with nothing kept. Opening the app afresh still starts new.
+  update.js and the board's refresh.js no longer keep the game themselves. **Waiting** (on the artifact).
   The lessons menu is the course, then the whole game, then the lessons by grade. The ten built-in lessons outside the course
   (eyes, connect, cut, tiger, triangle, race, ladder, net, strategy, handicap; lessons.js EXTRA) are no longer in the menu, as on
   the artifact; "lesson 22" and up still opens them. In Lesson 1 the coach says what each stone does and how the score moved

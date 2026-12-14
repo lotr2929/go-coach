@@ -21,7 +21,7 @@ Clear
 Clear the board for a new game with the same settings (Undo brings it back)
 
 ## refresh.aria
-Refresh: load the newest version (your game is kept)
+Refresh: load the newest version (your place is kept)
 
 ## undo-arrow.aria
 Undo
@@ -223,6 +223,9 @@ Copy game record (SGF)
 
 ## check-updates
 Check for updates
+
+## start-fresh
+Start again from the beginning
 
 ## clear-account
 Clear Account
