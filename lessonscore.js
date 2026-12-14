@@ -7,7 +7,9 @@
   const G = window.GC, { $, E } = G;
   const T = (k, v) => window.GoText.T('coaching.' + k, v); /* the bar's tip: coaching.md estimate */
   let tok = 0, lastSig = '', last = null; /* last: the estimate for lastSig, shown again after each redraw (renderLesson hides the bar) */
-  const on = () => !!(G.Lesson && G.Lesson.on && G.Lesson.s && !(G.isPuzzle && G.isPuzzle()));
+  /* Not on a lesson that is only read (type 'info'): its stones are a picture, not a game, so an estimate means nothing there
+     (Boon, 14 Dec 2026: "+20.3" on "Where to start" confused). */
+  const on = () => !!(G.Lesson && G.Lesson.on && G.Lesson.s && !(G.isPuzzle && G.isPuzzle()) && (G.LS.list[G.Lesson.idx] || {}).type !== 'info');
   function paint(lead, n) {
     const el = $('#posInfo');
     const scale = n <= 9 ? 4 : n <= 13 ? 7 : 10;

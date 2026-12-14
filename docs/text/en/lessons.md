@@ -496,15 +496,19 @@ The four stars mark good first points on a 9×9 board.
 Where to start
 
 ## opening.text
-Now that you know how stones are captured, the next question is where to put your first stone. On an empty board some points really are better than others: corners first, then the sides, and the centre last.
+Where should your first stones go? It depends on how many stones it takes to fence in ground. The board shows three fences, and each one encloses exactly 4 empty points (the small squares).
 
-The reason is territory. A corner is cheapest to fence in, because two edges of the board already wall it in. The shading on the board shows three areas of the same size, 4 points each. Black's corner (lower left) needs only 4 stones. White's area on the side (top) needs 6. Black's area in the centre needs 8.
+Bottom left corner: Black's fence around A1, A2, B1 and B2. Count its stones.
 
-How far from the edge? Count the lines in from the edge. A stone on the third line is best for taking territory. A stone on the fourth line builds strength facing the centre, called influence. The first and second lines are too low: stones there have little room and gain very little. The fifth line and above are too high to hold territory.
+Top edge: White's fence around D8, D9, E8 and E9. Count its stones.
 
-On a big 19×19 board, the favourite first points are in the corners: the 4-4 point (four lines in from both edges; the star point), the 3-4 point and the 3-3 point. On this 9×9 board they are C3 (3-3), C4 or D3 (3-4) and D4 (4-4), and the same in each corner. The board is so small that the centre point, E5, is also a strong start: from there a stone reaches every part of the board.
+Centre: Black's fence around E4, E5, F4 and F5. Count its stones.
 
-Do not worry about finding the perfect point. Any of these is a good start, and strong Go programs rate them almost equally. Press Next and choose your first move.
+The same 4 points cost 4 stones in the corner, 6 on the edge and 8 in the centre, because the edges of the board do part of the fencing for you. That is why games start in the corners, then the sides, and the centre comes last.
+
+How far from the edge? A stone on the third line from the edge is best for taking ground. A stone on the fourth line builds strength facing the centre (influence). The first and second lines are too low: stones there fence in very little.
+
+On this 9×9 board, good first points are C3, C4, D3 and D4, and the same points in the other three corners. The board is so small that the centre point, E5, is also a strong start. Do not worry about finding the perfect point: any of these is good. Press Next and choose your first move.
 
 ## firstmove.title
 Your first move
