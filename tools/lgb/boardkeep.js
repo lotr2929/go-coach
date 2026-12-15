@@ -40,15 +40,30 @@
     window.addEventListener('pagehide', save);
   }
 
+  /* A reload during a visit (the board updated, or the page reloaded) keeps everything on the device, but main.js starts a
+     new game, since the player did not just sign in. Put the kept game back, unless a game is already on the board (↻ put
+     it back, refresh.js). Boon, 15 Dec 2026: "The game I was playing is not kept." */
+  function gameBack(data) {
+    try {
+      const G = window.GC, P = G.Play, rec = data && data.keys && JSON.parse(data.keys)['gocoach.game'];
+      if (!rec || (P.s && P.s.moves.length)) return;
+      const g = JSON.parse(rec);
+      if (!JSON.parse(g.s).moves.length) return;
+      G.store(G.KEY.game, g);
+      G.restoreGame();
+    } catch (e) { /* the game could not be put back */ }
+  }
+
   (async () => {
     db = await window.claude.use('db');
     if (!db) return;
     const restored = get(ss, FLAG);
     set(ss, FLAG, null);
     const live = get(ls, LIVE);
-    if (restored || (live && get(ss, SESS) === live)) return startSaving(); /* just put back, or a reload during a visit */
+    if (restored) return startSaving(); /* just put back */
     let data = null;
     try { const d = await db.doc(DOC).get(); data = d.exists ? d.data() : null; } catch (e) { return; } /* unreadable: save nothing */
+    if (live && get(ss, SESS) === live) { gameBack(data); return startSaving(); } /* a reload during a visit */
     if (!data || !data.keys) return startSaving(); /* nothing kept yet */
     let keys;
     try { keys = JSON.parse(data.keys); } catch (e) { return; }
