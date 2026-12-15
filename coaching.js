@@ -114,7 +114,7 @@
   async function analyse(auto, quiet) {
     const s0 = Play.s;
     if (!s0 || Play.thinking || Play.phase !== 'play' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
-    const s = E.clone(s0), tok = ++Play.token, plain = !auto && !quiet && settings.suggest !== true; /* Analyse: no A to E unless Hint is on */
+    const s = E.clone(s0), tok = ++Play.token, plain = !auto && !quiet; /* Analyse never lists A to E: Hint does (Boon, 15 Dec 2026) */
     Play.helped = true; /* Analyse or Coach mode: the game no longer counts towards the grade (grade.js) */
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n), () => tok !== Play.token);
@@ -126,6 +126,20 @@
     store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
     if (!quiet) say(analysisText(s, res, !!auto, plain));
     renderPlay();
+    if (wantHint) hint(); /* Hint was pressed while the coach was busy */
+  }
+
+  /* Hint (Boon, 15 Dec 2026): always off. A press shows the suggestions A to E for this position once; they go with the next
+     move, and nothing is suggested again until Hint is pressed again. Pressed while the coach is busy, it waits for it. */
+  let wantHint = false;
+  function hint() {
+    if (Play.phase !== 'play' || !Play.s || Play.s.turn !== Play.human) { wantHint = Play.phase === 'play'; return; }
+    if (Play.thinking) { wantHint = true; return; }
+    wantHint = false;
+    const c = current();
+    if (c && !c.quiet) return say(section(T('h.suggestions'), suggestions(c.s, c.res)));
+    last = null;
+    analyse(true, false);
   }
 
   /* Plays both moves out and then says, with evidence, why `better` beat `worse`. Arrives as a follow-up message;
@@ -313,7 +327,7 @@
   function coachAuto() {
     refreshEstimate();
     if (G.mapTerritory) G.mapTerritory();
-    if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true, settings.suggest !== true);
+    if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true, true);
   }
   /* Switching to Coach mode is quiet (Boon, 30 Nov 2026): the first time in a session the coach says one short line and points
      to Teach me; after that nothing is said and nothing is analysed until the next turn. */
@@ -340,18 +354,19 @@
     setSuggest(w === 'on');
     return true;
   }
+  /* "Show suggestions" is the same as pressing Hint: once, for this position. "Stop suggestions" takes the letters away. */
   function setSuggest(on) {
-    settings.suggest = on;
+    settings.suggest = false; /* suggestions are never left on (Boon, 15 Dec 2026) */
     if (on) { settings.mode = 'coach'; coachToldOnce = true; }
     saveSettings();
-    if (last) last.quiet = !on; /* the letters on the board go or come with them */
-    say(T(on ? 'suggest-on' : 'suggest-off'));
+    if (!on) { wantHint = false; if (last) last.quiet = true; say(T('suggest-off')); renderPlay(); return; }
     renderPlay();
-    if (on) { last = null; coachAuto(); } /* suggestions for this position now, when it is your turn */
+    hint();
   }
+  if (settings.suggest) { settings.suggest = false; saveSettings(); } /* left on by an older version */
   /* Help needs Coach mode (Boon, 1 Dec 2026): there is no Analyse or hint in Play mode; asking for one switches to Coach mode first. */
   const toCoach = () => { if (G.playSilent()) setMode('coach'); };
-  $('#btnHint').onclick = () => setSuggest(settings.suggest !== true);
+  $('#btnHint').onclick = () => setSuggest(true);
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
