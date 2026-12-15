@@ -148,7 +148,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
 - **There is no separate lessons mode** (Boon, 14 Dec 2026): "The Lessons are taught by Coach so the mode remains the same. The only
   difference is what Coach does. Along the way, the user will also become familiar with the Coach mode." Opening a lesson
-  switches to Coach mode quietly (learn.js openLesson), and so does "Teach me" / the Basic course game (learnplay.js start). **Anything that wakes up Coach takes the board to Coach
+  switches to Coach mode quietly (learn.js openLesson); the lesson row shows "Coach mode" as a button, which leaves the lesson for your game in Play mode (main.js), and so does "Teach me" / the Basic course game (learnplay.js start). **Anything that wakes up Coach takes the board to Coach
   mode** (Boon, 15 Dec 2026; only two modes, Play and Coach), quietly (coaching.js wakeCoach): a question typed to the coach in your
   own game (chat.js; game commands such as undo, pass or a new game do not), the basic rules (teachui.js), explore and "show me"
   (exploreui.js), review, Hint and Analyse. The game is in Coach mode afterwards. Puzzles stay Puzzle mode's own.

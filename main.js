@@ -14,6 +14,8 @@
   $('#btnLHint').onclick = lessonHint;
   $('#btnLReset').onclick = lessonReset;
   $('#btnLBack').onclick = () => G.exitLesson();
+  /* The lesson row's "Coach mode" is the mode button too (Boon, 15 Dec 2026): Play mode cannot teach, so it leaves the lesson for your game in Play mode. */
+  $('#lessonMode').onclick = () => { G.exitLesson(true); $('#btnMode').click(); };
   $('#btnPFirst').onclick = G.puzzleFirst; $('#btnPUndo').onclick = G.puzzleUndo; $('#btnPRedo').onclick = G.puzzleRedo; $('#btnPLast').onclick = G.puzzleLast;
   $('#btnLNext').onclick = lessonNext;
   $('#btnLMenu').onclick = showMenu;

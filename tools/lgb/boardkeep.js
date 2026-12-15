@@ -25,6 +25,10 @@
     return { acct: get(ls, LIVE) || 'board', keys };
   }
 
+  /* How the board log and its Drive copy are doing, kept with the history so Claude can see why the log stops (Boon, 15 Dec 2026:
+     the log saved nothing after 7:28 am and only Settings showed why). */
+  const status = () => { try { const D = window.lgbDrive; return JSON.stringify({ log: window.lgbLog || null, logError: window.lgbLogError || '', drive: D ? D.state : null }); } catch (e) { return ''; } };
+
   /* On the phone a database call can go unanswered (boardlog.js), so each one gets ten seconds. window.lgbKeep: Settings shows it
      (boardstatus.js). */
   const within = (p, what) => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error(what + ' had no answer in 10 s')), 10000))]);
@@ -33,10 +37,10 @@
   let db = null, last = '', writing = false;
   async function save() {
     if (!db || writing) return;
-    const snap = snapshot(), text = JSON.stringify(snap.keys);
-    if (text === last) return;
+    const snap = snapshot(), text = JSON.stringify(snap.keys), board = status(), both = text + board;
+    if (both === last) return;
     writing = true;
-    try { await within(db.doc(DOC).set({ acct: snap.acct, keys: text, at: new Date().toISOString() }), 'saving'); last = text; state.saved = hm(); state.error = ''; }
+    try { await within(db.doc(DOC).set({ acct: snap.acct, keys: text, board, at: new Date().toISOString() }), 'saving'); last = both; state.saved = hm(); state.error = ''; }
     catch (e) { state.error = String(e && e.message || e); /* tried again later */ }
     writing = false;
   }
