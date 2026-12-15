@@ -114,12 +114,13 @@
   }
   async function strongAnalysis(s, ms, cancelled, times) {
     const S = window.GoSearch;
-    const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled }); /* every core: parallel.js */
+    const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
     if (!r || cancelled()) return null;
     const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
-    let moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))).slice(0, 5) /* a longer look keeps as many options */.map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
+    let moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
+    moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
     const cap = bigCapture(s);
     if (cap >= 0) moves = [{ move: cap, wr: Math.max(...top.map(m => m.winrate), 0), v: 0 }].concat(moves.filter(m => m.move !== cap)).slice(0, 5);
     return { moves, own: o.own, diff: o.diff, sims: r.sims };

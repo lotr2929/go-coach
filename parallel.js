@@ -48,7 +48,7 @@
   async function search(s, color, opts) {
     opts = opts || {};
     const plain = { n: s.n, board: Array.from(s.board), ko: s.ko, last: s.last, komi: s.komi };
-    const wOpts = { ms: opts.ms || 1500, oppPassed: !!opts.oppPassed };
+    const wOpts = { ms: opts.ms || 1500, oppPassed: !!opts.oppPassed, points: !!opts.points };
     const jobs = workers().map(w => inWorker(w, plain, color, wOpts));
     jobs.push(window.GoSearch.search(s, color, opts)); /* the page searches too, and can be cancelled */
     const results = (await Promise.all(jobs)).filter(Boolean);
@@ -59,12 +59,12 @@
     for (const r of results) {
       sims += r.sims;
       for (const m of r.moves) {
-        const t = by.get(m.move) || { move: m.move, visits: 0, wins: 0 };
-        t.visits += m.visits; t.wins += m.winrate * m.visits;
+        const t = by.get(m.move) || { move: m.move, visits: 0, wins: 0, lead: 0 };
+        t.visits += m.visits; t.wins += m.winrate * m.visits; t.lead += (m.lead || 0) * m.visits;
         by.set(m.move, t);
       }
     }
-    const moves = [...by.values()].map(t => ({ move: t.move, winrate: t.wins / t.visits, visits: t.visits })).sort((a, b) => b.visits - a.visits);
+    const moves = [...by.values()].map(t => ({ move: t.move, winrate: t.wins / t.visits, visits: t.visits, lead: t.lead / t.visits })).sort((a, b) => b.visits - a.visits);
     const best = moves[0] || { move: -1, winrate: 0.5 };
     return { move: best.move, winrate: best.winrate, moves, sims, cores: results.length };
   }
