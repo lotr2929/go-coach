@@ -281,8 +281,10 @@
   /* "Teach me", "level 1": back to the course game being played, or a new one. */
   function start() {
     if (G.Lesson && G.Lesson.on && !(G.isPuzzle && G.isPuzzle())) G.exitLesson(true);
+    /* Teaching is the Coach: the course is played in Coach mode, quietly, as learn.js openLesson does (Boon, 14 and 15 Dec 2026) */
+    if (G.settings.mode !== 'coach') { G.settings.mode = 'coach'; G.saveSettings(); }
     if (C.on && G.Play.s === C.s && G.Play.phase === 'play' && !G.Play.over) { G.renderPlay(); say(T('back')); return; }
-    Object.assign(G.settings, { size: 9, colour: 'black', level: 'easy', handicap: 0 }); /* the mode is left as it is (Boon, 29 Nov 2026) */
+    Object.assign(G.settings, { size: 9, colour: 'black', level: 'easy', handicap: 0 });
     if (G.saveSettings) G.saveSettings();
     C.on = false;
     G.startNewGame();
