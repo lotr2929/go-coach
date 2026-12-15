@@ -45,13 +45,15 @@
   }
 
   /* ---------- drawing ---------- */
-  /* Lines written as **Heading:** appear in bold. Everything else is plain text. */
+  /* Words written as **this** appear in bold, a heading such as **Your task:** or a word inside a sentence (the course game's
+     **liberties**). Everything else is plain text. */
   function fill(el, text) {
     const lines = String(text).split('\n');
     lines.forEach((ln, i) => {
-      const m = ln.match(/^\*\*(.+?)\*\*(.*)$/); /* a bold start: the whole line, or a heading such as "Your task:" before plain text */
-      if (m) { const b = document.createElement('strong'); b.textContent = m[1]; el.append(b); if (m[2]) el.append(document.createTextNode(m[2])); }
-      else el.append(document.createTextNode(ln));
+      ln.split(/\*\*(.+?)\*\*/).forEach((part, k) => {
+        if (k % 2) el.append(Object.assign(document.createElement('strong'), { textContent: part }));
+        else if (part) el.append(document.createTextNode(part));
+      });
       if (i < lines.length - 1) el.append(document.createTextNode('\n'));
     });
   }

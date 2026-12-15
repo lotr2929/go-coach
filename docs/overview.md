@@ -148,7 +148,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
 - **There is no separate lessons mode** (Boon, 14 Dec 2026): "The Lessons are taught by Coach so the mode remains the same. The only
   difference is what Coach does. Along the way, the user will also become familiar with the Coach mode." Opening a lesson
-  switches to Coach mode quietly (learn.js openLesson), and the game is in Coach mode afterwards. Puzzles stay Puzzle mode's own.
+  switches to Coach mode quietly (learn.js openLesson); the lesson row shows "Coach mode" as a button, which leaves the lesson for your game in Play mode (main.js), and so does "Teach me" / the Basic course game (learnplay.js start). **Anything that wakes up Coach takes the board to Coach
+  mode** (Boon, 15 Dec 2026; only two modes, Play and Coach), quietly (coaching.js wakeCoach): a question typed to the coach in your
+  own game (chat.js; game commands such as undo, pass or a new game do not), the basic rules (teachui.js), explore and "show me"
+  (exploreui.js), review, Hint and Analyse. The game is in Coach mode afterwards. Puzzles stay Puzzle mode's own.
 - **Lessons have the Coach mode board** (Boon, 14 Dec 2026: "the board should remain the same in both Coach and Lessons mode"):
   Shapes and Territory under the board work on the lesson's position (terr.js, shapesui.js, boardbar.js; the undo arrows and Clear
   are left out, the lesson has Reset), letters and numbers follow Settings, the first tap on a point shows the same short note
@@ -195,7 +198,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   aim and where to start, then your first move is judged; the computer sets up liberties (it touches your stone), atari (you
   escape), a capture (it leaves a stone with one liberty) and, late on, an invasion; groups, suicide, capture beats suicide, ko,
   a border closed, passing, neutral points, dead stones, the count, other rules and resigning are noticed when they happen.
-  After the count the coach lists the lessons the game did not reach; "Missed lessons" opens them one after another (the
+  The course is kept with the game (learnplay.js, key gocoach.course, signed in or on the artifact), so it carries on when the page
+  is opened again ("Back to your course game"; Boon, 15 Dec 2026, after a reload quietly ended it). After the count, or after a
+  resignation, the coach lists the lessons the game did not reach; "Missed lessons" opens them one after another (the
   lessons' own small boards, `learn.js` startMissed), then "Basic course complete". "Course" lists the lessons in six parts of
   the game (`lessons.js` STEPS: before the first move, when stones meet, moves you may not play, territory, ending the game, the
   count), ticked. "Where to play" with the territory map still follows the first capture (Boon, 29 Nov 2026). The ten built-in

@@ -246,6 +246,10 @@
     tick('scoring'); tick('count');
     out.push(T('counting')); tick('counting');
     out.push(T(margin >= 20 ? 'resign-far' : 'resign-close', { margin })); tick('resign');
+    missedAfter(out);
+  }
+  /* The lessons the game did not reach, offered after the count or after a resignation (Boon, 15 Dec 2026). */
+  function missedAfter(out) {
     const left = G.courseMissed ? G.courseMissed() : [];
     if (left.length) {
       out.push(T('missed', { list: left.map(id => LS.list.find(L => L.id === id).title).join(', ') }));
@@ -253,20 +257,40 @@
     } else out.push(T('all-done'));
     say(out.join('\n\n'));
   }
+  /* A resignation ends the game with no count: say so, then the lessons still to learn. */
+  function atResign() {
+    C.said.count = true;
+    tick('resign');
+    missedAfter([T('resigned')]);
+  }
+
+  /* The course survives the page being opened again (Boon, 15 Dec 2026: the board reloaded and the course quietly stopped): what
+     it has said is kept with the game's moves, and the course carries on when the same game comes back (play.js restoreGame). */
+  const KEEP = 'gocoach.course';
+  const sig = s => s.n + ':' + s.moves.map(m => m.c + '.' + m.i).join(',');
+  function keep() {
+    if (window.GoAccount && window.GoAccount.recording()) G.store(KEEP, C.on ? { sig: sig(C.s), said: C.said, invader: C.invader, invaderAt: C.invaderAt || 0 } : null);
+  }
+  function resume(P) {
+    const k = G.load(KEEP, null);
+    if (!k || !P.s || k.sig !== sig(P.s)) return false;
+    Object.assign(C, { on: true, s: P.s, task: null, staged: null, moves: P.s.moves.length, said: k.said || {}, map: null, invader: k.invader, invaderAt: k.invaderAt });
+    return true;
+  }
 
   /* Follows the game: each new move, an undo, the count. */
   const clearMap = () => { C.mapTok++; if (C.map) { C.map = null; G.renderPlay(); } };
   document.addEventListener('gc:play-changed', () => setTimeout(() => {
     const P = G.Play;
-    if (!C.on) return;
-    if (P.s !== C.s) { C.on = false; return; } /* a new game ends the course game */
+    if (!C.on && !resume(P)) return;
+    if (P.s !== C.s && !resume(P)) { C.on = false; keep(); return; } /* a new game ends the course game */
     const k = P.s.moves.length;
     if (k < C.moves) { /* undo */
       clearMap();
       if (C.task && C.task.at > k) C.task = null;
       if (C.task) { C.task.punish = 0; C.task.shown = false; }
       if (C.invader >= 0 && k < C.invaderAt) C.invader = -1;
-      C.moves = k; return;
+      C.moves = k; keep(); return;
     }
     for (; C.moves < k; C.moves++) {
       const m = P.s.moves[C.moves];
@@ -276,20 +300,27 @@
       if (m.c === H) { clearMap(); afterHuman(m); } else afterComputer(m);
     }
     if (P.phase === 'scoring' && !P.thinking) atCount();
+    else if (P.phase === 'done' && P.over && !C.said.count) atResign();
+    keep();
   }, 0));
 
   /* "Teach me", "level 1": back to the course game being played, or a new one. */
   function start() {
     if (G.Lesson && G.Lesson.on && !(G.isPuzzle && G.isPuzzle())) G.exitLesson(true);
+    /* Teaching is the Coach: the course is played in Coach mode, quietly, as learn.js openLesson does (Boon, 14 and 15 Dec 2026) */
+    if (G.settings.mode !== 'coach') { G.settings.mode = 'coach'; G.saveSettings(); }
     if (C.on && G.Play.s === C.s && G.Play.phase === 'play' && !G.Play.over) { G.renderPlay(); say(T('back')); return; }
-    Object.assign(G.settings, { size: 9, colour: 'black', level: 'easy', handicap: 0 }); /* the mode is left as it is (Boon, 29 Nov 2026) */
+    Object.assign(G.settings, { size: 9, colour: 'black', level: 'easy', handicap: 0 });
     if (G.saveSettings) G.saveSettings();
     C.on = false;
     G.startNewGame();
     Object.assign(C, { on: true, s: G.Play.s, task: null, moves: 0, said: {}, map: null, invader: -1, invaderAt: 0 });
+    keep();
     const fresh = ['board', 'aim', 'opening', 'firstmove'].some(id => !has(id));
     say(T(fresh ? 'start' : 'start-again', { count: G.courseMissed ? G.courseMissed().length : 0 }));
   }
 
+  /* The game was put back before this file loaded (main.js): if it is the course game, the course carries on. */
+  if (G.Play && G.Play.s && !G.Play.over && resume(G.Play)) say(T('back'));
   Object.assign(G, { learnByPlaying: start, learnMove, learnMap, learnOn: s => C.on && (!s || s === C.s) });
 })();

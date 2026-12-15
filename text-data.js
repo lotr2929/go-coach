@@ -727,6 +727,7 @@
   "learnplay.counting": "**Other ways of counting.** This is area scoring (the Chinese rules). Japanese and Korean rules count only the surrounded points plus prisoners; the two ways almost always give the same winner.",
   "learnplay.resign-close": "**When to resign.** The margin was {margin}, so it was right to play to the end. A player who is far behind late in the game, with nothing left to attack, may resign instead: that is normal and polite in Go.",
   "learnplay.resign-far": "**When to resign.** The margin was {margin}: a lot on a 9×9 board. Late in a game like this, the player behind could have resigned, which is normal and polite in Go. While you are learning, though, playing to the count teaches you to count.",
+  "learnplay.resigned": "**The game ended by resignation.** A resignation ends a game at once, with no count. Resigning is normal and polite in Go when a player is far behind with nothing left to attack.",
   "learnplay.missed": "**Lessons this game did not reach:** {list}. Tap \"Missed lessons\" to learn them now, one after another, or play another course game (\"Teach me\").",
   "learnplay.missed-chip": "Missed lessons",
   "learnplay.all-done": "**Basic course complete.** The game reached every lesson in the course.",

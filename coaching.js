@@ -234,6 +234,7 @@
     if (!full || Play.thinking || Play.phase === 'setup' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
     const tot = full.moves.length, n = full.n;
     if (!tot) return say(T('nothing-to-review'));
+    wakeCoach();
     const tok = ++Play.token, cancelled = () => tok !== Play.token, ms = Math.round(E.analysisMs(coachLevel(), n) / 3);
     Play.thinking = true;
     const results = [];
@@ -402,9 +403,11 @@
   if (settings.suggest) { settings.suggest = false; saveSettings(); } /* left on by an older version */
   /* Help needs Coach mode (Boon, 1 Dec 2026): there is no Analyse or hint in Play mode; asking for one switches to Coach mode first. */
   const toCoach = () => { if (G.playSilent()) setMode('coach'); };
+  /* Anything that wakes the coach takes the board to Coach mode, quietly (Boon, 15 Dec 2026): only two modes, Play and Coach. */
+  const wakeCoach = () => { if (G.playSilent()) { coachToldOnce = true; setMode('coach'); } };
   $('#btnHint').onclick = () => setSuggest(true);
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach, hintBusy: () => hinting });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach, wakeCoach, hintBusy: () => hinting });
 })();

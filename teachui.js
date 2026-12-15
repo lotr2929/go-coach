@@ -40,6 +40,7 @@
     if (G.Lesson && G.Lesson.on) G.exitLesson();
     if (G.kifu && G.kifu.on) G.exitKifu(true);
     if (G.setupOn && G.setupOn()) G.leaveSetup();
+    if (G.wakeCoach) G.wakeCoach(); /* the coach teaches: Coach mode (coaching.js) */
     G.setChips(CHIPS);
     session.start();
   }
