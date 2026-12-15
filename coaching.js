@@ -66,7 +66,9 @@
     const top = res.moves.slice(0, 5);
     const intro = top.length ? T(s.moves.length ? 'options' : 'options-first', { count: top.length, player: colourName(s.turn), letters: top.length > 1 ? 'A to ' + LETS[top.length - 1] : 'A' }) + '\n' : '';
     /* res.why: what each move does and how it compares with A (suggestwhy.js); an analysis read back after a reload has none. */
-    return intro + top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
+    /* The note on what the % and the points mean comes after the list (Boon, 15 Dec 2026: they seemed to disagree). */
+    const list = top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
+    return intro + list + (top.length > 1 ? '\n' + T('suggest-measures') : '');
   }
   function positionLine(s) {
     const m = s.moves[s.moves.length - 1];

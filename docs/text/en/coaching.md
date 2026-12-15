@@ -82,6 +82,9 @@ You ({colour}) {mine}, {other} {theirs}. Prisoners: you {mycaps}, {other} {their
 ## after-move
 After move {count} ({player} {point})
 
+## suggest-measures
+The % is how often the move won in my quick random games; the points are the average final score from a second, shorter check. Both are rough, so they can disagree a little: moves within about 5% or 2 points of A are about as good.
+
 ## options-first
 The board currently shows {count} options for {player}'s first move, marked {letters}.
 
@@ -101,7 +104,7 @@ Tap a lettered point to play it, or ask "why A?". You can also compare the diffe
 Press Hint for the coach's suggested moves, A to E.
 
 ## end-full
-Tap a lettered point on the board to play it, or ask "why A?", "compare A and B" or "explore A". Win rates come from random playouts, so gaps under 5% are equal.
+Tap a lettered point on the board to play it, or ask "why A?", "compare A and B" or "explore A".
 
 ## analysing
 Coach is analysing…
