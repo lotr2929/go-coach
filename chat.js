@@ -129,6 +129,7 @@
     set: arg => { Object.assign(settings, arg); saveSettings(); }
   };
 
+  const COACH_ASKS = new Set(['hint', 'review', 'why', 'summary', 'think', 'weak', 'point', 'explore', 'showme']);
   function ask(text) {
     const q = text.trim();
     if (!q) return;
@@ -149,6 +150,8 @@
     if (r.topic) { topic = r.topic; G.focus = 'term'; }
     const f = r.action ? (info ? LESSON_ACTIONS : held ? TEACH_ACTIONS : PLAY_ACTIONS)[r.action] : null;
     if (r.action && !f) return say(T('game-only'));
+    /* Asking the coach in your own game wakes it: Coach mode (Boon, 15 Dec 2026). Game commands (undo, pass, new game...) do not. */
+    if (!info && !held && Play.s && (r.action ? COACH_ASKS.has(r.action) : r.text) && G.wakeCoach) G.wakeCoach();
     if (r.text) say(r.text);
     if (r.unanswered && G.offerToDeveloper) G.offerToDeveloper(q);
     if (f && !['history', 'kifu'].includes(r.action) && G.pageOpen()) G.closePage();
