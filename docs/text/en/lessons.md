@@ -1,6 +1,6 @@
 # Lessons
 
-The step-by-step 9×9 lessons. The Basic course puts them in five steps ("step.<name>": the step's title and one-line introduction in the lessons menu). For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
+The step-by-step 9×9 lessons. The Basic course groups them by the part of the game where they come up ("step.<name>": its title and one-line introduction in the lessons menu); learnplay.md has what the coach says when they come up in the course game. For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
 and what the coach says when the learner plays (".done" when the task is solved, the others when it is not yet).
 Quiz lessons also have their answer options (".options", one per line, in the same order), ".wrong" and ".explain".
 
@@ -8,36 +8,41 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 Words in curly brackets, such as {count}, are filled in by the app: keep them.
 Do not change the order of the quiz options: the app knows which one is right by its place in the list.
 
-## step.play.title
-How to play
+## step.start.title
+Before the first move
 
-## step.play.intro
-The board, the stones, taking turns, and how the game is scored.
+## step.start.intro
+The board and the stones, the aim of the game, and where to start.
 
-## step.capture.title
-How to capture stones
+## step.contact.title
+When stones meet
 
-## step.capture.intro
-Liberties, capturing, atari, the moves you may not play (suicide) and ko.
+## step.contact.intro
+Liberties, atari, capturing a stone, and capturing a whole group.
+
+## step.rules.title
+Moves you may not play
+
+## step.rules.intro
+Suicide, the capture that is allowed anyway, and ko.
 
 ## step.territory.title
-How to capture and protect territory
+Territory
 
 ## step.territory.intro
-Where territory is cheapest, closing your borders, and dealing with an invader.
-
-## step.score.title
-How to score
-
-## step.score.intro
-Counting stones and territory, neutral points, dead stones, komi, and the rules.
+Closing your borders, and dealing with an invader.
 
 ## step.end.title
-When to pass and when to resign
+Ending the game
 
 ## step.end.intro
-How a game ends, when there is nothing left to play, and when to give up gracefully.
+When to pass, neutral points, and what happens after two passes.
 
+## step.count.title
+The count
+
+## step.count.intro
+Dead stones, counting stones and territory, komi, other rules, and when to resign.
 ## reason.occupied
 That point is already taken. Stones can only go on empty points.
 
@@ -138,9 +143,9 @@ Both white stones are still there. Look at the empty points beside the pair as a
 Atari and escape
 
 ## atari.text
-You met atari in Capturing a stone: a stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move.
+A stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move.
 
-Now it is the other way round. White has stones on three sides of the black stone. Count its liberties: it is in atari, and it is your turn.
+White has stones on three sides of the black stone. Count its liberties: it is in atari, and it is your turn.
 
 You cannot take back a stone, and you cannot remove White’s stones. So how could one more black stone give this stone more room to breathe?
 
@@ -496,7 +501,7 @@ The four stars mark good first points on a 9×9 board.
 Where to start
 
 ## opening.text
-Now that you know how stones are captured, the next question is where to put your first stone. On an empty board some points really are better than others: corners first, then the sides, and the centre last.
+Before the first stone goes down, the question is where to put it. On an empty board some points really are better than others: corners first, then the sides, and the centre last.
 
 The reason is territory. A corner is cheapest to fence in, because two edges of the board already wall it in. The shading on the board shows three areas of the same size, 4 points each. Black's corner (lower left) needs only 4 stones. White's area on the side (top) needs 6. Black's area in the centre needs 8.
 

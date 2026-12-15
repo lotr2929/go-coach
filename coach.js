@@ -8,9 +8,9 @@
 
   const LETTERS = 'ABCDEFGHJKLMNOPQRST';
   /* In the order of the lessons menu (the chapters in lessons.js), so "lesson 12" means the twelfth one listed. */
-  /* In the order of the lessons menu: the Basic course's five steps, then the lessons outside it (lessons.js STEPS and EXTRA). */
-  const LESSON_IDS = ['board', 'aim', 'liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko', 'opening', 'firstmove', 'border', 'invade',
-    'scoring', 'dame', 'dead', 'count', 'counting', 'ending', 'pass', 'resign', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
+  /* In the order of the lessons menu: the Basic course's steps, then the lessons outside it (lessons.js STEPS and EXTRA). */
+  const LESSON_IDS = ['board', 'aim', 'opening', 'firstmove', 'liberties', 'atari', 'capture', 'groups', 'suicide', 'exception', 'ko', 'border', 'invade',
+    'pass', 'dame', 'ending', 'dead', 'scoring', 'count', 'counting', 'resign', 'eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
   /* "Course": the Basic course's list of steps and lessons (learn.js courseMenu). */
   const COURSE_RE = /^((the |show (me )?the )?(basic )?course|course list)$/;
   const LESSON_WORDS = [['ladder', ['ladder']], ['net', ['the net', 'geta']], ['dame', ['dame', 'neutral point']], ['border', ['border', 'seal']], ['tiger', ['tiger']], ['triangle', ['empty triangle', 'bad shape']], ['race', ['capturing race', 'semeai']], ['liberties', ['liberty', 'liberties']], ['capture', ['capturing', 'capture']], ['groups', ['group', 'groups']], ['atari', ['atari', 'escape']],

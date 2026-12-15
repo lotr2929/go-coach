@@ -18,8 +18,8 @@
 
   const HEAD_RE = /^\**(Step \d+:[^\n]*|Lesson \d+ of \d+[^\n]*|Lesson by grade:[^\n]*|Puzzle:[^\n]*|The Basic course[^\n]*|Learn by playing[^\n]*|Teaching mode[^\n]*)/;
   const plain = t => t.replace(/\*\*/g, '').replace(/[.:]\s*$/, '').trim();
-  /* Only a lesson's own heading names a lesson (a course's or a step's introduction does not). */
-  const LESSON_RE = /^\**(Step \d+:[^\n]*\n(?:[^\n]*\n)*?\**Lesson \d+ – |Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
+  /* Only a lesson's own heading names a lesson: a course lesson is headed by its part of the game, then "Lesson 1 – …" (learn.js). */
+  const LESSON_RE = /^\**([^\n]+\n\**Lesson \d+ – |Lesson \d+ of \d+|Lesson by grade:|Puzzle:)/;
   const lessonOf = node => {
     if (node.dataset.lesson) return node.dataset.lesson;
     const t = (node.textContent || '').slice(0, 200);

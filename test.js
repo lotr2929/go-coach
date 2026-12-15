@@ -158,7 +158,7 @@ async function t(name, fn) {
     assert.strictEqual(ask('can I play D4?').arg, 48);
     assert.strictEqual(ask('play e5').action, 'play');
     assert.deepStrictEqual(ask('start a 13x13 hard game').arg, { size: 13, level: 'hard' });
-    assert.strictEqual(ask('lesson 4').arg.id, 'capture'); /* the Basic course's order: board, aim, liberties, capture */
+    assert.strictEqual(ask('lesson 7').arg.id, 'capture'); /* the Basic course's order: board, aim, opening, firstmove, liberties, atari, capture */
     assert(/one liberty/.test(ask('what is atari').text));
     assert(/outside the scope of my programming/.test(ask('blah blah').text));
     assert.strictEqual(ask('Teach me').action, 'teach');

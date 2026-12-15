@@ -110,7 +110,7 @@ The streak is the number of days in a row on which you have solved a puzzle in P
 
 ## lessons
 **Lessons and teaching**
-Type "teach me" or "lessons" for short 9×9 lessons with a task each, or "lesson 3" for a chosen one. In a lesson, Hint helps, Reset starts it again and Next goes on. "Basic rules" teaches the rules step by step, and "guided game" is a first game with the coach explaining each move.
+Type "teach me" for the Basic course: a real 9×9 game against the coach, in which each rule is taught when the game reaches it; the lessons the game does not reach come after the count ("Missed lessons"). Type "course" or "lessons" for the list of lessons, each a short task on the board, or "lesson 3" for a chosen one. In a lesson, Hint helps, Reset starts it again and Next goes on. "Basic rules" teaches the rules step by step, and "guided game" is a first game with the coach explaining each move.
 
 ## kifu
 **Famous games (Kifu)**

@@ -12,53 +12,29 @@ Lessons
 Lesson {count} of {total}: {title}
 
 ## step-heading
-**Step {step}: {title}**
+**{title}**
 
 ## lesson-heading
 **Lesson {count} – {title}**
 
 ## who-step
-Step {step}: {title}
+{step} · {title}
 
-## menu-step
-Step {step}: {title}
+## menu-game
+The Basic course: a real game
 
-## menu-then
-Then: a whole game
+## menu-game-note
+A game against the coach. Each lesson comes when the game reaches it; any the game misses come after the count.
 
-## menu-then-note
-A real game against the computer, scored at the end.
+## menu-game-play
+Play the course game
 
-## play-whole-game
-Play a whole game
-
-## course-intro
-**The Basic course**
-The Basic course consists of five steps that take you from your first stone to a finished, scored game:
-{progress}
-
-Each step is a few short lessons on the board. At the end you play a whole game against the computer, scored at the end. Type "Course" at any time to see this list again.
-
-## progress-line
-{mark} Step {step}: {title} ({lessons})
-
-## lessons-one
-1 lesson
-
-## lessons-many
-{count} lessons
-
-## lessons-done
-, {count} done
-
-## step-done
-Step {step} done.
-{progress}
+## finish-course
+Finish the course
 
 ## course-complete
 **Basic course complete**
-Now put it all together in a whole game against the computer, played to the count. The coach will point out captures, atari and territory as they come up.
-
+You have learnt every lesson in the course: how to play, capture, protect territory, finish and count a game. Play more games against the computer, in Coach mode while you are learning. Type "Course" to go over any lesson again.
 ## task
 **Your task:** {task}
 

@@ -9,8 +9,8 @@ module.exports = async function (t) {
     assert.deepStrictEqual(ids.slice().sort(), LS.list.map(L => L.id).sort(), 'a lesson is missing from the course and the extras, or listed twice');
     assert.deepStrictEqual(LS.list.map(L => L.id), ids, 'the list must follow the course order');
     assert.deepStrictEqual(C.LESSON_IDS, ids, 'coach.js LESSON_IDS must follow the menu order');
-    assert.strictEqual(LS.STEPS.length, 5);
-    assert.deepStrictEqual(LS.placeOf('aim'), { step: 0, pos: 1, of: 2, at: 1 });
+    assert.strictEqual(LS.STEPS.length, 6);
+    assert.deepStrictEqual(LS.placeOf('aim'), { step: 0, pos: 1, of: 4, at: 1 });
     assert.strictEqual(LS.placeOf('eyes'), null);
     assert.strictEqual(C.reply('Course', { n: 9 }).action, 'course');
     assert.strictEqual(C.reply('lesson 12', { n: 9 }).arg.id, LS.list[11].id, '"lesson 12" must open the twelfth lesson in the menu');

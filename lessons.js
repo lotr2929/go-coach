@@ -294,22 +294,24 @@
     if (L.type === 'quiz') { L.options = w('options').split('\n'); L.wrong = w('wrong'); L.explain = w('explain'); }
   }
 
-  /* The Basic course (Boon, 13 Dec 2026): five steps that take a beginner from the first stone to a finished, scored game, in
-     Boon's order (most books teach only the first two and strategy). Each step is a few short lessons; the lessons menu, "Teach me"
-     and "lesson 12" follow this order. The lessons in EXTRA are not part of the course; they stay after it in the list. */
+  /* The Basic course (Boon, 13 and 15 Dec 2026): it must teach the whole game, scoring included, and it is taught in a real game
+     against the coach (learnplay.js): each lesson comes when the game reaches its moment, and the lessons the game did not reach
+     are taught after the count. STEPS group the lessons by the part of the game where they come up, in the order a game reaches
+     them; the lessons menu, "Teach me" and "lesson 12" follow this order. The lessons in EXTRA are not part of the course. */
   const STEPS = [
-    { key: 'play', ids: ['board', 'aim'] },
-    { key: 'capture', ids: ['liberties', 'capture', 'groups', 'atari', 'suicide', 'exception', 'ko'] },
-    { key: 'territory', ids: ['opening', 'firstmove', 'border', 'invade'] },
-    { key: 'score', ids: ['scoring', 'dame', 'dead', 'count', 'counting'] },
-    { key: 'end', ids: ['ending', 'pass', 'resign'] }
+    { key: 'start', ids: ['board', 'aim', 'opening', 'firstmove'] },
+    { key: 'contact', ids: ['liberties', 'atari', 'capture', 'groups'] },
+    { key: 'rules', ids: ['suicide', 'exception', 'ko'] },
+    { key: 'territory', ids: ['border', 'invade'] },
+    { key: 'end', ids: ['pass', 'dame', 'ending'] },
+    { key: 'count', ids: ['dead', 'scoring', 'count', 'counting', 'resign'] }
   ];
   const EXTRA = ['eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
   for (const c of STEPS) { c.title = T(`lessons.step.${c.key}.title`); c.intro = T(`lessons.step.${c.key}.intro`); }
   const COURSE = STEPS.flatMap(c => c.ids);
   const order = COURSE.concat(EXTRA);
   list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-  /* Where a lesson sits in the course: its step (0 to 4), its place in the step and in the whole course; null outside it. */
+  /* Where a lesson sits in the course: its step (0 to 5), its place in the step and in the whole course; null outside it. */
   const placeOf = id => {
     const k = STEPS.findIndex(c => c.ids.includes(id));
     return k < 0 ? null : { step: k, pos: STEPS[k].ids.indexOf(id), of: STEPS[k].ids.length, at: COURSE.indexOf(id) };

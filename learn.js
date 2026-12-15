@@ -44,48 +44,46 @@
   function puzzleFirst() { while (isPuzzle() && Lesson.hist.length) puzzleUndo(); }
   function puzzleLast() { while (isPuzzle() && Lesson.fwd.length) puzzleRedo(); }
 
-  /* The Basic course (lessons.js STEPS; Boon, 13 Dec 2026): five steps from the first stone to a finished, scored game, then a whole
-     game against the computer (Learn by playing, learnplay.js). Its lessons are headed "Step 1: How to play" / "Lesson 1 – …". */
+  /* The Basic course (lessons.js STEPS; Boon, 13 and 15 Dec 2026) is taught in a real game against the coach (learnplay.js): each
+     lesson comes when the game reaches its moment, and is ticked; the lessons the game did not reach are taught after the count,
+     one after another (Next goes to the next one not yet ticked). Its lessons are headed "Before the first move" / "Lesson 1 – …". */
   const place = L => (L && !L.file && !L.puzzle ? LS.placeOf(L.id) : null);
   const courseIdx = id => LS.list.findIndex(L => L.id === id);
   const inCourse = () => Lesson.on && !!place(LS.list[Lesson.idx]);
-  function progress() {
-    return LS.STEPS.map((st, k) => {
-      const n = st.ids.filter(id => Lesson.done.has(id)).length, all = n === st.ids.length;
-      return T('progress-line', { mark: all ? '✓' : '•', step: k + 1, title: st.title,
-        lessons: T(st.ids.length === 1 ? 'lessons-one' : 'lessons-many', { count: st.ids.length }) + (n && !all ? T('lessons-done', { count: n }) : '') });
-    }).join('\n');
+  /* The course's lessons not yet ticked, in the course's order, starting after the lesson "after" (if given). */
+  function missed(after) {
+    const k = after ? LS.COURSE.indexOf(after) + 1 : 0, order = LS.COURSE.slice(k).concat(LS.COURSE.slice(0, k));
+    return order.filter(id => id !== after && !Lesson.done.has(id));
   }
-  /* "Teach me": the five steps, ticked as they are done, then the first lesson not yet done. */
+  /* "Teach me": the course game (a new one, or back to the one being played). */
   function startCourse() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    say(T('course-intro', { progress: progress() }));
-    const next = LS.COURSE.find(id => !Lesson.done.has(id)) || LS.COURSE[0];
-    openLesson(courseIdx(next));
+    if (Lesson.on) exitLesson(true);
+    G.learnByPlaying();
   }
-  /* The lessons menu: the course step by step, the whole game, then the lessons by grade (lessonfiles.js). */
+  /* The lessons the course game did not reach, one after another (learnplay.js offers them after the count). */
+  function startMissed() {
+    const ids = missed();
+    if (!ids.length) return say(T('course-complete'));
+    openLesson(courseIdx(ids[0]));
+  }
+  /* The lessons menu: the course game, the course's lessons by part of the game (ticked as they are learnt), then the lessons by
+     grade (lessonfiles.js). */
   function courseMenu() {
     if (isPuzzle()) return G.gcMode.list(); /* in Puzzle mode the list is the puzzles already solved */
-    const items = [];
-    LS.STEPS.forEach((st, k) => {
-      items.push({ head: true, label: T('menu-step', { step: k + 1, title: st.title }), note: st.intro });
+    const items = [{ head: true, label: T('menu-game'), note: T('menu-game-note') }, { label: '•  ' + T('menu-game-play'), run: startCourse }];
+    LS.STEPS.forEach(st => {
+      items.push({ head: true, label: st.title, note: st.intro });
       for (const id of st.ids) {
         const i = courseIdx(id), L = LS.list[i];
         items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${L.title}`, done: Lesson.done.has(id), run: () => openLesson(i) });
       }
     });
-    items.push({ head: true, label: T('menu-then'), note: T('menu-then-note') });
-    items.push({ label: '•  ' + T('play-whole-game'), run: wholeGame });
     if (G.lessonFiles) items.push(...G.lessonFiles.menuItems()); /* the lessons by grade, from the lessons/ folder */
     G.chatMenu(items, T('menu-title'));
   }
   /* "Lessons" and the lessons button: the menu inside the course, otherwise the course itself. */
   const showMenu = () => (isPuzzle() ? G.gcMode.list() : inCourse() ? courseMenu() : startCourse());
-  function wholeGame() {
-    if (Lesson.on) exitLesson(true);
-    say(T('course-complete'));
-    if (G.learnByPlaying) G.learnByPlaying(); else G.startNewGame();
-  }
   /* A task as the player should read it: the sentence about tapping twice only while that setting is on (Boon, 13 Dec 2026:
      the lessons must show how the app works). */
   const taskText = L => (L.task || '').replace('{confirm}', G.settings.confirm && L.taskConfirm ? ' ' + L.taskConfirm : '');
@@ -115,7 +113,7 @@
        separate task message folded the explanation away before it was read. */
     const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
-      : pl ? T('step-heading', { step: pl.step + 1, title: LS.STEPS[pl.step].title }) + '\n' + (pl.pos === 0 ? LS.STEPS[pl.step].intro + '\n\n' : '') + T('lesson-heading', { count: pl.pos + 1, title: L.title })
+      : pl ? T('step-heading', { title: LS.STEPS[pl.step].title }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
     say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
@@ -144,14 +142,14 @@
     if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
     if (G.syncBar) G.syncBar();
     if (!L.puzzle && G.mapTerritory) G.mapTerritory();
-    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: place(L).step + 1, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
+    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
     const isTask = !L.type;
     $('#btnLHint').hidden = !isTask; $('#btnLReset').hidden = !isTask;
     const next = $('#btnLNext');
-    const pl = place(L), last = !L.file && (pl ? pl.at === LS.COURSE.length - 1 : Lesson.idx === LS.CORE - 1);
-    next.textContent = T(!last ? 'next' : pl ? 'play-whole-game' : 'play-a-game');
+    const pl = place(L), last = !L.file && (pl ? !missed(L.id).length : Lesson.idx === LS.CORE - 1);
+    next.textContent = T(!last ? 'next' : pl ? 'finish-course' : 'play-a-game');
     next.disabled = !(L.type === 'info' || Lesson.status === 'win');
     next.classList.toggle('primary', !next.disabled);
     /* A puzzle has only "Back to game" at the top; Hint, Previous, Next and the list are the suggestion buttons, and the icons under the board step through it. */
@@ -226,11 +224,12 @@
     if (L.type === 'info') markDone(L);
     if (L.file) { G.lessonFiles.openNext(L.id); return; }
     const pl = place(L);
-    if (pl) { /* the course: the next lesson, a word at the end of each step, and the whole game after the last */
-      if (pl.at === LS.COURSE.length - 1) return wholeGame();
-      const id = LS.COURSE[pl.at + 1];
-      if (LS.placeOf(id).pos === 0) say(T('step-done', { step: pl.step + 1, progress: progress() }));
-      return openLesson(courseIdx(id));
+    if (pl) { /* the course: the next lesson not yet learnt; when none is left, the course is complete */
+      markDone(L);
+      const ids = missed(L.id);
+      if (ids.length) return openLesson(courseIdx(ids[0]));
+      exitLesson(true);
+      return say(T('course-complete'));
     }
     if (Lesson.idx === LS.CORE - 1) {
       exitLesson();
@@ -245,5 +244,7 @@
     return { id: L.id, n: s.n, s, marks, task: taskText(L), hasHint: !L.type && LS.hintPoints(L, s).length > 0 };
   }
 
-  Object.assign(G, { Lesson, renderLesson, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  /* The course game ticks a lesson when it is taught in the game (learnplay.js). */
+  const courseDone = id => { const L = LS.list.find(x => x.id === id); if (L && !Lesson.done.has(id)) markDone(L); };
+  Object.assign(G, { Lesson, renderLesson, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();
