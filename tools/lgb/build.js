@@ -20,7 +20,7 @@ fs.rmSync(out, { recursive: true, force: true });
 const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+\.css)">/g)].map(m => m[1]);
 [...scripts, ...sheets, 'logo-mark.svg'].forEach(copy);
 ['kifu', 'lessons', 'puzzles', 'docs/text/en/pages'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
-const BOARD = ['lgb.js', 'refresh.js', 'boardlog.js', 'boardkeep.js'], TRIALS = []; /* TRIALS: files being tried, loaded after the app */
+const BOARD = ['lgb.js', 'refresh.js', 'boarddrive.js', 'boardlog.js', 'boardkeep.js', 'boardstatus.js'], TRIALS = []; /* TRIALS: files being tried, loaded after the app */
 [...BOARD, ...TRIALS].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
 /* "Board updated <date, time>" (Boon's time, Perth) under the title, so Boon can see after ↻ that he has the latest board
    (Boon, 14 Dec 2026: the claude.ai title is cut short on a phone). update.js, which fills this on the website, does nothing here. */

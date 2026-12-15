@@ -76,7 +76,7 @@
 
   (async () => {
     if (!window.claude) return;
-    [comments, db] = await Promise.all([window.claude.use('comments'), window.claude.use('db')]);
+    [comments, db] = await Promise.all([window.claude.use('comments'), window.lgbDb = window.lgbDb || window.claude.use('db')]); /* one database handle for the board */
     if (db) listen();
     if (!comments) return;
     try { ok = (await comments.canSendToClaude()) === 'available'; } catch (e) { ok = false; }
