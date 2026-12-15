@@ -234,7 +234,18 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   without help count (not Coach mode, Analyse, hints, undo, the guided game, both sides, Set up or games under 10 moves);
   puzzles count on the first try only. New players start at 25 kyu. A Settings switch hides it. **Live.**
 - Always called "Go Coach grade", Go Coach's own scale, never an official rank (Australian consumer law).
-- **Planned**: free up to 10 kyu, a subscription above (not switched on during the beta); publishing the method.
+- **Planned**: publishing the method. (The earlier plan, free up to 10 kyu with a subscription above, is replaced by the plan
+  below.)
+- **Free and Premium (Boon, 15 Dec 2026; not built, nothing switched on during the beta)**: Go Coach is free; a Premium
+  subscription adds more. Keep the free app good enough to teach: the Basic Course, play against the computer, Hint and
+  puzzles up to the middle grades stay free. **Premium**, Boon's list: tracking on all devices; lessons beyond the Basic
+  Course; puzzles at higher levels; play with friends; a chat room (undecided: needs moderation, especially with children;
+  preset messages such as "Good game" are the safer first step). **Premium**, suggested and agreed to record: review of your
+  own games (the turning point and the better move); puzzles made from your own mistakes; deeper and unlimited hints;
+  13x13 and 19x19 coaching (free stays 9x9); all 100 famous games with commentary; grade history and a weekly progress note;
+  a shareable Go Coach grade certificate (never an official rank); an unlimited saved-games library; questions to the
+  coach-maker through messages (limited); friendly tournaments or a monthly ladder; early access to World of Go for founding
+  subscribers. **Trial**: one month of Premium free.
 - **Market first (Boon, 15 Dec 2026)**: tweak Go Coach a little more, then roll it out to test whether there is a market. If
   there is, it funds World of Go (KataGo + Claude); if not, World of Go is not pursued. Plan: the "World of Go plan" doc.
 
