@@ -179,7 +179,7 @@
   }
 
   /* ---------- the search tree ---------- */
-  function node(p, c) { return { p, c, n: 0, w: 0, an: 0, aw: 0, pn: 0, pw: 0, kids: null }; }
+  function node(p, c) { return { p, c, n: 0, w: 0, m: 0, rw: 0, an: 0, aw: 0, pn: 0, pw: 0, kids: null }; } /* m: Black's summed lead; rw: wins counted without `ahead` */
 
   /* Adds every sensible reply, with starting statistics ("priors") from simple Go knowledge. */
   function expand(G, nd, pos, allowPass) {
@@ -230,7 +230,7 @@
   }
 
   /* One simulation: walk down the tree, add a level, finish with a random game, and record the result. */
-  function simulate(G, root, rootPos, komi, oppPassed) {
+  function simulate(G, root, rootPos, komi, oppPassed, ahead) {
     const pos = copyPos(rootPos), path = [root], amaf = new Int8Array(G.size);
     let nd = root;
     while (nd.kids && nd.kids.length && pos.passes < 2) {
@@ -245,12 +245,15 @@
       if (k && playMove(G, pos, k.p)) { if (k.p >= 0 && !amaf[k.p]) amaf[k.p] = k.c; path.push(k); }
     }
     const margin = playout(G, pos, amaf) - komi;
-    /* Mostly win or loss, plus a little for the size of the win, so a clearly won or lost game is still played sensibly. */
-    const blackVal = (margin > 0 ? 0.9 : 0) + 0.1 / (1 + Math.exp(-margin / 4));
+    /* Mostly win or loss, plus a little for the size of the win, so a clearly won or lost game is still played sensibly.
+       `ahead` (the coach's hints only) moves the winning line to Black's expected lead, so in a won game moves are judged by
+       whether they gain points: otherwise every move wins and a good one that was never tried can never be tried. */
+    const val = x => (x > 0 ? 0.9 : 0) + 0.1 / (1 + Math.exp(-x / 4));
+    const blackVal = val(margin - ahead), realVal = ahead ? val(margin) : blackVal;
     for (let i = 0; i < path.length; i++) {
       const p = path[i];
-      p.n++;
-      if (p.c === 1) p.w += blackVal; else if (p.c === 2) p.w += 1 - blackVal;
+      p.n++; p.m += margin;
+      if (p.c === 1) { p.w += blackVal; p.rw += realVal; } else if (p.c === 2) { p.w += 1 - blackVal; p.rw += 1 - realVal; }
       if (!p.kids) continue;
       for (const k of p.kids) {
         if (k.p >= 0 && amaf[k.p] === k.c) { k.an++; k.aw += k.c === 1 ? blackVal : 1 - blackVal; }
@@ -259,7 +262,7 @@
   }
 
   /* Searches for `ms` milliseconds (yielding now and then so the page stays responsive).
-     Returns { move, winrate, moves: [{ move, winrate, visits }] } with moves as engine indices, or null if cancelled. */
+     Returns { move, winrate, moves: [{ move, winrate, visits, lead }] } (lead: the mover's average points ahead) with moves as engine indices, or null if cancelled. */
   async function search(s, color, opts) {
     opts = opts || {};
     const G = geo(s.n), b = G.board0.slice();
@@ -268,14 +271,19 @@
     const root = node(PASS, 3 - color);
     expand(G, root, rootPos, !!opts.oppPassed);
     const ms = opts.ms || 1500, t0 = now();
-    let ty = t0, sims = 0;
+    let ty = t0, sims = 0, ahead = 0;
+    if (opts.points) { /* the coach's hints: a lead of more than 10 points becomes the line to beat (see simulate) */
+      const amaf = new Int8Array(G.size); let sum = 0;
+      for (let i = 0; i < 300; i++) sum += playout(G, copyPos(rootPos), amaf) - s.komi;
+      if (Math.abs(sum / 300) > 10) ahead = sum / 300;
+    }
     while (now() - t0 < ms || sims < 50) {
-      simulate(G, root, rootPos, s.komi, opts.oppPassed);
+      simulate(G, root, rootPos, s.komi, opts.oppPassed, ahead);
       sims++;
       if (now() - ty > 25) { await tick(); ty = now(); if (opts.cancelled && opts.cancelled()) return null; }
     }
     const kids = root.kids.slice().sort((a, c) => c.n - a.n);
-    const moves = kids.filter(k => k.n > 0).map(k => ({ move: toIdx(G, k.p), winrate: k.w / k.n, visits: k.n }));
+    const moves = kids.filter(k => k.n > 0).map(k => ({ move: toIdx(G, k.p), winrate: k.rw / k.n, visits: k.n, lead: (color === 1 ? 1 : -1) * k.m / k.n }));
     const best = moves[0] || { move: -1, winrate: 0.5 };
     return { move: best.move, winrate: best.winrate, moves, sims };
   }
