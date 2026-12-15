@@ -53,6 +53,12 @@ It takes the centre point: it looks over the whole board, but claims little by i
 ## side
 It takes the open {where}, where no stones stand yet.
 
+## gains
+It gains about {points} points, mostly around the {where}.
+
+## weakens
+It leaves {other} {stones} much weaker.
+
 ## best-ahead
 After it the games finish about {points} points in {whose} favour on average.
 

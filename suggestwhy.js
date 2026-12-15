@@ -62,17 +62,23 @@
     viewer = viewer || color;
     const S = lib('GoSearch', './search.js'), n = s.n, sg = color === 1 ? 1 : -1;
     const ms = opts.ms || (n <= 9 ? 150 : n <= 13 ? 200 : 250);
-    const res = [];
+    const res = [], after = [];
     for (const m of moves) {
       const t = E.clone(s);
-      if (!E.play(t, m).ok) { res.push(null); continue; }
+      if (!E.play(t, m).ok) { res.push(null); after.push(null); continue; }
       const r = await S.ownership(t, { ms, cancelled: opts.cancelled });
       if (!r) return null;
-      res.push(r);
+      res.push(r); after.push(t);
     }
+    /* The position before the move, to say what the move itself gains (Boon, 15 Dec 2026: "what a move is for") */
+    let before = opts.before;
+    if (!before) { const b = await S.ownership(E.clone(s), { ms, cancelled: opts.cancelled }); if (!b) return null; before = b.own; }
     const whose = c => (c === viewer ? W('your') : W(c === 1 ? 'blacks' : 'whites'));
     return moves.map((m, i) => {
       const parts = [what(E, s, m, color, viewer)], r = res[i], a = res[0];
+      const g = r ? gains(n, s, after[i], before, r.own, sg, color, whose) : [];
+      if (opts.gains) opts.gains[i] = g.join(' '); /* for the fight reading (reading.js), which writes its own lines */
+      parts.push(...g);
       if (r && a) {
         if (i === 0) {
           const p = Math.round(sg * r.diff);
@@ -92,6 +98,23 @@
       }
       return parts.join(' ');
     });
+  }
+
+  /* What the move changes on the board, from games played out before and after it: the points it gains (3 or more) and the
+     area where most of them are, and the opponent's stones whose chances fall sharply. */
+  function gains(n, s, t, before, own, sg, color, whose) {
+    const out = [], z = new Float32Array(9), weak = [];
+    let total = 0;
+    for (let q = 0; q < n * n; q++) {
+      const d = sg * (own[q] - before[q]);
+      z[zoneOf(n, q)] += d; total += d;
+      if (s.board[q] === 3 - color && t.board[q] === 3 - color && d >= 0.4 && sg * before[q] <= 0.3) weak.push(name(n, q));
+    }
+    let k = 0;
+    for (let q = 1; q < 9; q++) if (z[q] > z[k]) k = q;
+    if (total >= 3) out.push(T('gains', { points: Math.round(total), where: W('region.' + ZONES[k]) }));
+    if (weak.length) out.push(T('weakens', { other: whose(3 - color), stones: weak.slice(0, 4).join(', ') + (weak.length > 4 ? ' …' : '') }));
+    return out;
   }
 
   return { lines, what };

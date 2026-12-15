@@ -62,7 +62,11 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   chat and the result box. Two lines there pushed the chat off a phone's screen (Boon, 15 Dec 2026). **Live** (PR #97).
   After the game the arrows and the move strip step through it to study it ("Move 37 of 40"), without reopening the game:
   play.js `Play.look`, `lookAt` (Boon, 15 Dec 2026: "the whole idea of Go Coach is to step through a game and study it").
-  **Waiting** (PR for this).
+  **Live** (PR #98).
+- **What a suggested move gains**: each Hint line (and the fight reading's lines) adds the points the move gains compared with
+  the position before it, and the area where most of them are, and names opponent stones it leaves much weaker
+  (suggestwhy.js `gains`, from play-outs before and after; reading.js takes them as `extra`). Boon, 15 Dec 2026: the coach
+  said what a move does but not what it is for. **Waiting** (PR for this).
 - **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
   days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
   video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
@@ -231,6 +235,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   puzzles count on the first try only. New players start at 25 kyu. A Settings switch hides it. **Live.**
 - Always called "Go Coach grade", Go Coach's own scale, never an official rank (Australian consumer law).
 - **Planned**: free up to 10 kyu, a subscription above (not switched on during the beta); publishing the method.
+- **Market first (Boon, 15 Dec 2026)**: tweak Go Coach a little more, then roll it out to test whether there is a market. If
+  there is, it funds World of Go (KataGo + Claude); if not, World of Go is not pursued. Plan: the "World of Go plan" doc.
 
 ## Accounts, storage and the network
 

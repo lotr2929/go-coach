@@ -11,7 +11,7 @@
   const T = (k, v) => TX.T('reading.' + k, v);
   const LETS = 'ABCDE';
 
-  function read(E, s, cands, name) {
+  function read(E, s, cands, name, extra) { /* extra: { [move]: a sentence on what it gains }, added to its line (suggestwhy.js) */
     const n = s.n, g = E.geom(n), me = s.turn, op = 3 - me;
     const pt = i => E.coord(n, i);
     const list = items => (items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' ' + T('and') + ' ' + items[items.length - 1]);
@@ -166,8 +166,10 @@
     /* 4. Other attacking moves that also win something, and 5. the weaker options. */
     const bestReply = x => x.replies.filter(y => y.r >= 0).sort((a, b) => b.net - a.net)[0] || worstReply(x);
     const won = x => { const w = worstReply(x); return names(x.eff.filter(e => e.key === 'eff.capture').flatMap(e => e.stones).concat(w.fu.captured)); };
-    const also = attacks.slice(1).map(x => T('also', { letter: x.letter, point: pt(x.m), effects: effText(x), colour: opName, reply: pt(worstReply(x).r), me: meName, gain: stonesWord(x.worst), won: won(x), best: num(best.worst) }));
-    const weaker = reads.filter(x => !attacks.includes(x)).sort((a, b) => b.worst - a.worst || b.bestCase - a.bestCase).map(x => {
+    const plus = (x, t) => (extra && extra[x.m] ? t + ' ' + extra[x.m] : t);
+    const also = attacks.slice(1).map(x => plus(x, T('also', { letter: x.letter, point: pt(x.m), effects: effText(x), colour: opName, reply: pt(worstReply(x).r), me: meName, gain: stonesWord(x.worst), won: won(x), best: num(best.worst) })));
+    const weaker = reads.filter(x => !attacks.includes(x)).sort((a, b) => b.worst - a.worst || b.bestCase - a.bestCase).map(x => plus(x, weakLine(x)));
+    function weakLine(x) {
       const v = { letter: x.letter, point: pt(x.m), effects: effText(x), colour: opName, me: meName };
       const w = worstReply(x);
       /* "Works only if": the best case must come from this move's own threat (a capture next to it), not from a weakness elsewhere. */
@@ -178,7 +180,7 @@
       if (x.attack) return T('escapes', Object.assign(v, { point2: w.r >= 0 ? pt(w.r) : T('elsewhere') }));
       if (x.helped.length && x.helped.every(h => safeAfterBest(h.stones))) return T('protects', Object.assign(v, { stones: names(x.helped.flatMap(h => h.stones)) }));
       return T(x.eff.length ? 'quiet' : 'nothing', v);
-    });
+    }
 
     const sections = [
       { head: T('h.weak', { colour: opName }), text: weak.join('\n') },
