@@ -164,6 +164,9 @@ White passes: it thinks there is nothing more worth playing. If you agree, pass 
 ## resign-far
 **When to resign.** The margin was {margin}: a lot on a 9×9 board. Late in a game like this, the player behind could have resigned, which is normal and polite in Go. While you are learning, though, playing to the count teaches you to count.
 
+## resigned
+**The game ended by resignation.** A resignation ends a game at once, with no count. Resigning is normal and polite in Go when a player is far behind with nothing left to attack.
+
 ## missed
 **Lessons this game did not reach:** {list}. Tap "Missed lessons" to learn them now, one after another, or play another course game ("Teach me").
 

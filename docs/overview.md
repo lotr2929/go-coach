@@ -198,7 +198,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   aim and where to start, then your first move is judged; the computer sets up liberties (it touches your stone), atari (you
   escape), a capture (it leaves a stone with one liberty) and, late on, an invasion; groups, suicide, capture beats suicide, ko,
   a border closed, passing, neutral points, dead stones, the count, other rules and resigning are noticed when they happen.
-  After the count the coach lists the lessons the game did not reach; "Missed lessons" opens them one after another (the
+  The course is kept with the game (learnplay.js, key gocoach.course, signed in or on the artifact), so it carries on when the page
+  is opened again ("Back to your course game"; Boon, 15 Dec 2026, after a reload quietly ended it). After the count, or after a
+  resignation, the coach lists the lessons the game did not reach; "Missed lessons" opens them one after another (the
   lessons' own small boards, `learn.js` startMissed), then "Basic course complete". "Course" lists the lessons in six parts of
   the game (`lessons.js` STEPS: before the first move, when stones meet, moves you may not play, territory, ending the game, the
   count), ticked. "Where to play" with the territory map still follows the first capture (Boon, 29 Nov 2026). The ten built-in
