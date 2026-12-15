@@ -98,6 +98,20 @@
   /* The coach's analysis uses the tree search (search.js), the same method as the Hard computer but with more time and on every
      core of the device (parallel.js), so the coach is much the stronger player. The suggestions are the moves the search looked at most; the territory map and lead
      come from play-outs of the position (search.js ownership). */
+  /* The biggest safe capture of two or more stones, or -1 (Boon, 15 Dec 2026: D4 took 11 stones but was not suggested). When
+     nearly every move wins the search's random games, it has no reason to look at a capture, so a capture that leaves the capturing
+     stones with two or more liberties is put first. */
+  function bigCapture(s) {
+    const g = E.geom(s.n);
+    let best = -1, most = 1;
+    for (let i = 0; i < s.n * s.n; i++) {
+      const r = E.tryPlay(g, s.board, i, s.turn, s.ko);
+      if (!r.ok || !r.captured || r.captured.length <= most) continue;
+      if (E.flood(g, r.board, i).libs.length < 2) continue; /* the capturing stones could be taken back at once */
+      best = i; most = r.captured.length;
+    }
+    return best;
+  }
   async function strongAnalysis(s, ms, cancelled, times) {
     const S = window.GoSearch;
     const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled }); /* every core: parallel.js */
@@ -105,7 +119,9 @@
     const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
-    const moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))).slice(0, 5) /* a longer look keeps as many options */.map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
+    let moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))).slice(0, 5) /* a longer look keeps as many options */.map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
+    const cap = bigCapture(s);
+    if (cap >= 0) moves = [{ move: cap, wr: Math.max(...top.map(m => m.winrate), 0), v: 0 }].concat(moves.filter(m => m.move !== cap)).slice(0, 5);
     return { moves, own: o.own, diff: o.diff, sims: r.sims };
   }
 

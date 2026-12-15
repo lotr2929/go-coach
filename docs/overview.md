@@ -52,7 +52,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   off. There is no Play mode with suggestions (Boon, 1 Dec 2026). **Live.** The **Hint** button, before Analyse (Boon, 15 Dec
   2026), is always off: a press shows A to E for this position once; they go with the next move; "Show suggestions" does the
   same; a saved "suggestions on" is cleared. Hidden in Play mode like Analyse. **Analyse** says how the game stands and never
-  suggests moves. **Waiting** (PR #90; on the artifact).
+  suggests moves. **Live.** A capture of two or more stones whose capturing stones keep two liberties always comes first as A
+  (coaching.js bigCapture; Boon, 15 Dec 2026: D4 took 11 stones and was missed, because when almost every move wins the
+  random games the search never looked at it). The computer's own moves are unchanged. **Waiting** (PR for this).
 - **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
   days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
   video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
