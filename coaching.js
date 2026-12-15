@@ -81,7 +81,8 @@
     const parts = [section(T('h.position'), positionLine(s)), section(T('h.territory'), standing(s, res))];
     /* When stones are short of liberties, the coach reads the fight (reading.js): weak stones, your safety, why the best move
        works and what is wrong with the others. Otherwise the usual summary and suggestions follow. */
-    const rd = window.GoReading.read(E, s, res.moves.slice(0, 5).map(m => m.move), colourName);
+    const extra = res.gain ? Object.fromEntries(res.moves.slice(0, 5).map((m, i) => [m.move, res.gain[i]])) : null; /* what each move gains (suggestwhy.js) */
+    const rd = window.GoReading.read(E, s, res.moves.slice(0, 5).map(m => m.move), colourName, extra);
     if (rd && plain) parts.push(...rd.sections.slice(0, 2).map(x => section(x.head, x.text)));
     else if (rd) return parts.concat(rd.sections.map(x => section(x.head, x.text)), [rd.answer, T(brief ? 'end-brief' : 'end-full')]).join('\n\n');
     if (!brief) {
@@ -136,7 +137,7 @@
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n) * (times || 1), () => tok !== Play.token, times); /* times: Hint pressed again */
     if (tok !== Play.token || !res) return;
-    if (!quiet && !plain && res.moves.length) res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token });
+    if (!quiet && !plain && res.moves.length) { const gains = []; res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token, before: res.own, gains }); res.gain = gains; }
     if (tok !== Play.token) return;
     Play.thinking = false;
     last = { s, res, sig: sigOf(s), quiet: !!quiet || plain };

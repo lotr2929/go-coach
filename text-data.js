@@ -1461,6 +1461,8 @@
   "suggestwhy.corner-34": "It takes the 3-4 point of the {where}: a balance between a safe corner and reaching along a side.",
   "suggestwhy.centre-point": "It takes the centre point: it looks over the whole board, but claims little by itself.",
   "suggestwhy.side": "It takes the open {where}, where no stones stand yet.",
+  "suggestwhy.gains": "It gains about {points} points, mostly around the {where}.",
+  "suggestwhy.weakens": "It leaves {other} {stones} much weaker.",
   "suggestwhy.best-ahead": "After it the games finish about {points} points in {whose} favour on average.",
   "suggestwhy.best-behind": "After it the games still finish about {points} points in {other} favour on average, but no move does better.",
   "suggestwhy.best-even": "After it the game is about even on points.",
