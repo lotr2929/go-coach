@@ -116,7 +116,7 @@
     Play.human = settings.colour === 'random' ? (Math.random() < .5 ? 1 : 2) : (settings.colour === 'white' ? 2 : 1);
     Play.level = settings.level;
     Play.both = settings.colour === 'both' && !Play.guided; /* you play Black; the coach suggests White's moves and you choose */
-    Play.phase = 'play'; Play.dead = null; Play.pending = -1; Play.hint = []; Play.over = false; Play.thinking = false; Play.lastAI = null; Play.redo = []; Play.tree = null; Play.cloudId = null; G.explained = null; G.lastExplain = null;
+    Play.phase = 'play'; Play.dead = null; Play.pending = -1; Play.hint = []; Play.over = false; Play.look = null; Play.thinking = false; Play.lastAI = null; Play.redo = []; Play.tree = null; Play.cloudId = null; G.explained = null; G.lastExplain = null;
     renderPlay(); saveGame();
     /* An ordinary new game says nothing in the chat (New brings back the welcome); the guided first game explains itself. */
     if (Play.guided) say(window.GoGuide.opening({ handicap: settings.handicap, human: Play.human, computerFirst: Play.s.turn !== Play.human }));
@@ -141,7 +141,7 @@
     Play.token++; Play.redo = []; Play.lastAI = null; Play.compResigned = false; G.explained = null; G.lastExplain = null; /* a game opened over another one (from the saved games) drops the old game's leftovers */
     Play.phase = 'play'; Play.dead = null; Play.hint = []; Play.pending = -1; Play.thinking = false;
     renderPlay();
-    if (Play.over) { Play.phase = 'done'; renderPlay(); }
+    if (Play.over) { Play.phase = 'done'; Play.look = null; renderPlay(); }
     else if (Play.s.passes >= 2) startScoring();
     else { maybeAI(); G.coachAuto(); }
     return true;
@@ -169,8 +169,9 @@
   }
 
   function renderPlay() {
-    const s = Play.s;
-    if (!s) return;
+    if (!Play.s) return;
+    /* After the game, the arrows and the move strip step through it to study it, without reopening it (Play.look: moves shown) */
+    const look = Play.phase === 'done' && Play.look != null, s = look ? E.stateAt(Play.s, Play.look) : Play.s;
     tipEl.hidden = true;
     document.dispatchEvent(new Event('gc:play-changed')); /* the Computer panel (computer.js) */
     if (G.Lesson.on) return G.renderLesson();
@@ -183,13 +184,14 @@
     playView.set({
       n: s.n, board: s.board, last: s.last, ko: s.ko, coords: settings.coords, libs: settings.libs,
       hint: Play.hint, ghost: Play.pending, ghostColor: Play.both ? s.turn : Play.human, hoverColor: myTurn(s) ? s.turn : 0,
-      terr: Play.phase === 'scoring' || Play.phase === 'done' ? Play.terr || null : null,
-      dead: Play.phase === 'scoring' || Play.phase === 'done' ? Play.dead : null, marks: G.anaMarks(), markColor: s.turn, own: G.terrOwn(), shapes: G.shapeMarks()
+      terr: Play.phase === 'scoring' || (Play.phase === 'done' && !look) ? Play.terr || null : null,
+      dead: Play.phase === 'scoring' || (Play.phase === 'done' && !look) ? Play.dead : null, marks: G.anaMarks(), markColor: s.turn, own: G.terrOwn(), shapes: G.shapeMarks()
     });
     /* During a game the top of the board shows the stone counts, with your colour underlined (Boon, 25 Nov 2026); words appear
        only for scoring and the result. */
     let who = '';
     if (Play.phase === 'scoring') who = T('scoring');
+    else if (look) who = T('looking', { k: Play.look, n: Play.s.moves.length });
     else if (Play.phase === 'done') who = Play.resultTitle || T('game-over'); /* the short title: the full result is in the chat, and two lines here pushed the chat off a phone's screen (Boon, 15 Dec 2026) */
     let nb = 0, nw = 0;
     for (let k = 0; k < s.board.length; k++) { if (s.board[k] === 1) nb++; else if (s.board[k] === 2) nw++; }
@@ -200,8 +202,9 @@
     const playing = Play.phase === 'play';
     const mine = playing && myTurn(s);
     $('#btnPass').disabled = !mine;
-    $('#btnUndo').disabled = !playing || s.hist.length === 0;
-    $('#btnRedo').disabled = !playing || Play.thinking || !Play.redo.length;
+    const done = Play.phase === 'done';
+    $('#btnUndo').disabled = done ? !s.moves.length : !playing || s.hist.length === 0;
+    $('#btnRedo').disabled = done ? !look : !playing || Play.thinking || !Play.redo.length;
     $('#btnResign').disabled = !playing;
     $('#btnAnalyse').disabled = !playing || Play.thinking;
     $('#btnAnalyse').hidden = playSilent(); /* no Analyse in Play mode (Boon, 1 Dec 2026); typing "analyse" switches to Coach mode */
@@ -311,8 +314,14 @@
     return next.length > 1 && next[0].i === i ? [next.slice(1)] : [];
   }
 
+  function lookAt(k) { /* a finished game: show the position after k moves; the end shows the result again */
+    const n = Play.s.moves.length;
+    Play.look = k >= n ? null : Math.max(0, k);
+    renderPlay();
+  }
   function undoMove() {
     const s = Play.s;
+    if (s && Play.phase === 'done') return lookAt((Play.look != null ? Play.look : s.moves.length) - 1);
     if (!s || Play.phase !== 'play' || !s.hist.length) return;
     Play.token++; Play.thinking = false; Play.pending = -1; Play.hint = [];
     Play.helped = true; /* undo: the game no longer counts towards the grade */
@@ -327,6 +336,7 @@
 
   function redoMove() {
     const s = Play.s;
+    if (s && Play.phase === 'done') return Play.look != null && lookAt(Play.look + 1);
     if (!s || Play.phase !== 'play' || Play.thinking || !Play.redo.length) return;
     Play.pending = -1; Play.hint = [];
     for (const m of Play.redo.pop()) { if (m.i < 0) E.pass(s); else E.play(s, m.i); }
@@ -342,6 +352,7 @@
      share are kept; the rest are taken back and the chosen line played. Going back along the line leaves Redo able to return. */
   function jumpTo(path) {
     const s = Play.s;
+    if (s && Play.phase === 'done') { let k = 0; while (k < path.length && k < s.moves.length && path[k].i === s.moves[k].i) k++; return lookAt(k); }
     if (!s || Play.phase !== 'play') return;
     Play.token++; Play.thinking = false; Play.pending = -1; Play.hint = [];
     const before = s.moves.slice(), full = before.concat(ahead());
@@ -416,7 +427,7 @@
     renderScore();
   }
   function finish(text, title, won) {
-    Play.phase = 'done'; Play.over = true; Play.resultText = text; Play.resultTitle = title;
+    Play.phase = 'done'; Play.over = true; Play.resultText = text; Play.resultTitle = title; Play.look = null;
     /* The Go Coach grade (grade.js) counts each finished game once; it decides how much the game counts. */
     if (!Play.graded && G.grade) {
       Play.graded = true;
