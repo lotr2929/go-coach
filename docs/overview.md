@@ -57,7 +57,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   random games the search never looked at it). **Live** (PR #95). When Black or White leads by more than 10 points, Hint and
   Analyse judge moves by whether they gain points on that lead (search.js `points`, "dynamic komi"), else every move wins and
   good ones are never tried (Boon, 15 Dec 2026: H5 at move 40). The % shown is still the real win rate. The computer's own
-  moves are unchanged. **Waiting** (PR for this).
+  moves are unchanged. **Live** (PR #96).
+- **End of a game**: the top line shows only the short title ("The computer resigned", "You win"); the full result is in the
+  chat and the result box. Two lines there pushed the chat off a phone's screen (Boon, 15 Dec 2026). **Waiting** (PR for this).
 - **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
   days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
   video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
