@@ -205,7 +205,7 @@
     $('#btnResign').disabled = !playing;
     $('#btnAnalyse').disabled = !playing || Play.thinking;
     $('#btnAnalyse').hidden = playSilent(); /* no Analyse in Play mode (Boon, 1 Dec 2026); typing "analyse" switches to Coach mode */
-    $('#btnHint').disabled = !playing;
+    $('#btnHint').disabled = !playing || !!(G.hintBusy && G.hintBusy()); /* greyed out until the hint is shown */
     $('#btnHint').hidden = playSilent(); /* Hint shows the suggestions A to E once, for this position (Boon, 15 Dec 2026) */
     $('#btnMode').textContent = T(settings.mode === 'coach' ? 'coach-mode' : 'play-mode');
     $('#btnMode').classList.toggle('primary', settings.mode === 'coach');

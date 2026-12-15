@@ -124,20 +124,23 @@
     Play.thinking = false;
     last = { s, res, sig: sigOf(s), quiet: !!quiet || plain };
     store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
-    if (!quiet) say(analysisText(s, res, !!auto, plain));
+    if (!quiet) { hinting = false; say(analysisText(s, res, !!auto, plain)); }
     renderPlay();
     if (wantHint) hint(); /* Hint was pressed while the coach was busy */
   }
 
   /* Hint (Boon, 15 Dec 2026): always off. A press shows the suggestions A to E for this position once; they go with the next
      move, and nothing is suggested again until Hint is pressed again. Pressed while the coach is busy, it waits for it. */
-  let wantHint = false;
+  /* hinting: Hint is greyed out from the press until the suggestions are shown (Boon, 15 Dec 2026). A second press on the same
+     position shows the same suggestions again. */
+  let wantHint = false, hinting = false;
   function hint() {
+    hinting = Play.phase === 'play'; renderPlay();
     if (Play.phase !== 'play' || !Play.s || Play.s.turn !== Play.human) { wantHint = Play.phase === 'play'; return; }
     if (Play.thinking) { wantHint = true; return; }
     wantHint = false;
     const c = current();
-    if (c && !c.quiet) return say(section(T('h.suggestions'), suggestions(c.s, c.res)));
+    if (c && !c.quiet) { hinting = false; renderPlay(); return say(section(T('h.suggestions'), suggestions(c.s, c.res))); }
     last = null;
     analyse(true, false);
   }
@@ -327,6 +330,7 @@
   function coachAuto() {
     refreshEstimate();
     if (G.mapTerritory) G.mapTerritory();
+    if (!wantHint && hinting) { hinting = false; renderPlay(); } /* a move came first: the hint was for an older position */
     if (settings.mode === 'coach' && Play.s && Play.s.turn === Play.human && !current()) analyse(true, true);
   }
   /* Switching to Coach mode is quiet (Boon, 30 Nov 2026): the first time in a session the coach says one short line and points
@@ -359,7 +363,7 @@
     settings.suggest = false; /* suggestions are never left on (Boon, 15 Dec 2026) */
     if (on) { settings.mode = 'coach'; coachToldOnce = true; }
     saveSettings();
-    if (!on) { wantHint = false; if (last) last.quiet = true; say(T('suggest-off')); renderPlay(); return; }
+    if (!on) { wantHint = false; hinting = false; if (last) last.quiet = true; say(T('suggest-off')); renderPlay(); return; }
     renderPlay();
     hint();
   }
@@ -370,5 +374,5 @@
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach, hintBusy: () => hinting });
 })();
