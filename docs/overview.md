@@ -183,8 +183,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   lessons' own small boards, `learn.js` startMissed), then "Basic course complete". "Course" lists the lessons in six parts of
   the game (`lessons.js` STEPS: before the first move, when stones meet, moves you may not play, territory, ending the game, the
   count), ticked. "Where to play" with the territory map still follows the first capture (Boon, 29 Nov 2026). The ten built-in
-  lessons outside the course (lessons.js EXTRA) are not in the menu; "lesson 22" and up still opens them. **Waiting** (branch
-  claude/charming-goldberg-jrw2sk). Lesson games of one whole game (PR #58) are superseded by this.
+  lessons outside the course (lessons.js EXTRA) are not in the menu; "lesson 22" and up still opens them. **Live** (PR #87, 15 Dec
+  2026). Lesson games of one whole game (PR #58) are superseded by this.
 - **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in the Basic course's parts of the game, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
@@ -307,7 +307,6 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
-| — | The Basic course is a real game against the coach (branch claude/charming-goldberg-jrw2sk) | On the artifact; waiting for Boon |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |
