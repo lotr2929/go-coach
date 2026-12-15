@@ -18,9 +18,9 @@ To see everything you can type, type "commands". Resting the mouse on a button, 
 
 ## modes
 **Play mode and Coach mode**
-The button at the left of the row under the board switches between Play mode and Coach mode. Play mode is a normal, quiet game of Go: the coach says nothing unless you ask. Coach mode helps all the time: it suggests moves, tells you how each of your moves went and shows who is ahead. (Puzzle mode, the third, starts when you tap the title Go Coach.)
+The button at the left of the row under the board switches between Play mode and Coach mode. Play mode is a normal, quiet game of Go: the coach says nothing unless you ask. Coach mode helps all the time: it tells you how each of your moves went and shows who is ahead. (Puzzle mode, the third, starts when you tap the title Go Coach.)
 
-In Play mode there is no score bar, Territory, Shapes or suggestions. In Coach mode the coach marks its best moves A to E, says how each of your moves went and why, and shows the score bar, Territory and Shapes. Asking for a hint or pressing Analyse switches to Coach mode.
+In Play mode there is no score bar, Territory, Shapes or suggestions. In Coach mode the coach says how each of your moves went and why, and shows the score bar, Territory and Shapes. Hint shows its best moves A to E. Asking for a hint or typing "analyse" switches to Coach mode.
 
 Only games without help count towards your grade: to build it, play in Play mode, without hints, Analyse or Undo.
 
@@ -38,13 +38,13 @@ At the top left of the board are the number of stones each side has on the board
 
 ## suggestions
 **The suggestions A to E**
-In Coach mode, on your turn, the coach marks its five best moves on the board with the letters A to E, each with its chance of winning. A is the move it likes best.
+Press Hint (or type "Show suggestions") and, on each of your turns, the coach marks its five best moves on the board with the letters A to E, each with its chance of winning. A is the move it likes best.
 
 Type a letter, such as "A", to play it. Ask "why A?" for what the move does, "compare A and B" for why one is better, or "explore A" to follow it a few moves ahead.
 
 ## analyse
 **Analyse and Hint**
-Analyse, under the board, marks the coach's best ideas A to E with each one's chance of winning. Typing "hint" gives one good move, ringed on the board. Both switch to Coach mode first, so the game no longer counts towards your grade.
+Hint, under the board, turns the suggestions A to E on; press it again to turn them off. It stays bold while they are on. Analyse writes out how the game stands (who is ahead, safety, the biggest open area) and marks the best moves A to E. Typing "hint" gives one good move, ringed on the board. Both switch to Coach mode first, so the game no longer counts towards your grade.
 
 ## territory
 **The Territory tab**

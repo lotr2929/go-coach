@@ -345,6 +345,7 @@
   }
   /* Help needs Coach mode (Boon, 1 Dec 2026): there is no Analyse or hint in Play mode; asking for one switches to Coach mode first. */
   const toCoach = () => { if (G.playSilent()) setMode('coach'); };
+  $('#btnHint').onclick = () => setSuggest(settings.suggest !== true);
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 

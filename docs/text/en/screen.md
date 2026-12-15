@@ -53,6 +53,9 @@ Undo
 ## redo
 Redo
 
+## hint
+Hint
+
 ## analyse
 Analyse
 
