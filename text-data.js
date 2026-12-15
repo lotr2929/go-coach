@@ -1020,6 +1020,7 @@
   "play.tip-capture-stone": "You can capture the stone at {point} by playing {liberty}.",
   "play.tip-opening": "Opening tip: corners first, then the sides, then the centre.",
   "play.scoring": "Scoring: tap groups to mark them dead or alive",
+  "play.looking": "Move {k} of {n}",
   "play.game-over": "Game over",
   "play.prisoners": "●{black} ○{white}",
   "play.coach-mode": "Coach mode",

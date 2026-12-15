@@ -65,6 +65,9 @@ Opening tip: corners first, then the sides, then the centre.
 ## scoring
 Scoring: tap groups to mark them dead or alive
 
+## looking
+Move {k} of {n}
+
 ## game-over
 Game over
 

@@ -48,7 +48,8 @@
     /* the nodes on the current line, so the rest can be drawn fainter */
     const on = new Set();
     let node = P.tree, cur = null;
-    for (const m of s.moves) { node = node && node.k.find(c => c.i === m.i); if (!node) break; on.add(node); cur = node; }
+    const seen = P.phase === 'done' && P.look != null ? P.look : s.moves.length; /* a finished game being stepped through (play.js) */
+    s.moves.forEach((m, q) => { node = node && node.k.find(c => c.i === m.i); if (!node) return; on.add(node); if (q < seen) cur = node; });
     const maxD = items.reduce((a, it) => Math.max(a, it.d), 0);
     const w = x(maxD) + 14, h = y(L.rows - 1) + 12;
     let lines = '', dots = '', nums = '';
@@ -63,9 +64,9 @@
     });
     const start = `<g data-k="-1"><title>${T('tree-start')}</title><circle class="hit" cx="${x(0)}" cy="${y(0)}" r="11"/><rect class="start${cur ? '' : ' cur'}" x="${x(0) - 5}" y="${y(0) - 5}" width="10" height="10"/></g>`;
     box.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${nums}${lines}${start}${dots}</svg>`;
-    box.classList.toggle('idle', P.phase !== 'play');
+    box.classList.toggle('idle', P.phase !== 'play' && P.phase !== 'done');
     /* keep the current move in view */
-    const cx = x(cur ? s.moves.length : 0);
+    const cx = x(cur ? seen : 0);
     if (cx < box.scrollLeft + 20 || cx > box.scrollLeft + box.clientWidth - 20) box.scrollLeft = Math.max(0, cx - box.clientWidth / 2);
   }
 
