@@ -44,7 +44,7 @@ Type a letter, such as "A", to play it. Ask "why A?" for what the move does, "co
 
 ## analyse
 **Analyse and Hint**
-Hint, under the board, turns the suggestions A to E on; press it again to turn them off. It stays bold while they are on. Analyse writes out how the game stands (who is ahead, safety, the biggest open area) and marks the best moves A to E. Typing "hint" gives one good move, ringed on the board. Both switch to Coach mode first, so the game no longer counts towards your grade.
+Hint, under the board, turns the suggestions A to E on; press it again to turn them off. It stays bold while they are on. Analyse writes out how the game stands (who is ahead, stones short of liberties, safety, the biggest open area); it suggests no moves unless Hint is on. Typing "hint" gives one good move, ringed on the board. Both switch to Coach mode first, so the game no longer counts towards your grade.
 
 ## territory
 **The Territory tab**

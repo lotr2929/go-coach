@@ -73,17 +73,21 @@
     const after = m ? T('after-move', { count: s.moves.length, player: colourName(m.c), point: m.i >= 0 ? E.coord(s.n, m.i) : T('pass') }) : T('start');
     return T('to-play', { after, player: colourName(s.turn) });
   }
-  function analysisText(s, res, brief) {
+  /* plain: Analyse without the suggestions A to E (Boon, 15 Dec 2026: Hint gives them). It says how the game stands only: the
+     stones short of liberties (the first two parts of reading.js) and the usual summary. */
+  function analysisText(s, res, brief, plain) {
     const parts = [section(T('h.position'), positionLine(s)), section(T('h.territory'), standing(s, res))];
     /* When stones are short of liberties, the coach reads the fight (reading.js): weak stones, your safety, why the best move
        works and what is wrong with the others. Otherwise the usual summary and suggestions follow. */
     const rd = window.GoReading.read(E, s, res.moves.slice(0, 5).map(m => m.move), colourName);
-    if (rd) return parts.concat(rd.sections.map(x => section(x.head, x.text)), [rd.answer, T(brief ? 'end-brief' : 'end-full')]).join('\n\n');
+    if (rd && plain) parts.push(...rd.sections.slice(0, 2).map(x => section(x.head, x.text)));
+    else if (rd) return parts.concat(rd.sections.map(x => section(x.head, x.text)), [rd.answer, T(brief ? 'end-brief' : 'end-full')]).join('\n\n');
     if (!brief) {
       const p = summaryParts(s);
       parts.push(section(T('h.stones'), stonesText(s)));
       for (const k of ['summary-where', 'summary-safety', 'summary-open']) if (p[head(k)]) parts.push(section(head(k), p[head(k)]));
     }
+    if (plain) return parts.concat(T('end-plain')).join('\n\n');
     if (res.moves.length) parts.push(section(T('h.suggestions'), suggestions(s, res)));
     parts.push(T(brief ? 'end-brief' : 'end-full'));
     return parts.join('\n\n');
@@ -108,17 +112,17 @@
   async function analyse(auto, quiet) {
     const s0 = Play.s;
     if (!s0 || Play.thinking || Play.phase !== 'play' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
-    const s = E.clone(s0), tok = ++Play.token;
+    const s = E.clone(s0), tok = ++Play.token, plain = !auto && !quiet && settings.suggest !== true; /* Analyse: no A to E unless Hint is on */
     Play.helped = true; /* Analyse or Coach mode: the game no longer counts towards the grade (grade.js) */
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n), () => tok !== Play.token);
     if (tok !== Play.token || !res) return;
-    if (!quiet && res.moves.length) res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token });
+    if (!quiet && !plain && res.moves.length) res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token });
     if (tok !== Play.token) return;
     Play.thinking = false;
-    last = { s, res, sig: sigOf(s), quiet: !!quiet };
+    last = { s, res, sig: sigOf(s), quiet: !!quiet || plain };
     store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
-    if (!quiet) say(analysisText(s, res, !!auto));
+    if (!quiet) say(analysisText(s, res, !!auto, plain));
     renderPlay();
   }
 
