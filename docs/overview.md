@@ -49,8 +49,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   bar. Switched on by the mode button or by typing "Coach me". The coach introduces itself once a session. **Suggested moves**
   (letters A to E on the board) are off when Coach mode starts: the coach tells you to type "Show suggestions". "Show
   suggestions" switches to Coach mode with suggestions (from Play mode too); "Stop suggestions" or "No suggestions" turns them
-  off. There is no Play mode with suggestions (Boon, 1 Dec 2026). **Waiting** (PR #69; on the board). In `main` today Coach
-  mode always suggests moves and analyses as soon as it is switched on.
+  off. There is no Play mode with suggestions (Boon, 1 Dec 2026). **Live.** The **Hint** button, before Analyse (Boon, 15 Dec
+  2026), turns the suggestions on and off with one tap; bold while on; hidden in Play mode like Analyse. **Analyse** says how the game stands
+  and suggests no moves unless Hint is on (Boon, 15 Dec 2026). **Live** (PR #88).
 - **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
   days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
   video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
