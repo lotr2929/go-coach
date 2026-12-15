@@ -42,8 +42,6 @@
     if (!on()) return;
     const s = G.Lesson.s, sig = sigOf(s);
     if (!s.board.some(x => x)) { lastSig = sig; last = null; tok++; paintKomi(s.komi, s.n); return; }
-    const ex = G.courseGame ? G.courseGame.exact() : null; /* the end of the course's game: the real count */
-    if (ex !== null) { lastSig = sig; last = { lead: ex, n: s.n }; tok++; paint(ex, s.n); return; }
     if (sig === lastSig) { if (last) paint(last.lead, last.n); return; }
     last = null;
     lastSig = sig;

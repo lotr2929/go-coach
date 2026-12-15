@@ -6,7 +6,6 @@
   const say = text => { if (G.say && text) G.say(text); };
   const T = (k, v) => window.GoText.T('learn.' + k, v); /* wording: docs/text/en/learn.md */
   const CHIPS = ['Explain more', 'Hint', 'Why is that?', 'Next lesson', 'Lessons', 'Back to game'];
-  const GAME_CHIPS = ['Next', 'Course', 'Back to game']; /* the course's game (coursegame.js) */
 
   const Lesson = { on: false, idx: -1, pending: -1, s: null, status: null, answered: false, hintPts: [], hist: [], fwd: [], line: [], ahead: [], done: new Set(load(KEY.done, [])) };
   const isPuzzle = () => Lesson.on && !!(LS.list[Lesson.idx] && LS.list[Lesson.idx].puzzle);
@@ -45,47 +44,50 @@
   function puzzleFirst() { while (isPuzzle() && Lesson.hist.length) puzzleUndo(); }
   function puzzleLast() { while (isPuzzle() && Lesson.fwd.length) puzzleRedo(); }
 
-  /* The Basic course follows one whole game (lessons.js GAME and MOMENTS, coursegame.js; Boon, 14 Dec 2026): at each moment of the
-     game the coach teaches the lessons it needs, then the course goes back to the game; after the count comes a whole game against
-     the computer (Learn by playing, learnplay.js). Its lessons are headed "Move 9: Atari" / "Lesson 1 – …". */
+  /* The Basic course (lessons.js STEPS; Boon, 13 and 15 Dec 2026) is taught in a real game against the coach (learnplay.js): each
+     lesson comes when the game reaches its moment, and is ticked; the lessons the game did not reach are taught after the count,
+     one after another (Next goes to the next one not yet ticked). Its lessons are headed "Before the first move" / "Lesson 1 – …". */
   const place = L => (L && !L.file && !L.puzzle ? LS.placeOf(L.id) : null);
   const courseIdx = id => LS.list.findIndex(L => L.id === id);
-  const isGame = L => !!(L && L.type === 'game');
-  const inCourse = () => Lesson.on && (!!place(LS.list[Lesson.idx]) || isGame(LS.list[Lesson.idx]));
-  /* "Teach me": the game, at the first moment whose lessons are not all done. */
+  const inCourse = () => Lesson.on && !!place(LS.list[Lesson.idx]);
+  /* The course's lessons not yet ticked, in the course's order, starting after the lesson "after" (if given). */
+  function missed(after) {
+    const k = after ? LS.COURSE.indexOf(after) + 1 : 0, order = LS.COURSE.slice(k).concat(LS.COURSE.slice(0, k));
+    return order.filter(id => id !== after && !Lesson.done.has(id));
+  }
+  /* "Teach me": the course game (a new one, or back to the one being played). */
   function startCourse() {
     if (G.exploring && G.exploring.on && G.stopShowMe) G.stopShowMe();
-    G.courseGame.open();
+    if (Lesson.on) exitLesson(true);
+    G.learnByPlaying();
   }
-  /* The lessons menu: the game, its moments with their lessons, the whole game against the computer, then the lessons by grade
-     (lessonfiles.js). */
+  /* The lessons the course game did not reach, one after another (learnplay.js offers them after the count). */
+  function startMissed() {
+    const ids = missed();
+    if (!ids.length) return say(T('course-complete'));
+    openLesson(courseIdx(ids[0]));
+  }
+  /* The lessons menu: the course game, the course's lessons by part of the game (ticked as they are learnt), then the lessons by
+     grade (lessonfiles.js). */
   function courseMenu() {
     if (isPuzzle()) return G.gcMode.list(); /* in Puzzle mode the list is the puzzles already solved */
-    const items = [{ head: true, label: T('menu-game'), note: T('menu-game-note') }, { label: '•  ' + T('menu-game-start'), run: () => G.courseGame.open(0) }];
-    LS.MOMENTS.forEach(st => {
-      items.push({ head: true, label: G.courseGame.momentName(st) });
+    const items = [{ head: true, label: T('menu-game'), note: T('menu-game-note') }, { label: '•  ' + T('menu-game-play'), run: startCourse }];
+    LS.STEPS.forEach(st => {
+      items.push({ head: true, label: st.title, note: st.intro });
       for (const id of st.ids) {
         const i = courseIdx(id), L = LS.list[i];
         items.push({ label: `${Lesson.done.has(id) ? '✓' : '•'}  ${L.title}`, done: Lesson.done.has(id), run: () => openLesson(i) });
       }
     });
-    items.push({ head: true, label: T('menu-then'), note: T('menu-then-note') });
-    items.push({ label: '•  ' + T('play-whole-game'), run: wholeGame });
     if (G.lessonFiles) items.push(...G.lessonFiles.menuItems()); /* the lessons by grade, from the lessons/ folder */
     G.chatMenu(items, T('menu-title'));
   }
   /* "Lessons" and the lessons button: the menu inside the course, otherwise the course itself. */
   const showMenu = () => (isPuzzle() ? G.gcMode.list() : inCourse() ? courseMenu() : startCourse());
-  function wholeGame() {
-    if (Lesson.on) exitLesson(true);
-    say(T('course-complete'));
-    if (G.learnByPlaying) G.learnByPlaying(); else G.startNewGame();
-  }
   /* A task as the player should read it: the sentence about tapping twice only while that setting is on (Boon, 13 Dec 2026:
      the lessons must show how the app works). */
   const taskText = L => (L.task || '').replace('{confirm}', G.settings.confirm && L.taskConfirm ? ' ' + L.taskConfirm : '');
-  /* game: for the course's game (coursegame.js), the move to show and how it was reached ({ at, how }). */
-  function openLesson(i, game) {
+  function openLesson(i) {
     if (Play.thinking) return say(window.GoText.T('app.busy-thinking'));
     if (G.kifu && G.kifu.on) G.exitKifu(true);
     if (G.setupOn && G.setupOn()) G.leaveSetup();
@@ -105,14 +107,13 @@
         q.append(b);
       });
     }
-    G.setChips(L.puzzle ? puzzleChips() : isGame(L) ? GAME_CHIPS : CHIPS);
-    if (isGame(L)) { const g = game || {}; G.courseGame.opened(g.at || 0, g.how); return; }
+    G.setChips(L.puzzle ? puzzleChips() : CHIPS);
     const pl = place(L);
     /* The explanation and the task in one message (Boon, 13 Dec 2026): only the newest message shows in full (chatlog.js), so a
        separate task message folded the explanation away before it was read. */
     const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
-      : pl ? T('step-heading', { title: G.courseGame.momentName(LS.MOMENTS[pl.step]) }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
+      : pl ? T('step-heading', { title: LS.STEPS[pl.step].title }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
     say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
@@ -131,27 +132,25 @@
     const L = LS.list[Lesson.idx], s = Lesson.s;
     let terr = null;
     if (L.terr || (L.type === 'quiz' && Lesson.answered)) terr = E.scoreArea(s.n, s.board).terr;
-    const gv = isGame(L) ? G.courseGame.view(s) : null; /* the course's game: its letters, and the count at the end */
-    if (gv) terr = gv.terr;
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
     $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
     playView.set({
       n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle ? false : G.settings.coords, libs: !!L.libs,
-      marks: gv ? gv.marks : LS.marksFor(L, s), markColor: gv ? 0 : s.turn /* the game's letters: plain discs */, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: gv ? gv.dead : null,
+      marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null,
       own: L.puzzle ? null : G.terrOwn(), shapes: L.puzzle ? null : G.shapeMarks() /* the same board as Coach mode (Boon, 14 Dec 2026) */
     });
     if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
     if (G.syncBar) G.syncBar();
     if (!L.puzzle && G.mapTerritory) G.mapTerritory();
-    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : gv ? gv.status : place(L) ? T('who-step', { moment: G.courseGame.momentName(LS.MOMENTS[place(L).step]), title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
+    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
     const isTask = !L.type;
     $('#btnLHint').hidden = !isTask; $('#btnLReset').hidden = !isTask;
     const next = $('#btnLNext');
-    const pl = place(L), last = !L.file && (pl ? pl.at === LS.COURSE.length - 1 : Lesson.idx === LS.CORE - 1);
-    next.textContent = T(!last ? 'next' : pl ? 'play-whole-game' : 'play-a-game');
-    next.disabled = !(L.type === 'info' || isGame(L) || Lesson.status === 'win');
+    const pl = place(L), last = !L.file && (pl ? !missed(L.id).length : Lesson.idx === LS.CORE - 1);
+    next.textContent = T(!last ? 'next' : pl ? 'finish-course' : 'play-a-game');
+    next.disabled = !(L.type === 'info' || Lesson.status === 'win');
     next.classList.toggle('primary', !next.disabled);
     /* A puzzle has only "Back to game" at the top; Hint, Previous, Next and the list are the suggestion buttons, and the icons under the board step through it. */
     const pz = !!L.puzzle;
@@ -222,14 +221,15 @@
   function lessonNext() {
     const L = LS.list[Lesson.idx];
     if (L.puzzle) { G.gcMode.next(L.id); return; }
-    if (isGame(L)) return G.courseGame.next();
     if (L.type === 'info') markDone(L);
     if (L.file) { G.lessonFiles.openNext(L.id); return; }
     const pl = place(L);
-    if (pl) { /* the course: the moment's next lesson, then back to the game at that moment, and the whole game after the last */
-      if (pl.pos < pl.of - 1) return openLesson(courseIdx(LS.MOMENTS[pl.step].ids[pl.pos + 1]));
-      if (pl.at === LS.COURSE.length - 1) return wholeGame();
-      return G.courseGame.open(LS.MOMENTS[pl.step].at, 'back');
+    if (pl) { /* the course: the next lesson not yet learnt; when none is left, the course is complete */
+      markDone(L);
+      const ids = missed(L.id);
+      if (ids.length) return openLesson(courseIdx(ids[0]));
+      exitLesson(true);
+      return say(T('course-complete'));
     }
     if (Lesson.idx === LS.CORE - 1) {
       exitLesson();
@@ -244,5 +244,7 @@
     return { id: L.id, n: s.n, s, marks, task: taskText(L), hasHint: !L.type && LS.hintPoints(L, s).length > 0 };
   }
 
-  Object.assign(G, { Lesson, wholeGame, renderLesson, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  /* The course game ticks a lesson when it is taught in the game (learnplay.js). */
+  const courseDone = id => { const L = LS.list.find(x => x.id === id); if (L && !Lesson.done.has(id)) markDone(L); };
+  Object.assign(G, { Lesson, renderLesson, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();

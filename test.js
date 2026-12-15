@@ -158,7 +158,7 @@ async function t(name, fn) {
     assert.strictEqual(ask('can I play D4?').arg, 48);
     assert.strictEqual(ask('play e5').action, 'play');
     assert.deepStrictEqual(ask('start a 13x13 hard game').arg, { size: 13, level: 'hard' });
-    assert.strictEqual(ask('lesson 8').arg.id, 'capture'); /* the course's order: the game, board, aim, opening, firstmove, liberties, atari, capture */
+    assert.strictEqual(ask('lesson 7').arg.id, 'capture'); /* the Basic course's order: board, aim, opening, firstmove, liberties, atari, capture */
     assert(/one liberty/.test(ask('what is atari').text));
     assert(/outside the scope of my programming/.test(ask('blah blah').text));
     assert.strictEqual(ask('Teach me').action, 'teach');
@@ -173,7 +173,7 @@ async function t(name, fn) {
     assert(/corner/.test(ask("what's the first move?").text));
     assert(/Atari is a warning/.test(C.reply('tell me more', { n: 9, topic: 'atari' }).text));
     assert.strictEqual(C.reply('what is ko?', { n: 9 }).topic, 'ko');
-    assert.strictEqual(ask('lesson 7').arg.id, 'atari'); /* numbered in the Basic course's order, as in the lessons menu */
+    assert.strictEqual(ask('lesson 6').arg.id, 'atari'); /* numbered in the Basic course's order, as in the lessons menu */
   });
   await t('coach describes points and weak groups', () => {
     const s = LS.setup(LS.list.find(l => l.id === 'capture'));

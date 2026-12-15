@@ -168,31 +168,24 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 ## Learning
 
-- **Teach me** goes to the lessons. Boon's decision (28 Nov 2026): **no separate lessons in future**; the coach teaches through
-  games in which the computer is set up to teach a lesson ("Learn by playing"). Learn by playing Level 1: `learnplay.js`,
-  the whole game at the end of the Basic course, or on its own ("level 1", "learn by playing"). **Waiting** (on the branch; on the artifact). (PR #66 and #65 were
-  earlier versions of it.) Lesson games of one whole
-  game: **Waiting**, unfinished (PR #58).
-- **The basic course must teach the whole game, scoring included (Boon, 13 Dec 2026).** Its five topics: how to play; how to
-  capture stones (with atari and suicide); how to capture and protect territory; how to score; when to pass and when to resign.
-  Boon's reason: most books teach the first two and strategy, few teach the rest, yet a beginner cannot finish a game without them.
-- **The Basic course follows one whole game (Boon, 14 Dec 2026):** "use an actual game ... pause at the critical steps. Allow
-  the user to move back and forth step by step using the undo/redo arrows at the bottom of the board ... organise the lessons
-  around key points." He chose a prepared game (not the computer playing itself, not a famous game) and the course built
-  around its moments. "Teach me" opens the game (a 37-move 9×9 game between two beginners, `lessons.js` GAME; Black wins by
-  half a point because White passes too early). The arrows under the board step one move (`coursegame.js`, `boardbar.js`), with
-  a note on the moves that need one (`docs/text/en/coursegame.md`). At ten moments the game pauses, the coach explains what
-  happened on the board, and Next opens that moment's lessons (`lessons.js` MOMENTS, wording `lessons.md` moment.*): before the
-  first move (board, aim, where to start, first move), move 5 liberties, 9 atari, 13 capture, 16 suicide, capture beats
-  suicide and ko, 25 groups, 28 the invader, 33 the border, 34 ending, neutral points and passing, 37 dead stones, counting,
-  komi and resigning. After a moment's last lesson the course returns to the game; Next away from a moment skips to the next
-  one; after the last, the whole game against the computer (Learn by playing Level 1). So the five topics now come in the
-  game's order, not as five steps. "Course" lists the moments with their lessons and ticks. Every fact the notes state about
-  the game (liberties, captures, the ko, the suicide point, the border, the count 44 to 37) is checked by `test-course.js`.
-  The ten built-in lessons outside the course (lessons.js EXTRA) are not in the menu; "lesson 23" and up still opens them
-  ("lesson 1" is the game). In Lesson 1 the coach says what each stone does and how the score moved (`stonenote.js`).
-  **Waiting** (PR for branch claude/charming-goldberg-jrw2sk).
-- **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons at the Basic course's moments, run on the main board), `problems.js` and
+- **The basic course must teach the whole game, scoring included (Boon, 13 Dec 2026).** Its topics: how to play; how to capture
+  stones (with atari and suicide); how to capture and protect territory; how to score; when to pass and when to resign. Boon's
+  reason: most books teach the first two and strategy, few teach the rest, yet a beginner cannot finish a game without them.
+- **The Basic course is a real game against the coach (Boon, 15 Dec 2026):** "What if you play with the user, so that each lesson
+  continues from the previous one? ... If a lesson is missed, you can teach that lesson after the game has ended." (This replaced
+  a prepared 37-move game to step through, PR #86, which Boon chose to drop.) "Teach me", "level 1" and "learn by playing" start
+  a 9×9 game against the easy computer, played to the count (`learnplay.js`, wording `learnplay.md`). Each of the course's 21
+  lessons is taught when the game reaches its moment, on the game's own board, and ticked: before the first stone the board, the
+  aim and where to start, then your first move is judged; the computer sets up liberties (it touches your stone), atari (you
+  escape), a capture (it leaves a stone with one liberty) and, late on, an invasion; groups, suicide, capture beats suicide, ko,
+  a border closed, passing, neutral points, dead stones, the count, other rules and resigning are noticed when they happen.
+  After the count the coach lists the lessons the game did not reach; "Missed lessons" opens them one after another (the
+  lessons' own small boards, `learn.js` startMissed), then "Basic course complete". "Course" lists the lessons in six parts of
+  the game (`lessons.js` STEPS: before the first move, when stones meet, moves you may not play, territory, ending the game, the
+  count), ticked. "Where to play" with the territory map still follows the first capture (Boon, 29 Nov 2026). The ten built-in
+  lessons outside the course (lessons.js EXTRA) are not in the menu; "lesson 22" and up still opens them. **Waiting** (branch
+  claude/charming-goldberg-jrw2sk). Lesson games of one whole game (PR #58) are superseded by this.
+- **Lessons today**: `lessons.js` and `learn.js` (9×9 lessons in the Basic course's parts of the game, run on the main board), `problems.js` and
   `lessonfiles.js` (lessons and puzzles as SGF files in `lessons/` and `puzzles/`, fetched from Go Coach's own site; built and
   checked by `make-lessons.js`). **Live.**
   Lessons ask rather than show (Boon, 14 Dec 2026): no lesson in the Basic course shows liberty dots, and Liberties, Groups,
@@ -308,7 +301,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
-| — | The Basic course follows one whole game (branch claude/charming-goldberg-jrw2sk) | Waiting for Boon |
+| — | The Basic course is a real game against the coach (branch claude/charming-goldberg-jrw2sk) | On the artifact; waiting for Boon |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |

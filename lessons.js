@@ -281,8 +281,7 @@
     { id: 'count', n: N, type: 'quiz', answer: 1, black: wall(4, 0, 4).concat(wall(3, 4, 8)), white: wall(5, 0, 4).concat(wall(4, 5, 8)) },
     { id: 'counting', n: N, type: 'info' },
     { id: 'pass', n: N, type: 'quiz', answer: 0, black: wall(3, 0, 3).concat(wall(3, 5, 8)), white: wall(4, 0, 8), marks: { '3,4': 'A' } },
-    { id: 'resign', n: N, type: 'info' },
-    { id: 'game', n: N, type: 'game' } /* the course's whole game (coursegame.js steps through it) */
+    { id: 'resign', n: N, type: 'info' }
   ];
   /* Each lesson's title, explanation (one paragraph per blank line), task and, for a quiz, its options, from lessons.md. */
   for (const L of list) {
@@ -295,41 +294,27 @@
     if (L.type === 'quiz') { L.options = w('options').split('\n'); L.wrong = w('wrong'); L.explain = w('explain'); }
   }
 
-  /* The Basic course follows one whole 9×9 game (Boon, 14 Dec 2026: "use an actual game ... organise the lessons around key
-     points"). GAME is a prepared game between two beginners, from the first stone to the count; it is read by coursegame.js,
-     which steps through it with the arrows under the board. MOMENTS are the points where the game pauses: at = the number of
-     moves on the board, ids = the lessons taught there, in order. The lessons menu, "Teach me" and "lesson 12" follow this order;
-     the lessons in EXTRA are not part of the course and stay after it. Every claim the wording makes about the game (captures,
-     the ko, the suicide point, the border, the count) is checked by test-course.js. */
-  const pt = c => P(N, 'ABCDEFGHJ'.indexOf(c[0]), N - +c.slice(1));
-  const GAME = {
-    moves: ('C4 G6 G3 C6 C5 D5 D4 E4 E5 D6 F4 E6 E3 F5 G5 E4 H5 E5 B6 B5 B4 A5 A4 B7 A6 A7 B5 C2 C3 H6 D2 J7 J5 pass J6 pass pass')
-      .split(' ').map(c => (c === 'pass' ? -1 : pt(c))),
-    dead: ['C2'].map(pt), /* White's invader: taken off before the count */
-    marks: { 16: { E5: 'A' }, 31: { D3: 'A' }, 34: { J6: 'A' }, 37: { C2: 'A' } } /* letters the notes point to, by move */
-  };
-  for (const k of Object.keys(GAME.marks)) { const m = {}; for (const c of Object.keys(GAME.marks[k])) m[pt(c)] = GAME.marks[k][c]; GAME.marks[k] = m; }
-  const MOMENTS = [
-    { key: 'start', at: 0, ids: ['board', 'aim', 'opening', 'firstmove'] },
-    { key: 'touch', at: 5, ids: ['liberties'] },
-    { key: 'atari', at: 9, ids: ['atari'] },
-    { key: 'capture', at: 13, ids: ['capture'] },
-    { key: 'ko', at: 16, ids: ['suicide', 'exception', 'ko'] },
-    { key: 'group', at: 25, ids: ['groups'] },
-    { key: 'invade', at: 28, ids: ['invade'] },
-    { key: 'border', at: 33, ids: ['border'] },
-    { key: 'pass', at: 34, ids: ['ending', 'dame', 'pass'] },
-    { key: 'end', at: 37, ids: ['dead', 'scoring', 'count', 'counting', 'resign'] }
+  /* The Basic course (Boon, 13 and 15 Dec 2026): it must teach the whole game, scoring included, and it is taught in a real game
+     against the coach (learnplay.js): each lesson comes when the game reaches its moment, and the lessons the game did not reach
+     are taught after the count. STEPS group the lessons by the part of the game where they come up, in the order a game reaches
+     them; the lessons menu, "Teach me" and "lesson 12" follow this order. The lessons in EXTRA are not part of the course. */
+  const STEPS = [
+    { key: 'start', ids: ['board', 'aim', 'opening', 'firstmove'] },
+    { key: 'contact', ids: ['liberties', 'atari', 'capture', 'groups'] },
+    { key: 'rules', ids: ['suicide', 'exception', 'ko'] },
+    { key: 'territory', ids: ['border', 'invade'] },
+    { key: 'end', ids: ['pass', 'dame', 'ending'] },
+    { key: 'count', ids: ['dead', 'scoring', 'count', 'counting', 'resign'] }
   ];
   const EXTRA = ['eyes', 'connect', 'cut', 'tiger', 'triangle', 'race', 'ladder', 'net', 'strategy', 'handicap'];
-  for (const c of MOMENTS) { c.title = T(`lessons.moment.${c.key}.title`); c.intro = T(`lessons.moment.${c.key}.intro`); }
-  const COURSE = MOMENTS.flatMap(c => c.ids);
-  const order = ['game'].concat(COURSE, EXTRA); /* the game itself comes first in the menu */
+  for (const c of STEPS) { c.title = T(`lessons.step.${c.key}.title`); c.intro = T(`lessons.step.${c.key}.intro`); }
+  const COURSE = STEPS.flatMap(c => c.ids);
+  const order = COURSE.concat(EXTRA);
   list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-  /* Where a lesson sits in the course: its moment (0 to 9), its place in the moment and in the whole course; null outside it. */
+  /* Where a lesson sits in the course: its step (0 to 5), its place in the step and in the whole course; null outside it. */
   const placeOf = id => {
-    const k = MOMENTS.findIndex(c => c.ids.includes(id));
-    return k < 0 ? null : { step: k, pos: MOMENTS[k].ids.indexOf(id), of: MOMENTS[k].ids.length, at: COURSE.indexOf(id) };
+    const k = STEPS.findIndex(c => c.ids.includes(id));
+    return k < 0 ? null : { step: k, pos: STEPS[k].ids.indexOf(id), of: STEPS[k].ids.length, at: COURSE.indexOf(id) };
   };
 
   function setup(L) {
@@ -362,5 +347,5 @@
   }
 
   /* CORE: how many lessons are built in; lessons from the lessons/ folder are added after them when opened (lessonfiles.js). */
-  return { list, CORE: list.length, MOMENTS, GAME, EXTRA, COURSE, placeOf, setup, handle, hintPoints, marksFor, P };
+  return { list, CORE: list.length, STEPS, EXTRA, COURSE, placeOf, setup, handle, hintPoints, marksFor, P };
 });

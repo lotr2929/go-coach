@@ -6,9 +6,6 @@ one answer per lesson, followed by its other replies inside lessons. The lessons
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 Words in curly brackets are filled in by the app: keep them.
 
-## game
-This is a prepared game between two beginners. Press ▶ under the board to see the next move, ◀ to go back, and Next for the lesson at each moment that matters.
-
 ## board
 Each stone sits on a crossing of two lines, so a 9×9 board has 81 points. Black always moves first. Stones stay where they are put unless they are captured, and a player may pass instead of playing.
 

@@ -18,30 +18,23 @@ Lesson {count} of {total}: {title}
 **Lesson {count} – {title}**
 
 ## who-step
-{moment} · {title}
+{step} · {title}
 
 ## menu-game
-The Basic course: one whole game
+The Basic course: a real game
 
 ## menu-game-note
-A game between two beginners, with a lesson at each moment that matters.
+A game against the coach. Each lesson comes when the game reaches it; any the game misses come after the count.
 
-## menu-game-start
-The game, from the start
+## menu-game-play
+Play the course game
 
-## menu-then
-Then: a whole game
-
-## menu-then-note
-A real game against the computer, scored at the end.
-
-## play-whole-game
-Play a whole game
+## finish-course
+Finish the course
 
 ## course-complete
 **Basic course complete**
-Now put it all together in a whole game against the computer, played to the count. The coach will point out captures, atari and territory as they come up.
-
+You have learnt every lesson in the course: how to play, capture, protect territory, finish and count a game. Play more games against the computer, in Coach mode while you are learning. Type "Course" to go over any lesson again.
 ## task
 **Your task:** {task}
 

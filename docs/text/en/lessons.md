@@ -1,6 +1,6 @@
 # Lessons
 
-The step-by-step 9×9 lessons. The Basic course follows one whole game (lessons.js GAME) and teaches the lessons at its key moments ("moment.<name>": its title in the lessons menu, and what the coach says when the game pauses there; the notes on the other moves are in coursegame.md). For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
+The step-by-step 9×9 lessons. The Basic course groups them by the part of the game where they come up ("step.<name>": its title and one-line introduction in the lessons menu); learnplay.md has what the coach says when they come up in the course game. For each lesson: its title, the explanation (".text", one paragraph per blank line), the task,
 and what the coach says when the learner plays (".done" when the task is solved, the others when it is not yet).
 Quiz lessons also have their answer options (".options", one per line, in the same order), ".wrong" and ".explain".
 
@@ -8,71 +8,41 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 Words in curly brackets, such as {count}, are filled in by the app: keep them.
 Do not change the order of the quiz options: the app knows which one is right by its place in the list.
 
-## moment.start.title
+## step.start.title
 Before the first move
 
-## moment.start.intro
-The board is empty. Before Black plays, the basics: the board and the stones, the aim of the game, and where to start.
+## step.start.intro
+The board and the stones, the aim of the game, and where to start.
 
-## moment.touch.title
-The stones touch
+## step.contact.title
+When stones meet
 
-## moment.touch.intro
-Black plays C5, right against White's stone at C6. Until now the stones stood apart; from here on, both sides count liberties: the empty points straight next to a stone. White's stone at C6 had four. Black's C5 has taken one, so it has three left: B6, C7 and D6.
+## step.contact.intro
+Liberties, atari, capturing a stone, and capturing a whole group.
 
-## moment.atari.title
-Atari
+## step.rules.title
+Moves you may not play
 
-## moment.atari.intro
-Black plays E5. Count the liberties of White's stone at D5: C5, D4 and E5 are black, so only D6 is left. A stone with one liberty left is in atari: if White does nothing, Black plays D6 next and captures it. It is White's turn, so White can still save it.
+## step.rules.intro
+Suicide, the capture that is allowed anyway, and ko.
 
-## moment.capture.title
-The first capture
+## step.territory.title
+Territory
 
-## moment.capture.intro
-Black plays E3 and takes away the last liberty of White's stone at E4. The stone is captured: it comes off the board, and Black keeps it as a prisoner. The capture also saved Black's E5, which was in atari: it has liberties again at E4 and F5. Capturing is often the best way to escape.
+## step.territory.intro
+Closing your borders, and dealing with an invader.
 
-## moment.ko.title
-A ko
+## step.end.title
+Ending the game
 
-## moment.ko.intro
-White plays E4 and captures Black's stone at A (E5). Look at White's new stone: black stones on three sides, and the only empty point next to it is A, where Black's stone was. A stone with no liberties is normally not allowed (suicide), but a move that captures is allowed, because the captured stones come off first.
+## step.end.intro
+When to pass, neutral points, and what happens after two passes.
 
-Now Black would like to take straight back at A. That would capture E4 and put the board back exactly as it was a move ago, and the two sides could go on like that for ever. This is a ko, and the rule says Black must play somewhere else first.
+## step.count.title
+The count
 
-## moment.group.title
-Two stones captured at once
-
-## moment.group.intro
-Black plays A6 and captures two white stones, A5 and B5, with one move. They touched, so they were one group, and they shared their liberties: A6 was the last one. The same move saved Black's B6, which White had just put in atari.
-
-## moment.invade.title
-An invasion
-
-## moment.invade.intro
-White plays C2, deep inside the area Black has walled in at the bottom left. A stone played inside the other side's area is an invasion. The question is always: can it make a living group there? Black's stones are all around it.
-
-## moment.border.title
-Sealing the border
-
-## moment.border.intro
-Black plays J5. Before this move there was a gap at the right edge: the empty points on Black's side at the bottom right ran up past J5 to J6, which touches White's stones, so they counted for nobody, and White could have walked in at J5. One stone seals the border, and the bottom right becomes Black's territory.
-
-## moment.pass.title
-White passes
-
-## moment.pass.intro
-White passes: White thinks nothing useful is left. But look at A (J6). It touches White's stones at J7 and H6, and Black's at J5, so it is a neutral point: it counts for nobody. In area scoring, a stone on it is one more point for whoever plays there. White has left it for Black.
-
-## moment.end.title
-The game ends, and the count
-
-## moment.end.intro
-Black fills the neutral point at J6, White passes, and Black passes too: two passes in a row, so the game is over.
-
-Before counting, dead stones come off the board. White's invader at A (C2) could never make a living group, so it is taken off, and its point counts for Black.
-
-Now each side counts its stones plus the empty points that only it surrounds (the shading shows them): Black 44, White 37. White adds 6.5 points of komi for moving second, which makes 43.5. Black wins by half a point. The neutral point that White left was worth exactly that: passing too early lost White the game. And because it was so close, neither side should have resigned.
+## step.count.intro
+Dead stones, counting stones and territory, komi, other rules, and when to resign.
 ## reason.occupied
 That point is already taken. Stones can only go on empty points.
 
@@ -173,7 +143,7 @@ Both white stones are still there. Look at the empty points beside the pair as a
 Atari and escape
 
 ## atari.text
-A stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move. In the game White was in atari; here it is the other way round.
+A stone or group with only one liberty left is in atari. If it is the opponent’s turn, they can capture it with their next move.
 
 White has stones on three sides of the black stone. Count its liberties: it is in atari, and it is your turn.
 
@@ -663,9 +633,3 @@ You may also end a game early by resigning: you accept that you have lost. Resig
 How do you know you are clearly behind? Count roughly: your stones and your safe territory against your opponent's. In Coach mode, the bar at the top of the board shows the coach's estimate, for example "+12 ○" when White is about 12 points ahead. Behind by a lot late in the game, with no weak enemy group left to attack, is a good time to resign.
 
 While you are learning, though, it is better to play to the end: counting finished games is how you learn to count. To resign, press Resign.
-
-## game.title
-The course's game
-
-## game.text
-One whole 9×9 game between two beginners, from the first stone to the count.
