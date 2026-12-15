@@ -190,7 +190,7 @@
        only for scoring and the result. */
     let who = '';
     if (Play.phase === 'scoring') who = T('scoring');
-    else if (Play.phase === 'done') who = Play.resultText || T('game-over');
+    else if (Play.phase === 'done') who = Play.resultTitle || T('game-over'); /* the short title: the full result is in the chat, and two lines here pushed the chat off a phone's screen (Boon, 15 Dec 2026) */
     let nb = 0, nw = 0;
     for (let k = 0; k < s.board.length; k++) { if (s.board[k] === 1) nb++; else if (s.board[k] === 2) nw++; }
     if (who) $('#whoTurn').textContent = who;
@@ -416,7 +416,7 @@
     renderScore();
   }
   function finish(text, title, won) {
-    Play.phase = 'done'; Play.over = true; Play.resultText = text;
+    Play.phase = 'done'; Play.over = true; Play.resultText = text; Play.resultTitle = title;
     /* The Go Coach grade (grade.js) counts each finished game once; it decides how much the game counts. */
     if (!Play.graded && G.grade) {
       Play.graded = true;
