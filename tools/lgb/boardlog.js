@@ -6,24 +6,35 @@
 (() => {
   'use strict';
   const G = window.GC;
-  if (!G || !G.chatRecord || !window.claude) return;
+  if (!G || !G.chatRecord) return;
   const LETTERS = 'ABCDEFGHJKLMNOPQRST', MAX = 400; /* items per document, so none grows too big */
   const now = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Perth', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
 
   let db = null, day = '', part = 1, items = [], queue = [], writing = false, timer = null;
   const path = () => 'log/' + day + (part > 1 ? '-' + part : '');
+  /* (14 Dec 2026) On the phone a write can reach the database without the board ever hearing back, which used to stop the log
+     for good. Each call now gets ten seconds; Settings shows how the log is doing (boardstatus.js). */
+  const LIMIT = 10000, state = window.lgbLog = { stage: 'starting', written: '', slow: 0, waiting: 0 };
+  const within = (p, what) => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error(what + ' had no answer in 10 s')), LIMIT))]);
+  const write = async () => {
+    try { await within(db.doc(path()).set({ items }), 'saving'); state.written = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { state.slow++; window.lgbLogError = String(e && e.message || e); } /* sent; the next write carries everything again */
+  };
   function add(who, text) {
     text = String(text == null ? '' : text).trim();
     if (!text) return;
     const p = now();
-    queue.push({ d: p.year + '-' + p.month + '-' + p.day, item: { at: p.hour + ':' + p.minute, who, text: text.slice(0, 2000) } });
+    state.waiting = queue.length + 1;
+    const entry = { d: p.year + '-' + p.month + '-' + p.day, item: { at: p.hour + ':' + p.minute, who, text: text.slice(0, 2000) } };
+    queue.push(entry);
+    if (window.lgbDrive) window.lgbDrive.add(entry); /* the copy in Google Drive (boarddrive.js) */
     if (db) { clearTimeout(timer); timer = setTimeout(save, 1500); }
   }
   /* The day's last document that still has room, and what it holds. */
   async function load() {
     for (part = 1; ; part++) {
-      const snap = await db.doc(path()).get();
+      const snap = await within(db.doc(path()).get(), 'reading');
       if (!snap.exists) return [];
       const it = Array.isArray(snap.data().items) ? snap.data().items : [];
       if (it.length < MAX) return it;
@@ -34,15 +45,18 @@
     if (writing) { clearTimeout(timer); timer = setTimeout(save, 1500); return; }
     writing = true;
     try {
+      state.stage = 'writing';
       while (queue.length) {
         if (queue[0].d !== day) { day = queue[0].d; items = await load(); }
         while (queue.length && queue[0].d === day) {
           items.push(queue.shift().item);
-          if (items.length >= MAX) { await db.doc(path()).set({ items }); part++; items = []; }
+          if (items.length >= MAX) { await write(); part++; items = []; }
         }
-        if (items.length) await db.doc(path()).set({ items });
+        if (items.length) await write();
+        state.waiting = queue.length;
       }
-    } catch (e) { /* not signed in, or no permission: the board works as before */ }
+      state.stage = 'ready';
+    } catch (e) { day = ''; window.lgbLogError = String(e && e.message || e); /* read again next time, so nothing is written over; not signed in, or no permission: the board works as before; Settings shows it (boardstatus.js) */ }
     writing = false;
   }
 
@@ -78,7 +92,12 @@
   }, 1000);
 
   (async () => {
-    db = await window.claude.use('db');
+    /* One database handle for the whole board (window.lgbDb, shared with lgb.js and boardkeep.js), opened with a time limit too. */
+    if (!window.claude) { state.stage = 'no claude.ai connection'; return; }
+    state.stage = 'opening the database';
+    try { db = await within(window.lgbDb = window.lgbDb || window.claude.use('db'), 'opening the database'); }
+    catch (e) { window.lgbLogError = String(e && e.message || e); }
+    state.stage = db ? 'ready' : 'no database';
     if (db && queue.length) timer = setTimeout(save, 500);
   })();
 })();

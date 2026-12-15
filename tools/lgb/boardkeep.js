@@ -25,16 +25,23 @@
     return { acct: get(ls, LIVE) || 'board', keys };
   }
 
+  /* On the phone a database call can go unanswered (boardlog.js), so each one gets ten seconds. window.lgbKeep: Settings shows it
+     (boardstatus.js). */
+  const within = (p, what) => Promise.race([p, new Promise((ok, no) => setTimeout(() => no(new Error(what + ' had no answer in 10 s')), 10000))]);
+  const state = window.lgbKeep = { stage: 'starting', saved: '', error: '' };
+  const hm = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   let db = null, last = '', writing = false;
   async function save() {
     if (!db || writing) return;
     const snap = snapshot(), text = JSON.stringify(snap.keys);
     if (text === last) return;
     writing = true;
-    try { await db.doc(DOC).set({ acct: snap.acct, keys: text, at: new Date().toISOString() }); last = text; } catch (e) { /* tried again later */ }
+    try { await within(db.doc(DOC).set({ acct: snap.acct, keys: text, at: new Date().toISOString() }), 'saving'); last = text; state.saved = hm(); state.error = ''; }
+    catch (e) { state.error = String(e && e.message || e); /* tried again later */ }
     writing = false;
   }
   function startSaving() {
+    state.stage = 'saving';
     setInterval(save, 4000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
     window.addEventListener('pagehide', save);
@@ -55,14 +62,16 @@
   }
 
   (async () => {
-    db = await window.claude.use('db');
-    if (!db) return;
+    /* One database handle for the whole board (window.lgbDb, shared with lgb.js and boardlog.js). */
+    try { db = await within(window.lgbDb = window.lgbDb || window.claude.use('db'), 'opening the database'); }
+    catch (e) { state.stage = 'no database'; state.error = String(e && e.message || e); return; }
+    if (!db) { state.stage = 'no database'; return; }
     const restored = get(ss, FLAG);
     set(ss, FLAG, null);
     const live = get(ls, LIVE);
     if (restored) return startSaving(); /* just put back */
     let data = null;
-    try { const d = await db.doc(DOC).get(); data = d.exists ? d.data() : null; } catch (e) { return; } /* unreadable: save nothing */
+    try { const d = await within(db.doc(DOC).get(), 'reading'); data = d.exists ? d.data() : null; } catch (e) { state.stage = 'could not read'; state.error = String(e && e.message || e); return; } /* unreadable: save nothing */
     if (live && get(ss, SESS) === live) { gameBack(data); return startSaving(); } /* a reload during a visit */
     if (!data || !data.keys) return startSaving(); /* nothing kept yet */
     let keys;
