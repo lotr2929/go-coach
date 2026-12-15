@@ -40,4 +40,4 @@ How to use the app
 Coach mode is for your own game. Say "back to game" first, then "coach me".
 
 ## coach-already
-Coach mode is already on: I advise on each of your moves. Type "Show suggestions" if you would also like suggested moves, or tap "Coach mode" to switch it off.
+Coach mode is already on: I advise on each of your moves. Press Hint if you would also like suggested moves, or tap "Coach mode" to switch it off.

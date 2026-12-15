@@ -38,13 +38,13 @@ At the top left of the board are the number of stones each side has on the board
 
 ## suggestions
 **The suggestions A to E**
-Press Hint (or type "Show suggestions") and, on each of your turns, the coach marks its five best moves on the board with the letters A to E, each with its chance of winning. A is the move it likes best.
+Press Hint (or type "Show suggestions") and the coach marks its five best moves for this position on the board with the letters A to E, each with its chance of winning. A is the move it likes best. The letters go with the next move; press Hint again on a later turn for new ones.
 
 Type a letter, such as "A", to play it. Ask "why A?" for what the move does, "compare A and B" for why one is better, or "explore A" to follow it a few moves ahead.
 
 ## analyse
 **Analyse and Hint**
-Hint, under the board, turns the suggestions A to E on; press it again to turn them off. It stays bold while they are on. Analyse writes out how the game stands (who is ahead, stones short of liberties, safety, the biggest open area); it suggests no moves unless Hint is on. Typing "hint" gives one good move, ringed on the board. Both switch to Coach mode first, so the game no longer counts towards your grade.
+Hint, under the board, shows the suggestions A to E for this position, once. Analyse writes out how the game stands (who is ahead, stones short of liberties, safety, the biggest open area) and suggests no moves. Typing "hint" gives one good move, ringed on the board. Both switch to Coach mode first, so the game no longer counts towards your grade.
 
 ## territory
 **The Territory tab**

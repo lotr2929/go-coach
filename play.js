@@ -206,8 +206,7 @@
     $('#btnAnalyse').disabled = !playing || Play.thinking;
     $('#btnAnalyse').hidden = playSilent(); /* no Analyse in Play mode (Boon, 1 Dec 2026); typing "analyse" switches to Coach mode */
     $('#btnHint').disabled = !playing;
-    $('#btnHint').hidden = playSilent(); /* Hint turns the suggestions A to E on and off (Boon, 15 Dec 2026); bold while on */
-    $('#btnHint').classList.toggle('primary', settings.suggest === true);
+    $('#btnHint').hidden = playSilent(); /* Hint shows the suggestions A to E once, for this position (Boon, 15 Dec 2026) */
     $('#btnMode').textContent = T(settings.mode === 'coach' ? 'coach-mode' : 'play-mode');
     $('#btnMode').classList.toggle('primary', settings.mode === 'coach');
     if (G.syncTerrTab) G.syncTerrTab();
