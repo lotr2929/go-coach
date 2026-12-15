@@ -263,6 +263,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - `tools/lgb/`: builds the Live Go Board from the app (`build.js`), plus its bridge to Claude (`lgb.js`), the board log
   (`boardlog.js`), trials while they are tried (none on 14 Dec 2026: all were built into Go Coach), and a Refresh button ↻ beside the gear (`refresh.js`; keeps the
   game in progress).
+  The board also has `boardkeep.js` (its history between visits), `boarddrive.js` (the log's copy in Boon's Google Drive) and
+  `boardstatus.js` (the "Board memory" line in Settings: device storage, history, log, Drive). It opens its database once
+  (window.lgbDb), with a 10-second limit on each call, since on the phone a call can go unanswered. Anything tried on the
+  artifact goes into `tools/lgb` on `main` in the same session, or the next build drops it.
 - `_retired/`: old files kept for reference, not loaded.
 
 ## The Live Go Board (Boon calls it "the artifact")
