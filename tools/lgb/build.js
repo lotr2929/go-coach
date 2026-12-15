@@ -2,7 +2,7 @@
    (Boon, 28 Nov 2026; see docs/overview.md). Never loaded by the app. Usage: node tools/lgb/build.js <output folder>
    It copies the app's scripts, style, logo, famous games, lessons, puzzles and pages, makes the page from index.html
    (without its <head>, which claude.ai provides) and adds the board-only files: tools/lgb/lgb.js, the bridge to Claude,
-   refresh.js (the ↻ button) and boardlog.js (the board log). A trial being tried goes in tools/lgb too, and is added to TRIALS
+   refresh.js (the ↻ button), boardlog.js (the board log) and boardkeep.js (keeps the board's history between visits). A trial being tried goes in tools/lgb too, and is added to TRIALS
    below until it is built into Go Coach (the Basic course and the other trials of 13-14 Dec 2026 were built in on 14 Dec).
    Claude then publishes
    the folder with the Artifact tool (SGF files as text/plain; at most 255 files per publish, so in two parts). */
@@ -20,7 +20,7 @@ fs.rmSync(out, { recursive: true, force: true });
 const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+\.css)">/g)].map(m => m[1]);
 [...scripts, ...sheets, 'logo-mark.svg'].forEach(copy);
 ['kifu', 'lessons', 'puzzles', 'docs/text/en/pages'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
-const BOARD = ['lgb.js', 'refresh.js', 'boardlog.js'], TRIALS = []; /* TRIALS: files being tried, loaded after the app */
+const BOARD = ['lgb.js', 'refresh.js', 'boardlog.js', 'boardkeep.js'], TRIALS = []; /* TRIALS: files being tried, loaded after the app */
 [...BOARD, ...TRIALS].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
 /* "Board updated <date, time>" (Boon's time, Perth) under the title, so Boon can see after ↻ that he has the latest board
    (Boon, 14 Dec 2026: the claude.ai title is cut short on a phone). update.js, which fills this on the website, does nothing here. */

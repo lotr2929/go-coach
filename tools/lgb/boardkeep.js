@@ -1,0 +1,61 @@
+/* Live Go Board: keeps the board's history between visits and updates (Boon, 15 Dec 2026: "The artifact still refreshes to a
+   clean slate every time it is opened or updated. Can it keep its history?"). Board only: never part of Go Coach, which starts
+   a guest afresh at every open on purpose (account.js).
+   Everything Go Coach keeps on the device under a 'gocoach.' name (the game, the chat and its history, settings, lesson ticks,
+   grade) is copied to the board's database, document keep/state, a few seconds after it changes and when the board is hidden.
+   When the board opens, that copy is put back and the board reloads once, signed in for this visit (account.js keeps a signed-in
+   visit across a reload), so every part of the app reads it. The name is the one signed in when it was saved, or "board".
+   A reload during a visit (↻) does not put the copy back: what is on the device is newer. Nothing is saved until the copy has
+   been read, so an empty board never overwrites it. */
+(() => {
+  'use strict';
+  if (!window.claude) return;
+  const DOC = 'keep/state', FLAG = 'lgb.restored', OWN = 'gocoach.', SKIP = new Set(['gocoach.telemetry']);
+  const LIVE = 'gcacct:live', SESS = 'gcacct:session', JUST = 'gcacct:just', BIG = 700000; /* characters: the chat history is left out above this */
+  const ls = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const ss = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
+  if (!ls || !ss) return;
+  const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
+  const set = (s, k, v) => { try { if (v === null) s.removeItem(k); else s.setItem(k, v); } catch (e) { /* storage full */ } };
+
+  function snapshot() {
+    const keys = {};
+    for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith(OWN) && !SKIP.has(k)) keys[k] = get(ls, k); }
+    if (JSON.stringify(keys).length > BIG) delete keys['gocoach.chatPast'];
+    return { acct: get(ls, LIVE) || 'board', keys };
+  }
+
+  let db = null, last = '', writing = false;
+  async function save() {
+    if (!db || writing) return;
+    const snap = snapshot(), text = JSON.stringify(snap.keys);
+    if (text === last) return;
+    writing = true;
+    try { await db.doc(DOC).set({ acct: snap.acct, keys: text, at: new Date().toISOString() }); last = text; } catch (e) { /* tried again later */ }
+    writing = false;
+  }
+  function startSaving() {
+    setInterval(save, 4000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+    window.addEventListener('pagehide', save);
+  }
+
+  (async () => {
+    db = await window.claude.use('db');
+    if (!db) return;
+    const restored = get(ss, FLAG);
+    set(ss, FLAG, null);
+    const live = get(ls, LIVE);
+    if (restored || (live && get(ss, SESS) === live)) return startSaving(); /* just put back, or a reload during a visit */
+    let data = null;
+    try { const d = await db.doc(DOC).get(); data = d.exists ? d.data() : null; } catch (e) { return; } /* unreadable: save nothing */
+    if (!data || !data.keys) return startSaving(); /* nothing kept yet */
+    let keys;
+    try { keys = JSON.parse(data.keys); } catch (e) { return; }
+    for (let i = ls.length - 1; i >= 0; i--) { const k = ls.key(i); if (k && k.startsWith(OWN) && !SKIP.has(k)) set(ls, k, null); }
+    for (const k of Object.keys(keys)) set(ls, k, keys[k]);
+    const acct = data.acct || 'board';
+    set(ls, LIVE, acct); set(ss, SESS, acct); set(ss, JUST, acct); set(ss, FLAG, '1'); /* JUST: main.js then restores the game */
+    location.reload();
+  })();
+})();

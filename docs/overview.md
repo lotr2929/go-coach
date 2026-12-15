@@ -289,6 +289,12 @@ Drive, folder "Go Coach board log" (Boon, 14 Dec 2026), with Claude's notes at t
 it missed or answered badly. On the board, "Yes, send it" (unanswered.js) goes to Claude (`tools/lgb/lgb.js`), since the
 envelope's server cannot be reached from inside claude.ai.
 
+**The board keeps its history** (Boon, 15 Dec 2026: "Can it keep its history?"): Go Coach wipes a guest's game, chat and
+progress at every open on purpose, so the board started fresh each time. `tools/lgb/boardkeep.js` (board only) copies everything
+the app keeps under 'gocoach.' to the board's database (`keep/state`) a few seconds after a change and when the board is hidden.
+At open it puts the copy back and reloads once, signed in as "board" (or the name signed in), so the game, chat, lessons and
+grade come back. ↻ Refresh does not put the copy back.
+
 ## Work waiting in pull requests (1 Dec 2026)
 
 Each needs Boon's decision: try it, merge it, or drop it.
