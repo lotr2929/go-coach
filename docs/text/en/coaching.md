@@ -82,6 +82,15 @@ You ({colour}) {mine}, {other} {theirs}. Prisoners: you {mycaps}, {other} {their
 ## after-move
 After move {count} ({player} {point})
 
+## hint-same
+I looked again, {times} times as long: {point} is still my first choice.
+
+## hint-changed
+I looked again, {times} times as long, and now prefer {point} (before: {old}).
+
+## hint-most
+That is as long as I think about one position, so here are the same suggestions again.
+
 ## suggest-measures
 The % is how often the move won in my quick random games; the points are the average final score from a second, shorter check. Both are rough, so they can disagree a little: moves within about 5% or 2 points of A are about as good.
 

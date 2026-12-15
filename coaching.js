@@ -98,32 +98,37 @@
   /* The coach's analysis uses the tree search (search.js), the same method as the Hard computer but with more time and on every
      core of the device (parallel.js), so the coach is much the stronger player. The suggestions are the moves the search looked at most; the territory map and lead
      come from play-outs of the position (search.js ownership). */
-  async function strongAnalysis(s, ms, cancelled) {
+  async function strongAnalysis(s, ms, cancelled, times) {
     const S = window.GoSearch;
     const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled }); /* every core: parallel.js */
     if (!r || cancelled()) return null;
     const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
-    const moves = top.filter(m => m.visits >= Math.max(10, most * 0.02)).slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
+    const moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))).slice(0, 5) /* a longer look keeps as many options */.map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
     return { moves, own: o.own, diff: o.diff, sims: r.sims };
   }
 
   /* quiet: Coach mode with "No suggestions" (settings.suggest false). The position is still analysed, so the coach can
      comment on the learner's next move, but no suggestions are said or lettered on the board. */
-  async function analyse(auto, quiet) {
+  async function analyse(auto, quiet, times) {
     const s0 = Play.s;
     if (!s0 || Play.thinking || Play.phase !== 'play' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
     const s = E.clone(s0), tok = ++Play.token, plain = !auto && !quiet; /* Analyse never lists A to E: Hint does (Boon, 15 Dec 2026) */
     Play.helped = true; /* Analyse or Coach mode: the game no longer counts towards the grade (grade.js) */
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
-    const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n), () => tok !== Play.token);
+    const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n) * (times || 1), () => tok !== Play.token, times); /* times: Hint pressed again */
     if (tok !== Play.token || !res) return;
     if (!quiet && !plain && res.moves.length) res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token });
     if (tok !== Play.token) return;
     Play.thinking = false;
     last = { s, res, sig: sigOf(s), quiet: !!quiet || plain };
     store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
+    if (!quiet && again) { /* a second press of Hint: say whether the longer look changed the first choice */
+      const top = res.moves[0] && res.moves[0].move, v = { times: again.times, point: top >= 0 ? E.coord(s.n, top) : '', old: E.coord(s.n, again.prev) };
+      say(T(top === again.prev ? 'hint-same' : 'hint-changed', v));
+      again = null;
+    }
     if (!quiet) { hinting = false; say(analysisText(s, res, !!auto, plain)); }
     renderPlay();
     if (wantHint) hint(); /* Hint was pressed while the coach was busy */
@@ -133,16 +138,25 @@
      move, and nothing is suggested again until Hint is pressed again. Pressed while the coach is busy, it waits for it. */
   /* hinting: Hint is greyed out from the press until the suggestions are shown (Boon, 15 Dec 2026). A second press on the same
      position shows the same suggestions again. */
-  let wantHint = false, hinting = false;
+  /* A second press on the same position thinks twice as long, then four times (Boon, 15 Dec 2026: "make it think
+     longer"), and says whether its first choice held. */
+  const MOST = 4; /* eight times took about 50 s on a computer: too long on a phone */
+  let wantHint = false, hinting = false, again = null, depth = { sig: '', times: 1 };
   function hint() {
     hinting = Play.phase === 'play'; renderPlay();
     if (Play.phase !== 'play' || !Play.s || Play.s.turn !== Play.human) { wantHint = Play.phase === 'play'; return; }
     if (Play.thinking) { wantHint = true; return; }
     wantHint = false;
     const c = current();
-    if (c && !c.quiet) { hinting = false; renderPlay(); return say(section(T('h.suggestions'), suggestions(c.s, c.res))); }
+    const sig = sigOf(Play.s);
+    if (depth.sig !== sig) depth = { sig, times: 1 };
+    if (c && !c.quiet) {
+      if (depth.times >= MOST || !c.res.moves.length) { hinting = false; renderPlay(); say(T('hint-most')); return say(section(T('h.suggestions'), suggestions(c.s, c.res))); }
+      depth.times *= 2;
+      again = { times: depth.times, prev: c.res.moves[0].move };
+    }
     last = null;
-    analyse(true, false);
+    analyse(true, false, depth.times);
   }
 
   /* Plays both moves out and then says, with evidence, why `better` beat `worse`. Arrives as a follow-up message;
@@ -363,7 +377,7 @@
     settings.suggest = false; /* suggestions are never left on (Boon, 15 Dec 2026) */
     if (on) { settings.mode = 'coach'; coachToldOnce = true; }
     saveSettings();
-    if (!on) { wantHint = false; hinting = false; if (last) last.quiet = true; say(T('suggest-off')); renderPlay(); return; }
+    if (!on) { wantHint = false; hinting = false; again = null; if (last) last.quiet = true; say(T('suggest-off')); renderPlay(); return; }
     renderPlay();
     hint();
   }
