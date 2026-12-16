@@ -364,10 +364,11 @@ grade come back. ↻ Refresh does not put the copy back.
 
 ## KataGo and Coach2Go (Boon, 16 Dec 2026)
 
-- **Coach2Go**: today's rules-based Go Coach, kept under its own name on branch `coach2go` (name changed in the wording,
-  index.html and manifest; CLAUDE.md there says what it is). Its site, https://coach2go.pages.dev, needs a Cloudflare Pages project
-  `coach2go` with production branch `coach2go`: Boon creates it in the dashboard (Claude has no Cloudflare access). Preview:
-  https://coach2go.go-coach.pages.dev. Shares the usage log, saved games and messages with Go Coach.
+- **Coach2Go**: today's rules-based Go Coach, kept under its own name in its own private repository, **lotr2929/coach2go**
+  (one fresh first commit from branch `coach2go` here; its CLAUDE.md says what it is). **Live** at https://coach2go.pages.dev
+  (Cloudflare Pages project coach2go, production branch `main`; set up by Boon on 16 Dec 2026, since Cloudflare lets one
+  repository feed only one Pages site). Shares the usage log, saved games and messages with Go Coach. The branch `coach2go` here
+  is no longer used.
 - **Go Coach moves to KataGo** in the player's browser; the coach keeps explaining. Free for everyone: b10c128 (6 MB as 16-bit
   ONNX), with b6c96 (2 MB) for old phones and while the main one downloads. Bigger networks (b15c192, b18c384nbt) for subscribers
   later. Converter and checks in `tools/katago/` (to-onnx.py, check-onnx.py), speed trial at /tools/katago/trial/. **Next**: Boon
