@@ -25,7 +25,7 @@ Go Coach is the beginner's version of Boon's Go app: a PWA (plain JavaScript, no
 1. Run `node test.js`. It must pass. Report failures exactly as they appear; never invent results.
 2. Run `node --check file.js` on each JavaScript file you changed.
 3. Before the work is ready to merge, run `node bump-version.js` (deploy.bat does this itself). It sets VERSION in sw.js. Without it, installed copies of the app keep the old files.
-4. Browser-only behaviour (the board, touch, sound) cannot be tested here. Say so plainly: "syntax-checked and the tests pass, not tried in a browser".
+4. In a cloud session, also run `node tools/browsertest/walk.js`: it opens the app in a headless browser, goes through every mode and fails on any script error (about 40 seconds). Where Playwright is missing (the laptop) it says so and stops. Touch, sound and real phones still cannot be tested: say so plainly, e.g. "the tests and the browser walk-through pass, not tried on a phone".
 
 ## How to work from a phone or the cloud
 1. Work on a branch and push it. Cloudflare builds a preview of the branch (at <branch-name>.go-coach.pages.dev); give Boon its link if he wants to try the change first. Going live follows rule 7: ask "May I merge on GitHub?" in the chat, then do it yourself.
