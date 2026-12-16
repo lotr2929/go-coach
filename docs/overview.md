@@ -30,9 +30,10 @@ Anyone taking over (a Claude session or a programmer) starts here. Last updated 
 The beginner's Go app by Boon Ong: a web app that installs on a phone (a PWA: plain JavaScript files loaded by `index.html`,
 no build step, no libraries). Live at https://go-coach.pages.dev (Cloudflare Pages, published automatically from `main` on
 GitHub, lotr2929/go-coach). Free beta now; subscriptions planned for the new year. Its aim: show competitive people, with
-evidence, that restraint wins (Go as a war you win by building, not destroying). It stays local: rules and random play-outs, no
-neural network and no AI service in the app. A separate later app, World of Go, will have the neural network (some files still
-say "World of Go" in their first line; they are Go Coach's).
+evidence, that restraint wins (Go as a war you win by building, not destroying). It stays local: no AI service in the app. Since 16 Dec 2026 it is moving
+to KataGo's neural network, run on the player's own device (see "KataGo and Coach2Go"); the rules-based version is Coach2Go.
+World of Go, a later app, would add bigger networks and Claude (some files still say "World of Go" in their first line; they are
+Go Coach's).
 
 **How the code is put together.** `index.html` loads about 60 small script files in order (each under 500 lines). `util.js`
 creates the shared object `window.GC` (written `G` in the files); each file adds its functions to it, and `main.js` starts the
@@ -371,8 +372,16 @@ grade come back. ↻ Refresh does not put the copy back.
   is no longer used.
 - **Go Coach moves to KataGo** in the player's browser; the coach keeps explaining. Free for everyone: b10c128 (6 MB as 16-bit
   ONNX), with b6c96 (2 MB) for old phones and while the main one downloads. Bigger networks (b15c192, b18c384nbt) for subscribers
-  later. Converter and checks in `tools/katago/` (to-onnx.py, check-onnx.py), speed trial at /tools/katago/trial/. **Next**: Boon
-  runs the trial on his phone; then the board inputs (ladders, pass-alive areas) and a search in JavaScript.
+  later. Converter and checks in `tools/katago/` (to-onnx.py, check-onnx.py), speed trial at /tools/katago/trial/. Boon's phone
+  (8 cores): b10 42 ms a look (24 a second), b6 17 ms; four cores no faster than one.
+- **The computer plays with KataGo** (16 Dec 2026): `kataboard.js` (the network's inputs, KataGo's own rules ported: ladders,
+  Benson's pass-alive areas, history, komi; matches KataGo exactly on 198 of 200 random 9×9 positions, the other two within 1%,
+  `tools/katago/check-kataboard.py`), `katasearch.js` (KataGo-style tree search guided by the network), `katago.js` (runs it in a
+  Web Worker with ONNX Runtime Web; the computer's move at a rank: 64 positions looked at for the strongest, 1 for the weakest,
+  more freedom to pick other moves at weaker ranks; falls back to the rules-based engine until KataGo has loaded or if it fails).
+  Files in `katago/` (17 MB; licences in katago/LICENCES.md), kept by sw.js in their own cache so updates do not download them
+  again. Coach, Hint and analysis still use the rules-based engine. The ranks are not yet measured against KataGo's human-style
+  model, so they are estimates. **Waiting** (PR #108).
 
 ## Work waiting in pull requests (1 Dec 2026)
 
@@ -387,6 +396,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
+| #108 | KataGo: converter, phone trial, and the computer playing with KataGo | Waiting for Boon to try |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
 | #58 | Lesson games: a lesson that is one whole game | Unfinished |
 | #31 | Saved games on the device, with Export and Import | Old; may clash with newer code |

@@ -276,6 +276,7 @@ async function t(name, fn) {
   await require('./test-problems.js')(t); /* lessons from the lessons/ folder */
   await require('./test-faq.js')(t); /* the coach's questions and answers */
   await require('./test-library.js')(t); /* the library search */
+  await require('./test-katago.js')(t); /* KataGo's inputs and search */
   console.log(failed ? failed + ' FAILED, ' + passed + ' passed' : 'all ' + passed + ' tests passed');
   process.exit(failed ? 1 : 0);
 })();

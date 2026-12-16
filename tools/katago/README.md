@@ -41,5 +41,14 @@ groups, whose inputs (features 14 to 17, and the Benson part of 18 and 19) are s
 Web 1.22.0 (MIT licence, WebAssembly build). `_headers` makes the folder cross-origin isolated, so several cores can be used.
 Headless Chromium in a cloud session: b6 about 10 ms and b10 about 24 ms per look at a 9x9 position.
 
+`check-kataboard.py` checks the app's own inputs (`kataboard.js`, ladders and pass-alive areas included) against KataGo: random
+9x9 games from `dump-features.js`, the network run on kataboard.js's inputs, compared with `kata-raw-nn 0`. On 16 Dec 2026, 198 of
+200 positions matched exactly; two with komi 0.5 differed by about 1% (cause not found). At the position being decided KataGo hides
+the history when a pass would end the game (its conservative pass), so kataboard.js does too.
+
+    python3 tools/katago/check-kataboard.py g170e-b10c128-s1141046784-d204142634.bin.gz b10c128.onnx 200
+
+The app's copy of the network and ONNX Runtime Web is in `katago/` at the top of the repository (used by katago.js).
+
 Licences: the g170 networks are CC0 (public domain); newer kata1 networks are under KataGo's MIT-style network licence (keep its
 copyright notice with them; commercial use allowed). Read on katagotraining.org/network_license, 16 Dec 2026.

@@ -221,7 +221,7 @@
     const cancelled = () => tok !== Play.token, rank = /^\d+k$/.test(Play.level) ? parseInt(Play.level, 10) : null; /* old games: easy, medium, hard */
     const lesson = G.learnMove ? G.learnMove(s) : null; /* Learn by playing sets up its lessons with its own moves (learnplay.js) */
     const res = again ? { move: next[0].i, note: window.GoText.T('engine.nothing-left') } : lesson ? { move: lesson, note: '' }
-      : rank !== null ? await window.GoRank.choose(E, window.GoSearch, s, s.turn, { rank, cancelled }) : await E.chooseMove(s, s.turn, { level: Play.level, cancelled });
+      : rank !== null ? await window.GoKata.choose(E, s, s.turn, { rank, cancelled }) : await E.chooseMove(s, s.turn, { level: Play.level, cancelled });
     if (tok !== Play.token || !res) return;
     /* Resign when clearly lost, or pass first when nothing is left worth playing (endgame.js). Not in the guided first game. */
     let end = Play.guided || again ? null : window.GoEndgame.decide(E, s, s.turn, res.move, Play.endMem || (Play.endMem = {}));
