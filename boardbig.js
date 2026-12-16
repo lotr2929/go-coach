@@ -60,5 +60,4 @@
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   setBig(false);
-  Object.assign(G, { boardBig: () => big, setBoardBig: setBig, syncFullscreen: syncFull });
 })();

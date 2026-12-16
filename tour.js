@@ -228,5 +228,5 @@
   document.addEventListener('click', e => { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('contextmenu', e => { if (held || hold) e.preventDefault(); }, true);
 
-  Object.assign(G, { startTour: start, TOUR_STEPS: STEPS });
+  Object.assign(G, { startTour: start });
 })();

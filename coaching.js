@@ -39,7 +39,6 @@
     if (c && !c.quiet) c.res.moves.slice(0, 5).forEach((x, i) => { m[x.move] = LETS[i]; });
     return m;
   }
-  const own = () => { const c = current(); return c && c.res.own ? c.res.own : null; };
 
   /* ---------- the analysis message ---------- */
   function stonesText(s) {
@@ -127,7 +126,7 @@
     return { moves, own: o.own, diff: o.diff, sims: r.sims };
   }
 
-  /* quiet: Coach mode with "No suggestions" (settings.suggest false). The position is still analysed, so the coach can
+  /* quiet: Coach mode with "No suggestions". The position is still analysed, so the coach can
      comment on the learner's next move, but no suggestions are said or lettered on the board. */
   async function analyse(auto, quiet, times) {
     const s0 = Play.s;
@@ -393,14 +392,12 @@
   }
   /* "Show suggestions" is the same as pressing Hint: once, for this position. "Stop suggestions" takes the letters away. */
   function setSuggest(on) {
-    settings.suggest = false; /* suggestions are never left on (Boon, 15 Dec 2026) */
     if (on) { settings.mode = 'coach'; coachToldOnce = true; }
     saveSettings();
     if (!on) { wantHint = false; hinting = false; again = null; if (last) last.quiet = true; say(T('suggest-off')); renderPlay(); return; }
     renderPlay();
     hint();
   }
-  if (settings.suggest) { settings.suggest = false; saveSettings(); } /* left on by an older version */
   /* Help needs Coach mode (Boon, 1 Dec 2026): there is no Analyse or hint in Play mode; asking for one switches to Coach mode first. */
   const toCoach = () => { if (G.playSilent()) setMode('coach'); };
   /* Anything that wakes the coach takes the board to Coach mode, quietly (Boon, 15 Dec 2026): only two modes, Play and Coach. */
@@ -409,5 +406,5 @@
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach, wakeCoach, setCoachMode: setMode, hintBusy: () => hinting });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, toCoach, wakeCoach, setCoachMode: setMode, hintBusy: () => hinting });
 })();
