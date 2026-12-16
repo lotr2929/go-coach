@@ -18,13 +18,13 @@
       settings.suggest = false;
       $('#btnMode').click(); /* coaching.js switches the mode and explains it in the chat */
     },
-    tour: () => G.startTour(),
+    tour: q => G.startTour(q), /* "app tour", "play tour" or "coach tour" go straight to that part (tour.js) */
     help: () => show()
   };
 
-  function choose(key) {
+  function choose(key, q) {
     if (key !== 'whatisgo' && key !== 'history' && key !== 'tour' && G.pageOpen()) G.closePage();
-    ACTIONS[key]();
+    ACTIONS[key](q);
   }
   /* Fills one chat message with the welcome: its opening text, the five choices as buttons, then its closing text.
      chat.js calls this whenever it shows the welcome, so the buttons work wherever the welcome is in the chat. */
@@ -56,7 +56,7 @@
   function ask(q) {
     const key = W.match(q);
     if (!key) return false;
-    choose(key);
+    choose(key, q);
     return true;
   }
 

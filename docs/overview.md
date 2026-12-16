@@ -181,7 +181,11 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
   5 How to use the app. "Help" brings it back. It starts with a sentence saying Go Coach is in beta. **Live.**
-- **The tour** ("How to use the app"): `tour.js`, a moving highlight over each part of the screen. **Live.**
+- **The tour** ("How to use the app"): `tour.js`, a moving highlight over each part of the screen. **Live.** In three parts
+  (Boon, 16 Dec 2026): the app, playing a game (the mode button says how to switch and what changes) and the coach's buttons
+  (Hint, Analyse, score bar, Territory, Shapes; the tour switches to Coach mode quietly for this part and back at the end).
+  "tour" or 5 offers the whole tour or one part; "app tour", "play tour", "coach tour" go straight to a part. The Coach's first
+  line in Coach mode points to "coach tour". **Waiting** (this part, on the branch).
 - **The moves panel**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go
   to a move); sending a message or Analyse brings the chat back. `movespanel.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
 

@@ -188,7 +188,7 @@ Komi
 No stones yet: White starts with {points} points of komi for moving second. Once a stone is placed, the bar shows the estimate.
 
 ## coach-mode
-Hi, I'm your Coach. I will advise you on each of your moves as you play. Press Hint when you would like me to suggest moves. To learn Go step by step, type "Teach me".
+Hi, I'm your Coach. I will advise you on each of your moves as you play. Press Hint when you would like me to suggest moves. Type "coach tour" to see what my buttons do. To learn Go step by step, type "Teach me".
 
 ## play-mode
 Play mode: I stay quiet, as in a normal game of Go. Type "Coach me" for advice on your moves. Asking for a hint or an analysis also switches to Coach mode.
