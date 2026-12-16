@@ -136,7 +136,7 @@
     G.chatRecord('user', q); /* your question heads the exchange; the coach's answers go under it */
     if (G.unansweredAsk && G.unansweredAsk(q)) return; /* yes or no to "send it to the developer?" (unanswered.js) */
     const info = G.lessonInfo();
-    const teaching = !!(G.teaching && G.teaching.on), exploring = !!(G.exploring && G.exploring.on), kifu = !!(G.kifu && G.kifu.on), setup = !!(G.setupOn && G.setupOn());
+    const mode = G.boardMode(), teaching = mode === 'teaching', exploring = mode === 'exploring', kifu = mode === 'kifu', setup = mode === 'setup';
     if (teaching && G.teaching.ask(q)) return;
     if (exploring && G.stopShowMe) G.stopShowMe(); /* typing while "show me" plays stops it */
     if (exploring && G.exploring.ask(q)) return;

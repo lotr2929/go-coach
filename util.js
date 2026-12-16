@@ -73,5 +73,18 @@ window.GC = {};
     b.append(Object.assign(document.createElement('span'), { className: 'lt', textContent: text }));
   }
 
-  Object.assign(window.GC, { E, LS, $, LETTERS, KEY, load, store, settings, saveSettings, toast, click, colourName, REASONS, choiceLabel, choiceWords, stoneCounts, stoneText, lostText });
+  /* Which mode has the board instead of your own game: 'lesson', 'teaching', 'exploring', 'kifu' (a famous game), 'setup', or
+     null. The one list of the modes that take over the board (CLAUDE.md rule 4): a new mode is added here, so every check that
+     asks "is the board my game?" knows it at once. */
+  function boardMode() {
+    const G = window.GC;
+    if (G.Lesson && G.Lesson.on) return 'lesson';
+    if (G.teaching && G.teaching.on) return 'teaching';
+    if (G.exploring && G.exploring.on) return 'exploring';
+    if (G.kifu && G.kifu.on) return 'kifu';
+    if (G.setupOn && G.setupOn()) return 'setup';
+    return null;
+  }
+
+  Object.assign(window.GC, { E, LS, $, LETTERS, KEY, load, store, settings, saveSettings, toast, click, colourName, REASONS, choiceLabel, choiceWords, stoneCounts, stoneText, lostText, boardMode });
 })();

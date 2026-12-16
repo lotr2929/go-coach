@@ -17,8 +17,7 @@
     head.append(title); box.append(head, list); log.before(box);
     const E = G.E;
     let showChat = false, seen = -1;
-    const ownGame = () => { const P = G.Play; return !!(P && P.s) && !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) &&
-      !(G.exploring && G.exploring.on) && !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()) && !(G.learnOn && G.learnOn()); };
+    const ownGame = () => { const P = G.Play; return !!(P && P.s) && !G.boardMode() && !(G.learnOn && G.learnOn()); };
     const line = () => { const P = G.Play, out = P.s.moves.slice(); for (let r = P.redo.length - 1; r >= 0; r--) out.push(...P.redo[r]); return out; };
     function paint() {
       const P = G.Play;

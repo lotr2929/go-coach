@@ -13,8 +13,7 @@
   if (board) board.addEventListener('click', () => { tapAt = Date.now(); }, true);
   const verdict = G.coachVerdict;
   G.coachVerdict = (prev, i) => { const v = verdict(prev, i); if (v) reacted = true; return v; };
-  const plain = () => !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) && !(G.exploring && G.exploring.on) &&
-    !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn()) && !P.both && !P.guided;
+  const plain = () => !G.boardMode() && !P.both && !P.guided;
   document.addEventListener('gc:play-changed', () => {
     if (!P.s) return;
     const k = P.s.moves.length, s = P.s, fresh = s === game && k === count + 1;
