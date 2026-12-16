@@ -303,7 +303,6 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   `boardstatus.js` (the "Board memory" line in Settings: device storage, history, log, Drive). It opens its database once
   (window.lgbDb), with a 10-second limit on each call, since on the phone a call can go unanswered. Anything tried on the
   artifact goes into `tools/lgb` on `main` in the same session, or the next build drops it.
-- `_retired/`: old files kept for reference, not loaded.
 
 ## The Live Go Board (Boon calls it "the artifact")
 
@@ -340,11 +339,12 @@ grade come back. ↻ Refresh does not put the copy back.
 ## Code health
 
 - **One list of board modes** (16 Dec 2026): `G.boardMode()` in `util.js` says which mode has the board (lesson, teaching,
-  exploring, famous game, Set up) or null for your own game. The checks in coaching.js, terr.js, shapesui.js, coachreact.js,
-  computer.js, movespanel.js, setup.js, exploreui.js, update.js, welcomeui.js and chat.js use it (CLAUDE.md rule 4). **Waiting**
-  (on the branch; on the artifact).
-- Planned next, one branch each (Boon agreed 16 Dec 2026): remove unused code (13 unused shared functions, shims for copies from
-  before 15 Dec, `_retired`); split files near 500 lines (engine.js, style.css, test.js, play.js); a browser walk-through test of
+  exploring, famous game, Set up) or null for your own game. Every "is the board my own game?" check uses it (CLAUDE.md rule 4).
+  **Live.**
+- **Unused code removed** (16 Dec 2026): 13 shared functions nobody called, the never-read `suggest` setting, and the `_retired`
+  folder (old copies are in git history). Kept on purpose: chatlog.js's two conversions of chats saved by older versions, so
+  players' saved chats still load. **Waiting** (on the branch; on the artifact).
+- Next, one branch each: split files near 500 lines (engine.js, style.css, test.js, play.js); a browser walk-through test of
   every mode.
 
 ## Work waiting in pull requests (1 Dec 2026)

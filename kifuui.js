@@ -139,5 +139,5 @@
     else if (e.key === 'End') { stopAuto(); session.goto(session.limit); e.preventDefault(); }
   });
 
-  Object.assign(G, { kifu: session, openKifuList, openKifuGame, exitKifu, renderKifu, kifuTap: i => session.tap(i), kifuBack: back, kifuNext: next });
+  Object.assign(G, { kifu: session, openKifuList, exitKifu, renderKifu, kifuTap: i => session.tap(i), kifuBack: back, kifuNext: next });
 })();

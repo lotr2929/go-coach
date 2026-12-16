@@ -135,5 +135,5 @@
   const ask = q => { const w = read(q); if (w === 'ask') { list(); return true; } if (w) { choose(w); return true; } return false; };
 
   fixKomi(G.Play && G.Play.s);
-  Object.assign(G, { rulesKey: cur, rulesRead: read, rulesAsk: ask });
+  Object.assign(G, { rulesAsk: ask });
 })();

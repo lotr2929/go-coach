@@ -247,5 +247,5 @@
 
   /* The course game ticks a lesson when it is taught in the game (learnplay.js). */
   const courseDone = id => { const L = LS.list.find(x => x.id === id); if (L && !Lesson.done.has(id)) markDone(L); };
-  Object.assign(G, { Lesson, renderLesson, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, startCourse, inCourse, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  Object.assign(G, { Lesson, renderLesson, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();
