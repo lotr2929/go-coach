@@ -58,6 +58,11 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   Analyse judge moves by whether they gain points on that lead (search.js `points`, "dynamic komi"), else every move wins and
   good ones are never tried (Boon, 15 Dec 2026: H5 at move 40). The % shown is still the real win rate. The computer's own
   moves are unchanged. **Live** (PR #96).
+  Saving your own stones from atari is always listed too (coaching.js saveAtari; Boon, 16 Dec 2026: E6 was in atari, the
+  warning said "Extend at E5", but the suggestions put C6 first): extending must leave three or more liberties, capturing a
+  neighbour two or more; whichever of the rescue and the capture has more stones at stake comes first. If you then play
+  elsewhere, "Your move" says what it missed ("C6 leaves your stones at E6 in atari: E5 would have saved them"). **Branch**
+  claude/determined-edison-jhrdf6.
 - **End of a game**: the top line shows only the short title ("The computer resigned", "You win"); the full result is in the
   chat and the result box. Two lines there pushed the chat off a phone's screen (Boon, 15 Dec 2026). **Live** (PR #97).
   After the game the arrows and the move strip step through it to study it ("Move 37 of 40"), without reopening the game:
@@ -270,7 +275,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
     **Live.** Saved games on the device with Export and Import instead: **Waiting** (PR #31, old).
   - `messages.js`: the envelope at the top right; players write to Go Coach and Claude answers for Boon (Supabase, four
     functions, `docs/supabase/gocoach_messages.sql`). **Live.**
-  - `telemetry.js`: an anonymous usage log, insert-only, with a Settings switch. **Live.**
+  - `telemetry.js`: an anonymous usage log, insert-only, with a Settings switch. **Live.** Each chat message is logged once and in full (16 Dec 2026:
+    chatsections.js moves every message after each click, and the log had recorded them all again, cut at 700 characters;
+    events before this date repeat). **Branch** claude/determined-edison-jhrdf6.
   - `lessonfiles.js`: fetches lesson and puzzle files from Go Coach's own site. **Live.**
 - **Problem / open question**: the cloud tables share Boon's Supabase project with his private data; a separate project was
   recommended before the public release.

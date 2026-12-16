@@ -124,6 +124,12 @@ Coach is analysing…
 ## good
 {point}: good move ({pct}%).
 
+## missed-save
+{point} leaves your stones at {stones} in atari: {best} would have saved them.
+
+## missed-capture
+{point} misses a capture: {best} would have taken the stones at {stones}.
+
 ## weaker
 {point}: {kind} ({pct}% against {bestpct}% for {best}). {compare}
 

@@ -112,6 +112,30 @@
     }
     return best;
   }
+  /* The move that saves the biggest group of the player's own stones in atari, or -1 (Boon, 16 Dec 2026: E6 was in atari, the
+     coach's own warning said "Extend at E5", but the suggestions put C6 first and White took E6). Random play-outs do not answer
+     an atari properly, so the search undervalues saving. Saved means: after extending, three or more liberties (not a ladder);
+     after capturing a neighbour in atari, two or more. Returns { move, size, stones }. */
+  function saveAtari(s) {
+    const g = E.geom(s.n), me = s.turn;
+    let best = { move: -1, size: 0, libs: 0, stones: [] };
+    for (const x of E.allGroups(s.n, s.board).filter(y => y.color === me && y.libs.length === 1)) {
+      const tries = [[x.libs[0], 3]];
+      for (const st of x.stones) for (const j of g.nb[st]) {
+        if (s.board[j] !== 3 - me) continue;
+        const o = E.flood(g, s.board, j);
+        if (o.libs.length === 1) tries.push([o.libs[0], 2]);
+      }
+      for (const [m, need] of tries) {
+        const r = E.tryPlay(g, s.board, m, me, s.ko);
+        if (!r.ok) continue;
+        const libs = E.flood(g, r.board, x.stones[0]).libs.length;
+        if (libs < need) continue;
+        if (x.stones.length > best.size || (x.stones.length === best.size && libs > best.libs)) best = { move: m, size: x.stones.length, libs, stones: x.stones };
+      }
+    }
+    return best;
+  }
   async function strongAnalysis(s, ms, cancelled, times) {
     const S = window.GoSearch;
     const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
@@ -121,8 +145,13 @@
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
     let moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
     moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
-    const cap = bigCapture(s);
-    if (cap >= 0) moves = [{ move: cap, wr: Math.max(...top.map(m => m.winrate), 0), v: 0 }].concat(moves.filter(m => m.move !== cap)).slice(0, 5);
+    /* A big capture and a rescue from atari are always listed; the one with more stones at stake goes first. */
+    /* must and stones let the verdict on the player's move say what a move elsewhere missed (verdictFor). */
+    const wr = Math.max(...top.map(m => m.winrate), 0), cap = bigCapture(s), save = saveAtari(s);
+    const lead = [];
+    if (cap >= 0) lead.push({ move: cap, wr, v: 0, must: 'capture', stones: E.tryPlay(E.geom(s.n), s.board, cap, s.turn, s.ko).captured });
+    if (save.move >= 0 && save.move !== cap) lead[save.size > (lead[0] ? lead[0].stones.length : 0) ? 'unshift' : 'push']({ move: save.move, wr, v: 0, must: 'save', stones: save.stones });
+    moves = lead.concat(moves.filter(m => !lead.some(x => x.move === m.move))).slice(0, 5);
     return { moves, own: o.own, diff: o.diff, sims: r.sims };
   }
 
@@ -136,11 +165,11 @@
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n) * (times || 1), () => tok !== Play.token, times); /* times: Hint pressed again */
     if (tok !== Play.token || !res) return;
-    if (!quiet && !plain && res.moves.length) { const gains = []; res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token, before: res.own, gains }); res.gain = gains; }
+    if (!quiet && !plain && res.moves.length) { const gains = []; res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token, before: res.own, gains, must: res.moves[0].must }); res.gain = gains; }
     if (tok !== Play.token) return;
     Play.thinking = false;
     last = { s, res, sig: sigOf(s), quiet: !!quiet || plain };
-    store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
+    store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr, must: m.must, stones: m.stones })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
     if (!quiet && again) { /* a second press of Hint: say whether the longer look changed the first choice */
       const top = res.moves[0] && res.moves[0].move, v = { times: again.times, point: top >= 0 ? E.coord(s.n, top) : '', old: E.coord(s.n, again.prev) };
       say(T(top === again.prev ? 'hint-same' : 'hint-changed', v));
@@ -190,6 +219,16 @@
     if (!prev || idx < 0) return '';
     const res = prev.res, best = res.moves[0], pl = res.moves.find(x => x.move === idx), n = prev.s.n;
     if (!best) return '';
+    /* A rescue from atari or a big capture put first (strongAnalysis) shares the search's best percentage, so a move elsewhere
+       would look "good": say plainly what it missed. */
+    const after = best.must && idx !== best.move ? E.tryPlay(E.geom(n), prev.s.board, idx, prev.s.turn, prev.s.ko) : null;
+    const handled = after && after.ok && (best.must === 'save' /* saved another way, or captured another way */
+      ? best.stones.length && after.board[best.stones[0]] === prev.s.turn && E.flood(E.geom(n), after.board, best.stones[0]).libs.length >= 2
+      : best.stones.length && best.stones.every(i => after.board[i] === 0));
+    if (after && !handled) {
+      const stones = (best.stones || []).map(i => E.coord(n, i)).join(', ');
+      if (stones) return section(T('h.your-move'), T('missed-' + best.must, { point: E.coord(n, idx), best: E.coord(n, best.move), stones }));
+    }
     if (idx !== best.move && (!pl || best.wr - pl.wr >= .02)) whyBetter(prev.s, best.move, idx);
     if (!pl) return section(T('h.your-move'), T('not-top', { point: E.coord(n, idx), best: E.coord(n, best.move), pct: pct(best.wr) }));
     const loss = best.wr - pl.wr;
