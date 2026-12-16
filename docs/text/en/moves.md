@@ -1,6 +1,6 @@
 # The moves panel
 
-Play mode's list of moves, in place of the chat (movespanel.js). {count} is filled in by the app: keep it.
+Play mode's list of moves, in place of the chat (movespanel.js). {count} and {side} are filled in by the app: keep them.
 
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 
@@ -18,6 +18,12 @@ White
 
 ## white-you
 White (you)
+
+## by-katago
+{side} (KataGo)
+
+## by-rules
+{side} (rules engine)
 
 ## pass
 pass

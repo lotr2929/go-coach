@@ -54,11 +54,12 @@
     try { worker = new Worker('katago.js'); } catch (err) { state = 'failed'; return; }
     worker.onmessage = e => {
       const d = e.data;
-      if (d.ready) state = 'ready';
-      else if (d.failed) { state = 'failed'; console.warn('KataGo could not start: ' + d.failed); }
+      const told = () => document.dispatchEvent(new Event('gc:katago')); /* the move lists show who plays (movespanel.js, computer.js) */
+      if (d.ready) { state = 'ready'; told(); }
+      else if (d.failed) { state = 'failed'; console.warn('KataGo could not start: ' + d.failed); told(); }
       else { const f = waiting.get(d.id); if (f) f(d); }
     };
-    worker.onerror = () => { state = 'failed'; for (const f of waiting.values()) f({ error: 'worker' }); };
+    worker.onerror = () => { state = 'failed'; document.dispatchEvent(new Event('gc:katago')); for (const f of waiting.values()) f({ error: 'worker' }); };
   }
   /* KataGo's search from a Go Coach game state. Resolves to katasearch.js's result, or null if KataGo is not ready or failed. */
   function think(s, visits) {

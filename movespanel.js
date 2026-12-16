@@ -30,7 +30,9 @@
       let cur = null;
       /* Two columns, Black then White (Boon, 28 Nov 2026): a row for each Black move with White's reply beside it; a White
          move with no Black move before it in its row (a handicap game starts with White) gets an empty Black cell. */
-      const who = c => T((c === 1 ? 'black' : 'white') + (c === P.human && !P.both ? '-you' : ''));
+      /* The computer's column says who plays its moves now: KataGo, or the rules engine while KataGo loads or cannot run. */
+      const kata = window.GoKata && window.GoKata.status() === 'ready';
+      const who = c => { const side = T((c === 1 ? 'black' : 'white') + (c === P.human && !P.both ? '-you' : '')); return c === P.human || P.both ? side : T(kata ? 'by-katago' : 'by-rules', { side }); };
       for (const c of [1, 2]) { const h = document.createElement('li'); h.className = 'colHead'; h.textContent = who(c); list.append(h); }
       let col = 0; /* the column the next cell goes in: 0 Black, 1 White */
       all.forEach((m, k) => {
@@ -57,6 +59,7 @@
     document.addEventListener('gc:play-changed', () => setTimeout(paint, 0));
     document.addEventListener('gc:chat-changed', () => setTimeout(paint, 0));
     document.getElementById('btnMode').addEventListener('click', () => setTimeout(paint, 0));
+    document.addEventListener('gc:katago', paint); /* KataGo has loaded or failed (katago.js) */
     paint();
   }
 })();
