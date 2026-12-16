@@ -5,7 +5,8 @@
    The network's inputs come from kataboard.js and its search from katasearch.js.
    This one file is both the page's helper (window.GoKata) and the worker's script, as parallel.js is.
    The computer's move: GoKata.choose (play.js), at a rank as before (rank.js gives the strength setting x for the rank).
-   The coach's analysis in a game: GoKata.analyse (coaching.js).
+   The coach's analysis in a game: GoKata.analyse (coaching.js); everything else that judges a position goes through
+   katahook.js, which sends the rules engine's analysis to KataGo once it has loaded.
    Until KataGo has loaded, or where it cannot run, the computer plays with the rules-based engine as before (rank.js). */
 (function () {
   'use strict';
@@ -79,10 +80,18 @@
      (own +1 Black's, diff Black's points ahead), as search.js gives them. About 25 positions a second on a phone (b10, 16 Dec
      2026), so `ms` sets the number of positions. Null if KataGo is not ready or failed: the rules engine analyses instead. */
   async function analyse(s, ms) {
-    const visits = Math.max(24, Math.round(ms / 40)), r = await think(s, visits);
+    const visits = Math.max(8, Math.round(ms / 40)), r = await think(s, visits);
     if (!r) return null;
     const sign = s.turn === 1 ? 1 : -1, own = Float32Array.from(r.ownership, v => v * sign);
     return { moves: r.moves.filter(m => m.visits > 0), own, diff: r.lead * sign, sims: visits };
+  }
+  /* Who owns each point, from one look by the network (about 40 ms on a phone): { own (+1 Black's), diff (Black's points ahead,
+     komi included), sims: 1, kata: true }, or null if KataGo is not ready. A finished game is looked at as if still open. */
+  async function ownership(s) {
+    const r = await think(Object.assign({}, s, { passes: 0 }), 1);
+    if (!r) return null;
+    const sign = s.turn === 1 ? 1 : -1;
+    return { own: Float32Array.from(r.ownership, v => v * sign), diff: r.lead * sign, sims: 1, kata: true };
   }
   /* Picks from `list` in proportion to weight(item). */
   function weighted(list, weight) {
@@ -124,5 +133,5 @@
 
   /* Load KataGo a moment after the app opens, so the first game's moves can use it. */
   if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(start, 2000));
-  window.GoKata = { choose, think, analyse, start, status: () => state };
+  window.GoKata = { choose, think, analyse, ownership, start, status: () => state, ready: () => state === 'ready' };
 })();

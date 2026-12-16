@@ -67,7 +67,7 @@
     /* res.why: what each move does and how it compares with A (suggestwhy.js); an analysis read back after a reload has none. */
     /* The note on what the % and the points mean comes after the list (Boon, 15 Dec 2026: they seemed to disagree). */
     const list = top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
-    return intro + list + (top.length > 1 ? '\n' + T('suggest-measures') : '');
+    return intro + list + (top.length > 1 ? '\n' + T(window.GoKata.ready() ? 'suggest-measures-katago' : 'suggest-measures') : '');
   }
   function positionLine(s) {
     const m = s.moves[s.moves.length - 1];
@@ -141,7 +141,7 @@
     if (cancelled()) return null;
     const r = k || await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
     if (!r || cancelled()) return null;
-    const o = k || await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
+    const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled }); /* KataGo's too, once loaded (katahook.js) */
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
     let moves = top.filter(m => m.visits >= Math.max(k ? 2 : 10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
@@ -230,8 +230,7 @@
       const stones = (best.stones || []).map(i => E.coord(n, i)).join(', ');
       if (stones) return section(T('h.your-move'), T('missed-' + best.must, { point: E.coord(n, idx), best: E.coord(n, best.move), stones }));
     }
-    /* The evidence plays both moves out with the rules engine's quick games, so it follows only the rules engine's analysis. */
-    if (!res.kata && idx !== best.move && (!pl || best.wr - pl.wr >= .02)) whyBetter(prev.s, best.move, idx);
+    if (idx !== best.move && (!pl || best.wr - pl.wr >= .02)) whyBetter(prev.s, best.move, idx);
     if (!pl) return section(T('h.your-move'), T('not-top', { point: E.coord(n, idx), best: E.coord(n, best.move), pct: pct(best.wr) }));
     const loss = best.wr - pl.wr;
     if (idx === best.move || loss < .02) return section(T('h.your-move'), T('good', { point: E.coord(n, idx), pct: pct(pl.wr) }));
@@ -261,7 +260,7 @@
       ? worst.map(r => T('swing', { count: r.k + 1, player: colourName(r.m.c), point: E.coord(n, r.m.i), kind: kindName(r.kind), pct: pct(r.loss), best: E.coord(n, r.best.move) })).join('\n')
       : T('no-swings');
     return [
-      section(T('h.review'), T('review-intro', { count: rows.length })),
+      section(T('h.review'), T(window.GoKata.ready() ? 'review-intro-katago' : 'review-intro', { count: rows.length })),
       section(T('h.where-we-stand'), T(fin.blackPct != null ? 'final-chance' : 'final', { side: colourName(fin.diff > 0 ? 1 : 2), points: Math.abs(fin.diff).toFixed(1), pct: fin.blackPct })),
       section(T('h.how-played'), tally.join('\n')),
       section(T('h.swings'), swings),
@@ -386,7 +385,7 @@
     el.hidden = false; el.style.opacity = v.fresh ? '1' : '.55';
     const pts = Math.abs(v.lead).toFixed(1), black = v.lead >= 0;
     $('#posB').style.width = v.p + '%'; $('#posL').textContent = black ? '● +' + pts : '●'; $('#posR').textContent = black ? '○' : '+' + pts + ' ○';
-    el.title = T('estimate', { side: colourName(black ? 1 : 2), points: pts });
+    el.title = T(window.GoKata.ready() ? 'estimate-katago' : 'estimate', { side: colourName(black ? 1 : 2), points: pts });
   }
   async function refreshEstimate() {
     const s = Play.s;

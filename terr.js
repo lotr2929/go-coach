@@ -40,7 +40,7 @@
     b.disabled = silent; b.hidden = silent; /* Play mode shows neither tab at all (Boon, 14 Dec 2026) */
     b.setAttribute('aria-pressed', String(on && !silent));
     b.classList.toggle('busy', on && working && !silent);
-    b.title = window.GoText.T(silent ? 'app.terr-silent' : on && map ? (map.done ? 'app.terr-tip' : 'app.terr-tip-working') : 'app.terr-off-tip', { count: map ? map.sims : 0 });
+    b.title = window.GoText.T(silent ? 'app.terr-silent' : on && map ? (window.GoKata.ready() ? 'app.terr-tip-katago' : map.done ? 'app.terr-tip' : 'app.terr-tip-working') : 'app.terr-off-tip', { count: map ? map.sims : 0 });
   }
 
   async function update() {

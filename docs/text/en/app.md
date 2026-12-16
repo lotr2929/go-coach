@@ -59,6 +59,9 @@ Territory map from {count} random games. Tap to switch it off.
 ## terr-tip-working
 Territory map from {count} random games so far. Tap to switch it off.
 
+## terr-tip-katago
+Territory map from KataGo. Tap to switch it off.
+
 ## terr-off-tip
 Show who is likely to own each empty point
 

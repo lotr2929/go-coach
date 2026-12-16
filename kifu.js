@@ -169,7 +169,7 @@
       }
       lines.push(T('top-ideas', { player: col(color) }));
       top.forEach((m, k) => lines.push(T('idea', { letter: L[k], point: co(m.move), pct: pct(m.wr), what: CM.headline(E, s, m.move, color, 3) })));
-      lines.push(T('tap-letter'));
+      lines.push(T(res.kata ? 'tap-letter-katago' : 'tap-letter')); /* res.kata: KataGo analysed (katahook.js) */
       say(lines.join('\n'));
       render();
     }

@@ -80,8 +80,17 @@ It scores about {points} points less than A.
 ## more
 The quick play-outs give it about {points} points more than A, but my deeper search prefers A.
 
+## more-katago
+KataGo's first look gives it about {points} points more than A, but its deeper search prefers A.
+
 ## more-save
 The quick play-outs give it about {points} points more than A, but they do not answer an atari properly: saving your stones at A comes first.
 
+## more-save-katago
+KataGo's first look gives it about {points} points more than A, but saving your stones at A comes first.
+
 ## more-capture
 The quick play-outs give it about {points} points more than A, but they can miss a capture: taking the stones at A comes first.
+
+## more-capture-katago
+KataGo's first look gives it about {points} points more than A, but taking the stones at A comes first.

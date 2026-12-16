@@ -46,10 +46,10 @@
     const lines = [], facts = {};
 
     /* 1. Points. */
-    const gain = sg * (rA.diff - rB.diff), games = rA.sims + rB.sims;
-    if (gain >= 1.5) lines.push(T('points-better', { games, a: A, b: B, points: Math.round(gain), who: who(color) }));
-    else if (gain > -1.5) lines.push(T('points-close', { games }));
-    else lines.push(T('points-worse', { games, b: B, points: Math.round(-gain) }));
+    const gain = sg * (rA.diff - rB.diff), games = rA.sims + rB.sims, kg = rA.kata ? '-katago' : ''; /* KataGo's judgement (katahook.js) */
+    if (gain >= 1.5) lines.push(T('points-better' + kg, { games, a: A, b: B, points: Math.round(gain), who: who(color) }));
+    else if (gain > -1.5) lines.push(T('points-close' + kg, { games }));
+    else lines.push(T('points-worse' + kg, { games, b: B, points: Math.round(-gain) }));
 
     /* 2. Which groups live or die. */
     const fates = [];
@@ -59,7 +59,7 @@
     }
     fates.sort((x, y) => y.w - x.w);
     for (const { g, a, b } of fates.slice(0, 2)) {
-      let t = T('survives', { Whose: cap(whose(g.color)), group: groupName(n, g), pa: pct(a), pb: pct(b), a: A, b: B });
+      let t = T('survives' + kg, { Whose: cap(whose(g.color)), group: groupName(n, g), pa: pct(a), pb: pct(b), a: A, b: B });
       if (g.color === color && a >= 0.6 && b <= 0.4) t += ' ' + T('keeps-alive', { a: A, b: B });
       else if (g.color === o && a <= 0.4 && b >= 0.6) t += ' ' + T('kills', { a: A, b: B });
       if (g.color === color && a >= 0.5 && a - b >= 0.25) facts.rescue = true; /* for the saying (section 5) */
@@ -69,7 +69,7 @@
     const newB = alive(rB.own, [worse], color);
     facts.sacrifice = alive(rA.own, [better], color) <= 0.35;
     if (newB <= 0.35 && alive(rA.own, [better], color) > newB + 0.2) facts.lost = true;
-    if (facts.lost) lines.push(T('lost', { b: B, pct: pct(1 - newB) }));
+    if (facts.lost) lines.push(T('lost' + kg, { b: B, pct: pct(1 - newB) }));
 
     /* 3. Where on the board the points change hands. */
     const z = new Float32Array(9);

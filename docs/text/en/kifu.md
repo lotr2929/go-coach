@@ -155,6 +155,9 @@ My top ideas (win rate for {player}):
 ## tap-letter
 Tap a lettered point to see how it could continue. The percentages come from quick random games, so gaps under 5% mean about the same.
 
+## tap-letter-katago
+Tap a lettered point to see how it could continue. The percentages are KataGo's chance of winning from a short look, so gaps under 5% mean about the same.
+
 ## territory
 Switch on the Territory tab under the board to see who is likely to own each point at this moment of the game. Hover over a point to see its score, from 0 to 1.
 
