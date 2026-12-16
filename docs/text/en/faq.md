@@ -15,7 +15,7 @@ The score above the board and the computer's moves come from the Monte Carlo met
 It is how Go programs worked before neural networks. It sees the broad picture well but can miss fine detail. Say "tell me more" for how it works.
 
 ## monte-carlo.more
-**How the Monte Carlo method works in Go Coach**
+**How the Monte Carlo method works in Coach2Go**
 
 **Random games:** From the current position the computer plays a game to the end, choosing moves almost at random. It follows a few rules of thumb so the games are not silly: capture stones in atari, rescue its own stones in atari, and do not fill its own eyes.
 **Counting:** At the end of each game it counts who owns every point, the same way a finished game is scored (area scoring, with komi for White).
@@ -24,35 +24,35 @@ It is how Go programs worked before neural networks. It sees the broad picture w
 
 **Why random games work:** One random game tells you almost nothing, but the average of very many is a fair guide to which side is stronger, much as many coin tosses reveal a weighted coin.
 
-**Its limits:** Random play does not read sharp fights the way a strong player does, so the estimate can be wrong in a close fight or a capturing race. Modern Go programs add a neural network to judge positions, so their estimates can differ from Go Coach's. The name comes from the casino in Monte Carlo, because the method relies on chance.
+**Its limits:** Random play does not read sharp fights the way a strong player does, so the estimate can be wrong in a close fight or a capturing race. Modern Go programs add a neural network to judge positions, so their estimates can differ from Coach2Go's. The name comes from the casino in Monte Carlo, because the method relies on chance.
 
 ## is-ai
-No. Go Coach's coach and computer work on your own device, with the rules of Go and many quick random games (the Monte Carlo method). There is no AI service and no neural network.
+No. Coach2Go's coach and computer work on your own device, with the rules of Go and many quick random games (the Monte Carlo method). There is no AI service and no neural network.
 
 The answers to questions like this one are written in advance, and the coach finds them by the words you use. If it misses your question, try other words, or send it with the envelope at the top of the screen and a reply will come later.
 
 ## computer-strength
-The computer plays at a set rank: from 30 kyu up to about 8 kyu on 9×9, 11 kyu on 13×13 and 14 kyu on 19×19, measured against the strong Go program KataGo. In the New game box, "Computer's rank" sets it, starting at your Go Coach grade.
+The computer plays at a set rank: from 30 kyu up to about 8 kyu on 9×9, 11 kyu on 13×13 and 14 kyu on 19×19, measured against the strong Go program KataGo. In the New game box, "Computer's rank" sets it, starting at your Coach2Go grade.
 
 ## grade-credible
-The Go Coach grade is only an estimate, so treat it as a guide, not an official rank. It works like the European Go Federation's rating: every win or loss moves it by how surprising the result was, against the computer's rank or a puzzle's grade.
+The Coach2Go grade is only an estimate, so treat it as a guide, not an official rank. It works like the European Go Federation's rating: every win or loss moves it by how surprising the result was, against the computer's rank or a puzzle's grade.
 
 The computer's ranks were measured by playing it against KataGo, a strong Go program, so a win against it is a fair test. Puzzles have grades checked by a program. Even so, the grade rests on few results at first, and games on a 9×9 board are a narrower test than games on 19×19. It becomes steadier the more you play without help. We try to keep it in line with international standards but cannot guarantee it.
 
 ## grade
-The Go Coach grade is Go Coach's own kyu scale, shown beside your name, for example "18 kyu (17.62)". New players start at 25 kyu. It moves after every game played without help (no Coach mode, hints, Analyse or Undo) and every puzzle solved at the first try. Sign in to keep it. It is not an official rank.
+The Coach2Go grade is Coach2Go's own kyu scale, shown beside your name, for example "18 kyu (17.62)". New players start at 25 kyu. It moves after every game played without help (no Coach mode, hints, Analyse or Undo) and every puzzle solved at the first try. Sign in to keep it. It is not an official rank.
 
 ## offline
-Yes. Once Go Coach has been opened, it works without the internet. To install it, open the browser's menu and choose "Add to Home screen" (Chrome on Android) or tap Share, then "Add to Home Screen" (Safari on iPhone). Saving games to the cloud and messages need the internet.
+Yes. Once Coach2Go has been opened, it works without the internet. To install it, open the browser's menu and choose "Add to Home screen" (Chrome on Android) or tap Share, then "Add to Home Screen" (Safari on iPhone). Saving games to the cloud and messages need the internet.
 
 ## first-player
-Black plays first, then the players take turns. Moving first is an advantage, so White receives komi, extra points added at the end (in Go Coach 6.5, or 7.5 on 19×19). In a handicap game the weaker player takes Black and places extra stones before White's first move.
+Black plays first, then the players take turns. Moving first is an advantage, so White receives komi, extra points added at the end (in Coach2Go 6.5, or 7.5 on 19×19). In a handicap game the weaker player takes Black and places extra stones before White's first move.
 
 ## game-end
 The game ends when both players pass, one after the other: neither can gain anything more. Dead stones are then removed and the score is counted. A player can also resign at any time, which ends the game at once.
 
 ## who-won
-Go Coach counts the area: each side's stones on the board plus the empty points it surrounds, with komi added for White. The higher total wins. Because komi is 6.5, a game can never be a draw.
+Coach2Go counts the area: each side's stones on the board plus the empty points it surrounds, with komi added for White. The higher total wins. Because komi is 6.5, a game can never be a draw.
 
 ## dead-stones
 At the end, stones that could not escape capture are dead even if they are still on the board: they are removed and count for the opponent. A group with two separate eyes is alive; a group the opponent could capture whatever its owner does is dead. If the players disagree, they play on until it is clear.
@@ -62,13 +62,13 @@ There are several rule sets. They agree on how to play and differ mainly in how 
 
 Japanese and Korean rules count territory: the empty points you surround plus the stones you captured, with 6.5 komi. Chinese rules count area: your stones on the board plus the empty points they surround, with 7.5 komi. AGA rules (American) give the same result either way, by handing the opponent a stone with each pass. Ing rules (used in the Ing Cup) and New Zealand rules count area too; New Zealand rules even allow suicide of more than one stone.
 
-There is no single international rule set: an international event uses the rules of the country or organisation that runs it. Go Coach counts area, like Chinese rules, with 6.5 komi (7.5 on 19×19).
+There is no single international rule set: an international event uses the rules of the country or organisation that runs it. Coach2Go counts area, like Chinese rules, with 6.5 komi (7.5 on 19×19).
 
 ## board-size
 19×19 is the standard board. Beginners usually start on 9×9: games are short, and capturing, eyes and life and death show up quickly. 13×13 adds room for opening ideas, and 19×19 is the full game, with the most strategy. Move up when 9×9 games start to feel familiar.
 
 ## move-stone
-No. Once a stone is placed it stays on that point until it is captured. (Undo in Go Coach is a learning aid; in a real game a move cannot be taken back.)
+No. Once a stone is placed it stays on that point until it is captured. (Undo in Coach2Go is a learning aid; in a real game a move cannot be taken back.)
 
 ## edge-play
 Yes. You can play on any empty point where two lines cross, including the edge and the corners. A stone on the edge has only three liberties (two in a corner), so it is easier to capture, and moves on the first line are usually played late in the game.
@@ -77,7 +77,7 @@ Yes. You can play on any empty point where two lines cross, including the edge a
 No, you never capture your own stones. A move that would leave your own stones with no liberties is suicide and is not allowed, unless it captures some of the opponent's stones first, which gives your stones liberties again.
 
 ## draw
-With a half-point komi, as in Go Coach, a game cannot end in a draw. With a whole-number komi a draw is possible; it is called jigo. A few very rare positions, such as a triple ko, can also end a game with no result. The famous games (Kifu) include some of each.
+With a half-point komi, as in Coach2Go, a game cannot end in a draw. With a whole-number komi a draw is possible; it is called jigo. A few very rare positions, such as a triple ko, can also end a game with no result. The famous games (Kifu) include some of each.
 
 ## pass-when
 Pass when no move can gain anything: the borders between your areas and the opponent's are closed, the neutral points are filled, and none of your groups needs another move. If you pass too early, the opponent simply keeps playing. When both players pass in a row, the game ends.
@@ -86,7 +86,7 @@ Pass when no move can gain anything: the borders between your areas and the oppo
 Resign when you are clearly behind and nothing left on the board can change it. In a lost position it is good manners, not a disgrace. Beginners often learn more by playing to the end and counting, so there is no need to hurry.
 
 ## run-out
-A full set has 181 black and 180 white stones, one for every point on a 19×19 board, so running out almost never happens. In Go Coach you can never run out.
+A full set has 181 black and 180 white stones, one for every point on a 19×19 board, so running out almost never happens. In Coach2Go you can never run out.
 
 ## beginner-mistakes
 The usual reasons for losing:
@@ -113,9 +113,9 @@ Early in the game the big points are the corners, then the sides, then the centr
 Reading means playing the moves in your head before you play them on the board: "if I play here, they play there, then I…". Start with short sequences in fights: count both sides' liberties, and always try the opponent's best answer, not the one you hope for. Puzzles are the best training.
 
 ## counting
-Go Coach counts the area: each side's stones on the board plus the empty points they surround, with komi added for White (6.5, or 7.5 on 19×19). Dead stones are removed first. The higher total wins. Japanese rules count the surrounded points plus prisoners instead, which almost always gives the same result.
+Coach2Go counts the area: each side's stones on the board plus the empty points they surround, with komi added for White (6.5, or 7.5 on 19×19). Dead stones are removed first. The higher total wins. Japanese rules count the surrounded points plus prisoners instead, which almost always gives the same result.
 
-You can also count along the way: add up the areas each side is sure of and add komi to White. In Coach mode the score bar above the board shows Go Coach's own estimate after every move.
+You can also count along the way: add up the areas each side is sure of and add komi to White. In Coach mode the score bar above the board shows Coach2Go's own estimate after every move.
 
 ## score-bar
 The bar at the top of the board, in Coach mode, shows who is ahead. "● +4.8" means Black is ahead by about 4.8 points, komi included; "+4.8 ○" means White is. The dark part of the bar is Black's chance of winning.
@@ -128,7 +128,7 @@ Tap a point on the board to play; the computer replies. Type in the chat box bel
 Type "help" for the welcome, then 5 for a tour of the screen, or "commands" for the list of things you can type. Resting the mouse on a button, or pressing and holding it, shows what it does.
 
 ## count-during
-Count roughly: add up the areas each side is sure of, then add komi to White. If you are ahead, play safely and close your borders; if you are behind, look for a fight or an invasion. In Coach mode, the score bar above the board shows Go Coach's estimate as you play.
+Count roughly: add up the areas each side is sure of, then add komi to White. If you are ahead, play safely and close your borders; if you are behind, look for a fight or an invasion. In Coach mode, the score bar above the board shows Coach2Go's estimate as you play.
 
 ## invasion
 An invasion is a move inside an area the opponent hopes to keep, trying to live there. A reduction is a move at its edge, making it smaller without trying to live inside. Invade when the area is large and open; reduce when it is too strong to live in.

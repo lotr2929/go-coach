@@ -1,6 +1,6 @@
 <!--
 HOW TO EDIT THIS PAGE
-Go Coach reads this file when "History of Go" is opened, so you can add to it and make it more detailed.
+Coach2Go reads this file when "History of Go" is opened, so you can add to it and make it more detailed.
 
   # Title                 the page title (one only, at the top)
   The first paragraph     after the title is the introduction.
@@ -69,7 +69,7 @@ In October 2017 DeepMind described AlphaGo Zero, which learned from games agains
 
 ## A note on these sources
 
-This page was written for Go Coach, in our own words, from the sources below. Wikipedia is a good starting point but not the last word. The early centuries are poorly documented, so dates before about 600 CE are debated, and the sources sometimes disagree (for example on exactly when Go reached Japan). If a date matters to you, follow the links and check.
+This page was written for Coach2Go, in our own words, from the sources below. Wikipedia is a good starting point but not the last word. The early centuries are poorly documented, so dates before about 600 CE are debated, and the sources sometimes disagree (for example on exactly when Go reached Japan). If a date matters to you, follow the links and check.
 
 ## References
 

@@ -23,7 +23,7 @@ module.exports = async function (t) {
       'how do I get the latest version': 'updates', 'what does Go Coach send over the internet': 'privacy', 'where do I see the prisoners': 'counts', 'what are the numbers at the top of the board': 'counts',
       'how do I set up a position': 'setup', 'how do I review my game': 'review', 'what does the undo triangle do': 'undo', 'how do I change the board size': 'new-game' };
     for (const [q, id] of Object.entries(cases)) assert.strictEqual(ask(q).topic, 'library.help.' + id, '"' + q + '"');
-    assert(/Go Coach's help/.test(ask('What is Coach mode?').text));
+    assert(/Coach2Go's help/.test(ask('What is Coach mode?').text));
     for (const q of ['what does undo do', 'what does new game do', 'what is the undo button', 'how does save work']) assert(!ask(q).action, '"' + q + '" explains, and does not press the button');
     assert.strictEqual(ask('undo').action, 'undo'); assert.strictEqual(ask('new game').action, 'new');
     assert(/^\*\*Play mode and Coach mode/.test(ask('tell me more', { topic: 'library.help.modes' }).text));
@@ -31,7 +31,7 @@ module.exports = async function (t) {
   });
   await t('library: tell me more gives the whole article; nothing is made up', () => {
     const race = ask('how do I win a capturing race').text;
-    assert(/From the Go Coach library/.test(race) && race.split('\n\n').length <= 3, 'one paragraph first');
+    assert(/From the Coach2Go library/.test(race) && race.split('\n\n').length <= 3, 'one paragraph first');
     const whole = ask('tell me more', { topic: 'library.race' }).text;
     assert(whole.length > race.length && /outside liberties/.test(whole) && /An eye is worth a lot/.test(whole));
     assert(/^\*\*The ladder/.test(ask('tell me more', { topic: 'ladder' }).text), 'after a Go term, the library article');

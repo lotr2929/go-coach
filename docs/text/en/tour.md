@@ -29,16 +29,16 @@ The coach's buttons
 Part {n} of 3: {name}
 
 ## title.title
-Go Coach
+Coach2Go
 
 ## title.text
-Tap the title to play Go Coach: today's lesson, chosen for your grade, and a streak of days. Tap it again to stop. The date under the title is the version you are using. If it looks old, open Settings (⚙) and tap Check for updates.
+Tap the title to play Coach2Go: today's lesson, chosen for your grade, and a streak of days. Tap it again to stop. The date under the title is the version you are using. If it looks old, open Settings (⚙) and tap Check for updates.
 
 ## flag.title
 Messages
 
 ## flag.text
-Write to Go Coach here: a question, or something that looks wrong. The board position can go with it. Replies come within a day; the number on the envelope shows how many are waiting.
+Write to Coach2Go here: a question, or something that looks wrong. The board position can go with it. Replies come within a day; the number on the envelope shows how many are waiting.
 
 ## settings.title
 Settings

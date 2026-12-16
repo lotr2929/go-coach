@@ -18,7 +18,7 @@ A history of Go
 The history of Go is open in the board window. Tap a small number such as [2] to jump to its source, and press "Back to the board" when you have finished reading.
 
 ## beta-title
-Go Coach is in beta
+Coach2Go is in beta
 
 ## beta-opened
 "What beta means" is open in the board window. Press "Back to the board" when you have finished reading.

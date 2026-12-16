@@ -1,6 +1,6 @@
 # Puzzle mode
 
-Puzzle mode (gcmode.js): clicking the title "Go Coach" turns it on or off. Puzzles at your rank, a streak of days. {days} is "1 day" or "5 days"; {n} is a number.
+Puzzle mode (gcmode.js): clicking the title "Coach2Go" turns it on or off. Puzzles at your rank, a streak of days. {days} is "1 day" or "5 days"; {n} is a number.
 
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 
@@ -20,7 +20,7 @@ Puzzle mode: tap to start, tap again to stop
 Your streak: {days} in a row with a puzzle solved in Puzzle mode.
 
 ## welcome
-Welcome to Puzzle mode! Here is a puzzle chosen for your rank. Solve it at the first try to build your Go Coach grade.
+Welcome to Puzzle mode! Here is a puzzle chosen for your rank. Solve it at the first try to build your Coach2Go grade.
 
 ## welcome-again
 Welcome back to Puzzle mode. Here is the puzzle you were on.
@@ -38,7 +38,7 @@ Puzzle solved: your streak has begun. Solve one tomorrow to keep it going.
 Puzzle solved: your streak is now {days}. See you tomorrow!
 
 ## all-done
-You have solved every puzzle at your level for now. More are on the way. Tap the title Go Coach to leave Puzzle mode.
+You have solved every puzzle at your level for now. More are on the way. Tap the title Coach2Go to leave Puzzle mode.
 
 ## no-puzzles
 The puzzles could not be loaded. Check your connection and try again.

@@ -64,7 +64,7 @@ Both players lost
 Source
 
 ## source-text
-The game records are taken from Andries Brouwer's collection of professional Go games [1]. The titles and notes were written for Go Coach; please check anything important against the original records.
+The game records are taken from Andries Brouwer's collection of professional Go games [1]. The titles and notes were written for Coach2Go; please check anything important against the original records.
 
 ## list-title
 Famous games (Kifu)

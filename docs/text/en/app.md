@@ -69,10 +69,10 @@ Territory map on. Hover over a square to see its score.
 Territory map off
 
 ## update-ready
-A new version of Go Coach is ready. It will load next time you open the app, or tap Settings → Check for updates.
+A new version of Coach2Go is ready. It will load next time you open the app, or tap Settings → Check for updates.
 
 ## updating
-Updating Go Coach…
+Updating Coach2Go…
 
 ## this-version
 This version: {when}
@@ -163,7 +163,7 @@ Another account on this device already has that username.
 Other usernames used in this account: {names}. Any of them signs you in.
 
 ## new-account-warn
-"{name}" is a new username on this device, so it will start a new account. This device already has {n} account(s), and they all share the small amount of storage a browser gives Go Coach. If you already have an account, cancel and sign in with your username. Start a new account?
+"{name}" is a new username on this device, so it will start a new account. This device already has {n} account(s), and they all share the small amount of storage a browser gives Coach2Go. If you already have an account, cancel and sign in with your username. Start a new account?
 
 ## signed-in-as
 Signed in as
@@ -175,4 +175,4 @@ Sign out
 Cancel
 
 ## clear-confirm
-Clear your account? Your name, Go Coach grade, streak, solved lessons, settings and chat are removed from this device, and you are signed out. Games saved in the cloud stay there, but this device can no longer open them.
+Clear your account? Your name, Coach2Go grade, streak, solved lessons, settings and chat are removed from this device, and you are signed out. Games saved in the cloud stay there, but this device can no longer open them.

@@ -53,7 +53,7 @@ Yes, send it
 No, thanks
 
 ## unanswered-sent
-Sent. Thank you: it will help improve Go Coach. If there is a reply, it will appear in the envelope at the top.
+Sent. Thank you: it will help improve Coach2Go. If there is a reply, it will appear in the envelope at the top.
 
 ## unanswered-failed
 It could not be sent just now. Check your connection, or write it in the envelope at the top.

@@ -1,4 +1,4 @@
-# The Go Coach library
+# The Coach2Go library
 
 Short articles about Go. When the coach has no ready answer, it searches these and shows the paragraph that fits the question
 best; "tell me more" then shows the whole article. There is no library page: the articles are only shown in the chat.
@@ -158,7 +158,7 @@ Beginners often lose games in the endgame by leaving borders open or answering m
 
 ## counting
 **Counting and scoring**
-There are two ways of counting. Area scoring (Chinese rules, used by Go Coach) counts each side's living stones on the board plus the empty points it surrounds. Territory scoring (Japanese and Korean rules) counts only the surrounded empty points, plus the stones each side has captured.
+There are two ways of counting. Area scoring (Chinese rules, used by Coach2Go) counts each side's living stones on the board plus the empty points it surrounds. Territory scoring (Japanese and Korean rules) counts only the surrounded empty points, plus the stones each side has captured.
 
 The two methods almost always give the same result, within a point. The difference is mainly practical: under territory scoring, playing inside your own territory at the end costs a point, while under area scoring it costs nothing.
 
@@ -166,7 +166,7 @@ Dead stones are removed before counting. Under territory scoring they are added 
 
 ## komi
 **Komi and handicap**
-Komi is the compensation White receives for playing second. Professional komi has risen over the decades as players learned how big the first move is; today 6.5 points (Japanese and Korean rules) and 7.5 points (Chinese rules) are standard. Go Coach uses 6.5.
+Komi is the compensation White receives for playing second. Professional komi has risen over the decades as players learned how big the first move is; today 6.5 points (Japanese and Korean rules) and 7.5 points (Chinese rules) are standard. Coach2Go uses 6.5.
 
 A handicap lets players of different strength have an even game. The weaker player takes Black and places two or more stones on the star points before White's first move. Each grade of difference is worth about one stone.
 
@@ -176,7 +176,7 @@ Go ranks start at around 30 kyu for a complete beginner. The number goes down as
 
 Professional players have their own scale, from 1 dan professional to 9 dan professional. A strong amateur 7 dan is roughly the level of a young professional.
 
-The difference between two amateur ranks is roughly one handicap stone. The Go Coach grade uses the same kyu numbers but is Go Coach's own scale, not an official rank.
+The difference between two amateur ranks is roughly one handicap stone. The Coach2Go grade uses the same kyu numbers but is Coach2Go's own scale, not an official rank.
 
 ## time
 **Time limits**
@@ -190,7 +190,7 @@ Go began in China more than 2,500 years ago; it is mentioned in writings from th
 
 In Japan the game flourished under the Tokugawa shoguns from the 17th century, when four schools, the houses of Honinbo, Inoue, Yasui and Hayashi, trained professional players and played annual castle games before the shogun. The Nihon Ki-in, the Japan Go Association, was founded in 1924.
 
-During the 20th century Go spread to Europe, the Americas and Australia, and professional Go grew strongly in China and Korea. Go Coach has a whole page on the history of Go: ask for "history".
+During the 20th century Go spread to Europe, the Americas and Australia, and professional Go grew strongly in China and Korea. Coach2Go has a whole page on the history of Go: ask for "history".
 
 ## computers
 **Go and computers**
@@ -198,7 +198,7 @@ Go was long the hardest classic game for computers, because the board is large a
 
 In 2016 DeepMind's AlphaGo, which added neural networks to Monte Carlo tree search, beat the top professional Lee Sedol 4 games to 1. Its successor AlphaGo Zero learned only from games against itself. Today free programs such as KataGo are far stronger than any human player.
 
-Go Coach does not use a neural network: its computer opponent and coach use the rules of Go and Monte Carlo search, which are lighter and run on any phone. Its computer ranks are measured against KataGo.
+Coach2Go does not use a neural network: its computer opponent and coach use the rules of Go and Monte Carlo search, which are lighter and run on any phone. Its computer ranks are measured against KataGo.
 
 ## players
 **Great players**

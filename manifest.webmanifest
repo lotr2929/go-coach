@@ -1,6 +1,6 @@
 {
-  "name": "Go Coach",
-  "short_name": "Go Coach",
+  "name": "Coach2Go",
+  "short_name": "Coach2Go",
   "description": "Play and learn the game of Go.",
   "start_url": "./index.html",
   "scope": "./",

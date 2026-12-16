@@ -98,7 +98,7 @@ In the opening, take the corners first, then the sides, then the centre: corners
 Connecting joins your stones into one group that shares liberties; cutting separates the opponent's stones so each part is weaker. Most fights are about one or the other.
 
 ## kifu
-Kifu (Japanese for "game record") is the written record of a game: every move in order, so the game can be replayed. Go Coach has 100 famous kifu to study: type "famous games" to open them.
+Kifu (Japanese for "game record") is the written record of a game: every move in order, so the game can be replayed. Coach2Go has 100 famous kifu to study: type "famous games" to open them.
 
 ## joseki
 A joseki is a well-known sequence of moves in a corner that experts agree is fair to both sides. Learn the ideas behind them rather than memorising them: a joseki that does not suit the rest of the board can still be a poor choice.

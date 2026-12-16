@@ -1,6 +1,6 @@
-# Go Coach grade
+# Coach2Go grade
 
-The player's Go Coach grade (grade.js): shown at the top beside the name, and in the chat after each game or lesson exercise
+The player's Coach2Go grade (grade.js): shown at the top beside the name, and in the chat after each game or lesson exercise
 that counts. {whole} is the steady grade, {est} the precise estimate that moves after every result. {grade} is the whole text,
 e.g. "18 kyu (17.62)"; {move} is "up 0.38", "down 0.12" or "unchanged"; {n} is a number.
 
@@ -13,10 +13,10 @@ How to edit: change the words under a "## name" heading, but leave the heading i
 {whole} dan ({est})
 
 ## about
-Your Go Coach grade: Go Coach's own ranking, built from your games and lessons. The first number is your steady grade; the one in brackets moves after every game and lesson. We try to keep it in line with international standards but cannot guarantee it.
+Your Coach2Go grade: Coach2Go's own ranking, built from your games and lessons. The first number is your steady grade; the one in brackets moves after every game and lesson. We try to keep it in line with international standards but cannot guarantee it.
 
 ## show
-Show my Go Coach grade at the top
+Show my Coach2Go grade at the top
 
 ## up
 up {n}
@@ -28,16 +28,16 @@ down {n}
 unchanged
 
 ## after-game
-Your Go Coach grade: {grade}, {move}.
+Your Coach2Go grade: {grade}, {move}.
 
 ## not-counted-help
-This game does not count towards your Go Coach grade, as you had help (Coach mode, Analyse, a hint or undo). Play without help to build your grade.
+This game does not count towards your Coach2Go grade, as you had help (Coach mode, Analyse, a hint or undo). Play without help to build your grade.
 
 ## after-lesson
-Right first time. Your Go Coach grade: {grade}, {move}.
+Right first time. Your Coach2Go grade: {grade}, {move}.
 
 ## after-lesson-wrong
-Your Go Coach grade: {grade}, {move}. Only your first try at each exercise counts, so take your time.
+Your Coach2Go grade: {grade}, {move}. Only your first try at each exercise counts, so take your time.
 
 ## promoted
 Well done: you have gone up to {grade}!

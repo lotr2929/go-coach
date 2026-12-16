@@ -24,7 +24,7 @@ Many beginners find the end of a game confusing, and that's normal. The board fi
 
 A game ends when both players pass in turn, or when one player resigns, often before the score has been counted. Recognising that moment is a skill you'll build.
 
-## That's where Go Coach helps
+## That's where Coach2Go helps
 
 When the computer passes, it is telling you nothing is left worth playing. In Coach mode, the Territory map shows who controls each area, so you can learn to see it for yourself.
 

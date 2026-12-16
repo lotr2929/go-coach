@@ -1,6 +1,6 @@
 # How to use the app (the coach's help)
 
-The coach's answers to questions about Go Coach itself: its buttons, modes and settings. The coach searches these pages by the
+The coach's answers to questions about Coach2Go itself: its buttons, modes and settings. The coach searches these pages by the
 words in a question (library.js) and gives the paragraph that fits best; "tell me more" gives the whole page.
 
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is. The first line of each page
@@ -9,8 +9,8 @@ player would use when asking about it (the button's name, for example). A new pa
 node make-text.js. Describe only what the app does today.
 
 ## start
-**How to use Go Coach**
-Go Coach is the board, the buttons under it and the chat with the coach. Tap a point to play a stone; the computer replies. Type anything in the chat box at the bottom, such as "hint", "what is ko?" or a question about a button, and press Send.
+**How to use Coach2Go**
+Coach2Go is the board, the buttons under it and the chat with the coach. Tap a point to play a stone; the computer replies. Type anything in the chat box at the bottom, such as "hint", "what is ko?" or a question about a button, and press Send.
 
 To see the welcome again, type "help". Its choices are 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me and 5 How to use the app. Type 5 for the tour, which highlights each part of the screen in turn and explains it. It has three parts: type "app tour", "play tour" or "coach tour" for just one.
 
@@ -18,7 +18,7 @@ To see everything you can type, type "commands". Resting the mouse on a button, 
 
 ## modes
 **Play mode and Coach mode**
-The button at the left of the row under the board switches between Play mode and Coach mode. Play mode is a normal, quiet game of Go: the coach says nothing unless you ask. Coach mode helps all the time: it tells you how each of your moves went and shows who is ahead. (Puzzle mode, the third, starts when you tap the title Go Coach.)
+The button at the left of the row under the board switches between Play mode and Coach mode. Play mode is a normal, quiet game of Go: the coach says nothing unless you ask. Coach mode helps all the time: it tells you how each of your moves went and shows who is ahead. (Puzzle mode, the third, starts when you tap the title Coach2Go.)
 
 In Play mode there is no score bar, Territory, Shapes or suggestions. In Coach mode the coach says how each of your moves went and why, and shows the score bar, Territory and Shapes. Hint shows its best moves A to E. Asking for a hint or typing "analyse" switches to Coach mode.
 
@@ -62,7 +62,7 @@ Resign gives up the game at once.
 
 ## new-game
 **Starting a new game**
-To change the board size, press New. It opens the New game box: the board size (9×9 is quick, 13×13 medium, 19×19 the full game), your colour, the computer's rank and any handicap stones. The computer's rank starts at your Go Coach grade; on 9×9 it goes from 30 kyu up to about 8 kyu. The box also has the Saved games tab. Starting a new game clears the chat.
+To change the board size, press New. It opens the New game box: the board size (9×9 is quick, 13×13 medium, 19×19 the full game), your colour, the computer's rank and any handicap stones. The computer's rank starts at your Coach2Go grade; on 9×9 it goes from 30 kyu up to about 8 kyu. The box also has the Saved games tab. Starting a new game clears the chat.
 
 ## clear
 **The Clear buttons**
@@ -104,7 +104,7 @@ Type "help" at any time to see the welcome again.
 
 ## puzzles
 **Puzzle mode**
-Tap the title Go Coach at the top to start Puzzle mode: puzzles chosen for your grade, each asking you to find the move that matters. Tap the title again to leave. Each puzzle solved at the first try moves your Go Coach grade, and solving one a day builds your streak. Puzzles count only when you are signed in.
+Tap the title Coach2Go at the top to start Puzzle mode: puzzles chosen for your grade, each asking you to find the move that matters. Tap the title again to leave. Each puzzle solved at the first try moves your Coach2Go grade, and solving one a day builds your streak. Puzzles count only when you are signed in.
 
 The streak is the number of days in a row on which you have solved a puzzle in Puzzle mode; it shows at the top with a 🔥. Settings > Level of Puzzle mode makes the puzzles easier or harder than your grade.
 
@@ -127,8 +127,8 @@ Type "review" after a game, or during it, for how each side played, move by move
 "Show me" plays the move the coach would choose on a copy of the board; step through with "next" and "back". "Explore D4" does the same for a move you name. "Back to game" returns to your game.
 
 ## grade
-**The Go Coach grade**
-Your Go Coach grade is shown at the top beside your name, for example "18 kyu (17.62)". The first number is your steady grade; the one in brackets moves after every game and puzzle that counts. New players start at 25 kyu.
+**The Coach2Go grade**
+Your Coach2Go grade is shown at the top beside your name, for example "18 kyu (17.62)". The first number is your steady grade; the one in brackets moves after every game and puzzle that counts. New players start at 25 kyu.
 
 Only games without help count: not games in Coach mode or with Analyse, hints, Undo or Set up, nor the guided game, playing both sides, or games under 10 moves. Puzzles count at the first try only. You must be signed in. Settings has a switch to hide the grade.
 
@@ -144,18 +144,18 @@ The ⚙ button at the top right opens Settings, in three parts. Board: Show coor
 
 Coach tips, in Coach mode, warns you about stones in danger, such as a group in atari.
 
-Settings also has Text size, which makes all the words bigger or smaller, a switch to hide your Go Coach grade, and a switch to stop sharing the anonymous usage log.
+Settings also has Text size, which makes all the words bigger or smaller, a switch to hide your Coach2Go grade, and a switch to stop sharing the anonymous usage log.
 
 ## messages
 **Messages (the envelope)**
-The envelope at the top right is for writing to Go Coach: a question, or something that looks wrong. The board position and the last lines of the chat go with it. Replies come within a day, and the number on the envelope shows how many are waiting. It needs the internet.
+The envelope at the top right is for writing to Coach2Go: a question, or something that looks wrong. The board position and the last lines of the chat go with it. Replies come within a day, and the number on the envelope shows how many are waiting. It needs the internet.
 
 ## updates
 **Updates and installing**
 The date under the title is the version you have. The ↻ (refresh) button at the top loads the newest version and keeps your game; Settings > Check for updates does the same.
 
-To install Go Coach like an app: in Chrome or Edge use the install icon in the address bar; on Android use ⋮ › Add to Home screen; on an iPhone tap Share, then Add to Home Screen. Once opened, it works without the internet.
+To install Coach2Go like an app: in Chrome or Edge use the install icon in the address bar; on Android use ⋮ › Add to Home screen; on an iPhone tap Share, then Add to Home Screen. Once opened, it works without the internet.
 
 ## privacy
-**What Go Coach sends over the internet**
-The computer, the coach and the analysis all work on your device. Only four things use the internet: an anonymous usage log (Settings has a switch to turn it off), saving games to the cloud, the envelope messages, and fetching lesson and puzzle files from Go Coach's own site.
+**What Coach2Go sends over the internet**
+The computer, the coach and the analysis all work on your device. Only four things use the internet: an anonymous usage log (Settings has a switch to turn it off), saving games to the cloud, the envelope messages, and fetching lesson and puzzle files from Coach2Go's own site.

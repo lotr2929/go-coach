@@ -1,5 +1,10 @@
 # Go Coach: notes for Claude (and any AI) working on this project
 
+**This is the `coach2go` branch: Coach2Go** (Boon, 16 Dec 2026). A copy of Go Coach as it was on 16 Dec 2026, before Go Coach
+moved to KataGo: local rules and random play-outs only, kept working under its own name at https://coach2go.pages.dev
+(Cloudflare Pages project coach2go, production branch `coach2go`). It shows the name Coach2Go; code, storage keys and file names
+still say Go Coach. Change it only when Boon asks; going live is "May I merge into coach2go?". Everything below still applies.
+
 Owner: Boon Ong. Not a programmer: he judges the work by trying it, never by reading code. Use British English. Explain changes in plain English, briefly, and say honestly what you did not or could not check.
 
 ## What this is

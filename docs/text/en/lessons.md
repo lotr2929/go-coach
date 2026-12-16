@@ -65,7 +65,7 @@ Stones are not placed inside the squares. They go on the points where two lines 
 
 Black always plays first. After that, the players take turns, one stone each. Once a stone is on the board it is not moved. The only way it leaves the board is when it is captured. Stones are captured when they are completely surrounded.
 
-**Go Coach scoring:** On an empty board the score above the board shows White's komi, 6.5 extra points for moving second. Once a stone is placed, it shows the score based on the Monte Carlo method which estimates the relative strength of the position played. This is calculated by the computer playing hundreds of quick random games from the position to the end and averaging the results. A later lesson will explain how a finished game is scored, using the standard Chinese rules.
+**Coach2Go scoring:** On an empty board the score above the board shows White's komi, 6.5 extra points for moving second. Once a stone is placed, it shows the score based on the Monte Carlo method which estimates the relative strength of the position played. This is calculated by the computer playing hundreds of quick random games from the position to the end and averaging the results. A later lesson will explain how a finished game is scored, using the standard Chinese rules.
 
 ## board.task
 Tap any four empty points to place four stones. The colours take turns to play: black, white, black, white.{confirm} Note how the score changes depending on where you place the stone.
@@ -573,13 +573,13 @@ At the end of a game there are sometimes stones left inside the other side's ter
 
 Nobody needs to spend moves capturing them. When the game is counted, dead stones are simply taken off the board and count as prisoners, and the point they stood on counts for the side that surrounds it. Here A is Black's territory.
 
-In Go Coach, after both players pass, the coach marks the stones it thinks are dead. You can tap a group to change that before you confirm the result.
+In Coach2Go, after both players pass, the coach marks the stones it thinks are dead. You can tap a group to change that before you confirm the result.
 
 ## count.title
 Count a whole game
 
 ## count.text
-Here is a finished game on the 9×9 board. Count it the way Go Coach does: each side has its stones on the board plus the empty points that only it surrounds. Then add komi for White: 6.5 points on this board.
+Here is a finished game on the 9×9 board. Count it the way Coach2Go does: each side has its stones on the board plus the empty points that only it surrounds. Then add komi for White: 6.5 points on this board.
 
 ## count.task
 Who wins, and by how much?
@@ -599,7 +599,7 @@ Black: 10 stones + 31 empty points = 41. White: 9 stones + 31 empty points = 40,
 Other ways of counting
 
 ## counting.text
-Go Coach counts the way the Chinese rules do (area scoring): stones on the board plus surrounded points. Japanese and Korean rules count differently (territory scoring): only the surrounded points, plus the prisoners you captured. The two ways almost always give the same winner, and differ by a point at most.
+Coach2Go counts the way the Chinese rules do (area scoring): stones on the board plus surrounded points. Japanese and Korean rules count differently (territory scoring): only the surrounded points, plus the prisoners you captured. The two ways almost always give the same winner, and differ by a point at most.
 
 You can choose: type "Rules" to see which rules you are playing by, and, for example, "Use Japanese rules" to change. The count at the end of the game follows your choice.
 

@@ -63,7 +63,7 @@ Ready for your first game? I will set it up for you and explain every move.
 Lessons by grade
 
 ## files-note
-Short lessons ordered from the easiest. Each one you solve first time builds your Go Coach grade.
+Short lessons ordered from the easiest. Each one you solve first time builds your Coach2Go grade.
 
 ## band-head
 {band}

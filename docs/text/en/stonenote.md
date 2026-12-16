@@ -18,7 +18,7 @@ Black +{points}
 White +{points}
 
 ## first
-From now on the bar shows Go Coach's estimate instead of komi: {score}.
+From now on the bar shows Coach2Go's estimate instead of komi: {score}.
 
 ## went
 The score went from {from} to {to}: {change}.

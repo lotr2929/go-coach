@@ -1,5 +1,5 @@
 <!--
-KIFU SHORTLIST: 100 games for Go Coach.
+KIFU SHORTLIST: 100 games for Coach2Go.
 Each game is one line:   - path | Title | Note
   path   is relative to C:\_Personal\_kifu-sourcefiles (the Brouwer database you extracted).
   Title  is the name shown in the Kifu list.
