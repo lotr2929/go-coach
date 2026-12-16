@@ -362,6 +362,17 @@ grade come back. ↻ Refresh does not put the copy back.
   analysis) and that no script error happens. Requests to other sites are blocked, so no player data is touched. Cloud sessions
   run it as check 4 in CLAUDE.md. **Waiting** (on the branch).
 
+## KataGo and Coach2Go (Boon, 16 Dec 2026)
+
+- **Coach2Go**: today's rules-based Go Coach, kept under its own name on branch `coach2go` (name changed in the wording,
+  index.html and manifest; CLAUDE.md there says what it is). Its site, https://coach2go.pages.dev, needs a Cloudflare Pages project
+  `coach2go` with production branch `coach2go`: Boon creates it in the dashboard (Claude has no Cloudflare access). Preview:
+  https://coach2go.go-coach.pages.dev. Shares the usage log, saved games and messages with Go Coach.
+- **Go Coach moves to KataGo** in the player's browser; the coach keeps explaining. Free for everyone: b10c128 (6 MB as 16-bit
+  ONNX), with b6c96 (2 MB) for old phones and while the main one downloads. Bigger networks (b15c192, b18c384nbt) for subscribers
+  later. Converter and checks in `tools/katago/` (to-onnx.py, check-onnx.py), speed trial at /tools/katago/trial/. **Next**: Boon
+  runs the trial on his phone; then the board inputs (ladders, pass-alive areas) and a search in JavaScript.
+
 ## Work waiting in pull requests (1 Dec 2026)
 
 Each needs Boon's decision: try it, merge it, or drop it.
