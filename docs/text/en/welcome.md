@@ -12,14 +12,16 @@ Go Coach is in beta: it is free to use while we find out what players like and w
 beta
 
 ## top
-Hello, I am your Go coach. I am not an AI model. I answer from the rules of Go and by analysing the board on your device. You can ask me to do the following:
+Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go and with KataGo, a strong Go program that runs on your device. Choose one, or ask in your own words:
 
 ## puzzles
-**Puzzle mode**
-Tap the title Go Coach at the top to start Puzzle mode: short puzzles chosen for your level, each asking you to find the move that matters. Puzzle mode is how I coach you and rank you: every puzzle you solve at the first try moves your Go Coach grade, and solving one each day builds your streak. Puzzles are recorded and your grade moves only when you are signed in. Tap the title again to leave.
+**Puzzle mode:** tap the title Go Coach for puzzles at your level. Each one solved at the first try moves your grade (when signed in). Tap the title again to leave.
 
 ## end
-Type your request by typing one of the numbers above or by clicking on one of the options. You can also make your own request simply by asking in your own words. I will try to answer your question if I can. However, since I am not an AI model, I may not understand your query as fully as an AI model can. Typing Help brings you back to this prompt. Type Tour to start a tour of the app.
+**How it works**
+**Play:** tap the board to play; the computer answers. **Coach mode** adds my comments on every move; **Hint** suggests moves; **Analyse** explains the position.
+**This panel** lists the moves, Black and White on one row. A row with ▸ holds what I said there: tap it to read it. Tap a move to go back to it. Play a different move from there and the row gets a +: tap it to choose between the lines you tried.
+Short requests work best. Type Help to see this again, or Tour for a guided tour.
 
 ## whatisgo
 Why Play Go?

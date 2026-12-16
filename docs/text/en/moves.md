@@ -43,20 +43,14 @@ Start
 ## go-start
 Go back to the start
 
-## stone-black
-●
-
-## stone-white
-○
-
 ## move
-{num}. {stone} {point}
+{num}. {point}
 
 ## move-n
 Move {num}
 
 ## branches
-Moves tried here (tap one to follow it):
+Moves tried for move {num} (tap one to follow it):
 
 ## this-line
 (on the board)

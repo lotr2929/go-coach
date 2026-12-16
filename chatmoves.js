@@ -31,14 +31,14 @@
 
   const plain = t => String(t || '').replace(/\*\*/g, '').split('\n').map(x => x.trim()).find(x => x && !/^Coach \(/.test(x)) || '';
   const firstLine = items => { const c = items.find(x => x.n.classList.contains('coach')); return c ? plain(c.n.innerText || c.n.textContent).replace(/[.:]\s*$/, '').slice(0, 80) : ''; };
-  const stone = c => T(c === 1 ? 'stone-black' : 'stone-white');
-  const moveText = (n, m, num) => T('move', { num, stone: stone(m.c), point: m.i < 0 ? T('pass') : G.E.coord(n, m.i) });
+  const moveText = (n, m, num) => T('move', { num, point: m.i < 0 ? T('pass') : G.E.coord(n, m.i) });
   /* Your game's moves: those played and, after going back, the ones still ahead (redo). */
   const line = P => { const out = P.s.moves.slice(); for (let r = P.redo.length - 1; r >= 0; r--) out.push(...P.redo[r]); return out; };
-  function players(P) {
+  /* The column head for Black (c = 1) or White: "Black (you)", "White (KataGo)" or "White (rules engine)". */
+  function who(P, c) {
     const kata = window.GoKata && window.GoKata.ready();
-    const who = c => { const side = T((c === 1 ? 'black' : 'white') + (c === P.human && !P.both ? '-you' : '')); return c === P.human || P.both ? side : T(kata ? 'by-katago' : 'by-rules', { side }); };
-    return who(1) + ' · ' + who(2);
+    const side = T((c === 1 ? 'black' : 'white') + (c === P.human && !P.both ? '-you' : ''));
+    return c === P.human || P.both ? side : T(kata ? 'by-katago' : 'by-rules', { side });
   }
   /* The tree's node after the first k moves of `moves`, or null. */
   function nodeAt(tree, moves, k) {
@@ -49,7 +49,7 @@
 
   let chosen = new WeakMap(); /* a row's first message -> true (opened by a tap) or false (closed by a tap), until your next instruction */
   const chosenK = new Map(); /* the same for rows with nothing said, by board and move */
-  let busy = false, lastOpen = null, lastAsk = null;
+  let busy = false, lastOpen = null, lastAsk = null, seq = 0;
 
   function organise() {
     const now = box.querySelector(':scope > .now');
@@ -58,8 +58,11 @@
     const nodes = [];
     for (const c of [...now.children]) {
       if (c.classList.contains('mrow')) nodes.push(...c.querySelector(':scope > .mbody').children);
-      else if (!c.classList.contains('mnote')) nodes.push(c);
+      else if (!c.classList.contains('mnote') && !c.classList.contains('mcols')) nodes.push(c); /* our own notes and column heads are drawn afresh */
     }
+    /* The order things were said in: rearranging into rows changes the page's order, so each message keeps its first place. */
+    for (const n of nodes) if (n.dataset && n.dataset.seq == null) n.dataset.seq = ++seq;
+    nodes.sort((x, y) => (+(x.dataset && x.dataset.seq) || 0) - (+(y.dataset && y.dataset.seq) || 0));
     let stamp = null;
     const tail = [], msgs = [];
     const first = nodes.find(n => n.dataset && n.dataset.b != null);
@@ -97,56 +100,76 @@
     if (stamp) now.append(stamp);
     let firstOpen = null, nowRow = null;
     segs.forEach(seg => {
-      const rows = new Map();
       const full = own && seg === lastSeg && seg.b === 'game', all = full ? line(P) : null;
+      const ls = seg === lastSeg && p.b === seg.b ? p.s : null; /* the board this segment is on, for its moves' names */
+      const own2 = seg.b === 'game' && P && P.s, src = full ? all : ls ? ls.moves : own2 ? line(P) : null; /* your game while a lesson is open: its moves still named */
+      const n = full || own2 ? P.s.n : ls ? ls.n : 9;
+      /* Black and White on one row (Boon, 17 Dec 2026): a row starts with each Black move; a White move with no Black move
+         before it in its row (a handicap game starts with White) has an empty Black cell. Row 0 is the start. */
+      const pairOf = [0], cells = [];
+      if (src) src.forEach((m, q) => { const last = cells[cells.length - 1]; if (!last || m.c === 1 || last[1]) cells.push([null, null]); cells[cells.length - 1][m.c === 1 ? 0 : 1] = q + 1; pairOf.push(cells.length); });
+      const rowFor = k => (k <= 0 ? 0 : k < pairOf.length ? pairOf[k] : Math.ceil(k / 2) + (cells.length - Math.ceil((pairOf.length - 1) / 2)));
       /* A message said on another line of the game goes in the row where that line left this one (the + row). */
-      const rowOf = m => {
+      const kOf = m => {
         if (!full || m.p == null) return m.k;
         const pts = m.p ? m.p.split('.') : [];
         let q = 0;
         while (q < pts.length && all[q] && (all[q].i + 1).toString(36) === pts[q]) q++;
         return q;
       };
+      const rows = new Map();
       for (const m of seg.items) {
-        const r = rowOf(m);
+        const k = kOf(m), r = rowFor(k);
         if (!rows.has(r)) rows.set(r, []);
         rows.get(r).push(m);
-        if (r !== m.k) isOpen.delete(m.n); /* said on another line: it stays folded under the + */
+        if (k !== m.k) isOpen.delete(m.n); /* said on another line: it stays folded under the + */
       }
-      if (full) for (let k = 0; k <= all.length; k++) if (!rows.has(k)) rows.set(k, []);
-      const ls = seg === lastSeg && p.b === seg.b ? p.s : null; /* the board this segment is on, for its moves' names */
-      [...rows.keys()].sort((a, b) => a - b).forEach(k => {
-        const items = rows.get(k), row = document.createElement('div'), head = document.createElement('div'), body = document.createElement('div');
+      if (full) for (let r = 0; r <= cells.length; r++) if (!rows.has(r)) rows.set(r, []);
+      if (full) { /* the column heads: who plays Black and White */
+        const h = document.createElement('div');
+        h.className = 'mhead mcols';
+        for (const c of [1, 2]) h.append(Object.assign(document.createElement('span'), { className: 'ch', textContent: who(P, c) }));
+        h.append(document.createElement('span'));
+        now.append(h);
+      }
+      [...rows.keys()].sort((a, b) => a - b).forEach(r => {
+        const items = rows.get(r), row = document.createElement('div'), head = document.createElement('div'), body = document.createElement('div');
         row.className = 'mrow'; head.className = 'mhead'; body.className = 'mbody';
-        const mv = document.createElement('button');
-        mv.type = 'button'; mv.className = 'mv';
-        const own2 = seg.b === 'game' && P && P.s, src = full ? all : ls ? ls.moves : own2 ? line(P) : null, n = full || own2 ? P.s.n : ls ? ls.n : 9; /* your game while a lesson is open: its moves still named */
-        mv.textContent = k === 0 ? (full ? T('start') + ' · ' + players(P) : firstLine(items) || T('start'))
-          : src && src[k - 1] ? moveText(n, src[k - 1], k) : T('move-n', { num: k });
-        if (full) {
-          mv.title = k ? T('go-to', { count: k }) : T('go-start');
-          mv.addEventListener('click', e => { e.stopPropagation(); G.jumpTo(all.slice(0, k)); });
-          if (k > P.s.moves.length) row.classList.add('later');
-          if (k === P.s.moves.length) { row.classList.add('now'); nowRow = row; }
-        } else mv.disabled = true;
-        head.append(mv);
-        /* Branches: other moves tried after this one. */
-        const node = full && P.tree ? nodeAt(P.tree, all, k) : null, kids = node && node.k.length > 1 ? node.k : null;
-        if (kids) head.append(Object.assign(document.createElement('span'), { className: 'br', textContent: '+' }));
-        const has = items.length > 0 || !!kids;
-        const peek = Object.assign(document.createElement('span'), { className: 'mt', textContent: k === 0 ? '' : firstLine(items) });
-        const car = Object.assign(document.createElement('span'), { className: 'car', textContent: '' });
-        head.append(peek, car);
+        const ks = r === 0 ? [0] : cells[r - 1] ? cells[r - 1].filter(k => k) : [];
+        if (r === 0) {
+          head.append(Object.assign(document.createElement(full ? 'button' : 'span'), { className: 'mv start', textContent: full ? T('start') : firstLine(items) || T('start') }));
+          if (full) { head.firstChild.type = 'button'; head.firstChild.title = T('go-start'); head.firstChild.addEventListener('click', e => { e.stopPropagation(); G.jumpTo([]); }); }
+        } else for (const q of (cells[r - 1] || [null, null])) {
+          const cell = document.createElement(full && q ? 'button' : 'span');
+          cell.className = 'mv';
+          cell.textContent = q ? moveText(n, src[q - 1], q) : !src && r ? T('move-n', { num: r }) : '';
+          if (full && q) {
+            cell.type = 'button'; cell.title = T('go-to', { count: q });
+            cell.addEventListener('click', e => { e.stopPropagation(); G.jumpTo(all.slice(0, q)); });
+            if (q > P.s.moves.length) cell.classList.add('later');
+            if (q === P.s.moves.length) { cell.classList.add('now'); nowRow = row; }
+          }
+          head.append(cell);
+          if (!src) break;
+        }
+        if (!src && r) head.append(document.createElement('span'));
+        if (full && r === 0 && P.s.moves.length === 0) nowRow = row;
+        /* Branches: other moves tried after a move in this row (or at the start). */
+        const kids = [];
+        if (full && P.tree) for (const k of ks) { const node = nodeAt(P.tree, all, k); if (node && node.k.length > 1) kids.push({ k, list: node.k }); }
+        const has = items.length > 0 || kids.length > 0;
+        const icon = Object.assign(document.createElement('span'), { className: 'car' + (kids.length ? ' br' : '') });
+        head.append(icon);
         let openNow = items.filter(m => isOpen.has(m.n));
-        const pick = items.length ? chosen.get(items[0].n) : chosenK.get(seg.b + ':' + k);
+        const pick = items.length ? chosen.get(items[0].n) : chosenK.get(seg.b + ':' + r);
         const open = pick === undefined ? openNow.length > 0 : pick;
         if (pick !== undefined) openNow = [];
         for (const m of items) { m.n.classList.toggle('old', pick === undefined && !isOpen.has(m.n)); body.append(m.n); }
-        if (kids && open) {
+        if (kids.length && open) for (const { k, list: ch } of kids) {
           const list = document.createElement('div');
           list.className = 'branches';
-          list.append(Object.assign(document.createElement('div'), { className: 'bt', textContent: T('branches') }));
-          for (const c of kids) {
+          list.append(Object.assign(document.createElement('div'), { className: 'bt', textContent: T('branches', { num: k + 1 }) }));
+          for (const c of ch) {
             const b = document.createElement('button');
             const onLine = all[k] && all[k].i === c.i;
             b.type = 'button'; b.textContent = moveText(n, c, k + 1) + (onLine ? ' ' + T('this-line') : '');
@@ -161,10 +184,10 @@
         }
         row.classList.toggle('has', has);
         row.classList.toggle('open', open);
-        car.textContent = has ? (open ? '▾' : '▸') : '';
+        icon.textContent = kids.length ? '+' : has ? (open ? '▾' : '▸') : ''; /* once a row has branches, only the + (Boon) */
         if (has) head.addEventListener('click', () => {
           const o = !row.classList.contains('open');
-          if (items.length) chosen.set(items[0].n, o); else chosenK.set(seg.b + ':' + k, o);
+          if (items.length) chosen.set(items[0].n, o); else chosenK.set(seg.b + ':' + r, o);
           organise();
         });
         row.append(head, body);

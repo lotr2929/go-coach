@@ -24,7 +24,7 @@
     if (e.submitter && e.submitter.value === 'start') {
       settings.size = +chosen('size'); settings.colour = chosen('colour'); settings.level = chosen('level'); settings.handicap = +chosen('handicap');
       saveSettings();
-      G.newChatSession(); /* a new game is a new session: the chat so far moves into the history (chatlog.js) */
+      G.newChatSession(true); /* a new game is a new session, starting with the welcome (Boon, 17 Dec 2026): the chat so far moves into the history (chatlog.js) */
       setTimeout(startNewGame, 0);
     }
   });

@@ -139,7 +139,7 @@
     store(KEY.game, rec);
     $('#newDlg').close();
     if (G.kifu && G.kifu.on) G.exitKifu(true);
-    G.newChatSession(); /* a different game is a new session, as with New */
+    G.newChatSession(true); /* a different game is a new session, with the welcome, as with New */
     if (G.restoreGame()) toast(T('opened'));
   }
 

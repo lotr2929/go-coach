@@ -181,11 +181,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   the message row at the buttons' size (style.css). Stage 2 (the Moves panel, reactions, A to E off in Play mode, the computer's
   rank) and stage 3 (Learn by playing, the Basic course, the rules, the chat in sections) follow.
 - **The chat, move by move** (Boon, 17 Dec 2026; replaces the chat in sections and Play mode's moves panel): one panel that
-  works the same way all the time, Play or Coach mode, game, course, lesson or famous game. It lists the moves, one row each
-  ("12. ● D4"; tap the move to go back to it). What the coach said sits inside the row of the move it followed (what you ask
+  works the same way all the time, Play or Coach mode, game, course, lesson or famous game. It lists the moves, Black and White
+  on one row under a header ("Black (you) | White (KataGo)"; "12. D4"; tap a move to go back to it). What the coach said sits inside the row of the move it followed (what you ask
   between moves 12 and 13 is in row 12); such rows have ▸ and open with a tap. Only the answer to your latest instruction (a
   message or a move you play) shows; the rest folds, rows opened by hand too. The welcome shows once and folds into "Start".
-  A move where the game branches has +; open it for the moves tried there and tap one to follow it. Lessons and famous games
+  A row where the game branches has + instead of ▸; open it for the moves tried there and tap one to follow it. Every game
+  starts with the welcome (New, or a saved game opened), which says how the app works (welcome.md, Boon 17 Dec 2026). Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Waiting** (on the branch; on the artifact).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and

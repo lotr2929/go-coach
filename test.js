@@ -164,7 +164,7 @@ async function t(name, fn) {
     assert.strictEqual(ask('explore D4').arg, 48);
     assert.strictEqual(ask('teach me about ko').arg.id, 'ko');
     assert.strictEqual(ask('back to the game').action, 'exit');
-    assert(!/hint/i.test(ask('help').text) && !/analyse/i.test(ask('help').text), 'help must not list everything');
+    assert.strictEqual(ask('help').text, C.INTRO, 'help shows the welcome, which explains how the app works (Boon, 17 Dec 2026)');
     assert(/Why the first move usually goes in a corner/.test(ask('Explain the first move in more detail').text));
     assert(/corner/.test(ask("what's the first move?").text));
     assert(/Atari is a warning/.test(C.reply('tell me more', { n: 9, topic: 'atari' }).text));
