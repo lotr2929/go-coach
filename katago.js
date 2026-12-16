@@ -1,5 +1,5 @@
 /* Go Coach — KataGo on the player's device (Boon, 16 Dec 2026: Go Coach moves to KataGo; the rules-based app lives on as
-   Coach2Go). KataGo's g170 b10c128 network (public domain, CC0), converted to ONNX (tools/katago/to-onnx.py --fp16), run by
+   Coach2Go). KataGo's g170 b10c128 network (public domain, CC0), converted to ONNX (tools/katago/to-onnx.py --fp16; kept as base64 text), run by
    ONNX Runtime Web 1.22.0 (MIT licence, Microsoft) in a Web Worker, so the page never waits on it. The files are in katago/
    (about 17 MB, downloaded once from Go Coach's own site and kept by the service worker; nothing about the player is sent).
    The network's inputs come from kataboard.js and its search from katasearch.js.
@@ -14,7 +14,12 @@
     const K = self.GoKataBoard, S = self.GoKataSearch, ort = self.ort;
     ort.env.wasm.numThreads = 1; /* one core: four were no faster on Boon's phone (16 Dec 2026), and need special headers */
     ort.env.wasm.wasmPaths = new URL('katago/', self.location.href).href;
-    const session = ort.InferenceSession.create(new URL('katago/b10c128.onnx', self.location.href).href, { executionProviders: ['wasm'] });
+    /* The network is kept as base64 text (katago/b10c128.onnx.txt): the claude.ai artifact (the board) cannot serve .onnx
+       files, and both copies use the same files. The site compresses text, so the download is about the network's own size. */
+    const session = fetch(new URL('katago/b10c128.onnx.txt', self.location.href).href)
+      .then(r => { if (!r.ok) throw new Error('network file ' + r.status); return r.text(); })
+      .then(t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; })
+      .then(bytes => ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] }));
     /* The network on one position: policy (probabilities over legal moves; index n * n is a pass), value (the player to move's
        chance of winning), lead (points ahead, for the player to move), ownership (+1 the player to move's, -1 the opponent's). */
     async function evaluate(pos, root) {

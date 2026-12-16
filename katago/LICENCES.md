@@ -2,8 +2,8 @@
 
 Used by katago.js (Go Coach plays with KataGo on the player's own device; Boon, 16 Dec 2026).
 
-- **b10c128.onnx**: KataGo's network g170e-b10c128-s1141046784-d204142634 (from https://katagoarchive.org/g170/neuralnets/),
-  converted by tools/katago/to-onnx.py --fp16. KataGo's g170 networks are released into the public domain (CC0).
+- **b10c128.onnx.txt** (the ONNX file as base64 text, since the claude.ai board cannot serve .onnx files): KataGo's network g170e-b10c128-s1141046784-d204142634 (from https://katagoarchive.org/g170/neuralnets/),
+  converted by tools/katago/to-onnx.py --fp16, then `base64 -w0 b10c128.onnx > b10c128.onnx.txt`. KataGo's g170 networks are released into the public domain (CC0).
 - **ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm**: ONNX Runtime Web 1.22.0
   (npm package onnxruntime-web), under the MIT licence:
 

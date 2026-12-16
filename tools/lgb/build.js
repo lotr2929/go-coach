@@ -1,6 +1,6 @@
 /* Builds the Live Go Board: a copy of Go Coach, published as Boon's private claude.ai page, with Claude as the coach
    (Boon, 28 Nov 2026; see docs/overview.md). Never loaded by the app. Usage: node tools/lgb/build.js <output folder>
-   It copies the app's scripts, style, logo, famous games, lessons, puzzles and pages, makes the page from index.html
+   It copies the app's scripts, style, logo, famous games, lessons, puzzles, pages and KataGo's files (katago/), makes the page from index.html
    (without its <head>, which claude.ai provides) and adds the board-only files: tools/lgb/lgb.js, the bridge to Claude,
    refresh.js (the ↻ button), boardlog.js (the board log) and boardkeep.js (keeps the board's history between visits). A trial being tried goes in tools/lgb too, and is added to TRIALS
    below until it is built into Go Coach (the Basic course and the other trials of 13-14 Dec 2026 were built in on 14 Dec).
@@ -19,7 +19,7 @@ const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }
 fs.rmSync(out, { recursive: true, force: true });
 const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+\.css)">/g)].map(m => m[1]);
 [...scripts, ...sheets, 'logo-mark.svg'].forEach(copy);
-['kifu', 'lessons', 'puzzles', 'docs/text/en/pages'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
+['kifu', 'lessons', 'puzzles', 'docs/text/en/pages', 'katago'].forEach(d => walk(d).filter(f => !f.endsWith('README.md')).forEach(copy));
 const BOARD = ['lgb.js', 'refresh.js', 'boarddrive.js', 'boardlog.js', 'boardkeep.js', 'boardstatus.js'], TRIALS = []; /* TRIALS: files being tried, loaded after the app */
 [...BOARD, ...TRIALS].forEach(f => fs.copyFileSync(path.join(__dirname, f), path.join(out, f)));
 /* "Board updated <date, time>" (Boon's time, Perth) under the title, so Boon can see after ↻ that he has the latest board

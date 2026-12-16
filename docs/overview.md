@@ -379,9 +379,9 @@ grade come back. ↻ Refresh does not put the copy back.
   `tools/katago/check-kataboard.py`), `katasearch.js` (KataGo-style tree search guided by the network), `katago.js` (runs it in a
   Web Worker with ONNX Runtime Web; the computer's move at a rank: 64 positions looked at for the strongest, 1 for the weakest,
   more freedom to pick other moves at weaker ranks; falls back to the rules-based engine until KataGo has loaded or if it fails).
-  Files in `katago/` (17 MB; licences in katago/LICENCES.md), kept by sw.js in their own cache so updates do not download them
+  Files in `katago/` (19 MB; the network as base64 text, b10c128.onnx.txt, because the artifact cannot serve .onnx; licences in katago/LICENCES.md), kept by sw.js in their own cache so updates do not download them
   again. Coach, Hint and analysis still use the rules-based engine. The ranks are not yet measured against KataGo's human-style
-  model, so they are estimates. **Waiting** (PR #108).
+  model, so they are estimates. **On the artifact** (16 Dec 2026, 11:01 pm); **Waiting** for the website (PR #108).
 
 ## Work waiting in pull requests (1 Dec 2026)
 
