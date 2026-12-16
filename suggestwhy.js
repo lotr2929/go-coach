@@ -56,7 +56,7 @@
   }
 
   /* One line for each move in `moves` (A first), for `color` to play, written for `viewer`.
-     Returns the lines, or null if cancelled. opts: { ms (play-out time per move), cancelled }. */
+     Returns the lines, or null if cancelled. opts: { ms (play-out time per move), cancelled, before, gains, must ('save' or 'capture': A was put first by that rule) }. */
   async function lines(E, s, moves, color, viewer, opts) {
     opts = opts || {};
     viewer = viewer || color;
@@ -85,7 +85,7 @@
           parts.push(Math.abs(p) < 1 ? T('best-even') : p > 0 ? T('best-ahead', { points: p, whose: whose(color) }) : T('best-behind', { points: -p, other: whose(3 - color) }));
         } else {
           const gap = sg * (a.diff - r.diff);
-          if (gap < -2) parts.push(T('more', { points: Math.round(-gap) }));
+          if (gap < -2) parts.push(T(opts.must ? 'more-' + opts.must : 'more', { points: Math.round(-gap) })); /* A put first by a rule (coaching.js) */
           else if (gap < 2) parts.push(T('same'));
           else {
             const z = new Float32Array(9);

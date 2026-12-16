@@ -45,7 +45,10 @@
     if (!q.length) return;
     if (!isOn()) { q = []; return; }
     if (!navigator.onLine) return schedule(10000);
-    const batch = q.splice(0, 40);
+    /* A keepalive send may carry at most 64 KB, and messages are kept whole: a batch stops at 40 events or about 48 KB. */
+    let n = 0, size = 0;
+    while (n < q.length && n < 40 && (n === 0 || size + JSON.stringify(q[n]).length < 48000)) size += JSON.stringify(q[n++]).length;
+    const batch = q.splice(0, n);
     fetch(URL_, {
       method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', apikey: KEY_, Prefer: 'return=minimal' },
@@ -104,14 +107,20 @@
   const chatBox = document.querySelector('#chat .chatLog');
   if (chatBox) {
     /* chatlog.js lists what you typed (.msg.user) and the coach's messages (.msg.coach) one after another. The history (.past) is
-       only earlier sessions shown again, so it is not logged twice. */
+       only earlier sessions shown again, so it is not logged twice. chatsections.js moves every message into its section after
+       each click, which the page reports as added again: each message is logged once only (Boon, 16 Dec 2026: the log showed one
+       game ten times). The whole text is kept (it was cut at 700 characters); LONG only guards against a runaway message. */
+    const LONG = 12000;
+    const seen = new WeakSet();
     const parts = n => (n.matches('.msg') ? [n] : [...n.querySelectorAll('.msg')]);
     new MutationObserver(list => {
       for (const m of list) for (const node of m.addedNodes) {
         if (!node.classList || node.closest('.past') || node.classList.contains('past')) continue;
         for (const n of parts(node)) {
+          if (seen.has(n)) continue;
+          seen.add(n);
           const who = n.classList.contains('user') ? 'user' : 'coach';
-          log('chat', { who, menu: n.classList.contains('menu'), text: (n.textContent || '').trim().slice(0, 700) });
+          log('chat', { who, menu: n.classList.contains('menu'), text: (n.textContent || '').trim().slice(0, LONG) });
         }
       }
     }).observe(chatBox, { childList: true, subtree: true });
