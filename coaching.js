@@ -131,7 +131,7 @@
      comment on the learner's next move, but no suggestions are said or lettered on the board. */
   async function analyse(auto, quiet, times) {
     const s0 = Play.s;
-    if (!s0 || Play.thinking || Play.phase !== 'play' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
+    if (!s0 || Play.thinking || Play.phase !== 'play' || G.boardMode()) return;
     const s = E.clone(s0), tok = ++Play.token, plain = !auto && !quiet; /* Analyse never lists A to E: Hint does (Boon, 15 Dec 2026) */
     Play.helped = true; /* Analyse or Coach mode: the game no longer counts towards the grade (grade.js) */
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
@@ -231,7 +231,7 @@
 
   async function review() {
     const full = Play.s;
-    if (!full || Play.thinking || Play.phase === 'setup' || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return;
+    if (!full || Play.thinking || Play.phase === 'setup' || G.boardMode()) return;
     const tot = full.moves.length, n = full.n;
     if (!tot) return say(T('nothing-to-review'));
     wakeCoach();
@@ -332,7 +332,7 @@
   }
   function paintPos() {
     /* Silent Play mode (play.js playSilent) shows no estimate, as in a normal game of Go. */
-    const el = $('#posInfo'), busy = !Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on);
+    const el = $('#posInfo'), busy = !Play.s || Play.phase !== 'play' || G.playSilent() || G.boardMode();
     /* An empty board shows White's komi itself, as the lessons do (lessonscore.js); the estimate starts with the first stone (Boon, 14 Dec 2026). */
     if (!busy && !Play.s.board.some(x => x)) {
       const k = Play.s.komi, n = Play.s.n, p = Math.round(100 / (1 + Math.exp(k / (n <= 9 ? 4 : n <= 13 ? 7 : 10))));

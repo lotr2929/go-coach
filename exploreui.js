@@ -30,7 +30,7 @@
   function startExploring(idx) {
     if (Play.thinking) { G.say(window.GoText.T('app.busy-thinking')); return; }
     if (!Play.s || Play.phase !== 'play') { G.say(window.GoText.T('explore.in-progress')); return; }
-    if ((G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.kifu && G.kifu.on) || session.on) { G.say(window.GoText.T('explore.finish-first')); return; }
+    if (G.boardMode()) { G.say(window.GoText.T('explore.finish-first')); return; }
     if (G.wakeCoach) G.wakeCoach(); /* the coach walks you through it: Coach mode (coaching.js) */
     if (session.start(Play.s, idx)) G.setChips(CHIPS);
   }
@@ -48,7 +48,7 @@
   async function showMe() {
     if (Play.thinking) { G.say(window.GoText.T('app.busy-thinking')); return; }
     if (!Play.s || Play.phase !== 'play') { G.say(TT('in-progress')); return; }
-    if ((G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.kifu && G.kifu.on) || session.on) { G.say(TT('finish-first')); return; }
+    if (G.boardMode()) { G.say(TT('finish-first')); return; }
     const mine = ++showTok, s = Play.s;
     G.say(TT('show-me-start'));
     const res = await E.chooseMove(E.clone(s), s.turn, { level: G.coachLevel(), cancelled: () => mine !== showTok });

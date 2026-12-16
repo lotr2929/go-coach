@@ -16,7 +16,7 @@
   function start() {
     if (!Play.s) return;
     if (S.on) return G.say(T('already'));
-    if ((G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on)) return G.say(T('finish-first'));
+    if (G.boardMode()) return G.say(T('finish-first')); /* Set up itself was ruled out just above */
     Play.token++; Play.thinking = false; Play.pending = -1; Play.hint = []; /* stops the computer if it was thinking */
     Object.assign(S, { on: true, n: Play.s.n, board: Play.s.board.slice(), colour: 1, turn: Play.s.turn, sel: -1, phase: Play.phase });
     Play.phase = 'setup'; /* the game's own help, analysis and moves wait while you set up */

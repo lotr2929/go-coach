@@ -15,8 +15,7 @@
   /* A game against the computer, the guided first game too: no other mode has the board (the modes renderPlay hands it to). */
   function ownGame() {
     const P = G.Play;
-    return !!(P && P.s) && !(G.Lesson && G.Lesson.on) && !(G.teaching && G.teaching.on) &&
-      !(G.exploring && G.exploring.on) && !(G.kifu && G.kifu.on) && !(G.setupOn && G.setupOn());
+    return !!(P && P.s) && !G.boardMode();
   }
 
   /* The whole line of play: the moves on the board, then any taken back (Undo or a tap here), which Redo can bring back.

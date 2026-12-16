@@ -20,7 +20,7 @@
   /* A lesson (not a puzzle) has the same board as Coach mode: Territory and Shapes work on the lesson's position (Boon, 14 Dec 2026). */
   const lessonOn = () => !!(G.Lesson && G.Lesson.on && G.Lesson.s && !(G.isPuzzle && G.isPuzzle()));
   const live = () => (kifuOn() ? G.kifu.state() : lessonOn() ? G.Lesson.s : Play.s);
-  const idle = () => !kifuOn() && !lessonOn() && (!Play.s || Play.phase !== 'play' || G.playSilent() || (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on));
+  const idle = () => !kifuOn() && !lessonOn() && (!Play.s || Play.phase !== 'play' || G.playSilent() || !!G.boardMode());
 
   /* The scores to draw, or null when the map is off or does not apply. */
   function own() {

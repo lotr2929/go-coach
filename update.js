@@ -14,7 +14,7 @@
   const btn = $('#btnUpdate'), ver = $('#verText'), stamp = $('#verStamp');
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') { if (btn) btn.hidden = true; return; }
 
-  const busy = () => (G.Lesson && G.Lesson.on) || (G.teaching && G.teaching.on) || (G.exploring && G.exploring.on) || (G.kifu && G.kifu.on) || (G.setupOn && G.setupOn()) || (G.pageOpen && G.pageOpen());
+  const busy = () => !!G.boardMode() || (G.pageOpen && G.pageOpen());
   let hadController = !!navigator.serviceWorker.controller, reloading = false;
   const KEEP = 'gocoach.reloadGame';
   const reload = () => {

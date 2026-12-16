@@ -337,6 +337,16 @@ the app keeps under 'gocoach.' to the board's database (`keep/state`) a few seco
 At open it puts the copy back and reloads once, signed in as "board" (or the name signed in), so the game, chat, lessons and
 grade come back. ↻ Refresh does not put the copy back.
 
+## Code health
+
+- **One list of board modes** (16 Dec 2026): `G.boardMode()` in `util.js` says which mode has the board (lesson, teaching,
+  exploring, famous game, Set up) or null for your own game. The checks in coaching.js, terr.js, shapesui.js, coachreact.js,
+  computer.js, movespanel.js, setup.js, exploreui.js, update.js, welcomeui.js and chat.js use it (CLAUDE.md rule 4). **Waiting**
+  (on the branch; on the artifact).
+- Planned next, one branch each (Boon agreed 16 Dec 2026): remove unused code (13 unused shared functions, shims for copies from
+  before 15 Dec, `_retired`); split files near 500 lines (engine.js, style.css, test.js, play.js); a browser walk-through test of
+  every mode.
+
 ## Work waiting in pull requests (1 Dec 2026)
 
 Each needs Boon's decision: try it, merge it, or drop it.
