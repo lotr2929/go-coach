@@ -80,7 +80,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 ## The game against the computer
 
-- **Rules and scoring**: `engine.js` (rules, captures, ko, area scoring with dead stones, SGF of the game).
+- **Rules and scoring**: `engine.js` (rules, captures, ko, area scoring, SGF of the game) and `engineanalysis.js` (the
+  territory map, ranking moves for Analyse and Hint, dead stones at the end; it adds itself to GoEngine).
 - **Choosing the rules by typing** (Boon, 1 Dec 2026): "What rules are we using?" lists the rules in force and six to tap
   (Chinese, Japanese, Korean, AGA, Ing, New Zealand); "Use Japanese rules" (or "Japanese rules", "Play by ...") changes them at
   once, mid-game too. "Rules" alone also shows the rules in force and how to change them (the teacher stays on
@@ -95,7 +96,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   your grade): `computerrank.js` (Settings > Computer). **Waiting** (on the branch; on the artifact).
 - **Resigning and passing**: the computer resigns when clearly lost and passes first when nothing is left (`endgame.js`).
   **Live.**
-- **Playing**: `play.js` (new game box, turns, undo and redo, hints, scoring, result), `movetree.js` (every move as a dot; tap
+- **Playing**: `play.js` (turns, undo and redo, hints, scoring, result), `newgame.js` (the New game box), `movetree.js` (every move as a dot; tap
   to go back), `boardbar.js` (the undo and redo triangles under the board), `setup.js` (Set up: place stones by hand),
   `board.js` (drawing the board and taps). **Live.**
 - **Board sizes**: 9×9, 13×13, 19×19, with handicap. **Live.**
@@ -276,7 +277,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 ## Look, screen and wording
 
-- `style.css` (all colours as tokens at the top; light and dark), `fontsize.js` (Settings > Text size), `pagetext.js` and
+- `style.css` (all colours as tokens at the top; light and dark) and `features.css` (its second half: tour, chat history,
+  boxes, modes, layout; loaded straight after style.css, order matters), `fontsize.js` (Settings > Text size), `pagetext.js` and
   `text.js` (the wording), `index.html`. Design: calm and light, square corners, no borders, buttons as plain words. **Live.**
 - **Board side** (`boardside.js`): with the screen on its side, the chat is on the left and the board on the right (Boon,
   14 Dec 2026); Settings > Board > "Swap board and chat" puts the board on the left, remembered on the device. The full-screen
@@ -343,9 +345,12 @@ grade come back. ↻ Refresh does not put the copy back.
   **Live.**
 - **Unused code removed** (16 Dec 2026): 13 shared functions nobody called, the never-read `suggest` setting, and the `_retired`
   folder (old copies are in git history). Kept on purpose: chatlog.js's two conversions of chats saved by older versions, so
-  players' saved chats still load. **Waiting** (on the branch; on the artifact).
-- Next, one branch each: split files near 500 lines (engine.js, style.css, test.js, play.js); a browser walk-through test of
-  every mode.
+  players' saved chats still load. **Live.**
+- **Big files split** (16 Dec 2026): engine.js 499 to 391 lines (analysis to `engineanalysis.js`), play.js 456 to 415 (New game
+  box to `newgame.js`), style.css 490 to 233 (second half to `features.css`), test.js 480 to 281 (`test-kifu.js`,
+  `test-teach.js`). text-data.js is longer, but it is built by make-text.js and never edited by hand. **Waiting** (on the
+  branch; on the artifact).
+- Next: a browser walk-through test of every mode.
 
 ## Work waiting in pull requests (1 Dec 2026)
 
