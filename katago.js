@@ -77,10 +77,11 @@
   }
   /* The coach's analysis with KataGo (coaching.js strongAnalysis), in the shape the rules engine's analysis has: moves the
      search looked at enough, most visited first ({ move, winrate, visits }), and ownership and lead turned to Black's side
-     (own +1 Black's, diff Black's points ahead), as search.js gives them. About 25 positions a second on a phone (b10, 16 Dec
-     2026), so `ms` sets the number of positions. Null if KataGo is not ready or failed: the rules engine analyses instead. */
+     (own +1 Black's, diff Black's points ahead), as search.js gives them. `ms` (the rules engine's time) sets the number of
+     positions, 8 to 32: the coach always asks for 6 s (engine.js coachLevel 'expert'), which was 150 positions and over 10 s
+     on Boon's phone (16 Dec 2026); 32 is about 2 s there and already far stronger than the rules engine. Null if KataGo is not ready or failed: the rules engine analyses instead. */
   async function analyse(s, ms) {
-    const visits = Math.max(8, Math.round(ms / 40)), r = await think(s, visits);
+    const visits = Math.min(32, Math.max(8, Math.round(ms / 150))), r = await think(s, visits);
     if (!r) return null;
     const sign = s.turn === 1 ? 1 : -1, own = Float32Array.from(r.ownership, v => v * sign);
     return { moves: r.moves.filter(m => m.visits > 0), own, diff: r.lead * sign, sims: visits };
