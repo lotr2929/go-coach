@@ -185,7 +185,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (Boon, 16 Dec 2026): the app, playing a game (the mode button says how to switch and what changes) and the coach's buttons
   (Hint, Analyse, score bar, Territory, Shapes; the tour switches to Coach mode quietly for this part and back at the end).
   "tour" or 5 offers the whole tour or one part; "app tour", "play tour", "coach tour" go straight to a part. The Coach's first
-  line in Coach mode points to "coach tour". **Waiting** (this part, on the branch).
+  line in Coach mode points to "coach tour". **Waiting** (this part, on the branch; on the artifact).
 - **The moves panel**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go
   to a move); sending a message or Analyse brings the chat back. `movespanel.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
 
