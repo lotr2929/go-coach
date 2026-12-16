@@ -76,6 +76,9 @@ You ({colour}) {mine}, {other} {theirs}. Prisoners: you {mycaps}, {other} {their
 ## best
 {player} to play; the best move wins about {pct}% of the random games I play out.
 
+## best-katago
+{player} to play; KataGo gives the best move about a {pct}% chance of winning.
+
 ## suggestion
 {letter}. {point} · {pct}%: {what}
 

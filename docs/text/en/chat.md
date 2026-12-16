@@ -60,3 +60,9 @@ It could not be sent just now. Check your connection, or write it in the envelop
 
 ## unanswered-declined
 All right. Ask me something else whenever you like.
+
+## by-katago
+Coach (KataGo b10)
+
+## by-rules
+Coach (rules engine)

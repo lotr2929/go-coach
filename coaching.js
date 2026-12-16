@@ -58,7 +58,7 @@
   function standing(s, res) {
     let t = T('ahead', { side: colourName(res.diff > 0 ? 1 : 2), points: Math.abs(res.diff).toFixed(1) });
     const best = res.moves[0];
-    if (best) t += ' ' + T('best', { player: colourName(s.turn), pct: pct(best.wr) });
+    if (best) t += ' ' + T(res.kata ? 'best-katago' : 'best', { player: colourName(s.turn), pct: pct(best.wr) });
     return t;
   }
   function suggestions(s, res) {
@@ -137,13 +137,14 @@
     return best;
   }
   async function strongAnalysis(s, ms, cancelled, times) {
-    const S = window.GoSearch;
-    const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
+    const S = window.GoSearch, k = await window.GoKata.analyse(s, ms); /* KataGo once it has loaded (katago.js) */
+    if (cancelled()) return null;
+    const r = k || await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
     if (!r || cancelled()) return null;
-    const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
+    const o = k || await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
-    let moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
+    let moves = top.filter(m => m.visits >= Math.max(k ? 2 : 10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
     moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
     /* A big capture and a rescue from atari are always listed; the one with more stones at stake goes first. */
     /* must and stones let the verdict on the player's move say what a move elsewhere missed (verdictFor). */
@@ -152,7 +153,7 @@
     if (cap >= 0) lead.push({ move: cap, wr, v: 0, must: 'capture', stones: E.tryPlay(E.geom(s.n), s.board, cap, s.turn, s.ko).captured });
     if (save.move >= 0 && save.move !== cap) lead[save.size > (lead[0] ? lead[0].stones.length : 0) ? 'unshift' : 'push']({ move: save.move, wr, v: 0, must: 'save', stones: save.stones });
     moves = lead.concat(moves.filter(m => !lead.some(x => x.move === m.move))).slice(0, 5);
-    return { moves, own: o.own, diff: o.diff, sims: r.sims };
+    return { moves, own: o.own, diff: o.diff, sims: r.sims, kata: !!k }; /* kata: KataGo's analysis */
   }
 
   /* quiet: Coach mode with "No suggestions". The position is still analysed, so the coach can
@@ -229,7 +230,8 @@
       const stones = (best.stones || []).map(i => E.coord(n, i)).join(', ');
       if (stones) return section(T('h.your-move'), T('missed-' + best.must, { point: E.coord(n, idx), best: E.coord(n, best.move), stones }));
     }
-    if (idx !== best.move && (!pl || best.wr - pl.wr >= .02)) whyBetter(prev.s, best.move, idx);
+    /* The evidence plays both moves out with the rules engine's quick games, so it follows only the rules engine's analysis. */
+    if (!res.kata && idx !== best.move && (!pl || best.wr - pl.wr >= .02)) whyBetter(prev.s, best.move, idx);
     if (!pl) return section(T('h.your-move'), T('not-top', { point: E.coord(n, idx), best: E.coord(n, best.move), pct: pct(best.wr) }));
     const loss = best.wr - pl.wr;
     if (idx === best.move || loss < .02) return section(T('h.your-move'), T('good', { point: E.coord(n, idx), pct: pct(pl.wr) }));

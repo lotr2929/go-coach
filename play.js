@@ -218,6 +218,8 @@
     /* Back on a line already played (Boon, 28 Nov 2026): the computer plays the same move again, so the line ahead is kept. */
     const next = ahead(), again = next.length > 0 && next[0].c === s.turn;
     Play.thinking = true; renderPlay();
+    await new Promise(r => setTimeout(r, 0)); /* what follows the player's move (learnplay.js) is said before the computer's reply */
+    if (tok !== Play.token) return;
     const cancelled = () => tok !== Play.token, rank = /^\d+k$/.test(Play.level) ? parseInt(Play.level, 10) : null; /* old games: easy, medium, hard */
     const lesson = G.learnMove ? G.learnMove(s) : null; /* Learn by playing sets up its lessons with its own moves (learnplay.js) */
     const res = again ? { move: next[0].i, note: window.GoText.T('engine.nothing-left') } : lesson ? { move: lesson, note: '' }

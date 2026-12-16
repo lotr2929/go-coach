@@ -5,6 +5,7 @@
    The network's inputs come from kataboard.js and its search from katasearch.js.
    This one file is both the page's helper (window.GoKata) and the worker's script, as parallel.js is.
    The computer's move: GoKata.choose (play.js), at a rank as before (rank.js gives the strength setting x for the rank).
+   The coach's analysis in a game: GoKata.analyse (coaching.js).
    Until KataGo has loaded, or where it cannot run, the computer plays with the rules-based engine as before (rank.js). */
 (function () {
   'use strict';
@@ -73,6 +74,16 @@
       worker.postMessage({ id, pos, visits });
     });
   }
+  /* The coach's analysis with KataGo (coaching.js strongAnalysis), in the shape the rules engine's analysis has: moves the
+     search looked at enough, most visited first ({ move, winrate, visits }), and ownership and lead turned to Black's side
+     (own +1 Black's, diff Black's points ahead), as search.js gives them. About 25 positions a second on a phone (b10, 16 Dec
+     2026), so `ms` sets the number of positions. Null if KataGo is not ready or failed: the rules engine analyses instead. */
+  async function analyse(s, ms) {
+    const visits = Math.max(24, Math.round(ms / 40)), r = await think(s, visits);
+    if (!r) return null;
+    const sign = s.turn === 1 ? 1 : -1, own = Float32Array.from(r.ownership, v => v * sign);
+    return { moves: r.moves.filter(m => m.visits > 0), own, diff: r.lead * sign, sims: visits };
+  }
   /* Picks from `list` in proportion to weight(item). */
   function weighted(list, weight) {
     const w = list.map(weight), total = w.reduce((a, b) => a + b, 0);
@@ -113,5 +124,5 @@
 
   /* Load KataGo a moment after the app opens, so the first game's moves can use it. */
   if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(start, 2000));
-  window.GoKata = { choose, think, start, status: () => state };
+  window.GoKata = { choose, think, analyse, start, status: () => state };
 })();
