@@ -16,11 +16,14 @@
 
   const busy = () => !!G.boardMode() || (G.pageOpen && G.pageOpen());
   let hadController = !!navigator.serviceWorker.controller, reloading = false;
-  const KEEP = 'gocoach.reloadGame';
+  const KEEP = 'gocoach.reloadGame', CHAT = 'gocoach.reloadChat'; /* the chat follows the game (chatlog.js) */
   const reload = () => {
     if (reloading) return;
     reloading = true;
-    try { const P = G.Play; if (P && P.s && P.s.moves.length) sessionStorage.setItem(KEEP, JSON.stringify(G.gameRecord())); } catch (e) { /* nothing kept */ }
+    try {
+      const P = G.Play;
+      if (P && P.s && P.s.moves.length) { sessionStorage.setItem(KEEP, JSON.stringify(G.gameRecord())); sessionStorage.setItem(CHAT, JSON.stringify(G.load(G.KEY.chat, null))); }
+    } catch (e) { /* nothing kept */ }
     location.reload();
   };
   try { /* straight after one of our reloads: the game comes back */

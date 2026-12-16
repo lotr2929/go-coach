@@ -12,7 +12,11 @@
      sessionStorage and put back straight after. */
   const KEEP = 'lgb.refreshGame', G = window.GC;
   b.addEventListener('click', () => {
-    try { const P = G.Play; if (P && P.s && P.s.moves.length) sessionStorage.setItem(KEEP, JSON.stringify(G.gameRecord())); } catch (e) { /* nothing kept */ }
+    try {
+      const P = G.Play;
+      /* The chat follows the game: chatlog.js picks it up from gocoach.reloadChat (Boon, 17 Dec 2026). */
+      if (P && P.s && P.s.moves.length) { sessionStorage.setItem(KEEP, JSON.stringify(G.gameRecord())); sessionStorage.setItem('gocoach.reloadChat', JSON.stringify(G.load(G.KEY.chat, null))); }
+    } catch (e) { /* nothing kept */ }
     location.reload();
   });
   gear.before(b);

@@ -206,8 +206,14 @@
 
   /* ---------- start ---------- */
   /* Every time the app opens the chat starts new, with the welcome; the last session goes into the history (Boon, 27 Nov 2026).
-     Straight after signing in (account.js) the chat carries on where it was. */
-  if (!(window.GoAccount.justSignedIn() && cur.log.length)) {
+     Straight after signing in (account.js) the chat carries on where it was, and so it does after a reload that keeps the game
+     (Boon, 17 Dec 2026: after ↻ the game came back but the chat showed the welcome): update.js, and the board's ↻, keep the
+     chat in sessionStorage under CARRY for the reload, as they keep the game. */
+  const CARRY = 'gocoach.reloadChat';
+  let carried = null;
+  try { carried = JSON.parse(sessionStorage.getItem(CARRY) || 'null'); sessionStorage.removeItem(CARRY); } catch (e) { carried = null; }
+  if (carried && Array.isArray(carried.log)) cur = { start: carried.start || Date.now(), last: Date.now(), log: carried.log.map(freshen) };
+  else if (!(window.GoAccount.justSignedIn() && cur.log.length)) {
     archive();
     cur = { start: Date.now(), last: Date.now(), log: [{ who: 'coach', text: C.INTRO }] };
   }
