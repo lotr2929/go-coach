@@ -243,6 +243,13 @@ body:not(.touring) .tourShade, body:not(.touring) .tourRing, body:not(.touring) 
 .tourBar { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
 .tourBar button { padding: 3px 8px; min-width: 36px; }
 .tourCount { flex: 1; color: var(--mute); font-size: .85rem; }
+.tourPart { color: var(--mute); font-size: .85rem; margin-bottom: 4px; }
+/* "tour": the choice of the whole tour or one part, with no ring and the whole screen darkened */
+body.tourChoosing .tourRing { display: none; }
+body.tourChoosing .tourShade { background: rgba(0,0,0,.55); }
+.tourChoices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.tourChoices button { text-align: left; padding: 8px 12px; }
+body.tourChoosing .tourBar { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { .tourRing { transition: none; } }
 /* Press and hold on a button shows its tip (tour.js), so the phone's own text-selection menu is kept out of the way. */
 button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

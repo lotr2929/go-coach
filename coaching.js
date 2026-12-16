@@ -369,13 +369,13 @@
   /* Switching to Coach mode is quiet (Boon, 30 Nov 2026): the first time in a session the coach says one short line and points
      to Teach me; after that nothing is said and nothing is analysed until the next turn. */
   let coachToldOnce = false;
-  function setMode(mode) {
+  function setMode(mode, quiet) { /* quiet: nothing said (the tour's switches, which keep the Coach's introduction for later) */
     settings.mode = mode; saveSettings(); renderPlay();
     if (mode === 'coach') {
-      if (!coachToldOnce) { coachToldOnce = true; say(T('coach-mode')); }
+      if (!coachToldOnce && !quiet) { coachToldOnce = true; say(T('coach-mode')); }
       refreshEstimate();
       if (G.mapTerritory) G.mapTerritory();
-    } else say(T('play-mode'));
+    } else if (!quiet) say(T('play-mode'));
   }
   /* Suggestions (Boon, 1 Dec 2026): Coach mode starts without them and advises on your own moves. "Show suggestions" switches
      to Coach mode with suggestions (there is no Play mode with suggestions); "Stop suggestions" turns them off again. */
@@ -409,5 +409,5 @@
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach, wakeCoach, hintBusy: () => hinting });
+  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, anaOwn: own, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, suggestWord, setSuggest, toCoach, wakeCoach, setCoachMode: setMode, hintBusy: () => hinting });
 })();

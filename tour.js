@@ -10,28 +10,35 @@
 
   /* sel: one selector, or several to highlight together. hover: false where a tip would get in the way.
      key: the step's name in docs/text/en/tour.md, which holds its title (key.title) and explanation (key.text). */
+  /* The tour is in three parts (Boon, 16 Dec 2026): the app, playing a game, and the coach's buttons. "tour" offers the
+     whole tour or one part; "app tour", "play tour" and "coach tour" go straight to a part. */
+  const PARTS = ['app', 'play', 'coach'];
   const STEPS = [
-    { key: 'title', sel: '.titleBox' },
-    { key: 'flag', sel: '#btnFlag' },
-    { key: 'settings', sel: '#btnSettings' },
-    { key: 'whoturn', sel: '#whoTurn' },
-    { key: 'ahead', sel: '#posInfo' },
-    { key: 'prisoners', sel: '#capsInfo' },
-    { key: 'board', sel: '.boardWrap', hover: false },
-    { key: 'arrows', sel: ['#btnUndoArrow', '#btnRedoArrow'] },
-    { key: 'shapes', sel: '#btnShapes' },
-    { key: 'territory', sel: '#btnTerr' },
-    { key: 'mode', sel: '#btnMode' },
-    { key: 'pass', sel: '#btnPass' },
-    { key: 'analyse', sel: '#btnAnalyse' },
-    { key: 'resign', sel: '#btnResign' },
-    { key: 'save', sel: '#btnSave' },
-    { key: 'new', sel: '#btnNew' },
-    { key: 'chat', sel: '.chatLog', hover: false },
-    { key: 'chatsize', sel: '#btnChatSize' },
-    { key: 'ask', sel: '.chatInput', hover: 'mouse' }, /* a tip when the mouse rests on it; on a phone, holding the box is for typing */
-    { key: 'clear', sel: '#btnClear' },
-    { key: 'send', sel: '.chatForm button[type="submit"]' }
+    { part: 'app', key: 'title', sel: '.titleBox' },
+    { part: 'app', key: 'flag', sel: '#btnFlag' },
+    { part: 'app', key: 'settings', sel: '#btnSettings' },
+    { part: 'app', key: 'chat', sel: '.chatLog', hover: false },
+    { part: 'app', key: 'chatsize', sel: '#btnChatSize' },
+    { part: 'app', key: 'ask', sel: '.chatInput', hover: 'mouse' }, /* a tip when the mouse rests on it; on a phone, holding the box is for typing */
+    { part: 'app', key: 'clear', sel: '#btnClear' },
+    { part: 'app', key: 'send', sel: '.chatForm button[type="submit"]' },
+    { part: 'play', key: 'board', sel: '.boardWrap', hover: false },
+    { part: 'play', key: 'whoturn', sel: '#whoTurn' },
+    { part: 'play', key: 'prisoners', sel: '#capsInfo' },
+    { part: 'play', key: 'arrows', sel: ['#btnUndoArrow', '#btnRedoArrow'] },
+    { part: 'play', key: 'mode', sel: '#btnMode' },
+    { part: 'play', key: 'pass', sel: '#btnPass' },
+    { part: 'play', key: 'resign', sel: '#btnResign' },
+    { part: 'play', key: 'save', sel: '#btnSave' },
+    { part: 'play', key: 'new', sel: '#btnNew' },
+    { part: 'play', key: 'setup', sel: '#btnSetup' },
+    /* The coach's part needs Coach mode, so the tour switches to it here and back again at the end. */
+    { part: 'coach', key: 'coachon', sel: '#btnMode', hover: false, coach: true },
+    { part: 'coach', key: 'ahead', sel: '#posInfo' },
+    { part: 'coach', key: 'hint', sel: '#btnHint' },
+    { part: 'coach', key: 'analyse', sel: '#btnAnalyse' },
+    { part: 'coach', key: 'territory', sel: '#btnTerr' },
+    { part: 'coach', key: 'shapes', sel: '#btnShapes' }
   ];
   for (const s of STEPS) { s.title = T(`tour.${s.key}.title`); s.text = T(`tour.${s.key}.text`); }
   const MS = 7000; /* how long each step stays when the tour moves on by itself */
@@ -58,21 +65,27 @@
   }
 
   /* ---------- the tour ---------- */
-  let shade = null, ring = null, tip = null, steps = [], idx = 0, timer = 0, paused = false;
+  let shade = null, ring = null, tip = null, steps = [], idx = 0, timer = 0, paused = false, whole = false, switched = false;
   function build() {
     shade = mk('div', 'tourShade'); ring = mk('div', 'tourRing'); tip = mk('div', 'tourTip');
     tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-live', 'polite');
-    shade.addEventListener('click', () => go(idx + 1));
+    shade.addEventListener('click', () => { if (steps.length) go(idx + 1); });
     document.body.append(shade, ring, tip);
   }
   function show() {
     clearTimeout(timer);
-    const s = steps[idx], es = elems(s);
+    const s = steps[idx];
+    if (s.coach && !switched && G.playSilent()) { switched = true; G.setCoachMode('coach', true); } /* quietly, and back at the end */
+    const es = elems(s);
     if (!es.length) return go(idx + 1);
     es[0].scrollIntoView({ block: 'nearest' });
     const r = rectOf(es), pad = 6;
     Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.right - r.left + 2 * pad + 'px', height: r.bottom - r.top + 2 * pad + 'px' });
     tip.innerHTML = '';
+    if (idx === 0 || steps[idx - 1].part !== s.part) { /* each part opens with its name */
+      const name = T('tour.part.' + s.part);
+      tip.append(Object.assign(mk('div', 'tourPart'), { textContent: whole ? T('tour.part-of', { n: PARTS.indexOf(s.part) + 1, name }) : name }));
+    }
     const h = mk('strong', 'tourTitle'); h.textContent = s.title;
     const p = mk('p', 'tourText'); p.textContent = s.text;
     const bar = mk('div', 'tourBar');
@@ -92,27 +105,65 @@
     idx = Math.max(0, i);
     show();
   }
-  function start() {
+  function open() {
     if (G.pageOpen && G.pageOpen()) G.closePage();
     if (document.body.classList.contains('chatBig')) $('#btnChatSize').click();
     if (!shade) build();
-    steps = STEPS.slice(); idx = 0; paused = false;
+    clearTimeout(timer);
     document.body.classList.add('touring');
+  }
+  function run(part) {
+    whole = !part; switched = false;
+    steps = STEPS.filter(s => !part || s.part === part); idx = 0; paused = false;
+    document.body.classList.remove('tourChoosing');
     show();
   }
-  function end() {
+  /* "tour": a choice of the whole tour or one part, in the middle of the screen. */
+  function choose() {
+    document.body.classList.add('tourChoosing'); /* no ring: the whole screen is darkened */
+    tip.innerHTML = '';
+    const h = mk('strong', 'tourTitle'); h.textContent = T('tour.choose.title');
+    const p = mk('p', 'tourText'); p.textContent = T('tour.choose.text');
+    const list = mk('div', 'tourChoices');
+    for (const part of [null].concat(PARTS)) {
+      const b = mk('button', ''); b.type = 'button';
+      b.textContent = part ? T('tour.part.' + part) : T('tour.choose.all');
+      b.onclick = e => { e.stopPropagation(); run(part); };
+      list.append(b);
+    }
+    const bar = mk('div', 'tourBar'), x = mk('button', '');
+    x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', T('tour.close'));
+    x.onclick = e => { e.stopPropagation(); quit(); };
+    bar.append(x);
+    tip.append(h, p, list, bar);
+    const vw = window.innerWidth, vh = window.innerHeight;
+    placeTip(tip, { left: vw / 2, right: vw / 2, top: vh / 3, bottom: vh / 3 });
+  }
+  /* What was asked: "app tour", "play tour" or "coach tour" go straight to that part; anything else offers the choice. */
+  function start(q) {
+    const m = /^(app|play|coach) tour\b/.exec(String(q || '').toLowerCase().trim());
+    open();
+    if (m) run(m[1]); else { steps = []; choose(); }
+  }
+  /* Ends the tour; back to Play mode if the tour switched to Coach mode. */
+  function quit() {
     clearTimeout(timer);
-    document.body.classList.remove('touring');
+    document.body.classList.remove('touring', 'tourChoosing');
+    if (switched) { switched = false; G.setCoachMode('play', true); }
+  }
+  function end() {
+    quit();
     const mouse = window.matchMedia && window.matchMedia('(hover: hover)').matches;
     G.say(T(mouse ? 'tour.end-mouse' : 'tour.end-touch'));
   }
   document.addEventListener('keydown', e => {
     if (!document.body.classList.contains('touring')) return;
-    if (e.key === 'Escape') end();
+    if (e.key === 'Escape') { if (steps.length) end(); else quit(); }
+    else if (!steps.length) return;
     else if (e.key === 'ArrowRight') go(idx + 1);
     else if (e.key === 'ArrowLeft') { paused = true; go(idx - 1); }
   });
-  window.addEventListener('resize', () => { if (document.body.classList.contains('touring')) show(); });
+  window.addEventListener('resize', () => { if (document.body.classList.contains('touring')) { if (steps.length) show(); else choose(); } });
 
   /* ---------- tips: a mouse resting on a button, or a finger pressing and holding it ---------- */
   let hint = null, hintFor = null, hintTimer = 0, savedTitle = null;

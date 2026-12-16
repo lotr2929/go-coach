@@ -1,9 +1,32 @@
 # How to use the app
 
-The tour that highlights each part of the screen in turn. The same words appear as a tip when the mouse rests on a button,
-or a finger presses and holds it. Each part has a title (".title") and an explanation (".text").
+The tour that highlights each part of the screen in turn, in three parts: the app, playing a game, and the coach's buttons.
+"tour" offers the whole tour or one part; "app tour", "play tour" and "coach tour" go straight to a part. The same words appear
+as a tip when the mouse rests on a button, or a finger presses and holds it. Each step has a title (".title") and an
+explanation (".text").
 
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
+
+## choose.title
+Which tour?
+
+## choose.text
+See the whole tour, or just one part of it. You can also type "app tour", "play tour" or "coach tour".
+
+## choose.all
+The whole tour
+
+## part.app
+The app
+
+## part.play
+Playing a game
+
+## part.coach
+The coach's buttons
+
+## part-of
+Part {n} of 3: {name}
 
 ## title.title
 Go Coach
@@ -69,7 +92,25 @@ Shades each empty point by who is likely to own it, worked out from many quick g
 Play mode or Coach mode
 
 ## mode.text
-In Play mode the coach stays quiet until you ask. In Coach mode it suggests moves every turn and tells you how each of your moves went, with the evidence.
+Tap to switch between Play mode and Coach mode. Play mode is a normal game of Go: the coach stays quiet and its buttons are hidden, and only these games count towards your grade. In Coach mode the coach tells you how each of your moves went, and Hint, Analyse, Territory, Shapes and the score bar appear. Tap again to go back. Asking the coach a question also switches to Coach mode.
+
+## setup.title
+Set up
+
+## setup.text
+Place and remove stones by hand, for example to copy a position from a book, then play on from it. Cancel leaves it. A game changed with Set up does not count towards your grade.
+
+## coachon.title
+Coach mode
+
+## coachon.text
+These buttons show only in Coach mode. If you were in Play mode, the tour has switched to Coach mode to show them, and switches back at the end.
+
+## hint.title
+Hint
+
+## hint.text
+The coach marks its best moves for this position with the letters A to E, each with its chance of winning. Press it again on the same position and the coach thinks longer. Then type a letter to play it, or ask "why A?".
 
 ## pass.title
 Pass
@@ -81,7 +122,7 @@ Skip your turn. When both players pass one after the other, the game ends and is
 Analyse
 
 ## analyse.text
-The coach marks its best ideas A to E on the board, with each one’s chance of winning. Then ask "why A?" or "compare A and B".
+The coach writes out how the game stands: who is ahead, stones short of liberties, safety and the biggest open area.
 
 ## resign.title
 Resign
@@ -147,7 +188,7 @@ Next
 End the tour
 
 ## end-mouse
-That was the tour. Rest the mouse on any button to see its explanation again, or type 5 to replay the tour.
+That was the tour. Rest the mouse on any button to see its explanation again. Type "tour" to see it again, or "app tour", "play tour" or "coach tour" for one part.
 
 ## end-touch
-That was the tour. Press and hold any button to see its explanation again, or type 5 to replay the tour.
+That was the tour. Press and hold any button to see its explanation again. Type "tour" to see it again, or "app tour", "play tour" or "coach tour" for one part.
