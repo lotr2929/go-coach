@@ -36,3 +36,27 @@ No moves yet.
 
 ## thinking
 Computer thinking…
+
+## start
+Start
+
+## go-start
+Go back to the start
+
+## stone-black
+●
+
+## stone-white
+○
+
+## move
+{num}. {stone} {point}
+
+## move-n
+Move {num}
+
+## branches
+Moves tried here (tap one to follow it):
+
+## this-line
+(on the board)

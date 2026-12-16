@@ -56,7 +56,7 @@
     try { worker = new Worker('katago.js'); } catch (err) { state = 'failed'; return; }
     worker.onmessage = e => {
       const d = e.data;
-      const told = () => document.dispatchEvent(new Event('gc:katago')); /* the move lists show who plays (movespanel.js, computer.js) */
+      const told = () => document.dispatchEvent(new Event('gc:katago')); /* the move lists show who plays (chatmoves.js, computer.js) */
       if (d.ready) { state = 'ready'; told(); }
       else if (d.failed) { state = 'failed'; console.warn('KataGo could not start: ' + d.failed); told(); }
       else { const f = waiting.get(d.id); if (f) f(d); }

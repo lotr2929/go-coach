@@ -7,6 +7,8 @@
   const T = (k, v) => window.GoText.T('play.' + k, v); /* wording: docs/text/en/play.md */
 
   /* Say what a move does, in plain language, and remember it so that "why?" can go deeper. */
+  /* Returns what the coach says about the move ('' in Play mode, unless a hint), for the caller to say: the computer's move is
+     described before it is played but said after, so the chat files it under that move (chatmoves.js). */
   function explain(idx, color, who) {
     const CM = window.GoCommentary, s = Play.s;
     const d = CM.describeMove(E, s, idx, color, Play.human);
@@ -14,7 +16,7 @@
     G.lastExplain = G.explained[who] = { s: E.clone(s), idx, color };
     G.focus = 'move';
     const head = T(who === 'hint' ? 'try' : 'computer-plays', { point: d.title });
-    if (who === 'hint' || settings.mode === 'coach') say(CM.render(d, { head, bullets: 2 }) + '\n' + T('why-more'));
+    return who === 'hint' || settings.mode === 'coach' ? CM.render(d, { head, bullets: 2 }) + '\n' + T('why-more') : '';
   }
 
   /* ---------- PLAY ---------- */
@@ -243,9 +245,10 @@
       if (Play.guided) say(window.GoGuide.computerPass(Play.seen));
       toast(T('computer-passes-toast'));
     } else {
-      explain(res.move, s.turn, 'coach');
+      const note = explain(res.move, s.turn, 'coach');
       const r = E.play(s, res.move);
       click();
+      if (note) say(note);
       if (Play.guided) say(window.GoGuide.afterComputer(E, s, res.move, r, Play.human, Play.seen));
       Play.lastAI = { move: res.move, note: res.note };
     }
@@ -344,7 +347,7 @@
     if (tok !== Play.token || !res) return;
     Play.thinking = false;
     if (res.move < 0) { Play.hint = []; say(T('nothing-urgent')); }
-    else { Play.hint = [res.move]; explain(res.move, s.turn, 'hint'); }
+    else { Play.hint = [res.move]; say(explain(res.move, s.turn, 'hint')); }
     renderPlay();
   }
 

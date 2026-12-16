@@ -102,8 +102,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   your grade): `computerrank.js` (Settings > Computer). **Waiting** (on the branch; on the artifact).
 - **Resigning and passing**: the computer resigns when clearly lost and passes first when nothing is left (`endgame.js`).
   **Live.**
-- **Playing**: `play.js` (turns, undo and redo, hints, scoring, result), `newgame.js` (the New game box), `movetree.js` (every move as a dot; tap
-  to go back), `boardbar.js` (the undo and redo triangles under the board), `setup.js` (Set up: place stones by hand),
+- **Playing**: `play.js` (turns, undo and redo, hints, scoring, result), `newgame.js` (the New game box), `movetree.js` (keeps the tree of moves
+  tried, Play.tree; the dots were removed on 17 Dec 2026, the chat shows the moves and branches), `boardbar.js` (the undo and redo triangles under the board), `setup.js` (Set up: place stones by hand),
   `board.js` (drawing the board and taps). **Live.**
 - **Board sizes**: 9×9, 13×13, 19×19, with handicap. **Live.**
 - **Problem**: the engine misjudges whether a big group lives; its losses are large. On a slow phone the computer plays
@@ -180,10 +180,14 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   in Boon's order with New and Set up as a pair (index.html); the Clear button under the board, undone by Undo (clearboard.js);
   the message row at the buttons' size (style.css). Stage 2 (the Moves panel, reactions, A to E off in Play mode, the computer's
   rank) and stage 3 (Learn by playing, the Basic course, the rules, the chat in sections) follow.
-- **The chat in sections** (Boon, 13 Dec 2026: "the folding away is badly planned"): the chat folds by topic, not by message.
-  Each thing you start (something typed, a lesson, a puzzle, the course) is a section with a heading bar and its state ("Your
-  turn", "✓ Done", "✓ Answered"); the section you are in stays open in full; earlier ones fold to their bar, greyed once dealt
-  with (tap to open); a new section is shown from its heading. `chatsections.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
+- **The chat, move by move** (Boon, 17 Dec 2026; replaces the chat in sections and Play mode's moves panel): one panel that
+  works the same way all the time, Play or Coach mode, game, course, lesson or famous game. It lists the moves, one row each
+  ("12. ● D4"; tap the move to go back to it). What the coach said sits inside the row of the move it followed (what you ask
+  between moves 12 and 13 is in row 12); such rows have ▸ and open with a tap. Only the answer to your latest instruction (a
+  message or a move you play) shows; the rest folds, rows opened by hand too. The welcome shows once and folds into "Start".
+  A move where the game branches has +; open it for the moves tried there and tap one to follow it. Lessons and famous games
+  have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
+  `panels.css`, words in moves.md. **Waiting** (on the branch; on the artifact).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
@@ -193,8 +197,6 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (Hint, Analyse, score bar, Territory, Shapes; the tour switches to Coach mode quietly for this part and back at the end).
   "tour" or 5 offers the whole tour or one part; "app tour", "play tour", "coach tour" go straight to a part. The Coach's first
   line in Coach mode points to "coach tour". **Waiting** (this part, on the branch; on the artifact).
-- **The moves panel**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go
-  to a move); sending a message or Analyse brings the chat back. `movespanel.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
 
 ## Learning
 

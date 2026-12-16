@@ -62,8 +62,11 @@
   const HEADS = ['coaching.h.position', 'coaching.h.your-move'].map(k => '**' + window.GoText.T(k) + ':**');
   /* by: who answered, shown as the message's first line, "Coach (KataGo b10)" or "Coach (rules engine)" (Boon, 16 Dec 2026). It is
      the engine the coach was using when it spoke (katago.js: KataGo once loaded); messages kept from before have none. */
-  function message(text, by) {
-    const d = document.createElement('div');
+  /* at: where on the board it was said ({ b: which board, k: moves played }, chatmoves.js G.chatPlace), so the chat can be
+     arranged move by move (chatmoves.js). Messages kept from before have none. */
+  const tag = (el, at) => { if (at) { el.dataset.b = at.b; el.dataset.k = at.k; if (at.p) el.dataset.p = at.p; } return el; };
+  function message(text, by, at) {
+    const d = tag(document.createElement('div'), at);
     d.className = 'msg coach';
     if (by) d.append(Object.assign(document.createElement('div'), { className: 'by', textContent: T('by-' + by) }));
     d.dataset.head = HEADS.some(h => String(text).startsWith(h)) ? '1' : '';
@@ -114,8 +117,8 @@
   function drawSession(into, s, history) {
     if (!history) into.append(stampEl(s.start));
     for (const m of s.log) {
-      if (m.who === 'user') into.append(userLine(m.text));
-      else if (!(history && isIntro(m.text))) into.append(message(m.text, m.by));
+      if (m.who === 'user') into.append(tag(userLine(m.text), m.at));
+      else if (!(history && isIntro(m.text))) into.append(message(m.text, m.by, m.at));
     }
   }
 
@@ -169,11 +172,14 @@
     if (who === 'coach' && last && last.who === 'coach' && last.text === text) return;
     collapse(); /* anything new in the chat folds the history away again */
     const by = who === 'coach' && !isIntro(text) ? (window.GoKata && window.GoKata.status() === 'ready' ? 'katago' : 'rules') : '';
-    cur.log.push(by ? { who, text, by } : { who, text });
+    const at = G.chatPlace ? G.chatPlace() : null, m = { who, text };
+    if (by) m.by = by;
+    if (at) m.at = at;
+    cur.log.push(m);
     if (cur.log.length > MAX) cur.log.shift();
     cur.last = Date.now();
     save();
-    nowEl.append(who === 'user' ? userLine(text) : message(text, by));
+    nowEl.append(who === 'user' ? tag(userLine(text), at) : message(text, by, at));
     if (who === 'coach') clipOlder();
     box.scrollTop = box.scrollHeight;
     changed();
