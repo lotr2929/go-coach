@@ -20,6 +20,9 @@ KataGo looks at the whole board with a neural network that learned from millions
 ## katago-reliable
 Good, but not perfect. The full KataGo is far stronger than any human; Go Coach runs its small b10 network with a short look on your device, which we estimate plays at strong amateur level (not yet measured). So a big difference, 10% or several points, can be trusted; a difference of a few % or 1 to 2 points is within its margin of error. It is least sure in complicated fights and kos, where a short look can miss a sequence. Until KataGo has loaded, the numbers come from quick random games and are much rougher.
 
+## katago-b10
+"b10" is the size of the KataGo network Go Coach uses: 10 blocks, the layers its judgement passes through (c128 in its full name means 128 channels in each). KataGo's bigger networks, such as b18 and b28, are stronger but too large and slow for a phone, so Go Coach runs the small b10 on your device. The label shows which one answered: "Coach (KataGo b10)", or "Coach (rules engine)" before KataGo has loaded.
+
 ## monte-carlo
 The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
 

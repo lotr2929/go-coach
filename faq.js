@@ -18,6 +18,7 @@
     /* How Go Coach works */
     ['how-to-use', ['how & use|start using|get started & app|go coach|this app', 'how does & app|this app & work', 'what can i|what can you & ask|type|say', 'what can you do']],
     ['score-bar', ['score bar|bar at the top|bar above|the bar|win bar', 'score|lead|ahead|white|black & \\d \\d\\b', 'empty board|no stones|first stone & white|komi|score|ahead|\\d']],
+    ['katago-b10', ['b10|b 10|10b|b6|6b|b18|b28|c128 & mean|means|why|what|stand|stands', 'block|blocks|network size|model size|which model|which network & katago|kata go']],
     ['katago-reliable', ['reliable|accurate|trust|trustworthy|how sure|wrong|mistakes & katago|kata go|judgement|judgment|judgements|judgments|estimate|estimates|percent|percentage|percentages|numbers|hints|suggestions|analysis']],
     ['katago-how', ['how & katago|kata go & judge|judges|work|works|decide|decides|think|thinks|evaluat|know|knows|calculat']],
     ['move-score', ['how & move|moves|suggestion|suggestions|hint|hints|option|options & scored|score|rated|judged|calculat|work out|percent', 'percent|percentage|win rate|winrate|winning chance & mean|calculat|work out|come from|how|what']],

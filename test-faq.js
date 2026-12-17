@@ -9,6 +9,7 @@ module.exports = async function (t) {
   });
   await t('faq: questions put in different ways find their answer', () => {
     const cases = {
+      'katago-b10': ['Why is there a 6b after the KataGo model?', 'What does b10 mean?', 'which network does katago use'],
       'katago-reliable': ['How reliable are its judgements?', 'Can I trust KataGo?', 'how accurate are the percentages'],
       'katago-how': ['How does KataGo judge?', 'how does katago work'],
       'move-score': ['How are the moves scored?', 'How is the percentage calculated?', 'What does the win rate mean?', 'how are the hints judged'],
