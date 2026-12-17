@@ -15,7 +15,7 @@
     const pts = Math.abs(lead).toFixed(1), black = lead >= 0;
     el.hidden = false; el.style.opacity = '1';
     $('#posB').style.width = p + '%'; $('#posL').textContent = black ? '● +' + pts : '●'; $('#posR').textContent = black ? '○' : '+' + pts + ' ○';
-    el.title = T('estimate', { side: G.colourName(black ? 1 : 2), points: pts });
+    el.title = T(window.GoKata && window.GoKata.ready() ? 'estimate-katago' : 'estimate', { side: G.colourName(black ? 1 : 2), points: pts });
   }
   /* Each position's estimate is worked out once and kept, so the bar and anything that quotes it (a note on a stone) agree. */
   const known = new Map(), sigOf = s => s.n + ':' + s.board.join('') + ':' + s.turn;

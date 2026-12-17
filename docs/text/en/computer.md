@@ -18,3 +18,9 @@ Thinking…
 
 ## resigned
 Resigns
+
+## head-katago
+Computer (KataGo):
+
+## head-rules
+Computer (rules engine):

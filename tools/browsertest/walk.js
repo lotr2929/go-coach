@@ -15,7 +15,8 @@ try { ({ chromium } = require('playwright')); } catch (e) {
 
 const ROOT = path.join(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.md': 'text/plain', '.sgf': 'text/plain', '.webmanifest': 'application/manifest+json' };
+  '.png': 'image/png', '.md': 'text/plain', '.sgf': 'text/plain', '.webmanifest': 'application/manifest+json',
+  '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream' };
 function serve() {
   const server = http.createServer((req, res) => {
     const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
@@ -103,6 +104,17 @@ function check(name, ok, detail) {
     return a.moves.length > 0 && t.own.length === 81 && d instanceof Set && E.stateAt(s, 2).moves.length === 2;
   });
   check('analysis, territory and dead stones run in the page', eng);
+
+  /* KataGo (katago.js) loads in its worker and chooses a computer move */
+  const kata = await page.evaluate(async () => {
+    for (let k = 0; k < 60 && window.GoKata.status() === 'loading'; k++) await new Promise(r => setTimeout(r, 500));
+    if (window.GoKata.status() !== 'ready') return 'KataGo is ' + window.GoKata.status();
+    const E = window.GoEngine, s = E.newState(9, 0);
+    E.play(s, 40);
+    const r = await window.GoKata.think(s, 8), c = await window.GoKata.choose(E, s, s.turn, { rank: 15 });
+    return r && r.moves.length > 1 && c && c.move >= 0 && !s.board[c.move] ? '' : 'no move came back';
+  });
+  check('KataGo loads and chooses a move', !kata, kata);
 
   /* The New game box */
   await send('new game', 1500);

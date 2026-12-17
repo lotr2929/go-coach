@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- KataGo speed trial (Boon, 16 Dec 2026): times KataGo's small networks in this browser, before Go Coach changes. Not part of
+     the app. Files: b6c96.onnx and b10c128.onnx made by tools/katago/to-onnx.py --fp16 from KataGo's g170 networks (public
+     domain, CC0); ort.wasm.min.js, ort-wasm-simd-threaded.mjs/.wasm are ONNX Runtime Web 1.22.0 (MIT licence, Microsoft). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KataGo speed trial</title>
+<style>body{font:17px/1.45 system-ui,sans-serif;margin:20px;max-width:640px}button{font:inherit;padding:10px 18px}
+table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #ccc;padding:6px 10px;text-align:right}th:first-child,td:first-child{text-align:left}</style>
+</head><body>
+<h1>KataGo speed trial</h1>
+<p>Times how fast KataGo's small models think on this phone, on a 9×9 board. It downloads about 19 MB once and takes about a minute.</p>
+<button id="go">Start</button>
+<div id="out"></div>
+<script src="ort.wasm.min.js"></script>
+<script>
+const out = document.getElementById('out');
+const line = t => { const p = document.createElement('p'); p.textContent = t; out.append(p); return p; };
+/* The empty 9x9 board, Black to play, komi 7.5, Chinese rules (inputs as KataGo's NNInputs::fillRowV7). */
+function feeds() {
+  const sp = new Float32Array(22 * 81); sp.fill(1, 0, 81);
+  const gl = new Float32Array(19); gl[5] = -7.5 / 20; gl[18] = -0.5;
+  return { spatial: new ort.Tensor('float32', sp, [1, 22, 9, 9]), global: new ort.Tensor('float32', gl, [1, 19]) };
+}
+async function time(file, threads, n) {
+  ort.env.wasm.numThreads = threads;
+  const t0 = performance.now();
+  const s = await ort.InferenceSession.create(file, { executionProviders: ['wasm'] });
+  const load = performance.now() - t0, f = feeds();
+  await s.run(f);
+  const t1 = performance.now();
+  for (let i = 0; i < n; i++) await s.run(f);
+  const ms = (performance.now() - t1) / n;
+  await s.release();
+  return { load, ms };
+}
+document.getElementById('go').onclick = async () => {
+  document.getElementById('go').disabled = true; out.textContent = '';
+  const cores = navigator.hardwareConcurrency || 1, many = Math.min(4, cores), iso = self.crossOriginIsolated;
+  line('This device has ' + cores + ' processor cores. ' + (iso ? 'Several cores can be used together.' : 'Only one core can be used here.'));
+  const rows = [];
+  for (const [label, file] of [['Small (b6, 2 MB)', 'b6c96.onnx'], ['Main (b10, 6 MB)', 'b10c128.onnx']]) {
+    const busy = line('Timing ' + label + '…');
+    try {
+      const one = await time(file, 1, 30);
+      const all = iso && many > 1 ? await time(file, many, 30) : null;
+      rows.push([label, one.load, one.ms, all && all.ms]);
+      busy.remove();
+    } catch (e) { busy.textContent = label + ': failed: ' + e.message; }
+  }
+  const tb = document.createElement('table');
+  tb.innerHTML = '<tr><th>Model</th><th>Load (ms)</th><th>One look, 1 core (ms)</th><th>One look, ' + many + ' cores (ms)</th><th>Looks per second</th></tr>' +
+    rows.map(r => { const best = Math.min(r[2], r[3] || Infinity); return '<tr><td>' + r[0] + '</td><td>' + Math.round(r[1]) + '</td><td>' + r[2].toFixed(1) + '</td><td>' + (r[3] ? r[3].toFixed(1) : '–') + '</td><td>' + Math.round(1000 / best) + '</td></tr>'; }).join('');
+  out.append(tb);
+  line('Please send Claude a screenshot of this table.');
+  document.getElementById('go').disabled = false;
+};
+</script>
+</body></html>

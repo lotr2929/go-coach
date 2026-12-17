@@ -28,10 +28,13 @@
 
   /* One row per computer move. A tap takes the game to just after that move (Boon, 28 Nov 2026), as a tap on the move tree
      does (play.js jumpTo); moves after it stay in the list, greyed, and a tap on one goes forward again. */
+  const head = document.querySelector('#computerPanel .computerHead');
   function paint() {
     const own = ownGame();
     document.body.classList.toggle('ownGame', own);
     if (!own) return;
+    /* who plays the computer's moves now: KataGo, or the rules engine while KataGo loads or cannot run (katago.js) */
+    if (head) head.textContent = T(window.GoKata && window.GoKata.status() === 'ready' ? 'head-katago' : 'head-rules');
     const P = G.Play, s = P.s, all = line(), on = s.moves.length, canJump = P.phase === 'play';
     list.textContent = '';
     let cur = null;
@@ -56,5 +59,6 @@
 
   document.addEventListener('gc:play-changed', () => setTimeout(paint, 0)); /* after renderPlay has finished */
   document.addEventListener('gc:chat-changed', paint); /* a mode starting or ending says something in the chat */
+  document.addEventListener('gc:katago', paint); /* KataGo has loaded or failed (katago.js) */
   paint();
 })();

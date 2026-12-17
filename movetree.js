@@ -40,6 +40,7 @@
   let items = [];
   function render() {
     const P = G.Play, s = P && P.s;
+    if (!box) return; /* the dots are gone: the chat lists the moves and their branches (chatmoves.js, Boon 17 Dec 2026) */
     if (!s || !P.tree) { box.hidden = true; return; }
     box.hidden = $('#controls').hidden || !P.tree.k.length; /* nothing to show until the first move is played */
     if (box.hidden) return;
@@ -70,7 +71,7 @@
     if (cx < box.scrollLeft + 20 || cx > box.scrollLeft + box.clientWidth - 20) box.scrollLeft = Math.max(0, cx - box.clientWidth / 2);
   }
 
-  box.addEventListener('click', e => {
+  if (box) box.addEventListener('click', e => {
     const g = e.target.closest('[data-k]');
     if (!g || !G.jumpTo) return;
     const k = +g.getAttribute('data-k');

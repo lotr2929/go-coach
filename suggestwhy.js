@@ -85,7 +85,7 @@
           parts.push(Math.abs(p) < 1 ? T('best-even') : p > 0 ? T('best-ahead', { points: p, whose: whose(color) }) : T('best-behind', { points: -p, other: whose(3 - color) }));
         } else {
           const gap = sg * (a.diff - r.diff);
-          if (gap < -2) parts.push(T(opts.must ? 'more-' + opts.must : 'more', { points: Math.round(-gap) })); /* A put first by a rule (coaching.js) */
+          if (gap < -2) parts.push(T((opts.must ? 'more-' + opts.must : 'more') + (a.kata ? '-katago' : ''), { points: Math.round(-gap) })); /* A put first by a rule (coaching.js) */
           else if (gap < 2) parts.push(T('same'));
           else {
             const z = new Float32Array(9);

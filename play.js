@@ -7,6 +7,8 @@
   const T = (k, v) => window.GoText.T('play.' + k, v); /* wording: docs/text/en/play.md */
 
   /* Say what a move does, in plain language, and remember it so that "why?" can go deeper. */
+  /* Returns what the coach says about the move ('' in Play mode, unless a hint), for the caller to say: the computer's move is
+     described before it is played but said after, so the chat files it under that move (chatmoves.js). */
   function explain(idx, color, who) {
     const CM = window.GoCommentary, s = Play.s;
     const d = CM.describeMove(E, s, idx, color, Play.human);
@@ -14,7 +16,7 @@
     G.lastExplain = G.explained[who] = { s: E.clone(s), idx, color };
     G.focus = 'move';
     const head = T(who === 'hint' ? 'try' : 'computer-plays', { point: d.title });
-    if (who === 'hint' || settings.mode === 'coach') say(CM.render(d, { head, bullets: 2 }) + '\n' + T('why-more'));
+    return who === 'hint' || settings.mode === 'coach' ? CM.render(d, { head, bullets: 2 }) + '\n' + T('why-more') : '';
   }
 
   /* ---------- PLAY ---------- */
@@ -218,10 +220,12 @@
     /* Back on a line already played (Boon, 28 Nov 2026): the computer plays the same move again, so the line ahead is kept. */
     const next = ahead(), again = next.length > 0 && next[0].c === s.turn;
     Play.thinking = true; renderPlay();
+    await new Promise(r => setTimeout(r, 0)); /* what follows the player's move (learnplay.js) is said before the computer's reply */
+    if (tok !== Play.token) return;
     const cancelled = () => tok !== Play.token, rank = /^\d+k$/.test(Play.level) ? parseInt(Play.level, 10) : null; /* old games: easy, medium, hard */
     const lesson = G.learnMove ? G.learnMove(s) : null; /* Learn by playing sets up its lessons with its own moves (learnplay.js) */
     const res = again ? { move: next[0].i, note: window.GoText.T('engine.nothing-left') } : lesson ? { move: lesson, note: '' }
-      : rank !== null ? await window.GoRank.choose(E, window.GoSearch, s, s.turn, { rank, cancelled }) : await E.chooseMove(s, s.turn, { level: Play.level, cancelled });
+      : rank !== null ? await window.GoKata.choose(E, s, s.turn, { rank, cancelled }) : await E.chooseMove(s, s.turn, { level: Play.level, cancelled });
     if (tok !== Play.token || !res) return;
     /* Resign when clearly lost, or pass first when nothing is left worth playing (endgame.js). Not in the guided first game. */
     let end = Play.guided || again ? null : window.GoEndgame.decide(E, s, s.turn, res.move, Play.endMem || (Play.endMem = {}));
@@ -241,9 +245,10 @@
       if (Play.guided) say(window.GoGuide.computerPass(Play.seen));
       toast(T('computer-passes-toast'));
     } else {
-      explain(res.move, s.turn, 'coach');
+      const note = explain(res.move, s.turn, 'coach');
       const r = E.play(s, res.move);
       click();
+      if (note) say(note);
       if (Play.guided) say(window.GoGuide.afterComputer(E, s, res.move, r, Play.human, Play.seen));
       Play.lastAI = { move: res.move, note: res.note };
     }
@@ -342,7 +347,7 @@
     if (tok !== Play.token || !res) return;
     Play.thinking = false;
     if (res.move < 0) { Play.hint = []; say(T('nothing-urgent')); }
-    else { Play.hint = [res.move]; explain(res.move, s.turn, 'hint'); }
+    else { Play.hint = [res.move]; say(explain(res.move, s.turn, 'hint')); }
     renderPlay();
   }
 

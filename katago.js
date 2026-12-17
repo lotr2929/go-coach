@@ -1,0 +1,138 @@
+/* Go Coach — KataGo on the player's device (Boon, 16 Dec 2026: Go Coach moves to KataGo; the rules-based app lives on as
+   Coach2Go). KataGo's g170 b10c128 network (public domain, CC0), converted to ONNX (tools/katago/to-onnx.py --fp16; kept as base64 text), run by
+   ONNX Runtime Web 1.22.0 (MIT licence, Microsoft) in a Web Worker, so the page never waits on it. The files are in katago/
+   (about 17 MB, downloaded once from Go Coach's own site and kept by the service worker; nothing about the player is sent).
+   The network's inputs come from kataboard.js and its search from katasearch.js.
+   This one file is both the page's helper (window.GoKata) and the worker's script, as parallel.js is.
+   The computer's move: GoKata.choose (play.js), at a rank as before (rank.js gives the strength setting x for the rank).
+   The coach's analysis in a game: GoKata.analyse (coaching.js); everything else that judges a position goes through
+   katahook.js, which sends the rules engine's analysis to KataGo once it has loaded.
+   Until KataGo has loaded, or where it cannot run, the computer plays with the rules-based engine as before (rank.js). */
+(function () {
+  'use strict';
+  /* ---------- inside the worker ---------- */
+  if (typeof document === 'undefined' && typeof importScripts === 'function') {
+    importScripts('kataboard.js', 'katasearch.js', 'katago/ort.wasm.min.js');
+    const K = self.GoKataBoard, S = self.GoKataSearch, ort = self.ort;
+    ort.env.wasm.numThreads = 1; /* one core: four were no faster on Boon's phone (16 Dec 2026), and need special headers */
+    ort.env.wasm.wasmPaths = new URL('katago/', self.location.href).href;
+    /* The network is kept as base64 text (katago/b10c128.onnx.txt): the claude.ai artifact (the board) cannot serve .onnx
+       files, and both copies use the same files. The site compresses text, so the download is about the network's own size. */
+    const session = fetch(new URL('katago/b10c128.onnx.txt', self.location.href).href)
+      .then(r => { if (!r.ok) throw new Error('network file ' + r.status); return r.text(); })
+      .then(t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; })
+      .then(bytes => ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] }));
+    /* The network on one position: policy (probabilities over legal moves; index n * n is a pass), value (the player to move's
+       chance of winning), lead (points ahead, for the player to move), ownership (+1 the player to move's, -1 the opponent's). */
+    async function evaluate(pos, root) {
+      const n = pos.n, N = n * n, g = K.geom(n), f = K.features(pos, root), sess = await session;
+      const out = await sess.run({ spatial: new ort.Tensor('float32', f.spatial, [1, K.NSP, n, n]), global: new ort.Tensor('float32', f.global, [1, K.NGL]) });
+      const logits = out.policy.data, policy = new Float32Array(N + 1);
+      let mx = out.pass.data[0];
+      for (let i = 0; i < N; i++) if (K.legal(g, pos.board, pos.ko, i, pos.turn)) { policy[i] = 1; mx = Math.max(mx, logits[i]); }
+      let sum = 0;
+      for (let i = 0; i <= N; i++) if (i === N || policy[i]) { policy[i] = Math.exp((i === N ? out.pass.data[0] : logits[i]) - mx); sum += policy[i]; }
+      for (let i = 0; i <= N; i++) policy[i] /= sum;
+      const v = out.value.data, e = [Math.exp(v[0]), Math.exp(v[1]), Math.exp(v[2])], es = e[0] + e[1] + e[2];
+      const ownership = Float32Array.from(out.ownership.data, Math.tanh);
+      return { policy, value: (e[0] + 0.5 * e[2]) / es, lead: out.score.data[0] * 20, ownership };
+    }
+    self.onmessage = async e => {
+      const { id, pos, visits } = e.data;
+      try { self.postMessage({ id, r: await S.search(pos, evaluate, { visits }) }); }
+      catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
+    };
+    session.then(() => self.postMessage({ ready: true }), err => self.postMessage({ failed: String(err && err.message || err) }));
+    return;
+  }
+
+  /* ---------- on the page ---------- */
+  const MAX_VISITS = 64, UNREAD = 0.5, T_MAX = 2;
+  let worker = null, state = 'off', seq = 0; /* state: off, loading, ready, failed */
+  const waiting = new Map();
+  function start() {
+    if (worker || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return;
+    state = 'loading';
+    try { worker = new Worker('katago.js'); } catch (err) { state = 'failed'; return; }
+    worker.onmessage = e => {
+      const d = e.data;
+      const told = () => document.dispatchEvent(new Event('gc:katago')); /* the move lists show who plays (chatmoves.js, computer.js) */
+      if (d.ready) { state = 'ready'; told(); }
+      else if (d.failed) { state = 'failed'; console.warn('KataGo could not start: ' + d.failed); told(); }
+      else { const f = waiting.get(d.id); if (f) f(d); }
+    };
+    worker.onerror = () => { state = 'failed'; document.dispatchEvent(new Event('gc:katago')); for (const f of waiting.values()) f({ error: 'worker' }); };
+  }
+  /* KataGo's search from a Go Coach game state. Resolves to katasearch.js's result, or null if KataGo is not ready or failed. */
+  function think(s, visits) {
+    if (state !== 'ready') return Promise.resolve(null);
+    const K = window.GoKataBoard, pos = Object.assign(K.fromState(s), { passes: s.passes || 0 });
+    pos.board = Int8Array.from(pos.board); pos.prev = pos.prev.map(p => ({ board: Int8Array.from(p.board), ko: p.ko }));
+    const id = ++seq;
+    return new Promise(res => {
+      const timer = setTimeout(() => { waiting.delete(id); res(null); }, 20000 + visits * 500); /* a stuck worker: the engine plays */
+      waiting.set(id, d => { clearTimeout(timer); waiting.delete(id); res(d.error ? null : d.r); });
+      worker.postMessage({ id, pos, visits });
+    });
+  }
+  /* The coach's analysis with KataGo (coaching.js strongAnalysis), in the shape the rules engine's analysis has: moves the
+     search looked at enough, most visited first ({ move, winrate, visits }), and ownership and lead turned to Black's side
+     (own +1 Black's, diff Black's points ahead), as search.js gives them. `ms` (the rules engine's time) sets the number of
+     positions, 8 to 32: the coach always asks for 6 s (engine.js coachLevel 'expert'), which was 150 positions and over 10 s
+     on Boon's phone (16 Dec 2026); 32 is about 2 s there and already far stronger than the rules engine. Null if KataGo is not ready or failed: the rules engine analyses instead. */
+  async function analyse(s, ms) {
+    const visits = Math.min(32, Math.max(8, Math.round(ms / 150))), r = await think(s, visits);
+    if (!r) return null;
+    const sign = s.turn === 1 ? 1 : -1, own = Float32Array.from(r.ownership, v => v * sign);
+    return { moves: r.moves.filter(m => m.visits > 0), own, diff: r.lead * sign, sims: visits };
+  }
+  /* Who owns each point, from one look by the network (about 40 ms on a phone): { own (+1 Black's), diff (Black's points ahead,
+     komi included), sims: 1, kata: true }, or null if KataGo is not ready. A finished game is looked at as if still open. */
+  async function ownership(s) {
+    const r = await think(Object.assign({}, s, { passes: 0 }), 1);
+    if (!r) return null;
+    const sign = s.turn === 1 ? 1 : -1;
+    return { own: Float32Array.from(r.ownership, v => v * sign), diff: r.lead * sign, sims: 1, kata: true };
+  }
+  /* Picks from `list` in proportion to weight(item). */
+  function weighted(list, weight) {
+    const w = list.map(weight), total = w.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) return list[i]; }
+    return list[list.length - 1];
+  }
+  /* The computer's move at `opts.rank` (kyu). The strength setting x (rank.js: 0 strongest, 1 weakest) sets how many positions
+     KataGo looks at (64 at the strongest, 1 at the weakest), how freely it picks a move other than its best (temperature
+     x * 2 over visits and the network's liking), and, as before, how often it plays a plausible move without reading.
+     Not yet measured against KataGo's human-style model, so the ranks are estimates (Boon, 16 Dec 2026).
+     Returns { move, note, winrate } (move -1 a pass), or null if cancelled. E is engine.js. */
+  async function choose(E, s, color, opts) {
+    opts = opts || {};
+    const R = window.GoRank;
+    if (state !== 'ready') return R.choose(E, window.GoSearch, s, color, opts); /* until KataGo has loaded */
+    const x = R.xFor(s.n, opts.rank == null ? R.WEAKEST : opts.rank);
+    const cands = E.candidates(s, color, 0.6);
+    const noteFor = m => { const c = cands.find(q => q.move === m); return E.describe(c || { why: [], edge: -1 }); };
+    if (cands.length && Math.random() < x * x * UNREAD) {
+      const pick = cands[(Math.random() * Math.min(5, cands.length)) | 0];
+      return { move: pick.move, note: noteFor(pick.move) };
+    }
+    const visits = Math.max(1, Math.round(MAX_VISITS * (1 - x) * (1 - x)));
+    const r = await think(s, visits);
+    if (opts.cancelled && opts.cancelled()) return null;
+    if (!r) return R.choose(E, window.GoSearch, s, color, opts); /* KataGo failed on this move: the engine plays it */
+    const temp = x * T_MAX, best = r.moves[0];
+    let pick = best;
+    if (temp > 0.05) {
+      const pool = r.moves.filter(m => m.move >= 0 || m === best);
+      if (pool.length) pick = weighted(pool, m => Math.pow(m.visits + 3 * m.prior, 1 / temp));
+    }
+    const winrate = pick.winrate != null ? pick.winrate : r.winrate;
+    if (pick.move < 0) return { move: -1, note: E.nothingLeft(), winrate };
+    return { move: pick.move, note: noteFor(pick.move), winrate };
+  }
+
+  /* Load KataGo a moment after the app opens, so the first game's moves can use it. */
+  if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(start, 2000));
+  window.GoKata = { choose, think, analyse, ownership, start, status: () => state, ready: () => state === 'ready' };
+})();

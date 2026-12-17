@@ -76,6 +76,9 @@ You ({colour}) {mine}, {other} {theirs}. Prisoners: you {mycaps}, {other} {their
 ## best
 {player} to play; the best move wins about {pct}% of the random games I play out.
 
+## best-katago
+{player} to play; KataGo gives the best move about a {pct}% chance of winning.
+
 ## suggestion
 {letter}. {point} · {pct}%: {what}
 
@@ -93,6 +96,9 @@ That is as long as I think about one position, so here are the same suggestions 
 
 ## suggest-measures
 The % is how often the move won in my quick random games; the points are the average final score from a second, shorter check. Both are rough, so they can disagree a little: moves within about 5% or 2 points of A are about as good.
+
+## suggest-measures-katago
+The % is KataGo's estimate of the chance of winning after the move; the points are its estimate of the final score. Moves within about 5% or 2 points of A are about as good.
 
 ## options-first
 The board currently shows {count} options for {player}'s first move, marked {letters}.
@@ -148,6 +154,9 @@ No big mistakes by either side.
 ## review-intro
 {count} moves. The percentages are Black's chance of winning after each move; they come from quick random games, so small differences are noise.
 
+## review-intro-katago
+{count} moves. The percentages are Black's chance of winning after each move, as KataGo judges it in a short look, so small differences are noise.
+
 ## final
 {side} ahead by about {points} points (komi included).
 
@@ -186,6 +195,9 @@ Ask "why A?" or "compare A and B" for more.
 
 ## estimate
 {side} is ahead by about {points} points (komi included). A rough estimate from random games played out from this position.
+
+## estimate-katago
+{side} is ahead by about {points} points (komi included), as KataGo judges this position.
 
 ## komi-bar
 Komi

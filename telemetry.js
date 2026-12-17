@@ -107,7 +107,7 @@
   const chatBox = document.querySelector('#chat .chatLog');
   if (chatBox) {
     /* chatlog.js lists what you typed (.msg.user) and the coach's messages (.msg.coach) one after another. The history (.past) is
-       only earlier sessions shown again, so it is not logged twice. chatsections.js moves every message into its section after
+       only earlier sessions shown again, so it is not logged twice. chatmoves.js moves every message into its move's row after
        each click, which the page reports as added again: each message is logged once only (Boon, 16 Dec 2026: the log showed one
        game ten times). The whole text is kept (it was cut at 700 characters); LONG only guards against a runaway message. */
     const LONG = 12000;

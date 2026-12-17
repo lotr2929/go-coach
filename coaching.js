@@ -58,7 +58,7 @@
   function standing(s, res) {
     let t = T('ahead', { side: colourName(res.diff > 0 ? 1 : 2), points: Math.abs(res.diff).toFixed(1) });
     const best = res.moves[0];
-    if (best) t += ' ' + T('best', { player: colourName(s.turn), pct: pct(best.wr) });
+    if (best) t += ' ' + T(res.kata ? 'best-katago' : 'best', { player: colourName(s.turn), pct: pct(best.wr) });
     return t;
   }
   function suggestions(s, res) {
@@ -67,7 +67,7 @@
     /* res.why: what each move does and how it compares with A (suggestwhy.js); an analysis read back after a reload has none. */
     /* The note on what the % and the points mean comes after the list (Boon, 15 Dec 2026: they seemed to disagree). */
     const list = top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
-    return intro + list + (top.length > 1 ? '\n' + T('suggest-measures') : '');
+    return intro + list + (top.length > 1 ? '\n' + T(window.GoKata && window.GoKata.ready() ? 'suggest-measures-katago' : 'suggest-measures') : '');
   }
   function positionLine(s) {
     const m = s.moves[s.moves.length - 1];
@@ -137,13 +137,14 @@
     return best;
   }
   async function strongAnalysis(s, ms, cancelled, times) {
-    const S = window.GoSearch;
-    const r = await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
+    const S = window.GoSearch, k = window.GoKata && await window.GoKata.analyse(s, ms); /* KataGo once it has loaded (katago.js) */
+    if (cancelled()) return null;
+    const r = k || await (window.GoParallel || S).search(E.clone(s), s.turn, { ms, cancelled, points: true }); /* points: judge a won game by points (search.js) */ /* every core: parallel.js */
     if (!r || cancelled()) return null;
-    const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled });
+    const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled }); /* KataGo's too, once loaded (katahook.js) */
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
-    let moves = top.filter(m => m.visits >= Math.max(10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
+    let moves = top.filter(m => m.visits >= Math.max(k ? 2 : 10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
     moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
     /* A big capture and a rescue from atari are always listed; the one with more stones at stake goes first. */
     /* must and stones let the verdict on the player's move say what a move elsewhere missed (verdictFor). */
@@ -152,7 +153,7 @@
     if (cap >= 0) lead.push({ move: cap, wr, v: 0, must: 'capture', stones: E.tryPlay(E.geom(s.n), s.board, cap, s.turn, s.ko).captured });
     if (save.move >= 0 && save.move !== cap) lead[save.size > (lead[0] ? lead[0].stones.length : 0) ? 'unshift' : 'push']({ move: save.move, wr, v: 0, must: 'save', stones: save.stones });
     moves = lead.concat(moves.filter(m => !lead.some(x => x.move === m.move))).slice(0, 5);
-    return { moves, own: o.own, diff: o.diff, sims: r.sims };
+    return { moves, own: o.own, diff: o.diff, sims: r.sims, kata: !!k }; /* kata: KataGo's analysis */
   }
 
   /* quiet: Coach mode with "No suggestions". The position is still analysed, so the coach can
@@ -259,7 +260,7 @@
       ? worst.map(r => T('swing', { count: r.k + 1, player: colourName(r.m.c), point: E.coord(n, r.m.i), kind: kindName(r.kind), pct: pct(r.loss), best: E.coord(n, r.best.move) })).join('\n')
       : T('no-swings');
     return [
-      section(T('h.review'), T('review-intro', { count: rows.length })),
+      section(T('h.review'), T(window.GoKata && window.GoKata.ready() ? 'review-intro-katago' : 'review-intro', { count: rows.length })),
       section(T('h.where-we-stand'), T(fin.blackPct != null ? 'final-chance' : 'final', { side: colourName(fin.diff > 0 ? 1 : 2), points: Math.abs(fin.diff).toFixed(1), pct: fin.blackPct })),
       section(T('h.how-played'), tally.join('\n')),
       section(T('h.swings'), swings),
@@ -384,7 +385,7 @@
     el.hidden = false; el.style.opacity = v.fresh ? '1' : '.55';
     const pts = Math.abs(v.lead).toFixed(1), black = v.lead >= 0;
     $('#posB').style.width = v.p + '%'; $('#posL').textContent = black ? '● +' + pts : '●'; $('#posR').textContent = black ? '○' : '+' + pts + ' ○';
-    el.title = T('estimate', { side: colourName(black ? 1 : 2), points: pts });
+    el.title = T(window.GoKata && window.GoKata.ready() ? 'estimate-katago' : 'estimate', { side: colourName(black ? 1 : 2), points: pts });
   }
   async function refreshEstimate() {
     const s = Play.s;

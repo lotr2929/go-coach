@@ -30,9 +30,10 @@ Anyone taking over (a Claude session or a programmer) starts here. Last updated 
 The beginner's Go app by Boon Ong: a web app that installs on a phone (a PWA: plain JavaScript files loaded by `index.html`,
 no build step, no libraries). Live at https://go-coach.pages.dev (Cloudflare Pages, published automatically from `main` on
 GitHub, lotr2929/go-coach). Free beta now; subscriptions planned for the new year. Its aim: show competitive people, with
-evidence, that restraint wins (Go as a war you win by building, not destroying). It stays local: rules and random play-outs, no
-neural network and no AI service in the app. A separate later app, World of Go, will have the neural network (some files still
-say "World of Go" in their first line; they are Go Coach's).
+evidence, that restraint wins (Go as a war you win by building, not destroying). It stays local: no AI service in the app. Since 16 Dec 2026 it is moving
+to KataGo's neural network, run on the player's own device (see "KataGo and Coach2Go"); the rules-based version is Coach2Go.
+World of Go, a later app, would add bigger networks and Claude (some files still say "World of Go" in their first line; they are
+Go Coach's).
 
 **How the code is put together.** `index.html` loads about 60 small script files in order (each under 500 lines). `util.js`
 creates the shared object `window.GC` (written `G` in the files); each file adds its functions to it, and `main.js` starts the
@@ -94,15 +95,15 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   of two or more stones is allowed under New Zealand and Ing rules. Two ways of counting underneath: area (Chinese, AGA, Ing, New
   Zealand) and territory (Japanese, Korean: surrounded points plus prisoners); over a game they differ by exactly the stones
   Black placed minus those White placed, so the estimate converts by that. `rulesets.js` (laid over the engine's own functions; wording in
-  `rulesets.md`). **Waiting** (on the branch; on the artifact).
+  `rulesets.md`). **Live** (17 Dec 2026, PR #108).
 - **The computer's strength**: `search.js` (tree search over fast random games), `rank.js` (the computer plays at a kyu rank,
   30 kyu up to 8 kyu on 9×9, 11 kyu on 13×13, 14 kyu on 19×19, measured against KataGo; no more Easy, Medium and Hard). The New
   game box offers "Computer's rank", starting at the player's grade. **Live.** A Settings choice "Computer's rank" with Auto (at
-  your grade): `computerrank.js` (Settings > Computer). **Waiting** (on the branch; on the artifact).
+  your grade): `computerrank.js` (Settings > Computer). **Live** (17 Dec 2026, PR #108).
 - **Resigning and passing**: the computer resigns when clearly lost and passes first when nothing is left (`endgame.js`).
   **Live.**
-- **Playing**: `play.js` (turns, undo and redo, hints, scoring, result), `newgame.js` (the New game box), `movetree.js` (every move as a dot; tap
-  to go back), `boardbar.js` (the undo and redo triangles under the board), `setup.js` (Set up: place stones by hand),
+- **Playing**: `play.js` (turns, undo and redo, hints, scoring, result), `newgame.js` (the New game box), `movetree.js` (keeps the tree of moves
+  tried, Play.tree; the dots were removed on 17 Dec 2026, the chat shows the moves and branches), `boardbar.js` (the undo and redo triangles under the board), `setup.js` (Set up: place stones by hand),
   `board.js` (drawing the board and taps). **Live.**
 - **Board sizes**: 9×9, 13×13, 19×19, with handicap. **Live.**
 - **Problem**: the engine misjudges whether a big group lives; its losses are large. On a slow phone the computer plays
@@ -142,7 +143,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly, and the A to E
-  marks off in Play mode: `coachreact.js`. **Waiting** (on the branch; on the artifact).
+  marks off in Play mode: `coachreact.js`. **Live** (17 Dec 2026, PR #108).
 - **Explanations**: `commentary.js` (what a move does, in plain words), `reading.js` (reading a fight when stones are short of
   liberties: weak stones, your safety, the best move against the opponent's best answer), `explain.js` (plays two moves out
   and says why one beats the other, with points), `proverbs.js` (one real, attributed saying at the end). **Live.**
@@ -163,7 +164,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   are left out, the lesson has Reset), letters and numbers follow Settings, the first tap on a point shows the same short note
   as in Coach mode (play.js moveTip, learn.js), and the score bar starts at **Komi +6.5** on an empty board, in lessons and in
   Coach mode games alike, with the estimate from the first stone (lessonscore.js, coaching.js paintPos). Puzzles keep their
-  own bar and give no notes. **Waiting** (on the branch; tried on the artifact).
+  own bar and give no notes. **Live** (17 Dec 2026, PR #108).
 - **The coach's voice** (Boon): realistic, not moralistic ("here is what each move costs or gains"); evidence first, saying
   last; quotes must be real and attributed ("attributed to" until checked against a book); war vocabulary welcome, with the Go
   term in brackets. British English.
@@ -179,10 +180,17 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   in Boon's order with New and Set up as a pair (index.html); the Clear button under the board, undone by Undo (clearboard.js);
   the message row at the buttons' size (style.css). Stage 2 (the Moves panel, reactions, A to E off in Play mode, the computer's
   rank) and stage 3 (Learn by playing, the Basic course, the rules, the chat in sections) follow.
-- **The chat in sections** (Boon, 13 Dec 2026: "the folding away is badly planned"): the chat folds by topic, not by message.
-  Each thing you start (something typed, a lesson, a puzzle, the course) is a section with a heading bar and its state ("Your
-  turn", "✓ Done", "✓ Answered"); the section you are in stays open in full; earlier ones fold to their bar, greyed once dealt
-  with (tap to open); a new section is shown from its heading. `chatsections.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
+- **The chat, move by move** (Boon, 17 Dec 2026; replaces the chat in sections and Play mode's moves panel): one panel that
+  works the same way all the time, Play or Coach mode, game, course, lesson or famous game. It lists the moves, Black and White
+  on one row under a header ("Black (you) | White (KataGo)"; "12. D4"; tap a move to go back to it). What the coach said sits inside the row of the move it followed (what you ask
+  between moves 12 and 13 is in row 12); such rows have ▸ and open with a tap. Only the answer to your latest instruction (a
+  message or a move you play) shows; the rest folds, rows opened by hand too. The welcome shows once and folds into "Start".
+  A row where the game branches has + instead of ▸; open it for the moves tried there and tap one to follow it. Every game
+  shows a Welcome row first, then the Black | White header, then the moves (Boon, 17 Dec 2026). A new game opens with the
+  welcome showing (it says how the app works, welcome.md); a saved game opened keeps it folded in its row. Help (or anything that shows the welcome again) opens that row and
+  scrolls to it instead of saying the welcome again: one Welcome, always at the top (G.chatOpenWelcome). Lessons and famous games
+  have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
+  `panels.css`, words in moves.md. **Live** (17 Dec 2026, PR #108).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
@@ -191,9 +199,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (Boon, 16 Dec 2026): the app, playing a game (the mode button says how to switch and what changes) and the coach's buttons
   (Hint, Analyse, score bar, Territory, Shapes; the tour switches to Coach mode quietly for this part and back at the end).
   "tour" or 5 offers the whole tour or one part; "app tour", "play tour", "coach tour" go straight to a part. The Coach's first
-  line in Coach mode points to "coach tour". **Waiting** (this part, on the branch; on the artifact).
-- **The moves panel**: in Play mode the chat panel becomes a moves panel (every move, Black and White in two columns; tap to go
-  to a move); sending a message or Analyse brings the chat back. `movespanel.js`, `panels.css`. **Waiting** (on the branch; on the artifact).
+  line in Coach mode points to "coach tour". **Live** (17 Dec 2026, PR #108).
 
 ## Learning
 
@@ -299,7 +305,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 ## Tools and checks (never loaded by the app)
 
   A Refresh button ↻ beside the Settings gear does the same as Check for updates; every reload made by update.js keeps the
-  game in progress, a guest's too (Boon, 13 Dec 2026). **Live** (14 Dec 2026).
+  game in progress, a guest's too (Boon, 13 Dec 2026), and its chat (Boon, 17 Dec 2026; chatlog.js). **Live** (14 Dec 2026).
 - Tests: `node test.js` runs everything (`test-*.js`). Version: `node bump-version.js`. Wording: `node make-text.js`. Lessons
   and puzzles: `node make-lessons.js`. Famous games: `node make-kifu.js`. Icons: `node make-icons.js`.
 - `deploy.bat`: the laptop's only way to put a change live (tests, version, merge into `main`, push).
@@ -358,9 +364,29 @@ grade come back. ↻ Refresh does not put the copy back.
   box to `newgame.js`), style.css 490 to 233 (second half to `features.css`), test.js 480 to 281 (`test-kifu.js`,
   `test-teach.js`). text-data.js is longer, but it is built by make-text.js and never edited by hand. **Live.**
 - **Browser walk-through test** (16 Dec 2026): `node tools/browsertest/walk.js` serves the app locally, opens it in a headless
-  Chromium and checks 26 things across every mode (which buttons and panels show, the tour, a famous game, the engine's
+  Chromium and checks 27 things across every mode (KataGo included) (which buttons and panels show, the tour, a famous game, the engine's
   analysis) and that no script error happens. Requests to other sites are blocked, so no player data is touched. Cloud sessions
-  run it as check 4 in CLAUDE.md. **Waiting** (on the branch).
+  run it as check 4 in CLAUDE.md. **Live.**
+
+## KataGo and Coach2Go (Boon, 16 Dec 2026)
+
+- **Coach2Go**: today's rules-based Go Coach, kept under its own name in its own private repository, **lotr2929/coach2go**
+  (one fresh first commit from branch `coach2go` here; its CLAUDE.md says what it is). **Live** at https://coach2go.pages.dev
+  (Cloudflare Pages project coach2go, production branch `main`; set up by Boon on 16 Dec 2026, since Cloudflare lets one
+  repository feed only one Pages site). Shares the usage log, saved games and messages with Go Coach. The branch `coach2go` here
+  is no longer used.
+- **Go Coach moves to KataGo** in the player's browser; the coach keeps explaining. Free for everyone: b10c128 (6 MB as 16-bit
+  ONNX), with b6c96 (2 MB) for old phones and while the main one downloads. Bigger networks (b15c192, b18c384nbt) for subscribers
+  later. Converter and checks in `tools/katago/` (to-onnx.py, check-onnx.py), speed trial at /tools/katago/trial/. Boon's phone
+  (8 cores): b10 42 ms a look (24 a second), b6 17 ms; four cores no faster than one.
+- **The computer plays with KataGo** (16 Dec 2026): `kataboard.js` (the network's inputs, KataGo's own rules ported: ladders,
+  Benson's pass-alive areas, history, komi; matches KataGo exactly on 198 of 200 random 9×9 positions, the other two within 1%,
+  `tools/katago/check-kataboard.py`), `katasearch.js` (KataGo-style tree search guided by the network), `katago.js` (runs it in a
+  Web Worker with ONNX Runtime Web; the computer's move at a rank: 64 positions looked at for the strongest, 1 for the weakest,
+  more freedom to pick other moves at weaker ranks; falls back to the rules-based engine until KataGo has loaded or if it fails).
+  Files in `katago/` (19 MB; the network as base64 text, b10c128.onnx.txt, because the artifact cannot serve .onnx; licences in katago/LICENCES.md), kept by sw.js in their own cache so updates do not download them
+  again. The coach's analysis in a game (Analyse, Hint, the verdict on your move) uses KataGo too once loaded (`GoKata.analyse`, coaching.js strongAnalysis; its "Why X beats Y" evidence, which plays moves out with the rules engine, is left out then). Each coach message starts with a line "Coach (KataGo b10)" or "Coach (rules engine)" (chatlog.js, chat.md). Everything else that judges a position follows KataGo too once loaded (`katahook.js`, Boon: "KataGo all the way"): GoSearch.ownership and E.territory (score bar, Territory map, the coach's "why" evidence, lesson counting), E.estimateDead (the count), E.analyse (Kifu ideas, game review) and E.chooseMove (course opponent at 30 kyu, Explore lines). The rules engine answers only until KataGo has loaded or where it cannot run. The coach's words (move notes, commentary) are still written from the rules of Go. Still to reword: help, tour and Settings pages that describe the score bar and Territory as random games. The ranks are not yet measured against KataGo's human-style
+  model, so they are estimates. **Live** (17 Dec 2026, PR #108).
 
 ## Work waiting in pull requests (1 Dec 2026)
 

@@ -139,7 +139,7 @@
     store(KEY.game, rec);
     $('#newDlg').close();
     if (G.kifu && G.kifu.on) G.exitKifu(true);
-    G.newChatSession(); /* a different game is a new session, as with New */
+    G.newChatSession(); /* a different game is a new session; its Welcome row stays folded (chatmoves.js, Boon 17 Dec 2026) */
     if (G.restoreGame()) toast(T('opened'));
   }
 

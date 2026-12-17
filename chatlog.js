@@ -60,10 +60,17 @@
   /* A coach's message. Only the newest one shows in full; the others fold to their first line (Boon's choice), shown as clickable
      text: tap to read it all, tap the text again to fold it. Buttons inside a message (the welcome's choices) still work. */
   const HEADS = ['coaching.h.position', 'coaching.h.your-move'].map(k => '**' + window.GoText.T(k) + ':**');
-  function message(text) {
-    const d = document.createElement('div');
+  /* by: who answered, shown as the message's first line, "Coach (KataGo b10)" or "Coach (rules engine)" (Boon, 16 Dec 2026). It is
+     the engine the coach was using when it spoke (katago.js: KataGo once loaded); messages kept from before have none. */
+  /* at: where on the board it was said ({ b: which board, k: moves played }, chatmoves.js G.chatPlace), so the chat can be
+     arranged move by move (chatmoves.js). Messages kept from before have none. */
+  const tag = (el, at) => { if (at) { el.dataset.b = at.b; el.dataset.k = at.k; if (at.p) el.dataset.p = at.p; } return el; };
+  function message(text, by, at) {
+    const d = tag(document.createElement('div'), at);
     d.className = 'msg coach';
+    if (by) d.append(Object.assign(document.createElement('div'), { className: 'by', textContent: T('by-' + by) }));
     d.dataset.head = HEADS.some(h => String(text).startsWith(h)) ? '1' : '';
+    if (isIntro(text)) d.dataset.intro = '1'; /* chatmoves.js: the game's Welcome row has it already */
     if (isIntro(text) && G.fillWelcome) { /* the welcome, headed "Welcome", with its choices as buttons */
       d.append(Object.assign(document.createElement('strong'), { textContent: T('welcome-head') }), document.createTextNode('\n'));
       G.fillWelcome(d, fill);
@@ -111,8 +118,8 @@
   function drawSession(into, s, history) {
     if (!history) into.append(stampEl(s.start));
     for (const m of s.log) {
-      if (m.who === 'user') into.append(userLine(m.text));
-      else if (!(history && isIntro(m.text))) into.append(message(m.text));
+      if (m.who === 'user') into.append(tag(userLine(m.text), m.at));
+      else if (!(history && isIntro(m.text))) into.append(message(m.text, m.by, m.at));
     }
   }
 
@@ -164,12 +171,17 @@
     if (!text) return;
     const last = cur.log[cur.log.length - 1];
     if (who === 'coach' && last && last.who === 'coach' && last.text === text) return;
+    if (who === 'coach' && isIntro(text) && G.chatOpenWelcome && G.chatOpenWelcome()) return; /* one Welcome, at the top (chatmoves.js) */
     collapse(); /* anything new in the chat folds the history away again */
-    cur.log.push({ who, text });
+    const by = who === 'coach' && !isIntro(text) ? (window.GoKata && window.GoKata.status() === 'ready' ? 'katago' : 'rules') : '';
+    const at = G.chatPlace ? G.chatPlace() : null, m = { who, text };
+    if (by) m.by = by;
+    if (at) m.at = at;
+    cur.log.push(m);
     if (cur.log.length > MAX) cur.log.shift();
     cur.last = Date.now();
     save();
-    nowEl.append(who === 'user' ? userLine(text) : message(text));
+    nowEl.append(who === 'user' ? tag(userLine(text), at) : message(text, by, at));
     if (who === 'coach') clipOlder();
     box.scrollTop = box.scrollHeight;
     changed();
@@ -202,13 +214,19 @@
 
   /* ---------- start ---------- */
   /* Every time the app opens the chat starts new, with the welcome; the last session goes into the history (Boon, 27 Nov 2026).
-     Straight after signing in (account.js) the chat carries on where it was. */
-  if (!(window.GoAccount.justSignedIn() && cur.log.length)) {
+     Straight after signing in (account.js) the chat carries on where it was, and so it does after a reload that keeps the game
+     (Boon, 17 Dec 2026: after ↻ the game came back but the chat showed the welcome): update.js, and the board's ↻, keep the
+     chat in sessionStorage under CARRY for the reload, as they keep the game. */
+  const CARRY = 'gocoach.reloadChat';
+  let carried = null;
+  try { carried = JSON.parse(sessionStorage.getItem(CARRY) || 'null'); sessionStorage.removeItem(CARRY); } catch (e) { carried = null; }
+  if (carried && Array.isArray(carried.log)) cur = { start: carried.start || Date.now(), last: Date.now(), log: carried.log.map(freshen) };
+  else if (!(window.GoAccount.justSignedIn() && cur.log.length)) {
     archive();
     cur = { start: Date.now(), last: Date.now(), log: [{ who: 'coach', text: C.INTRO }] };
   }
   save(); render();
 
   function changed() { document.dispatchEvent(new Event('gc:chat-changed')); }
-  Object.assign(G, { chatCollapse: collapse, chatRecord: record, chatShow: show, chatBusy: busy, newChatSession: newSession, clearChat: clearNow });
+  Object.assign(G, { chatCollapse: collapse, chatRecord: record, chatShow: show, chatBusy: busy, newChatSession: newSession, clearChat: clearNow, chatWelcome: () => message(C.INTRO) });
 })();

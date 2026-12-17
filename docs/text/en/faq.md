@@ -10,9 +10,9 @@ asked to "tell me more" (or when the question itself asks for detail).
 A new question needs its key words added to faq.js as well. Keep answers true and short; quotations must be real and attributed.
 
 ## monte-carlo
-The score above the board and the computer's moves come from the Monte Carlo method. From the position on the board, the computer plays hundreds of quick, random games to the end and counts each one. The average of those results is the score estimate; the move that wins most often is the one it likes best.
+The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
 
-It is how Go programs worked before neural networks. It sees the broad picture well but can miss fine detail. Say "tell me more" for how it works.
+The Monte Carlo method is how Go programs worked before neural networks. It sees the broad picture well but can miss fine detail. Say "tell me more" for how it works.
 
 ## monte-carlo.more
 **How the Monte Carlo method works in Go Coach**
@@ -27,7 +27,7 @@ It is how Go programs worked before neural networks. It sees the broad picture w
 **Its limits:** Random play does not read sharp fights the way a strong player does, so the estimate can be wrong in a close fight or a capturing race. Modern Go programs add a neural network to judge positions, so their estimates can differ from Go Coach's. The name comes from the casino in Monte Carlo, because the method relies on chance.
 
 ## is-ai
-No. Go Coach's coach and computer work on your own device, with the rules of Go and many quick random games (the Monte Carlo method). There is no AI service and no neural network.
+Not the kind you chat with. The computer's moves and the coach's judgement of moves come from KataGo's neural network, which runs on your own device; nothing about you or your game is sent anywhere. The coach's words come from the rules of Go and are written in advance: there is no AI chat service.
 
 The answers to questions like this one are written in advance, and the coach finds them by the words you use. If it misses your question, try other words, or send it with the envelope at the top of the screen and a reply will come later.
 
