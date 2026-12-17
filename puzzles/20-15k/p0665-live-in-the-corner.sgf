@@ -1,0 +1,12 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Live in the corner (15)]DI[17k]TP[life]PL[B]
+AB[da][cb][db][ac][bc][cc][ad][bd]
+AW[ea][fa][ga][ha][ia][eb][gb][ib][dc][ec][fc][gc][hc][ic][cd][ed][gd][id][ae][be][ce][de][ee][fe][ge][he][ie][af][cf][ef][gf][if][ag][bg][cg][dg][eg][fg][gg][hg][ig][ah][ch][eh][gh][ih][ai][bi][ci][di][ei][fi][gi][hi][ii]
+C[A corner problem. The stones filling the rest of the board are only there to settle it: only the corner matters. Black to play.
+
+Black's group in the upper left (7 stones) is in danger: if Black plays elsewhere, it dies. Count its eye space before you choose.
+
+Task: Make the black group in the corner live.]
+(;B[ba]C[RIGHT B9 makes the group live: KataGo now counts it safe.])
+(;B[ca];W[bb]C[White answers at B8, and the black group in the corner dies. That costs about 16 points. Look again at the eye space in the upper left.])
+(;B[bb];W[ba]C[White answers at B9, and the black group in the corner dies. That costs about 14 points. Look again at the eye space in the upper left.])
+)

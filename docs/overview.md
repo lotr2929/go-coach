@@ -244,19 +244,26 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   Learn the game (30-25k: atari and capturing, escaping and connecting, making two eyes, taking away eyes), Beginners (25-20k:
   cutting and connecting, ladders and nets, atari in real games) and Tsumego (life and death, graded from 20 kyu up). A
   chosen topic plays its puzzles easiest first; "All topics, at my grade" goes back to puzzles at the player's grade. A puzzle
-  names its topic with TP[key] (`puzzletopics.js` lists them; make-lessons.js refuses others). **Waiting** (PR #109).
+  names its topic with TP[key] (`puzzletopics.js` lists them; make-lessons.js refuses others). **Live** (#109, 17 Dec 2026).
 - **Scoring** (Boon, 17 Dec 2026; the section after Beginners, before 20 kyu): 12 "Pass, resign or play on?" puzzles and 5
   "Count the game" puzzles (`puzzles/25-20k/p05xx`), from KataGo's human-style games and checked by KataGo
   (`tools/katago/scoring-games.js`, `make-scoring.js`). Every answer has a second step, so guessing is not enough (Boon): Play on,
   then tap the move; Pass, then answer the opponent's tempting move; Resign, then say about how far behind. A wrong choice is
   explained and the right way shown (the move marked). Counting: who wins and by how much. Buttons under the board
-  (`scoringpuzzle.js`; the file format in lessons/README.md). **Waiting** (PR #109).
+  (`scoringpuzzle.js`; the file format in lessons/README.md). **Live** (#109, 17 Dec 2026).
 - **Tsumego from real games** (17 Dec 2026): 21 life-and-death problems (p0601 to p0624, TP[life]) found in KataGo's human-style
   games by `tools/katago/make-tsumego.js`: one move decides whether a group of 3 stones or more lives (KataGo's ownership swings),
   the answer is unique and survives a deeper search, and wrong tries come with KataGo's answer. Graded by the human-style model
   (the weakest rank finding it one time in two); problems no rank finds that often are not used. Reading with the fast b10
   network, the human-style model only for grading (Boon: "Why not use KataGo b6?"). 10 at 30-25k, 6 at 25-20k, 4 at 10-5k,
-  1 at 2 dan; **none at 20-15k**: the human-style model hardly tells 20k from 15k, so problems land either side. **Waiting** (PR).
+  1 at 2 dan. **Live** (#110, 17 Dec 2026).
+- **Corner Tsumego and grading at 20-15k** (Boon, 17 Dec 2026: "Both"): `tools/katago/kggrade.js` is the grading rule for every
+  KataGo-built problem: the weakest rank that finds it one time in two, and between 20 and 15 kyu by how often a 20-kyu player
+  finds it (30% to 50%: 15k to 19k), because the human-style model hardly tells 20k from 15k. `tools/katago/make-corner.js` builds
+  corner problems on a quiet board (every eye space of 3 to 6 points in the corner, with or without one stone inside; the rest of
+  the board filled), live or kill, Black to play, each checked by KataGo like make-tsumego.js. 40 problems (p0651 to p0690):
+  30 at 20-15k, 8 at 25-20k, 1 at 30-25k, 1 at 11k; and 3 real-game problems regraded into 20-15k (p0605, p0611, p0620).
+  **Waiting** (PR).
 - **Boon's plan for puzzles (17 Dec 2026)**: then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
   human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,
   Xuanxuan Qijing), never modern copyrighted books. Games in Coach mode stay out of the grade: Play games and puzzles count.
