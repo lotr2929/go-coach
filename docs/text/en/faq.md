@@ -14,6 +14,33 @@ The % next to a move is KataGo's estimate of your chance of winning after that m
 
 Moves within about 5% or 2 points of A are about as good. Each of the five suggestions gets the same look, so their numbers can be compared. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, the numbers come from many quick random games instead, and are rougher still.
 
+## katago-why
+For three reasons. It is far stronger: the rules engine judged positions from quick random games, which often misread fights, while KataGo sees what a strong player sees, so the coach's suggestions and warnings can be trusted much more. It is quick enough for a phone: its small network judges a position in a fraction of a second, on your own device. And it is free and open: anyone may use KataGo and this network, and it sends nothing about you or your games anywhere. The coach still explains in plain words from the rules of Go; KataGo tells it which moves are good.
+
+## katago-private
+No. KataGo runs entirely on your device. Go Coach downloads its files once (about 19 MB) from Go Coach's own site and keeps them; KataGo sends nothing about you or your games anywhere, and works without the internet once loaded.
+
+## katago-battery
+A little more than before. KataGo works hardest for a second or two when you press Hint or Analyse and when the computer chooses its move; between moves it rests. Its files (about 19 MB) download once and are then kept on your device, so it uses no more data after that.
+
+## katago-loading
+When the app opens, KataGo takes a few seconds to start, and longer the first time while its files (about 19 MB) download. Until then the computer and the coach use the older rules engine, and the coach's messages are headed "Coach (rules engine)"; once KataGo is ready they read "Coach (KataGo b10)". On a device that cannot run KataGo, the rules engine carries on.
+
+## katago-who
+KataGo was written by David Wu (known online as lightvector) and first released in 2019. It is free and open source. The network Go Coach uses comes from KataGo's 2020 training run (g170) and is in the public domain. Go Coach runs it with ONNX Runtime, Microsoft's free software for running neural networks.
+
+## katago-rank
+KataGo itself is far too strong for most players, so the computer holds it back: the weaker its rank, the fewer positions it reads and the more often it picks a move other than its favourite, as a weaker player would. The ranks are our estimates and are being checked against KataGo's human-style model.
+
+## katago-disagree
+KataGo plays to win, not to win by the most points. When it is ahead it may prefer a safe, small-looking move to a big one, and it judges the whole board at once, so its choice can differ from a proverb, a book or your own idea. Big differences in its numbers are worth learning from; when two moves are within a few % of each other, both are fine, and the proverb may still be the better guide for you.
+
+## katago-swing
+On a small board one move can decide a lot, and the chance of winning reacts strongly: on 9×9 a single point can move it by 20% or more. Watch the points as well; they change more gently. When both change a lot, the move really mattered.
+
+## katago-bigger
+Not yet. KataGo's bigger networks (b18, b28 and larger) are stronger but several times larger and slower, too slow for most phones. The small b10 is a good balance: much stronger than the old rules engine, and quick on a phone.
+
 ## katago-how
 KataGo looks at the whole board with a neural network that learned from millions of games it played against itself. For any position it gives three judgements: the chance of winning, the expected final score, and who will own each point at the end (which also shows how likely each group is to live). On your device it also reads ahead through a few dozen likely moves and combines what it sees. Every % and every point the coach gives comes from these judgements.
 

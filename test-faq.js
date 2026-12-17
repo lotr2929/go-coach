@@ -9,6 +9,15 @@ module.exports = async function (t) {
   });
   await t('faq: questions put in different ways find their answer', () => {
     const cases = {
+      'katago-why': ['Why does Go Coach use KataGo?', 'why did you switch to katago'],
+      'katago-battery': ['Does KataGo drain my battery?', 'how much data does katago download'],
+      'katago-private': ['Does KataGo send my games anywhere?', 'does katago need the internet'],
+      'katago-loading': ['What does rules engine mean?', 'why is katago slow to load'],
+      'katago-who': ['Who made KataGo?', 'Is KataGo free?'],
+      'katago-bigger': ['Can you use a bigger network?', 'why not a stronger model'],
+      'katago-rank': ['How does the computer play at my rank?', 'Is KataGo weaker at my level?'],
+      'katago-disagree': ['Why does KataGo disagree with the proverb?', 'the coach contradicts my book'],
+      'katago-swing': ['Why do the percentages change so much?', 'why does the win rate jump'],
       'katago-b10': ['Why is there a 6b after the KataGo model?', 'What does b10 mean?', 'which network does katago use'],
       'katago-reliable': ['How reliable are its judgements?', 'Can I trust KataGo?', 'how accurate are the percentages'],
       'katago-how': ['How does KataGo judge?', 'how does katago work'],

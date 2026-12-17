@@ -198,7 +198,9 @@ Go was long the hardest classic game for computers, because the board is large a
 
 In 2016 DeepMind's AlphaGo, which added neural networks to Monte Carlo tree search, beat the top professional Lee Sedol 4 games to 1. Its successor AlphaGo Zero learned only from games against itself. Today free programs such as KataGo are far stronger than any human player.
 
-Go Coach does not use a neural network: its computer opponent and coach use the rules of Go and Monte Carlo search, which are lighter and run on any phone. Its computer ranks are measured against KataGo.
+KataGo, written by David Wu and first released in 2019, is a free, open-source program of the same kind as AlphaGo Zero: it learned only by playing millions of games against itself. It is far stronger than any human player, and professionals use it to study.
+
+Go Coach runs one of KataGo's small networks (b10) on your own device. It chooses the computer's moves, judges your moves and the position, and draws the Territory map and the score bar. The coach's words are written from the rules of Go; KataGo supplies the judgement behind them. Ask "why does Go Coach use KataGo?" or "how reliable is KataGo?" to learn more.
 
 ## players
 **Great players**
