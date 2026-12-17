@@ -1,0 +1,11 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Live in the right side (4)]DI[25k]TP[life]PL[B]
+AB[da][fa][ab][eb][gb][bc][fc][hc][ic][cd][dd][ed][fd][gd][be][fe][ie][bf][hf][if][cg][fg][gg][ch][fh][hh][fi]
+AW[ca][bb][db][hb][cc][dc][ec][hd][id][ce][de][ee][ge][he][cf][ef][ff][gf][bg][dg][eg][bh][eh][gh][ei][gi]
+C[From a game between two players (KataGo imitating human players), at move 57. Black to play.
+
+Black's group in the right side (3 stones) is in danger: if Black plays elsewhere, it dies. Look at its eye space before you choose.
+
+Task: Make the black group in the right side live.]
+(;B[hg]C[RIGHT H3 makes the group live: KataGo now counts it safe, and it is worth about 31 points compared with playing elsewhere. (H3 or H1 both work.)])
+(;B[hi]C[RIGHT H1 makes the group live: KataGo now counts it safe, and it is worth about 31 points compared with playing elsewhere. (H3 or H1 both work.)])
+)

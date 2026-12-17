@@ -544,6 +544,22 @@
    "band": "30-25k"
   },
   {
+   "id": "p0602-kill-top",
+   "file": "puzzles/30-25k/p0602-kill-top.sgf",
+   "title": "Kill in the top (2)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0604-live-right-side",
+   "file": "puzzles/30-25k/p0604-live-right-side.sgf",
+   "title": "Live in the right side (4)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
    "id": "p0351-mend-the-cut",
    "file": "puzzles/25-20k/p0351-mend-the-cut.sgf",
    "title": "Mend the cut",
@@ -930,6 +946,30 @@
    "title": "Iyama Yuta wins in 36 moves: move 17",
    "kyu": 10,
    "band": "15-10k"
+  },
+  {
+   "id": "p0603-kill-top",
+   "file": "puzzles/10-5k/p0603-kill-top.sgf",
+   "title": "Kill in the top (3)",
+   "kyu": 7,
+   "band": "10-5k",
+   "topic": "life"
+  },
+  {
+   "id": "p0601-kill-top",
+   "file": "puzzles/5k-1d/p0601-kill-top.sgf",
+   "title": "Kill in the top (1)",
+   "kyu": 2,
+   "band": "5k-1d",
+   "topic": "life"
+  },
+  {
+   "id": "p0605-kill-top",
+   "file": "puzzles/5k-1d/p0605-kill-top.sgf",
+   "title": "Kill in the top (5)",
+   "kyu": -1,
+   "band": "5k-1d",
+   "topic": "life"
   }
  ]
 }
