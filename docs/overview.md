@@ -238,7 +238,17 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 
 ## Puzzles
 
-- **98 puzzles** (28 Nov 2026), 9×9 or from famous games: 69 at 30-25k, 20 at 25-20k, 7 at 20-15k, 2 at 15-10k. **Live.**
+- **98 puzzles** (28 Nov 2026), 9×9 or from famous games: 69 at 30-25k, 20 at 25-20k, 7 at 20-15k, 2 at 15-10k. **Live.** 102 since 17 Dec 2026: four Beginners lessons copied in as puzzles (p0351 to p0354).
+- **Puzzles (+ Tsumego)** (Boon, 17 Dec 2026): the mode keeps the name Puzzles, with "(+ Tsumego)" beside it; a life-and-death
+  puzzle says "Tsumego" in its heading, the others stay as they are. A **Topics** button lists the topics in three sections:
+  Learn the game (30-25k: atari and capturing, escaping and connecting, making two eyes, taking away eyes), Beginners (25-20k:
+  cutting and connecting, ladders and nets, atari in real games) and Tsumego (life and death, graded from 20 kyu up). A
+  chosen topic plays its puzzles easiest first; "All topics, at my grade" goes back to puzzles at the player's grade. A puzzle
+  names its topic with TP[key] (`puzzletopics.js` lists them; make-lessons.js refuses others). **Waiting** (PR for this).
+- **Boon's plan for puzzles (17 Dec 2026)**: next, pass, resign or play on puzzles (only clear-cut resign cases; checked by
+  KataGo); then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
+  human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,
+  Xuanxuan Qijing), never modern copyrighted books. Games in Coach mode stay out of the grade: Play games and puzzles count.
 - **Rules**: one SGF file per puzzle in its grade-band folder (`puzzles/30-25k/`, ...; format in `lessons/README.md`).
   Numbers: Boon's account 0001 to 4999, a second account 5000 to 9999. Every answer checked by a program (`tools/lessons/` or
   KataGo), never just written; stories about a famous game come only from the game file's own details. After adding files run

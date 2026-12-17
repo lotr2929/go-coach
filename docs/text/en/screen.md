@@ -249,7 +249,7 @@ Next
 Prisoners: stones each colour has lost
 
 ## game-level
-Level of Puzzle mode:
+Level of the puzzles:
 
 ## level-much-easier
 Much easier

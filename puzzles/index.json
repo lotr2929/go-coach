@@ -5,420 +5,480 @@
    "file": "puzzles/30-25k/p0301-take-the-last-liberty.sgf",
    "title": "Take the last liberty",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0302-take-the-last-liberty-again",
    "file": "puzzles/30-25k/p0302-take-the-last-liberty-again.sgf",
    "title": "Take the last liberty again",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0303-atari-on-the-edge",
    "file": "puzzles/30-25k/p0303-atari-on-the-edge.sgf",
    "title": "Atari on the edge",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0304-atari-on-the-edge-top",
    "file": "puzzles/30-25k/p0304-atari-on-the-edge-top.sgf",
    "title": "Atari on the edge (top)",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0305-atari-in-the-corner",
    "file": "puzzles/30-25k/p0305-atari-in-the-corner.sgf",
    "title": "Atari in the corner",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0306-atari-in-the-corner-top-right",
    "file": "puzzles/30-25k/p0306-atari-in-the-corner-top-right.sgf",
    "title": "Atari in the corner (top right)",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0307-two-stones-one-liberty",
    "file": "puzzles/30-25k/p0307-two-stones-one-liberty.sgf",
    "title": "Two stones, one liberty",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0308-two-stones-on-the-edge",
    "file": "puzzles/30-25k/p0308-two-stones-on-the-edge.sgf",
    "title": "Two stones on the edge",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0309-two-stones-on-the-edge-top-right",
    "file": "puzzles/30-25k/p0309-two-stones-on-the-edge-top-right.sgf",
    "title": "Two stones on the edge (top right)",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0310-two-stones-in-the-corner",
    "file": "puzzles/30-25k/p0310-two-stones-in-the-corner.sgf",
    "title": "Two stones in the corner",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0311-two-stones-in-the-corner-top-right",
    "file": "puzzles/30-25k/p0311-two-stones-in-the-corner-top-right.sgf",
    "title": "Two stones in the corner (top right)",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0312-three-stones-one-liberty",
    "file": "puzzles/30-25k/p0312-three-stones-one-liberty.sgf",
    "title": "Three stones, one liberty",
    "kyu": 30,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0313-which-one-is-in-atari",
    "file": "puzzles/30-25k/p0313-which-one-is-in-atari.sgf",
    "title": "Which one is in atari?",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0314-which-one-is-in-atari-top-right",
    "file": "puzzles/30-25k/p0314-which-one-is-in-atari-top-right.sgf",
    "title": "Which one is in atari? (top right)",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0315-count-the-liberties",
    "file": "puzzles/30-25k/p0315-count-the-liberties.sgf",
    "title": "Count the liberties",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0316-three-in-a-row",
    "file": "puzzles/30-25k/p0316-three-in-a-row.sgf",
    "title": "Three in a row",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0317-four-on-the-edge",
    "file": "puzzles/30-25k/p0317-four-on-the-edge.sgf",
    "title": "Four on the edge",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0318-four-on-the-edge-top",
    "file": "puzzles/30-25k/p0318-four-on-the-edge-top.sgf",
    "title": "Four on the edge (top)",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0319-three-in-the-corner",
    "file": "puzzles/30-25k/p0319-three-in-the-corner.sgf",
    "title": "Three in the corner",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0320-three-in-the-corner-top-right",
    "file": "puzzles/30-25k/p0320-three-in-the-corner-top-right.sgf",
    "title": "Three in the corner (top right)",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0321-two-at-once",
    "file": "puzzles/30-25k/p0321-two-at-once.sgf",
    "title": "Two at once",
    "kyu": 29,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0322-run-away",
    "file": "puzzles/30-25k/p0322-run-away.sgf",
    "title": "Run away",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0323-run-along-the-edge",
    "file": "puzzles/30-25k/p0323-run-along-the-edge.sgf",
    "title": "Run along the edge",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0324-run-along-the-edge-top-right",
    "file": "puzzles/30-25k/p0324-run-along-the-edge-top-right.sgf",
    "title": "Run along the edge (top right)",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0325-join-your-friend",
    "file": "puzzles/30-25k/p0325-join-your-friend.sgf",
    "title": "Join your friend",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0326-capture-to-escape",
    "file": "puzzles/30-25k/p0326-capture-to-escape.sgf",
    "title": "Capture to escape",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0327-connect-along-the-edge",
    "file": "puzzles/30-25k/p0327-connect-along-the-edge.sgf",
    "title": "Connect along the edge",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0328-connect-along-the-edge-top-right",
    "file": "puzzles/30-25k/p0328-connect-along-the-edge-top-right.sgf",
    "title": "Connect along the edge (top right)",
    "kyu": 28,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "escape"
   },
   {
    "id": "p0329-make-two-eyes",
    "file": "puzzles/30-25k/p0329-make-two-eyes.sgf",
    "title": "Make two eyes",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0330-make-two-eyes-top-right",
    "file": "puzzles/30-25k/p0330-make-two-eyes-top-right.sgf",
    "title": "Make two eyes (top right)",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0331-two-eyes-in-the-corner",
    "file": "puzzles/30-25k/p0331-two-eyes-in-the-corner.sgf",
    "title": "Two eyes in the corner",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0332-two-eyes-in-the-corner-top-right",
    "file": "puzzles/30-25k/p0332-two-eyes-in-the-corner-top-right.sgf",
    "title": "Two eyes in the corner (top right)",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0333-the-bent-three",
    "file": "puzzles/30-25k/p0333-the-bent-three.sgf",
    "title": "The bent three",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0334-the-bent-three-top-right",
    "file": "puzzles/30-25k/p0334-the-bent-three-top-right.sgf",
    "title": "The bent three (top right)",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0335-two-eyes-on-the-side",
    "file": "puzzles/30-25k/p0335-two-eyes-on-the-side.sgf",
    "title": "Two eyes on the side",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0336-two-eyes-on-the-side-right-side",
    "file": "puzzles/30-25k/p0336-two-eyes-on-the-side-right-side.sgf",
    "title": "Two eyes on the side (right side)",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "eyes"
   },
   {
    "id": "p0410-save-the-group-a-close-game-for-a-six-title-celebratio",
    "file": "puzzles/30-25k/p0410-save-the-group-a-close-game-for-a-six-title-celebratio.sgf",
    "title": "Save the group: A close game for a six-title celebration, move 30",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0415-save-the-group-a-41-move-win",
    "file": "puzzles/30-25k/p0415-save-the-group-a-41-move-win.sgf",
    "title": "Save the group: A 41-move win, move 24",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0420-save-the-group-a-one-and-a-half-point-game",
    "file": "puzzles/30-25k/p0420-save-the-group-a-one-and-a-half-point-game.sgf",
    "title": "Save the group: A one-and-a-half point game, move 55",
    "kyu": 27,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0337-take-away-an-eye",
    "file": "puzzles/30-25k/p0337-take-away-an-eye.sgf",
    "title": "Take away an eye",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0338-take-away-an-eye-bottom-right",
    "file": "puzzles/30-25k/p0338-take-away-an-eye-bottom-right.sgf",
    "title": "Take away an eye (bottom right)",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0339-kill-in-the-corner",
    "file": "puzzles/30-25k/p0339-kill-in-the-corner.sgf",
    "title": "Kill in the corner",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0340-kill-in-the-corner-bottom-left",
    "file": "puzzles/30-25k/p0340-kill-in-the-corner-bottom-left.sgf",
    "title": "Kill in the corner (bottom left)",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0341-kill-the-bent-three",
    "file": "puzzles/30-25k/p0341-kill-the-bent-three.sgf",
    "title": "Kill the bent three",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0342-kill-the-bent-three-bottom-left",
    "file": "puzzles/30-25k/p0342-kill-the-bent-three-bottom-left.sgf",
    "title": "Kill the bent three (bottom left)",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0343-kill-on-the-side",
    "file": "puzzles/30-25k/p0343-kill-on-the-side.sgf",
    "title": "Kill on the side",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0344-kill-on-the-side-left-side",
    "file": "puzzles/30-25k/p0344-kill-on-the-side-left-side.sgf",
    "title": "Kill on the side (left side)",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0345-four-in-a-t",
    "file": "puzzles/30-25k/p0345-four-in-a-t.sgf",
    "title": "Four in a T",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0346-kill-the-t",
    "file": "puzzles/30-25k/p0346-kill-the-t.sgf",
    "title": "Kill the T",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0347-bent-three-on-the-edge",
    "file": "puzzles/30-25k/p0347-bent-three-on-the-edge.sgf",
    "title": "Bent three on the edge",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0348-kill-the-bent-three-on-the-edge",
    "file": "puzzles/30-25k/p0348-kill-the-bent-three-on-the-edge.sgf",
    "title": "Kill the bent three on the edge",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "kill"
   },
   {
    "id": "p0349-atari-towards-the-edge",
    "file": "puzzles/30-25k/p0349-atari-towards-the-edge.sgf",
    "title": "Atari towards the edge",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0350-atari-towards-the-edge-top-right",
    "file": "puzzles/30-25k/p0350-atari-towards-the-edge-top-right.sgf",
    "title": "Atari towards the edge (top right)",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "capture"
   },
   {
    "id": "p0401-save-the-group-the-25-move-game",
    "file": "puzzles/30-25k/p0401-save-the-group-the-25-move-game.sgf",
    "title": "Save the group: The 25-move game, move 24",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0402-save-the-group-the-30-move-game",
    "file": "puzzles/30-25k/p0402-save-the-group-the-30-move-game.sgf",
    "title": "Save the group: The 30-move game, move 28",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0408-save-the-group-iyama-beats-murakawa-daisuke",
    "file": "puzzles/30-25k/p0408-save-the-group-iyama-beats-murakawa-daisuke.sgf",
    "title": "Save the group: Iyama beats Murakawa Daisuke, move 36",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0412-save-the-group-a-half-point-game",
    "file": "puzzles/30-25k/p0412-save-the-group-a-half-point-game.sgf",
    "title": "Save the group: A half-point game, move 38",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0413-save-the-group-a-half-point-game",
    "file": "puzzles/30-25k/p0413-save-the-group-a-half-point-game.sgf",
    "title": "Save the group: A half-point game, move 43",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0423-save-the-group-miyamoto-beats-go-seigen",
    "file": "puzzles/30-25k/p0423-save-the-group-miyamoto-beats-go-seigen.sgf",
    "title": "Save the group: Miyamoto beats Go Seigen, move 52",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0425-save-the-group-a-professional-13-13-game-2014",
    "file": "puzzles/30-25k/p0425-save-the-group-a-professional-13-13-game-2014.sgf",
    "title": "Save the group: A professional 13×13 game (2014), move 56",
    "kyu": 26,
-   "band": "30-25k"
+   "band": "30-25k",
+   "topic": "game"
   },
   {
    "id": "p0210-the-25-move-game-move-25",
@@ -484,116 +544,148 @@
    "band": "30-25k"
   },
   {
+   "id": "p0351-mend-the-cut",
+   "file": "puzzles/25-20k/p0351-mend-the-cut.sgf",
+   "title": "Mend the cut",
+   "kyu": 24,
+   "band": "25-20k",
+   "topic": "cut"
+  },
+  {
    "id": "p0403-save-the-group-a-young-iyama-yuta-plays-black",
    "file": "puzzles/25-20k/p0403-save-the-group-a-young-iyama-yuta-plays-black.sgf",
    "title": "Save the group: A young Iyama Yuta plays Black, move 38",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0407-save-the-group-a-young-iyama-yuta-plays-black",
    "file": "puzzles/25-20k/p0407-save-the-group-a-young-iyama-yuta-plays-black.sgf",
    "title": "Save the group: A young Iyama Yuta plays Black, move 52",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0411-save-the-group-a-close-game-for-a-six-title-celebratio",
    "file": "puzzles/25-20k/p0411-save-the-group-a-close-game-for-a-six-title-celebratio.sgf",
    "title": "Save the group: A close game for a six-title celebration, move 43",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0414-save-the-group-a-half-point-game",
    "file": "puzzles/25-20k/p0414-save-the-group-a-half-point-game.sgf",
    "title": "Save the group: A half-point game, move 49",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0416-save-the-group-a-41-move-win",
    "file": "puzzles/25-20k/p0416-save-the-group-a-41-move-win.sgf",
    "title": "Save the group: A 41-move win, move 38",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0419-save-the-group-a-one-and-a-half-point-game",
    "file": "puzzles/25-20k/p0419-save-the-group-a-one-and-a-half-point-game.sgf",
    "title": "Save the group: A one-and-a-half point game, move 49",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0422-save-the-group-go-seigen-on-9-9",
    "file": "puzzles/25-20k/p0422-save-the-group-go-seigen-on-9-9.sgf",
    "title": "Save the group: Go Seigen on 9×9, move 51",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0424-save-the-group-a-professional-13-13-game-2014",
    "file": "puzzles/25-20k/p0424-save-the-group-a-professional-13-13-game-2014.sgf",
    "title": "Save the group: A professional 13×13 game (2014), move 40",
    "kyu": 24,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0404-save-the-group-a-young-iyama-yuta-plays-black",
    "file": "puzzles/25-20k/p0404-save-the-group-a-young-iyama-yuta-plays-black.sgf",
    "title": "Save the group: A young Iyama Yuta plays Black, move 42",
    "kyu": 23,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0406-save-the-group-a-young-iyama-yuta-plays-black",
    "file": "puzzles/25-20k/p0406-save-the-group-a-young-iyama-yuta-plays-black.sgf",
    "title": "Save the group: A young Iyama Yuta plays Black, move 50",
    "kyu": 23,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0409-save-the-group-iyama-beats-murakawa-daisuke",
    "file": "puzzles/25-20k/p0409-save-the-group-iyama-beats-murakawa-daisuke.sgf",
    "title": "Save the group: Iyama beats Murakawa Daisuke, move 41",
    "kyu": 23,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0417-find-the-atari-a-41-move-win",
    "file": "puzzles/25-20k/p0417-find-the-atari-a-41-move-win.sgf",
    "title": "Find the atari: A 41-move win, move 41",
    "kyu": 23,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0426-save-the-group-a-one-and-a-half-point-finish-on-13-13",
    "file": "puzzles/25-20k/p0426-save-the-group-a-one-and-a-half-point-finish-on-13-13.sgf",
    "title": "Save the group: A one-and-a-half point finish on 13×13 (2014), move 25",
    "kyu": 23,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
+  },
+  {
+   "id": "p0352-trapped-in-the-corner",
+   "file": "puzzles/25-20k/p0352-trapped-in-the-corner.sgf",
+   "title": "Trapped in the corner",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "cut"
   },
   {
    "id": "p0405-save-the-group-a-young-iyama-yuta-plays-black",
    "file": "puzzles/25-20k/p0405-save-the-group-a-young-iyama-yuta-plays-black.sgf",
    "title": "Save the group: A young Iyama Yuta plays Black, move 48",
    "kyu": 22,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0418-save-the-group-a-one-and-a-half-point-game",
    "file": "puzzles/25-20k/p0418-save-the-group-a-one-and-a-half-point-game.sgf",
    "title": "Save the group: A one-and-a-half point game, move 32",
    "kyu": 22,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0421-save-the-group-eight-players-against-cho-chikun",
    "file": "puzzles/25-20k/p0421-save-the-group-eight-players-against-cho-chikun.sgf",
    "title": "Save the group: Eight players against Cho Chikun, move 35",
    "kyu": 22,
-   "band": "25-20k"
+   "band": "25-20k",
+   "topic": "game"
   },
   {
    "id": "p0213-a-young-iyama-yuta-plays-black-move-41",
@@ -622,6 +714,22 @@
    "title": "Eight players against Cho Chikun: move 13",
    "kyu": 21,
    "band": "25-20k"
+  },
+  {
+   "id": "p0353-the-ladder",
+   "file": "puzzles/25-20k/p0353-the-ladder.sgf",
+   "title": "The ladder",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "chase"
+  },
+  {
+   "id": "p0354-the-net",
+   "file": "puzzles/20-15k/p0354-the-net.sgf",
+   "title": "The net",
+   "kyu": 19,
+   "band": "20-15k",
+   "topic": "chase"
   },
   {
    "id": "p0221-a-41-move-win-move-35",
@@ -656,7 +764,8 @@
    "file": "puzzles/20-15k/p0201-one-move-keeps-black-alive.sgf",
    "title": "One move keeps Black alive",
    "kyu": 15,
-   "band": "20-15k"
+   "band": "20-15k",
+   "topic": "life"
   },
   {
    "id": "p0219-a-close-game-for-a-six-title-celebration-move-29",

@@ -14,8 +14,11 @@
     { label: T('chip-hint'), run: () => { const i = lessonInfo(); if (i && i.hasHint) lessonHint(); else say(T('no-hint')); } },
     { label: T('chip-prev'), run: () => G.gcMode.prev() },
     { label: T('chip-next'), run: () => G.gcMode.next(LS.list[Lesson.idx].id) },
-    { label: T('chip-list'), run: () => G.gcMode.list() }
+    { label: T('chip-list'), run: () => G.gcMode.list() },
+    { label: T('chip-topics'), run: () => G.gcMode.topics() }
   ];
+  /* A life-and-death puzzle says so in its heading: "Tsumego" (puzzletopics.js; Boon, 17 Dec 2026). */
+  const pzKey = (L, k) => (window.GoTopics && window.GoTopics.tsumego(L.topic) ? k.replace('puzzle', 'tsumego') : k);
   /* Undo and redo in a puzzle: the position, the file's place and the result are kept before each move. */
   const snap = () => { const s = Lesson.s; return { s: E.clone(s), at: s.data && s.data.at, tried: s.data && s.data.tried ? s.data.tried.slice() : [], status: Lesson.status }; };
   const apply = sn => { const s = E.clone(sn.s); s.data = Object.assign({}, sn.s.data, { at: sn.at, tried: sn.tried.slice() }); Lesson.s = s; Lesson.status = sn.status; Lesson.hintPts = []; renderLesson(); };
@@ -111,7 +114,7 @@
     const pl = place(L);
     /* The explanation and the task in one message (Boon, 13 Dec 2026): only the newest message shows in full (chatlog.js), so a
        separate task message folded the explanation away before it was read. */
-    const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
+    const head = L.puzzle ? T(pzKey(L, 'heading-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
       : pl ? T('step-heading', { title: LS.STEPS[pl.step].title }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
@@ -142,7 +145,7 @@
     if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
     if (G.syncBar) G.syncBar();
     if (!L.puzzle && G.mapTerritory) G.mapTerritory();
-    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
+    $('#whoTurn').textContent = L.puzzle ? T(pzKey(L, 'who-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
     const isTask = !L.type;

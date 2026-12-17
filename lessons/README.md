@@ -29,6 +29,9 @@ Task: Capture it.]
 ```
 
 - `SZ` board size: 9, 13 or 19. `GN` the title. `DI` the difficulty: `30k` to `1k`, or `1d` and up.
+- `TP` (puzzles only, optional) the topic, from the list in `puzzletopics.js`: `capture`, `escape`, `eyes`, `kill` (Learn the game),
+  `cut`, `chase`, `game` (Beginners), `life` (Tsumego). Players choose a topic from the Topics list in Puzzle mode; a puzzle on
+  `eyes`, `kill` or `life` shows "Tsumego" in its heading.
 - `PL` who plays: `B` or `W` (the player always plays this colour). `AB` / `AW` the black and white stones.
   Points are two letters: column then row, both from `a` at the top left (on 9×9, `ee` is the centre, E5).
 - `C` on the first node: the introduction. Separate paragraphs with a blank line. A paragraph starting `Task:` becomes the task line.

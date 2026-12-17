@@ -103,10 +103,10 @@ The button at the top of the chat makes the chat full screen; on a phone you can
 Type "help" at any time to see the welcome again.
 
 ## puzzles
-**Puzzle mode**
-Tap the title Go Coach at the top to start Puzzle mode: puzzles chosen for your grade, each asking you to find the move that matters. Tap the title again to leave. Each puzzle solved at the first try moves your Go Coach grade, and solving one a day builds your streak. Puzzles count only when you are signed in.
+**Puzzles (+ Tsumego)**
+Tap the title Go Coach at the top to start the puzzles: puzzles chosen for your grade, each asking you to find the move that matters. Tap Topics to choose what to practise: Learn the game, Beginners or Tsumego (life and death). Tap the title again to leave. Each puzzle solved at the first try moves your Go Coach grade, and solving one a day builds your streak. Puzzles count only when you are signed in.
 
-The streak is the number of days in a row on which you have solved a puzzle in Puzzle mode; it shows at the top with a 🔥. Settings > Level of Puzzle mode makes the puzzles easier or harder than your grade.
+The streak is the number of days in a row on which you have solved a puzzle; it shows at the top with a 🔥. Settings > Level of the puzzles makes the puzzles easier or harder than your grade.
 
 ## lessons
 **Lessons and teaching**

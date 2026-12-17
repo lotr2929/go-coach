@@ -30,7 +30,7 @@
     const pz = entry.file.startsWith('puzzles/'); /* a puzzle (Puzzle mode), not a lesson */
     const pairs = pts => pts.map(i => XY(P.n, i));
     return {
-      id: 'file:' + entry.id, file: true, puzzle: pz, n: P.n, turn: P.turn, kyu: P.kyu,
+      id: 'file:' + entry.id, file: true, puzzle: pz, n: P.n, turn: P.turn, kyu: P.kyu, topic: entry.topic || '',
       black: pairs(P.black), white: pairs(P.white), title: P.title, text: P.intro, task: P.task, problem: P,
       hint: s => { const h = PR.hint((s.data && s.data.at) || P.root); return h >= 0 ? [XY(P.n, h)] : []; },
       check(s, ev) {

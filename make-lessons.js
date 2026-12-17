@@ -2,7 +2,7 @@
    Run: node make-lessons.js   (test.js fails if the list is out of date or a lesson has a problem; lessons/README.md has the format)
    A lesson's id is its file name without .sgf, so file names must be unique across the folders. */
 const fs = require('fs'), path = require('path');
-const E = require('./engine.js'), PR = require('./problems.js');
+const E = require('./engine.js'), PR = require('./problems.js'), TOP = require('./puzzletopics.js');
 
 function build(name = 'lessons') {
   const DIR = path.join(__dirname, name);
@@ -15,8 +15,9 @@ function build(name = 'lessons') {
       seen.add(id);
       const L = PR.fromSGF(fs.readFileSync(path.join(DIR, band, f), 'utf8'), id);
       const bad = PR.problemsWith(L, E);
+      if (L.topic && !TOP.known(L.topic)) bad.push(`TP[${L.topic}] is not a topic in puzzletopics.js`);
       for (const b of bad) errors.push(`${rel}: ${b}`);
-      if (!bad.length) list.push({ id, file: rel, title: L.title, kyu: L.kyu, band });
+      if (!bad.length) list.push(Object.assign({ id, file: rel, title: L.title, kyu: L.kyu, band }, L.topic ? { topic: L.topic } : {}));
     }
   }
   list.sort((a, b) => b.kyu - a.kyu || a.id.localeCompare(b.id)); /* easiest (most kyu) first */

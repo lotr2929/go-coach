@@ -51,7 +51,7 @@
     const task = taskAt >= 0 ? paras.splice(taskAt, 1)[0].replace(/^task:\s*/i, '') : '';
     const pl = first('PL').toUpperCase();
     return {
-      id, n, root, title: first('GN').trim(), kyu: kyuOf(first('DI')),
+      id, n, root, title: first('GN').trim(), kyu: kyuOf(first('DI')), topic: first('TP').trim(),
       turn: pl === 'W' ? 2 : pl === 'B' ? 1 : (root.kids[0] && root.kids[0].color) || 1,
       black: SGF.points(r.AB, n), white: SGF.points(r.AW, n), intro: paras, task
     };
