@@ -364,9 +364,9 @@ grade come back. ↻ Refresh does not put the copy back.
   box to `newgame.js`), style.css 490 to 233 (second half to `features.css`), test.js 480 to 281 (`test-kifu.js`,
   `test-teach.js`). text-data.js is longer, but it is built by make-text.js and never edited by hand. **Live.**
 - **Browser walk-through test** (16 Dec 2026): `node tools/browsertest/walk.js` serves the app locally, opens it in a headless
-  Chromium and checks 26 things across every mode (which buttons and panels show, the tour, a famous game, the engine's
+  Chromium and checks 27 things across every mode (KataGo included) (which buttons and panels show, the tour, a famous game, the engine's
   analysis) and that no script error happens. Requests to other sites are blocked, so no player data is touched. Cloud sessions
-  run it as check 4 in CLAUDE.md. **Waiting** (on the branch).
+  run it as check 4 in CLAUDE.md. **Live.**
 
 ## KataGo and Coach2Go (Boon, 16 Dec 2026)
 
