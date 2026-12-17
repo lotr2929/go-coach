@@ -47,7 +47,13 @@ button.tri.fwd::before { clip-path: polygon(0 0, 0 100%, 100% 50%); }
 
 /* The chat as one list (chatlog.js): what you typed and what the coach said, oldest first. Each session starts with its date and time;
    earlier sessions appear when you pull down. */
-.chatLog .stamp { text-align: center; color: var(--mute); font-size: .78rem; margin: 10px 0 4px; }
+.chatLog .stamp { margin: 10px 0 4px; }
+/* Date, then time, then the session (Boon, 17 Dec 2026): the current session is indented as a session in the history is. */
+.chatLog .stamp .stime { padding-left: 16px; }
+.chatLog .now { padding-left: 32px; }
+.chatLog .now > .stamp { margin-left: -32px; }
+.chatLog .now.sameDay > .stamp .sday { display: none; }
+.chatLog .now.sameDay > .stamp { margin-top: 0; }
 .chatLog .past { padding-bottom: 6px; }
 .chatLog .pullHint { display: block; width: 100%; text-align: center; color: var(--mute); font-size: .78rem; padding: 2px 0 6px; }
 
