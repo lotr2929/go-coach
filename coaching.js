@@ -349,11 +349,34 @@
       if (other) whyBetter(s, m === list[0] ? m.move : other.move, m === list[0] ? other.move : m.move);
       return true;
     }
+    if (yourIdea(q, c)) return true;
     if (/\b(best|strongest|safest|top|biggest)\b/.test(low)) {
       say(section(T('h.suggestions'), suggestions(s, c.res)) + '\n\n' + T('ask-more'));
       return true;
     }
     return false;
+  }
+
+  /* A point you name that is not one of the suggestions ("why not D4?"): KataGo judges it and the coach compares it with them
+     (Boon, 17 Dec 2026: "Coach should compare my suggestion with the ones he made"). A lettered point is answered as its letter. */
+  function yourIdea(q, c) {
+    const s = c.s, n = s.n, list = c.res.moves.slice(0, 5), pt = window.GoCoach.parseCoord(q, n);
+    if (pt < 0 || !list.length || /\b(play|put|place)\b/i.test(q)) return false;
+    const L = list.findIndex(m => m.move === pt);
+    if (L >= 0) return ask(LETS[L] + ' ' + q.replace(/\b[a-hj-t]\d{1,2}\b/i, ''));
+    if (!E.tryPlay(E.geom(n), s.board, pt, s.turn, s.ko).ok) return false;
+    const game = Play.s, best = list[0], point = E.coord(n, pt);
+    Play.hint = [best.move, pt]; renderPlay();
+    E.analyse(s, s.turn, { include: [pt], ms: s.n <= 9 ? 1500 : 2500 }).then(r => {
+      const mine = r && r.moves.find(m => m.move === pt);
+      if (!mine || Play.s !== game) return;
+      const ahead = list.filter(m => m.wr > mine.wr + .02).map((m, i) => LETS[list.indexOf(m)]);
+      const v = { point, pct: pct(mine.wr), best: E.coord(n, best.move), bpct: pct(best.wr), letters: ahead.join(', ') };
+      say(section(T('h.your-idea', { point }), T(best.wr - mine.wr < .05 ? 'your-idea-close' : ahead.length === list.length ? 'your-idea-last' : 'your-idea-between', v) +
+        '\n' + CM.compare(E, s, pt, best.move, s.turn, Play.human)));
+      if (best.wr - mine.wr >= .02) whyBetter(s, best.move, pt);
+    });
+    return true;
   }
 
   /* ---------- Play mode and Coach mode ---------- */

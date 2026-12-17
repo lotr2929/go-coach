@@ -102,7 +102,7 @@
     const ask = (U >= 0 ? msgs[U].n.textContent : '') + '|' + U + '|' + thr;
     if (ask !== lastAsk) { chosen = new WeakMap(); chosenK.clear(); lastAsk = ask; }
     const isOpen = new Set();
-    if (lastSeg) for (const m of lastSeg.items) if (msgs.indexOf(m) > U && !m.n.classList.contains('user') && (lastSeg.b !== 'game' || m.k >= thr)) isOpen.add(m.n);
+    if (lastSeg) for (const m of lastSeg.items) { const j = msgs.indexOf(m); if ((j === U || (j > U && !m.n.classList.contains('user'))) && (lastSeg.b !== 'game' || m.k >= thr)) isOpen.add(m.n); } /* your latest question shows above its answer (Boon, 17 Dec 2026) */
 
     const wasBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     now.textContent = '';

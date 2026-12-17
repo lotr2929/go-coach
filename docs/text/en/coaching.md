@@ -58,6 +58,18 @@ Biggest swings
 ## h.move-by-move
 Move by move
 
+## h.your-idea
+Your idea, {point}, against my suggestions
+
+## your-idea-close
+KataGo gives {point} about {pct}%, and my first suggestion, A ({best}), about {bpct}%. That is within 5%, so {point} is about as good as my suggestions.
+
+## your-idea-between
+KataGo gives {point} about {pct}%, and my first suggestion, A ({best}), about {bpct}%. Among my suggestions, {letters} are better than {point}; the others are about as good or worse.
+
+## your-idea-last
+KataGo gives {point} about {pct}%, and my first suggestion, A ({best}), about {bpct}%. All my suggestions, {letters}, are better than {point}.
+
 ## h.why-beats
 Why {better} beats {worse}
 
