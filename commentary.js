@@ -123,7 +123,7 @@
     bullets.sort((a, b) => b.w - a.w);
     const top = bullets[0];
     const title = reg.zone === 'centre' ? nm : T('title', { point: nm, where: reg.label });
-    return { ok: true, idx, color, title, points: bullets.map(b => b.t), warning, urgent, concept: top ? IDEAS[top.c] : null };
+    return { ok: true, idx, color, title, points: bullets.map(b => b.t), kinds: bullets.map(b => b.c), warning, urgent, concept: top ? IDEAS[top.c] : null };
   }
 
   /* Text for the chat. opts: { head, bullets, concept } */

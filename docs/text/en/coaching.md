@@ -133,20 +133,20 @@ Tap a lettered point on the board to play it, or ask "why A?", "compare A and B"
 ## analysing
 Coach is analysing…
 
-## not-top
-{point} was not among my top ideas. My favourite was {best} ({pct}%).
-
-## good
-{point}: good move ({pct}%).
-
 ## missed-save
-{point} leaves your stones at {stones} in atari: {best} would have saved them.
+⚠ Careful: your stones at {stones} are still in atari.
 
 ## missed-capture
-{point} misses a capture: {best} would have taken the stones at {stones}.
+Note: the stones at {stones} are still in atari and can be taken.
 
-## weaker
-{point}: {kind} ({pct}% against {bestpct}% for {best}). {compare}
+## warn-reply
+⚠ Watch for {player} at {point}: {what}
+
+## warn-exposed-1
+⚠ Be careful: your stone at {stones} is exposed. KataGo gives it about {pct}% to live.
+
+## warn-exposed-n
+⚠ Be careful: your stones at {stones} are exposed. KataGo gives them about {pct}% to live.
 
 ## you
 {player} (you)

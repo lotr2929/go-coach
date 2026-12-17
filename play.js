@@ -200,7 +200,7 @@
       return;
     }
     Play.pending = -1; Play.hint = [];
-    const prev = settings.mode === 'coach' ? G.coachPrev() : null;
+    const prev = settings.mode === 'coach' ? G.coachPrev() : null, before = settings.mode === 'coach' ? E.clone(s) : null;
     const r = E.play(s, i);
     if (!r.ok) { toast(REASONS[r.reason] || T('illegal')); renderPlay(); return; }
     click();
@@ -208,6 +208,7 @@
     renderPlay(); saveGame();
     const verdict = prev ? G.coachVerdict(prev, i) : '';
     if (verdict) say(verdict);
+    Play.warn = before && G.coachWarn ? G.coachWarn(before, i) : null; /* KataGo's warnings (movewarn.js), said before the reply */
     if (Play.guided) say(window.GoGuide.afterHuman(E, s, i, r, Play.seen));
     maybeAI();
   }
@@ -221,6 +222,7 @@
     const next = ahead(), again = next.length > 0 && next[0].c === s.turn;
     Play.thinking = true; renderPlay();
     await new Promise(r => setTimeout(r, 0)); /* what follows the player's move (learnplay.js) is said before the computer's reply */
+    if (Play.warn) { const w = Play.warn; Play.warn = null; await Promise.race([w, new Promise(r => setTimeout(r, 2000))]); }
     if (tok !== Play.token) return;
     const cancelled = () => tok !== Play.token, rank = /^\d+k$/.test(Play.level) ? parseInt(Play.level, 10) : null; /* old games: easy, medium, hard */
     const lesson = G.learnMove ? G.learnMove(s) : null; /* Learn by playing sets up its lessons with its own moves (learnplay.js) */

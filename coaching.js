@@ -215,26 +215,21 @@
   }
 
   /* ---------- feedback on the learner's own move (Coach mode) ---------- */
-  /* Returns the verdict text at once; for a weaker move, the evidence for the better one follows a moment later. */
+  /* Says what the move does, its advantages and its dangers, without grading it or naming a move the coach prefers (Boon,
+     18 Dec 2026: "Don't say that the player's move is not as good as a move you prefer. He didn't ask for it. You can warn
+     the player."). KataGo's warnings (the likely attack, exposed stones) follow from movewarn.js. */
   function verdictFor(prev, idx) {
     if (!prev || idx < 0) return '';
-    const res = prev.res, best = res.moves[0], pl = res.moves.find(x => x.move === idx), n = prev.s.n;
-    if (!best) return '';
-    /* A rescue from atari or a big capture put first (strongAnalysis) shares the search's best percentage, so a move elsewhere
-       would look "good": say plainly what it missed. */
-    const after = best.must && idx !== best.move ? E.tryPlay(E.geom(n), prev.s.board, idx, prev.s.turn, prev.s.ko) : null;
+    const best = prev.res.moves[0], n = prev.s.n;
+    /* A rescue from atari or a big capture put first (strongAnalysis): when the move leaves it, say so as a warning. */
+    const after = best && best.must && idx !== best.move ? E.tryPlay(E.geom(n), prev.s.board, idx, prev.s.turn, prev.s.ko) : null;
     const handled = after && after.ok && (best.must === 'save' /* saved another way, or captured another way */
       ? best.stones.length && after.board[best.stones[0]] === prev.s.turn && E.flood(E.geom(n), after.board, best.stones[0]).libs.length >= 2
       : best.stones.length && best.stones.every(i => after.board[i] === 0));
-    if (after && !handled) {
-      const stones = (best.stones || []).map(i => E.coord(n, i)).join(', ');
-      if (stones) return section(T('h.your-move'), T('missed-' + best.must, { point: E.coord(n, idx), best: E.coord(n, best.move), stones }));
-    }
-    if (idx !== best.move && (!pl || best.wr - pl.wr >= .02)) whyBetter(prev.s, best.move, idx);
-    if (!pl) return section(T('h.your-move'), T('not-top', { point: E.coord(n, idx), best: E.coord(n, best.move), pct: pct(best.wr) }));
-    const loss = best.wr - pl.wr;
-    if (idx === best.move || loss < .02) return section(T('h.your-move'), T('good', { point: E.coord(n, idx), pct: pct(pl.wr) }));
-    return section(T('h.your-move'), T('weaker', { point: E.coord(n, idx), kind: kindName(kindOf(loss)), pct: pct(pl.wr), bestpct: pct(best.wr), best: E.coord(n, best.move), compare: CM.compare(E, prev.s, idx, best.move, prev.s.turn, Play.human) }));
+    const stones = after && !handled ? (best.stones || []).map(i => E.coord(n, i)).join(', ') : '';
+    const d = CM.describeMove(E, prev.s, idx, prev.s.turn, Play.human);
+    if (!d.ok) return '';
+    return section(T('h.your-move'), CM.render(d, { bullets: 2 }) + (stones ? '\n' + T('missed-' + best.must, { stones }) : ''));
   }
 
   /* ---------- game review ---------- */

@@ -273,6 +273,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **"Why not D4?"** (Boon, 17 Dec 2026): your question shows above the coach's answer (chatmoves.js), and a point you name that
   is not among A to E is judged by KataGo: its % against A's, then why A is better, with no verdict on the letters (coaching.js `yourIdea`). "What may happen next", "other ideas" and the opponent's answer in "Why A beats B" come from KataGo
   (katahook.js `E.kataNext`, commentary.js `deepDiveK`); Go proverbs and sayings stay (Boon). "How are the moves scored?" is answered from KataGo (faq.md move-score).
+  Your own move in Coach mode is never graded or compared with a move the coach prefers (Boon, 18 Dec 2026: "He didn't ask
+  for it ... You can warn the player"): the coach says what it does and its dangers (coaching.js `verdictFor`), then KataGo's
+  warnings, before the computer replies: the likely attacking answer and stones that are exposed, with their chance to live
+  (movewarn.js). Comparisons only when asked ("why not D4?", "compare", the game review).
   **Waiting** (PR #115).
 - **Boon's plan for puzzles (17 Dec 2026)**: then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
   human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,
