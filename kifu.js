@@ -148,8 +148,8 @@
       if (m.i < 0) { say(T('move-passes', { count: K.pos, player: col(m.c) })); return; }
       prev.turn = m.c;
       const head = T('move-plays', { count: K.pos, player: col(m.c), point: co(m.i) });
-      say(deep ? head + '\n' + CM.deepDive(E, prev, m.i, m.c, 3)
-        : CM.render(CM.describeMove(E, prev, m.i, m.c, 3), { head, bullets: 3, concept: true }) + '\n' + T('why-longer'));
+      if (deep) { CM.deepDiveK(E, prev, m.i, m.c, 3).then(t => say(head + '\n' + t)); return; }
+      say(CM.render(CM.describeMove(E, prev, m.i, m.c, 3), { head, bullets: 3, concept: true }) + '\n' + T('why-longer'));
     }
     async function analyse() {
       if (!K.game) return;

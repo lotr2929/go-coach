@@ -55,7 +55,7 @@ module.exports = async function (t) {
     await k.next(); assert(/last move of the game/.test(last()) && /White wins by resignation/.test(last()));
     k.goto(3); assert(/move 3 of 6/.test(k.status()) && k.canBack() && k.canNext());
     k.explain(false); assert(/Move 3: Black plays/.test(last()));
-    k.explain(true); assert(/More about/.test(last()));
+    k.explain(true); await new Promise(r => setTimeout(r, 0)); assert(/More about/.test(last())); /* the longer answer waits for KataGo's reply (deepDiveK) */
     await k.analyse();
     assert(Object.keys(k.K.marks).length >= 1 && /Analysis after move 3/.test(last()) && /In the game: /.test(last()));
     k.goto(2); assert.deepStrictEqual(k.K.marks, {}, 'the lettered points go when the position changes');

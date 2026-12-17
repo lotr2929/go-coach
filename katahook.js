@@ -56,6 +56,19 @@
     return { moves, own: k.own, diff: k.diff, sims: k.sims, kata: true };
   };
 
+  /* KataGo's likely answer to `idx` played by `color` (reply) and its two best other moves for `color` (alts), for the coach's
+     "what may happen next" and "other ideas" (commentary.js deepDiveK, explain.js). Null until KataGo has loaded. */
+  E.kataNext = async (s, idx, color, replyOnly) => {
+    if (!ready()) return null;
+    const before = E.clone(s); before.turn = color;
+    const t = E.clone(before);
+    if (!E.play(t, idx).ok) return null;
+    const [r, a] = await Promise.all([window.GoKata.think(t, 8), replyOnly ? null : window.GoKata.think(before, 8)]);
+    if (!r) return null;
+    const rep = r.moves.find(m => m.move >= 0);
+    return { reply: rep ? rep.move : -1, alts: a ? a.moves.filter(m => m.move >= 0 && m.move !== idx).slice(0, 2).map(m => m.move) : null };
+  };
+
   /* The old levels as ranks (rank.js): Easy the weakest, as the course game's opponent always was. */
   const RANK = { easy: 30, medium: 20, hard: 12, expert: 8 };
   const choose0 = E.chooseMove;

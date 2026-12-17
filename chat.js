@@ -52,7 +52,7 @@
   const myTurn = () => Play.s && G.myTurn(Play.s); /* play.js: your turn, or either side's in Play both sides */
   const press = id => { const b = $(id); if (b.disabled) { say(T('cannot')); return false; } b.click(); return true; };
   const MORE_RE = /^(why|why is that( good| better)?|why there|how come|explain( that| it| more)?|tell me more|more( detail| please)?|go on|in more detail|elaborate)\W*$/i;
-  const deepDive = x => CM.deepDive(E, x.s, x.idx, x.color, Play.human, x.shown);
+  const deepDive = x => CM.deepDiveK(E, x.s, x.idx, x.color, Play.human, x.shown).then(say); /* with KataGo's reply and ideas */
   const lessonIndex = arg => (arg && arg.id ? LS.list.findIndex(l => l.id === arg.id) : -1);
 
   /* What each request does while you are playing a game. */
@@ -65,7 +65,7 @@
     review: () => G.review(),
     why: () => {
       const x = (G.explained && G.explained.coach) || G.lastExplain;
-      say(x ? deepDive(x) : T('nothing-to-explain'));
+      if (x) deepDive(x); else say(T('nothing-to-explain'));
     },
     summary: () => { if (Play.s) say(CM.positionSummary(E, Play.s, Play.human)); },
     think: () => say(CM.CHECKLIST),
@@ -145,7 +145,7 @@
     if (!info && !held && G.rulesAsk && G.rulesAsk(q)) return; /* "Rules", "Use Japanese rules" (rulesets.js) */
     if (!info && !held && G.welcomeAsk && G.welcomeAsk(q)) return; /* 1 to 5, help, and the welcome's requests in words */
     if (!info && !held && G.askCoach && G.askCoach(q)) return;
-    if (!info && !held && G.focus === 'move' && G.lastExplain && MORE_RE.test(q)) return say(deepDive(G.lastExplain));
+    if (!info && !held && G.focus === 'move' && G.lastExplain && MORE_RE.test(q)) { deepDive(G.lastExplain); return; }
     const r = (info && C.lessonReply(E, q, info)) || C.reply(q, info ? { n: info.n, topic } : teaching ? { n: 9, topic } : context());
     if (r.topic) { topic = r.topic; G.focus = 'term'; }
     const f = r.action ? (info ? LESSON_ACTIONS : held ? TEACH_ACTIONS : PLAY_ACTIONS)[r.action] : null;

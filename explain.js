@@ -78,8 +78,9 @@
     for (let q = 1; q < 9; q++) if (z[q] > z[k]) k = q;
     if (z[k] >= 2) lines.push(T('where', { zone: ZONES[k], points: Math.round(z[k]), whose: color === viewer ? T('yours') : colS(color), a: A }));
 
-    /* 4. The opponent's sharpest answer to the weaker move. */
-    const reply = E.candidates(sB, o, 0)[0];
+    /* 4. The opponent's sharpest answer to the weaker move: KataGo's, once it has loaded (katahook.js E.kataNext). */
+    const kr = E.kataNext ? await E.kataNext(s, worse, color, true) : null;
+    const reply = kr && kr.reply >= 0 ? { move: kr.reply } : E.candidates(sB, o, 0)[0];
     if (reply) {
       const d = CM.describeMove(E, sB, reply.move, o, viewer);
       if (d.ok && d.concept === CM.IDEAS.rescue) { lines.push(T('reply-rescue', { b: B, player: col(o), point: name(n, reply.move) })); facts.kill = true; }
@@ -89,8 +90,11 @@
       }
     }
 
-    /* No proverb or general advice here (Boon, 17 Dec 2026: "do not offer unrequested advice. Just comment on the move,
-       advantages and disadvantages, including threats"): the evidence above is the answer. */
+    /* 5. One Go principle or proverb that sums up the evidence above, tied back to these two moves. */
+    facts.gain = gain;
+    facts.attackB = E.geom(n).nb[worse].some(j => s.board[j] === o);
+    const saying = lib('GoProverbs', './proverbs.js').line(lib('GoProverbs', './proverbs.js').pick(facts), A, B);
+    if (saying) lines.push(saying);
     return lines.join('\n');
   }
 

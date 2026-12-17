@@ -141,7 +141,8 @@
 
   /* The longer answer to "why?": every reason, the idea, what may happen next, and other options. shown: the number of reasons
      (and the warning) the coach has said already about this move; they are not repeated (Boon, 17 Dec 2026). */
-  function deepDive(E, s, idx, color, viewer, shown) {
+  /* kata: { reply, alts } from KataGo (deepDiveK), else the rules engine's guesses. */
+  function deepDive(E, s, idx, color, viewer, shown, kata) {
     viewer = viewer || color;
     const d = describeMove(E, s, idx, color, viewer);
     if (!d.ok) return d.points[0];
@@ -151,11 +152,17 @@
     if (d.warning && !shown) parts.push(T('watch-out', { warning: d.warning }));
     if (d.concept) parts.push(d.concept);
     const afterState = { n, board: r.board, ko: r.ko, moves: s.moves, turn: o, caps: s.caps, komi: s.komi };
-    const reply = E.candidates(afterState, o, 0)[0];
+    const reply = kata && kata.reply >= 0 ? { move: kata.reply } : E.candidates(afterState, o, 0)[0];
     if (reply) parts.push(T('next-reply', { player: colS(o), point: name(n, reply.move), what: firstSentence(describeMove(E, afterState, reply.move, o, viewer).points[0]) }));
-    const alts = E.candidates(s, color, 0).filter(c => c.move !== idx).slice(0, 2);
+    const alts = kata && kata.alts ? kata.alts.map(m => ({ move: m })) : E.candidates(s, color, 0).filter(c => c.move !== idx).slice(0, 2);
     if (alts.length) parts.push(T('other-ideas', { list: alts.map(c => T('other-idea', { point: name(n, c.move), what: headline(E, s, c.move, color, viewer).replace(/^It /, 'it ').replace(/\.$/, '') })).join(`, ${T('or')} `) }));
     return parts.join('\n');
+  }
+
+  /* deepDive with KataGo's likely reply and other ideas (Boon, 17 Dec 2026: "switch to KataGo wherever possible"); resolves to the text. */
+  async function deepDiveK(E, s, idx, color, viewer, shown) {
+    const k = E.kataNext ? await E.kataNext(s, idx, color) : null;
+    return deepDive(E, s, idx, color, viewer, shown, k);
   }
 
   /* Why the move you chose was weaker than the best one. */
@@ -219,5 +226,5 @@
 
   const CHECKLIST = T('checklist');
 
-  return { describeMove, render, headline, deepDive, compare, positionSummary, CHECKLIST, IDEAS };
+  return { describeMove, render, headline, deepDive, deepDiveK, compare, positionSummary, CHECKLIST, IDEAS };
 });

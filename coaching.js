@@ -344,9 +344,12 @@
     if (picks.length === 1) {
       const m = picks[0].m;
       ring([m.move]);
-      say(section(T('h.letter', { letter: picks[0].L, point: E.coord(n, m.move) }), CM.deepDive(E, s, m.move, s.turn, Play.human)));
-      const other = m === list[0] ? list[1] : list[0];
-      if (other) whyBetter(s, m === list[0] ? m.move : other.move, m === list[0] ? other.move : m.move);
+      const other = m === list[0] ? list[1] : list[0], game = Play.s;
+      CM.deepDiveK(E, s, m.move, s.turn, Play.human).then(t => { /* KataGo's reply and ideas; then why, in that order */
+        if (Play.s !== game) return;
+        say(section(T('h.letter', { letter: picks[0].L, point: E.coord(n, m.move) }), t));
+        if (other) whyBetter(s, m === list[0] ? m.move : other.move, m === list[0] ? other.move : m.move);
+      });
       return true;
     }
     if (yourIdea(q, c)) return true;
