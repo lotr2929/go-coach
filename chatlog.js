@@ -70,6 +70,7 @@
     d.className = 'msg coach';
     if (by) d.append(Object.assign(document.createElement('div'), { className: 'by', textContent: T('by-' + by) }));
     d.dataset.head = HEADS.some(h => String(text).startsWith(h)) ? '1' : '';
+    if (isIntro(text)) d.dataset.intro = '1'; /* chatmoves.js: the game's Welcome row has it already */
     if (isIntro(text) && G.fillWelcome) { /* the welcome, headed "Welcome", with its choices as buttons */
       d.append(Object.assign(document.createElement('strong'), { textContent: T('welcome-head') }), document.createTextNode('\n'));
       G.fillWelcome(d, fill);
@@ -226,5 +227,5 @@
   save(); render();
 
   function changed() { document.dispatchEvent(new Event('gc:chat-changed')); }
-  Object.assign(G, { chatCollapse: collapse, chatRecord: record, chatShow: show, chatBusy: busy, newChatSession: newSession, clearChat: clearNow });
+  Object.assign(G, { chatCollapse: collapse, chatRecord: record, chatShow: show, chatBusy: busy, newChatSession: newSession, clearChat: clearNow, chatWelcome: () => message(C.INTRO) });
 })();

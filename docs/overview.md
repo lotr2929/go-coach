@@ -186,7 +186,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   between moves 12 and 13 is in row 12); such rows have ▸ and open with a tap. Only the answer to your latest instruction (a
   message or a move you play) shows; the rest folds, rows opened by hand too. The welcome shows once and folds into "Start".
   A row where the game branches has + instead of ▸; open it for the moves tried there and tap one to follow it. Every game
-  starts with the welcome (New, or a saved game opened), which says how the app works (welcome.md, Boon 17 Dec 2026). Lessons and famous games
+  shows a Welcome row first, then the Black | White header, then the moves (Boon, 17 Dec 2026). A new game opens with the
+  welcome showing (it says how the app works, welcome.md); a saved game opened keeps it folded in its row. Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Waiting** (on the branch; on the artifact).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and

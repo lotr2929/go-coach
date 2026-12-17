@@ -58,7 +58,8 @@
     const nodes = [];
     for (const c of [...now.children]) {
       if (c.classList.contains('mrow')) nodes.push(...c.querySelector(':scope > .mbody').children);
-      else if (!c.classList.contains('mnote') && !c.classList.contains('mcols')) nodes.push(c); /* our own notes and column heads are drawn afresh */
+      else if (!c.classList.contains('mnote') && !c.classList.contains('mcols')) nodes.push(c);
+    for (let q = nodes.length - 1; q >= 0; q--) if (nodes[q].dataset && nodes[q].dataset.auto) nodes.splice(q, 1); /* a Welcome drawn here, not said */ /* our own notes and column heads are drawn afresh */
     }
     /* The order things were said in: rearranging into rows changes the page's order, so each message keeps its first place. */
     for (const n of nodes) if (n.dataset && n.dataset.seq == null) n.dataset.seq = ++seq;
@@ -125,20 +126,15 @@
         if (k !== m.k) isOpen.delete(m.n); /* said on another line: it stays folded under the + */
       }
       if (full) for (let r = 0; r <= cells.length; r++) if (!rows.has(r)) rows.set(r, []);
-      if (full) { /* the column heads: who plays Black and White */
-        const h = document.createElement('div');
-        h.className = 'mhead mcols';
-        for (const c of [1, 2]) h.append(Object.assign(document.createElement('span'), { className: 'ch', textContent: who(P, c) }));
-        h.append(document.createElement('span'));
-        now.append(h);
-      }
       [...rows.keys()].sort((a, b) => a - b).forEach(r => {
         const items = rows.get(r), row = document.createElement('div'), head = document.createElement('div'), body = document.createElement('div');
         row.className = 'mrow'; head.className = 'mhead'; body.className = 'mbody';
         const ks = r === 0 ? [0] : cells[r - 1] ? cells[r - 1].filter(k => k) : [];
         if (r === 0) {
-          head.append(Object.assign(document.createElement(full ? 'button' : 'span'), { className: 'mv start', textContent: full ? T('start') : firstLine(items) || T('start') }));
-          if (full) { head.firstChild.type = 'button'; head.firstChild.title = T('go-start'); head.firstChild.addEventListener('click', e => { e.stopPropagation(); G.jumpTo([]); }); }
+          /* Every game starts with its Welcome row (Boon, 17 Dec 2026): the welcome said at the start of a new game, or, for a
+             saved game opened, one drawn here that stays folded until tapped. */
+          head.append(Object.assign(document.createElement('span'), { className: 'mv start', textContent: full ? T('start') : firstLine(items) || T('start') }));
+          if (full && !items.some(m => m.n.dataset.intro) && G.chatWelcome) { const w = G.chatWelcome(); w.dataset.auto = '1'; items.unshift({ n: w, b: seg.b, k: 0 }); }
         } else for (const q of (cells[r - 1] || [null, null])) {
           const cell = document.createElement(full && q ? 'button' : 'span');
           cell.className = 'mv';
@@ -161,7 +157,8 @@
         const icon = Object.assign(document.createElement('span'), { className: 'car' + (kids.length ? ' br' : '') });
         head.append(icon);
         let openNow = items.filter(m => isOpen.has(m.n));
-        const pick = items.length ? chosen.get(items[0].n) : chosenK.get(seg.b + ':' + r);
+        const keyItem = items.find(m => !m.n.dataset.auto); /* a drawn Welcome is new each time: remember a tap by the row */
+        const pick = keyItem ? chosen.get(keyItem.n) : chosenK.get(seg.b + ':' + r);
         const open = pick === undefined ? openNow.length > 0 : pick;
         if (pick !== undefined) openNow = [];
         for (const m of items) { m.n.classList.toggle('old', pick === undefined && !isOpen.has(m.n)); body.append(m.n); }
@@ -187,11 +184,18 @@
         icon.textContent = kids.length ? '+' : has ? (open ? '▾' : '▸') : ''; /* once a row has branches, only the + (Boon) */
         if (has) head.addEventListener('click', () => {
           const o = !row.classList.contains('open');
-          if (items.length) chosen.set(items[0].n, o); else chosenK.set(seg.b + ':' + r, o);
+          if (keyItem) chosen.set(keyItem.n, o); else chosenK.set(seg.b + ':' + r, o);
           organise();
         });
         row.append(head, body);
         now.append(row);
+        if (full && r === 0) { /* then the column heads: who plays Black and White */
+          const h = document.createElement('div');
+          h.className = 'mhead mcols';
+          for (const c of [1, 2]) h.append(Object.assign(document.createElement('span'), { className: 'ch', textContent: who(P, c) }));
+          h.append(document.createElement('span'));
+          now.append(h);
+        }
         if (openNow.length && !firstOpen) firstOpen = openNow[0].n;
       });
     });

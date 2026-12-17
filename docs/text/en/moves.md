@@ -38,10 +38,7 @@ No moves yet.
 Computer thinking…
 
 ## start
-Start
-
-## go-start
-Go back to the start
+Welcome
 
 ## move
 {num}. {point}
