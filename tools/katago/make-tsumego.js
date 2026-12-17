@@ -9,7 +9,7 @@
      reaches one chance in two (between profiles, in proportion). Below 20k the model cannot tell levels apart.
    - Wrong tries: the two most tempting other moves near the group (the human-style model at 15k), each with KataGo's answer,
      and whether the group then lives or dies (KataGo's ownership), never guessed.
-   Usage: node tools/katago/make-tsumego.js [want=30] [firstNumber=601] [visits=80] [games=scoring-games.jsonl]
+   Usage: [KATAGO_SEARCH=extra/b10.bin.gz] node tools/katago/make-tsumego.js [want=30] [firstNumber=601] [visits=80] [games=scoring-games.jsonl]
    Writes puzzles/<band>/p06xx-*.sgf with TP[life]. Then: node make-lessons.js. Building only; never part of the app. */
 const fs = require('fs'), path = require('path');
 const KG = require('./kgengine.js');
@@ -57,8 +57,11 @@ function area(n, st) {
 const bandOf = k => (k >= 25 ? '30-25k' : k >= 20 ? '25-20k' : k >= 15 ? '20-15k' : k >= 10 ? '15-10k' : k >= 5 ? '10-5k' : '5k-1d');
 
 (async () => {
-  const kg = KG.start(4);
-  const look = (n, moves, v, extra) => kg.ask(n, moves, Object.assign({ maxVisits: v, overrideSettings: { humanSLProfile: 'rank_9d' } }, extra));
+  /* The reading with a fast network (KATAGO_SEARCH, a file in the KataGo folder; Boon, 17 Dec 2026: "Why not use KataGo b6?");
+     the human-style model only for the quick guesses of which rank finds the answer. */
+  const fast = process.env.KATAGO_SEARCH;
+  const kg = KG.start(1), ks = fast ? KG.start(3, fast) : kg;
+  const look = (n, moves, v, extra) => ks.ask(n, moves, Object.assign({ maxVisits: v }, fast ? {} : { overrideSettings: { humanSLProfile: 'rank_9d' } }, extra));
   async function tryPosition(gm, k) {
     const n = gm.n, mv = gm.moves.slice(0, k);
     if (mv.includes('pass')) return null;
@@ -104,7 +107,7 @@ const bandOf = k => (k >= 25 ? '30-25k' : k >= 20 ? '25-20k' : k >= 15 ? '20-15k
       const p = found[PROFILES[q]];
       if (p >= 0.5) { kyu = q === 0 ? (p >= 0.8 ? 25 : 21) : Math.round(RANKS[q - 1] - (RANKS[q - 1] - RANKS[q]) * (0.5 - found[PROFILES[q - 1]]) / (p - found[PROFILES[q - 1]])); break; }
     }
-    if (kyu === null) kyu = -1; /* harder than 1 dan */
+    if (kyu === null) return null; /* no rank finds it one time in two: the model cannot grade it, so it is not used */
     /* wrong tries: the most tempting other moves near the group */
     const tempting = found.pol.slice(0, n * n).map((p, i) => [p, i])
       .filter(([p, i]) => p > 0.02 && !right.some(m => KG.fromGtp(n, m.move) === i) && G.stones.some(j => dist(n, j, i) <= 3))
@@ -162,6 +165,6 @@ const bandOf = k => (k >= 25 ? '30-25k' : k >= 20 ? '25-20k' : k >= 15 ? '20-15k
       if (P && made < want) { const u2 = usedNear.get(gm); if (u2 !== undefined && Math.abs(u2 - k) < 6) continue; if (write(gm, P)) usedNear.set(gm, k); }
     }
   }));
-  kg.stop();
+  kg.stop(); if (ks !== kg) ks.stop();
   console.log('Made', made, 'at 20-15k and', extra, 'at other levels, from', next, 'positions looked at');
 })();

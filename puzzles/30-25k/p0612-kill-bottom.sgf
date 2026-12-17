@@ -1,0 +1,11 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Kill in the bottom (12)]DI[25k]TP[life]PL[B]
+AB[db][fc][fd][ee][fe][df][gf][dg][gg][dh][fh]
+AW[dd][ed][de][cf][ef][ff][cg][eg][fg][eh][ei]
+C[From a game between two players (KataGo imitating human players), at move 23. Black to play.
+
+White's group in the bottom (6 stones) is not yet alive: if Black plays elsewhere, it lives. Look at its eye space before you choose.
+
+Task: Kill the white group in the bottom.]
+(;B[fi]C[RIGHT F1 kills the group: KataGo now counts it dead, and it is worth about 28 points compared with playing elsewhere. (F1 or D1 both work.)])
+(;B[di]C[RIGHT D1 kills the group: KataGo now counts it dead, and it is worth about 28 points compared with playing elsewhere. (F1 or D1 both work.)])
+)

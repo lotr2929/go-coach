@@ -1,0 +1,11 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Live in the top (8)]DI[25k]TP[life]PL[B]
+AB[fa][ga][ha][eb][fb][dc][ec][cd][ed][ce][df][ef][dg][dh][fh][di][ei][fi][gi]
+AW[gb][hb][ib][cc][fc][dd][fd][de][ee][fe][ff][gf][eg][fg][hg][eh][gh][hi]
+C[From a game between two players (KataGo imitating human players), at move 39. Black to play.
+
+Black's group in the top (8 stones) is in danger: if Black plays elsewhere, it dies. Look at its eye space before you choose.
+
+Task: Make the black group in the top live.]
+(;B[cb]C[RIGHT C8 makes the group live: KataGo now counts it safe, and it is worth about 39 points compared with playing elsewhere. (C8 or B7 both work.)])
+(;B[bc]C[RIGHT B7 makes the group live: KataGo now counts it safe, and it is worth about 39 points compared with playing elsewhere. (C8 or B7 both work.)])
+)

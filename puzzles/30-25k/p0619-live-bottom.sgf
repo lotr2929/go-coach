@@ -1,0 +1,10 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Live in the bottom (19)]DI[25k]TP[life]PL[W]
+AB[ed][ce][de][ee][fe][ge][ef][gf][bg][eg][gg][bh][ch]
+AW[ec][fc][cd][dd][ff][cg][dg][fg][hg][dh][eh][gh]
+C[From a game between two players (KataGo imitating human players), at move 26. White to play.
+
+White's group in the bottom (4 stones) is in danger: if White plays elsewhere, it dies. Look at its eye space before you choose.
+
+Task: Make the white group in the bottom live.]
+(;W[fh]C[RIGHT F2 makes the group live: KataGo now counts it safe, and it is worth about 24 points compared with playing elsewhere.])
+)
