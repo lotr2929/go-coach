@@ -263,7 +263,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   corner problems on a quiet board (every eye space of 3 to 6 points in the corner, with or without one stone inside; the rest of
   the board filled), live or kill, Black to play, each checked by KataGo like make-tsumego.js. 40 problems (p0651 to p0690):
   30 at 20-15k, 8 at 25-20k, 1 at 30-25k, 1 at 11k; and 3 real-game problems regraded into 20-15k (p0605, p0611, p0620).
-  **Waiting** (PR).
+  **Waiting** (PR #111).
+- **Hint gives five, "why" adds only what is new** (Boon, 17 Dec 2026): with KataGo, Hint is topped up to five options
+  (katago.js `analyse`); "why" after a move's note no longer repeats the reasons already given (commentary.js `deepDive`).
+  **Waiting** (PR #111).
 - **Boon's plan for puzzles (17 Dec 2026)**: then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
   human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,
   Xuanxuan Qijing), never modern copyrighted books. Games in Coach mode stay out of the grade: Play games and puzzles count.

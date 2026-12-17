@@ -139,15 +139,16 @@
   }
   const headline = (E, s, idx, color, viewer) => { const d = describeMove(E, s, idx, color, viewer); return firstSentence(d.points[0] || d.title); };
 
-  /* The longer answer to "why?": every reason, the idea, what may happen next, and other options. */
-  function deepDive(E, s, idx, color, viewer) {
+  /* The longer answer to "why?": every reason, the idea, what may happen next, and other options. shown: the number of reasons
+     (and the warning) the coach has said already about this move; they are not repeated (Boon, 17 Dec 2026). */
+  function deepDive(E, s, idx, color, viewer, shown) {
     viewer = viewer || color;
     const d = describeMove(E, s, idx, color, viewer);
     if (!d.ok) return d.points[0];
     const n = s.n, o = 3 - color, r = E.tryPlay(E.geom(n), s.board, idx, color, s.ko);
-    const parts = [T('more-about', { title: d.title })];
-    d.points.slice(0, 4).forEach((p, i) => parts.push(`${i + 1}. ${p}`));
-    if (d.warning) parts.push(T('watch-out', { warning: d.warning }));
+    const parts = [T('more-about', { title: d.title })], more = d.points.slice(shown || 0, 4);
+    more.forEach((p, i) => parts.push(more.length > 1 ? `${i + 1}. ${p}` : p));
+    if (d.warning && !shown) parts.push(T('watch-out', { warning: d.warning }));
     if (d.concept) parts.push(d.concept);
     const afterState = { n, board: r.board, ko: r.ko, moves: s.moves, turn: o, caps: s.caps, komi: s.komi };
     const reply = E.candidates(afterState, o, 0)[0];
