@@ -56,7 +56,7 @@
   }
 
   /* One line for each move in `moves` (A first), for `color` to play, written for `viewer`.
-     Returns the lines, or null if cancelled. opts: { ms (play-out time per move), cancelled, before, gains, must ('save' or 'capture': A was put first by that rule) }. */
+     Returns the lines, or null if cancelled. opts: { ms (play-out time per move), cancelled, before, gains, must ('save' or 'capture': A was put first by that rule), points (no comparison with A: the list shows each move's points) }. */
   async function lines(E, s, moves, color, viewer, opts) {
     opts = opts || {};
     viewer = viewer || color;
@@ -79,7 +79,7 @@
       const g = r ? gains(n, s, after[i], before, r.own, sg, color, whose) : [];
       if (opts.gains) opts.gains[i] = g.join(' '); /* for the fight reading (reading.js), which writes its own lines */
       parts.push(...g);
-      if (r && a) {
+      if (r && a && !opts.points) { /* opts.points: the list shows KataGo's points for each move, so no comparison sentence */
         if (i === 0) {
           const p = Math.round(sg * r.diff);
           parts.push(Math.abs(p) < 1 ? T('best-even') : p > 0 ? T('best-ahead', { points: p, whose: whose(color) }) : T('best-behind', { points: -p, other: whose(3 - color) }));

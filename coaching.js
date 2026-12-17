@@ -66,7 +66,9 @@
     const intro = top.length ? T(s.moves.length ? 'options' : 'options-first', { count: top.length, player: colourName(s.turn), letters: top.length > 1 ? 'A to ' + LETS[top.length - 1] : 'A' }) + '\n' : '';
     /* res.why: what each move does and how it compares with A (suggestwhy.js); an analysis read back after a reload has none. */
     /* The note on what the % and the points mean comes after the list (Boon, 15 Dec 2026: they seemed to disagree). */
-    const list = top.map((m, i) => T('suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
+    /* With KataGo each line shows the points too (Boon, 17 Dec 2026: the % and the points side by side, best first). */
+    const pts = l => (Math.round(l) === 0 ? T('pts-even') : T(Math.abs(Math.round(l)) === 1 ? 'pts-1' : 'pts', { sign: l > 0 ? '+' : '−', points: Math.abs(Math.round(l)) }));
+    const list = top.map((m, i) => T(m.lead != null ? 'suggestion-pts' : 'suggestion', { letter: LETS[i], point: E.coord(s.n, m.move), pct: pct(m.wr), pts: m.lead != null ? pts(m.lead) : '', what: (res.why && res.why[i]) || CM.headline(E, s, m.move, s.turn, Play.human) })).join('\n');
     return intro + list + (top.length > 1 ? '\n' + T(window.GoKata && window.GoKata.ready() ? 'suggest-measures-katago' : 'suggest-measures') : '');
   }
   function positionLine(s) {
@@ -145,13 +147,14 @@
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
     let moves = top.filter(m => m.visits >= Math.max(k ? 1 : 10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
-    moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
+    moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits, lead: m.lead })); /* lead: KataGo's points ahead after it */
     /* A big capture and a rescue from atari are always listed; the one with more stones at stake goes first. */
     /* must and stones let the verdict on the player's move say what a move elsewhere missed (verdictFor). */
     const wr = Math.max(...top.map(m => m.winrate), 0), cap = bigCapture(s), save = saveAtari(s);
     const lead = [];
     if (cap >= 0) lead.push({ move: cap, wr, v: 0, must: 'capture', stones: E.tryPlay(E.geom(s.n), s.board, cap, s.turn, s.ko).captured });
     if (save.move >= 0 && save.move !== cap) lead[save.size > (lead[0] ? lead[0].stones.length : 0) ? 'unshift' : 'push']({ move: save.move, wr, v: 0, must: 'save', stones: save.stones });
+    for (const x of lead) { const km = k && top.find(m => m.move === x.move); if (km) Object.assign(x, { wr: km.winrate, lead: km.lead }); } /* KataGo's own numbers for it */
     moves = lead.concat(moves.filter(m => !lead.some(x => x.move === m.move))).slice(0, 5);
     return { moves, own: o.own, diff: o.diff, sims: r.sims, kata: !!k }; /* kata: KataGo's analysis */
   }
@@ -166,11 +169,11 @@
     Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
     const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n) * (times || 1), () => tok !== Play.token, times); /* times: Hint pressed again */
     if (tok !== Play.token || !res) return;
-    if (!quiet && !plain && res.moves.length) { const gains = []; res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token, before: res.own, gains, must: res.moves[0].must }); res.gain = gains; }
+    if (!quiet && !plain && res.moves.length) { const gains = []; res.why = await window.GoSuggestWhy.lines(E, s, res.moves.map(m => m.move), s.turn, Play.human, { cancelled: () => tok !== Play.token, before: res.own, gains, must: res.moves[0].must, points: res.kata }); res.gain = gains; }
     if (tok !== Play.token) return;
     Play.thinking = false;
     last = { s, res, sig: sigOf(s), quiet: !!quiet || plain };
-    store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr, must: m.must, stones: m.stones })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
+    store(SAVED, { sig: last.sig, moves: res.moves.map(m => ({ move: m.move, wr: m.wr, lead: m.lead, must: m.must, stones: m.stones })), own: res.own ? Array.from(res.own, x => +x.toFixed(2)) : null, diff: res.diff, sims: res.sims });
     if (!quiet && again) { /* a second press of Hint: say whether the longer look changed the first choice */
       const top = res.moves[0] && res.moves[0].move, v = { times: again.times, point: top >= 0 ? E.coord(s.n, top) : '', old: E.coord(s.n, again.prev) };
       say(T(top === again.prev ? 'hint-same' : 'hint-changed', v));

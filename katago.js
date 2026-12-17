@@ -81,21 +81,24 @@
      positions, 8 to 32: the coach always asks for 6 s (engine.js coachLevel 'expert'), which was 150 positions and over 10 s
      on Boon's phone (16 Dec 2026); 32 is about 2 s there and already far stronger than the rules engine. Null if KataGo is not ready or failed: the rules engine analyses instead. */
   async function analyse(s, ms) {
-    const visits = Math.min(32, Math.max(8, Math.round(ms / 150))), r = await think(s, visits);
+    const visits = Math.min(32, Math.max(8, Math.round(ms / 150))), r = await think(s, Math.max(8, visits >> 1));
     if (!r) return null;
     const sign = s.turn === 1 ? 1 : -1, own = Float32Array.from(r.ownership, v => v * sign);
-    /* A short search looks closely at only two or three moves (Boon, 17 Dec 2026: "Why is Coach only giving 2 hints? It was
-       supposed to give 5."). The network's next favourites, up to 5 in all, are each judged by one look at the position after
-       them (visits 1), so the coach can still offer five. */
-    const moves = r.moves.filter(m => m.move >= 0 && m.visits >= 2), extra = [];
-    for (const m of r.moves.filter(m => m.move >= 0 && m.visits < 2).sort((a, b) => b.prior - a.prior)) {
-      if (moves.length + extra.length >= 5) break;
+    /* Five options, each judged the same way (Boon, 17 Dec 2026: "Why are the %ages for B and C higher than the rest? Should
+       the hints be ranked so that the best is first?"). The search picks the candidates (most visited, then the network's next
+       favourites); each then gets its own look of a quarter of the positions (at least 4), so the % and points of all five
+       are comparable, and they are listed best first. winrate and lead are for the player to move. */
+    const cands = r.moves.filter(m => m.move >= 0 && m.visits >= 2).concat(r.moves.filter(m => m.move >= 0 && m.visits < 2).sort((a, b) => b.prior - a.prior));
+    const each = Math.max(4, visits >> 2), moves = [];
+    for (const m of cands) {
+      if (moves.length >= 5) break;
       const t = window.GoEngine.clone(s);
       if (!window.GoEngine.play(t, m.move).ok) continue;
-      const a = await think(t, 1);
-      if (a) extra.push({ move: m.move, winrate: 1 - a.winrate, visits: 1, prior: m.prior });
+      const a = await think(t, each);
+      if (a) moves.push({ move: m.move, winrate: 1 - a.winrate, lead: -a.lead, visits: each, prior: m.prior });
     }
-    return { moves: moves.concat(extra.sort((a, b) => b.winrate - a.winrate)), own, diff: r.lead * sign, sims: visits };
+    moves.sort((a, b) => b.winrate - a.winrate || b.lead - a.lead);
+    return { moves, own, diff: r.lead * sign, sims: visits };
   }
   /* Who owns each point, from one look by the network (about 40 ms on a phone): { own (+1 Black's), diff (Black's points ahead,
      komi included), sims: 1, kata: true }, or null if KataGo is not ready. A finished game is looked at as if still open. */
