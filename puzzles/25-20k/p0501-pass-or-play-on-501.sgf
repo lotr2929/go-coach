@@ -1,0 +1,12 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Pass, resign or play on? (1)]DI[22k]TP[end]PL[B]
+AB[ha][ab][bb][cb][eb][gb][bc][dc][ec][fc][bd][ee][fe][cf][df][ff][gf][dg][fg][bh][ch][fh][gh][bi][hi]
+AW[ia][hb][ib][ac][cc][gc][hc][ad][cd][dd][ed][fd][ae][be][ce][ge][af][bf][hf][bg][cg][gg][hg][ah][hh][ih]
+C[Near the end of a game. Black to play. Komi 6.5, area scoring (stones plus surrounded points).
+
+Task: Should Black pass, resign or play on?]
+AS[play]
+CO[Right: the game is not over. There is still a move worth about 4 points. Find it.]
+CP[If Black passes, White plays G9 and gains about 4 points. Black should play G9 first (marked).]
+CR[Black is ahead by about 1 point, and there is still a move worth about 4 points: G9 (marked).]
+WR[That gains less. G9 gains about 4 points compared with passing: if Black passes, White plays G9.]
+(;B[ga]C[RIGHT G9 gains about 4 points compared with passing: if Black passes, White plays G9. Now the game can go on to its end.]))

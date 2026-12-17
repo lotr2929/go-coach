@@ -1,0 +1,14 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Pass, resign or play on? (2)]DI[22k]TP[end]PL[B]
+AB[ga][ha][ab][bb][cb][eb][gb][bc][dc][ec][fc][bd][ee][fe][cf][df][ff][gf][dg][fg][bh][ch][dh][fh][gh][bi][hi]
+AW[ia][hb][ib][ac][cc][gc][hc][ad][cd][dd][ed][fd][gd][ae][be][ce][de][ge][af][bf][hf][bg][cg][gg][hg][ah][hh][ih]
+C[Near the end of a game. Black to play. Komi 6.5, area scoring (stones plus surrounded points).
+
+Task: Should Black pass, resign or play on?]
+AS[pass]
+OM[ii]
+CP[Right: the game is over. KataGo finds no move worth even half a point, so Black passes and the count decides: Black wins by about 1 point. But passing does not mean ignoring a threat.]
+CO[There is nothing left to gain: KataGo finds no move worth even half a point, so Black should pass (Black wins by about 1 point). But passing does not mean ignoring a threat.]
+CR[Resign? Black is winning by about 1 point! The game is over: pass, and the count decides. But passing does not mean ignoring a threat.]
+OC[White plays J1. If Black does not answer, White gains about 4 points. How does Black answer?]
+WR[That does not stop White's J1: White would gain about 4 points. The answer is G1 (marked).]
+(;B[gi]C[RIGHT G1 stops J1: without it White would gain about 4 points. Now the game is over again, and both players pass.]))

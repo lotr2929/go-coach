@@ -1,4 +1,4 @@
-(;GM[1]FF[4]CA[UTF-8]SZ[9]GN[Atari towards the edge (top right)]DI[26k]PL[B]
+(;GM[1]FF[4]CA[UTF-8]SZ[9]GN[Atari towards the edge (top right)]DI[26k]TP[capture]PL[B]
 AB[eb][gb]
 AW[fb]
 C[The white stone at F8 has two liberties: one towards the edge, one towards the centre. Give atari from the right side and it has nowhere to run.

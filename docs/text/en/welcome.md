@@ -15,7 +15,7 @@ beta
 Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go and with KataGo, a strong Go program that runs on your device. Choose one, or ask in your own words:
 
 ## puzzles
-**Puzzle mode:** tap the title Go Coach for puzzles at your level. Each one solved at the first try moves your grade (when signed in). Tap the title again to leave.
+**Puzzles (+ Tsumego):** tap the title Go Coach for puzzles at your level, or tap Topics to choose what to practise. Each one solved at the first try moves your grade (when signed in). Tap the title again to leave.
 
 ## end
 **How it works**

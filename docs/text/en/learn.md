@@ -110,6 +110,12 @@ Puzzle: {title} ({grade}). You play {colour}.
 ## who-puzzle
 Puzzle: {title} ({grade})
 
+## heading-tsumego
+Puzzle (Tsumego): {title} ({grade}). You play {colour}.
+
+## who-tsumego
+Tsumego: {title} ({grade})
+
 ## puzzle-ask
 Ask me for a hint if you are stuck, or say "back to game" to return to your game.
 
@@ -130,6 +136,9 @@ Next puzzle
 
 ## chip-list
 Puzzles list
+
+## chip-topics
+Topics
 
 ## no-hint
 There is no hint for this one.

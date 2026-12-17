@@ -9,7 +9,7 @@
   'use strict';
   const G = window.GC;
   const T = (k, v) => window.GoText.T('gcmode.' + k, v); /* wording: docs/text/en/gcmode.md */
-  const KEY = { pos: 'gocoach.gcpos', streak: 'gocoach.streak', level: 'gocoach.gclevel', plays: 'gocoach.gcplays' };
+  const KEY = { pos: 'gocoach.gcpos', streak: 'gocoach.streak', level: 'gocoach.gclevel', plays: 'gocoach.gcplays', topic: 'gocoach.gctopic' };
   const FREE = 3; /* free puzzles a day once the beta ends; subscribers have no limit (Boon, 27 Nov 2026) */
   /* Signed in, the records are kept on the device; a guest's only in memory for this visit, so nothing is recorded (Boon, 27 Nov 2026). */
   const mem = {}, keep = () => window.GoAccount.recording(); /* signed in and storage not full (account.js) */
@@ -70,7 +70,12 @@
   /* The next puzzle (Boon, 27 Nov 2026). Without a grade: in order, easiest first, from puzzle 1, skipping those solved. With a
      grade (signed in): the nearest puzzle to the player's grade, moved by the level chosen in Settings, the harder one first
      on a tie; to play from the start, sign out. */
+  /* The topic chosen from the Topics list (puzzletopics.js; Boon, 17 Dec 2026): its puzzles come first, easiest first; '' is
+     every topic, at the player's grade. */
+  const topic = () => read(KEY.topic, '');
   function pick(index, skip) {
+    const t = topic();
+    if (t) return index.find(e => e.topic === t && !solvedId(e) && e.id !== skip && !trail.includes(e.id)) || null;
     const open = index.filter(e => !solvedId(e) && e.id !== skip && !trail.includes(e.id));
     const mine = myKyu();
     if (mine === null) return open[0] || null; /* index.json lists the puzzles easiest first */
@@ -109,8 +114,38 @@
     const index = await load();
     if (!index) { G.say(T('no-puzzles')); return; }
     if (at < trail.length - 1) { const e = index.find(x => x.id === trail[at + 1]); if (e) { at++; return openEntry(e); } }
-    const e = pick(index, currentId && currentId.replace(/^file:/, ''));
+    const skip = currentId && currentId.replace(/^file:/, '');
+    let e = pick(index, skip);
+    if (!e && topic()) { G.say(T('topic-done', { topic: T('topic-' + topic()) })); write(KEY.topic, ''); e = pick(index, skip); }
     if (!e) { G.say(T('all-done')); return; }
+    return openNew(e);
+  }
+  /* "Topics": the topics in their sections, with how many of each are solved; choosing one plays its puzzles, easiest first. */
+  async function topics() {
+    const index = await load();
+    if (!index) { G.say(T('no-puzzles')); return; }
+    const now = topic();
+    const items = [{ head: true, label: T('topics-head'), note: T('topics-note') },
+      { label: T('topics-any', { mark: now ? '•' : '✓' }), run: () => choose('') }];
+    for (const sec of window.GoTopics.SECTIONS) {
+      const rows = sec.topics.map(k => ({ k, all: index.filter(e => e.topic === k) })).filter(r => r.all.length);
+      if (!rows.length) continue;
+      items.push({ head: true, label: T('section-' + sec.key), note: T('section-' + sec.key + '-note') });
+      for (const r of rows) {
+        const done = r.all.filter(solvedId).length;
+        items.push({ label: T('topics-label', { mark: now === r.k ? '✓' : '•', topic: T('topic-' + r.k), done, total: r.all.length }), done: done === r.all.length, run: () => choose(r.k) });
+      }
+    }
+    G.chatMenu(items, T('topics-title'));
+  }
+  async function choose(k) {
+    write(KEY.topic, k);
+    const index = await load();
+    if (!index) return;
+    const e = pick(index);
+    if (!e) { G.say(T(k ? 'topic-done' : 'all-done', { topic: k ? T('topic-' + k) : '' })); if (k) write(KEY.topic, ''); return; }
+    if (!M.on) { M.on = true; paint(); }
+    G.say(k ? T('topic-start', { topic: T('topic-' + k) }) : T('topic-any'));
     return openNew(e);
   }
   /* "Previous puzzle": the one before, as it was before solving, to play again. */
@@ -156,6 +191,6 @@
   const sel = document.getElementById('setGcLevel');
   if (sel) { sel.value = String(level()); sel.addEventListener('change', () => write(KEY.level, +sel.value)); }
   paint();
-  Object.assign(M, { start, stop, next, prev, list, solved, left, streak });
+  Object.assign(M, { start, stop, next, prev, list, topics, solved, left, streak });
   G.gcMode = M;
 })();

@@ -51,9 +51,15 @@
     const task = taskAt >= 0 ? paras.splice(taskAt, 1)[0].replace(/^task:\s*/i, '') : '';
     const pl = first('PL').toUpperCase();
     return {
-      id, n, root, title: first('GN').trim(), kyu: kyuOf(first('DI')),
+      id, n, root, title: first('GN').trim(), kyu: kyuOf(first('DI')), topic: first('TP').trim(),
       turn: pl === 'W' ? 2 : pl === 'B' ? 1 : (root.kids[0] && root.kids[0].color) || 1,
-      black: SGF.points(r.AB, n), white: SGF.points(r.AW, n), intro: paras, task
+      black: SGF.points(r.AB, n), white: SGF.points(r.AW, n), intro: paras, task,
+      /* A Scoring puzzle (lessons/README.md, scoringpuzzle.js): AS the answer (pass, resign, play or count); CP, CR and CO what the
+         coach says when the player chooses Pass, Resign or Play on; OM the opponent's move after a pass, with OC; WR the words for
+         a wrong tap; CH the choices, RA the right one (from 0), CX the explanation after choosing. */
+      ask: first('AS').trim(), say: { pass: first('CP'), resign: first('CR'), play: first('CO') },
+      om: SGF.point(first('OM'), n), omText: first('OC'), wrongTap: first('WR'),
+      choices: (r.CH || []).slice(), right: first('RA') === '' ? -1 : +first('RA'), explain: first('CX')
     };
   }
 
@@ -86,9 +92,27 @@
     if (L.kyu === null) out.push('DI (the difficulty, e.g. DI[18k]) is missing or unreadable');
     else if (L.kyu > 30 || L.kyu < -8) out.push('DI must be between 30k and 9d');
     if (!L.intro.length) out.push('C (the introduction) is missing on the first node');
+    const ASKS = ['pass', 'resign', 'play', 'count'];
+    if (L.ask && !ASKS.includes(L.ask)) out.push('AS must be pass, resign, play or count');
+    if (L.ask && L.ask !== 'count' && (!L.say.pass || !L.say.resign || !L.say.play)) out.push('CP, CR and CO (what the coach says for Pass, Resign and Play on) are needed');
+    if (L.ask === 'pass' && L.om < 0) out.push('OM (the opponent\'s move after the pass) is missing');
+    const choose = L.ask === 'resign' || L.ask === 'count';
+    if (choose) {
+      if (L.choices.length < 2) out.push('CH needs at least two choices');
+      if (!(L.right >= 0 && L.right < L.choices.length)) out.push('RA must name one of the choices (from 0)');
+      if (!L.explain) out.push('CX (the explanation after the choice) is missing');
+      return out;
+    }
     if (!L.root.kids.length) out.push('there are no tries (branches)');
     let rights = 0;
     const g = E.geom(L.n);
+    const start = (() => { const b = new Array(L.n * L.n).fill(0); L.black.forEach(i => { b[i] = 1; }); L.white.forEach(i => { b[i] = 2; }); return b; })();
+    let board0 = start, ko0 = -1;
+    if (L.ask === 'pass' && L.om >= 0) { /* the tries answer the opponent's move, played after the pass */
+      const r = E.tryPlay(g, start, L.om, 3 - L.turn, -1);
+      if (!r.ok) { out.push(`OM: illegal move (${r.reason})`); return out; }
+      board0 = r.board; ko0 = r.ko;
+    }
     (function walk(nd, board, turn, ko, path) {
       for (const k of nd.kids) {
         const where = path + (k.point >= 0 ? E.coord(L.n, k.point) : '?');
@@ -100,7 +124,7 @@
         if (!k.kids.length && !k.comment) out.push(`${where}: a try that ends needs a comment (RIGHT …, or why it is wrong)`);
         walk(k, r.board, 3 - turn, r.ko, where + ' ');
       }
-    })(L.root, (() => { const b = new Array(L.n * L.n).fill(0); L.black.forEach(i => { b[i] = 1; }); L.white.forEach(i => { b[i] = 2; }); return b; })(), L.turn, -1, '');
+    })(L.root, board0, L.turn, ko0, '');
     if (!rights) out.push('no try is marked RIGHT');
     return out;
   }

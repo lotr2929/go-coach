@@ -1,0 +1,14 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Pass, resign or play on? (12)]DI[21k]TP[end]PL[W]
+AB[ea][ab][db][fb][hb][ec][bd][dd][ed][ce][de][ge][he][bf][ef][fg][fh][hh]
+AW[ba][cb][gb][ac][bc][cc][dc][gc][ic][hd][df][bg][cg][eg][eh][fi]
+C[In the middle of a game. White to play. Komi 6.5, area scoring (stones plus surrounded points).
+
+Task: Should White pass, resign or play on?]
+AS[resign]
+CR[Right: White is far behind, with under 1 chance in 100 to win (KataGo). Playing on would only take both players' time. Now say why: about how far behind is White, komi included?]
+CP[The game is not over: there are still moves worth points, such as F4. But White is so far behind that resigning is right. About how far behind is White, komi included?]
+CO[Playing on will not change the result: White has under 1 chance in 100 to win (KataGo). The white group at C8 (5 stones) is dead. Resigning is right. About how far behind is White, komi included?]
+CH[About 30 points][About 40 points][About 50 points][About 60 points]
+RA[1]
+CX[KataGo counts White about 39 points behind, komi included. The white group at C8 (5 stones) is dead.]
+)

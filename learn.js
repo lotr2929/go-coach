@@ -14,8 +14,11 @@
     { label: T('chip-hint'), run: () => { const i = lessonInfo(); if (i && i.hasHint) lessonHint(); else say(T('no-hint')); } },
     { label: T('chip-prev'), run: () => G.gcMode.prev() },
     { label: T('chip-next'), run: () => G.gcMode.next(LS.list[Lesson.idx].id) },
-    { label: T('chip-list'), run: () => G.gcMode.list() }
+    { label: T('chip-list'), run: () => G.gcMode.list() },
+    { label: T('chip-topics'), run: () => G.gcMode.topics() }
   ];
+  /* A life-and-death puzzle says so in its heading: "Tsumego" (puzzletopics.js; Boon, 17 Dec 2026). */
+  const pzKey = (L, k) => (window.GoTopics && window.GoTopics.tsumego(L.topic) ? k.replace('puzzle', 'tsumego') : k);
   /* Undo and redo in a puzzle: the position, the file's place and the result are kept before each move. */
   const snap = () => { const s = Lesson.s; return { s: E.clone(s), at: s.data && s.data.at, tried: s.data && s.data.tried ? s.data.tried.slice() : [], status: Lesson.status }; };
   const apply = sn => { const s = E.clone(sn.s); s.data = Object.assign({}, sn.s.data, { at: sn.at, tried: sn.tried.slice() }); Lesson.s = s; Lesson.status = sn.status; Lesson.hintPts = []; renderLesson(); };
@@ -111,7 +114,7 @@
     const pl = place(L);
     /* The explanation and the task in one message (Boon, 13 Dec 2026): only the newest message shows in full (chatlog.js), so a
        separate task message folded the explanation away before it was read. */
-    const head = L.puzzle ? T('heading-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
+    const head = L.puzzle ? T(pzKey(L, 'heading-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
       : pl ? T('step-heading', { title: LS.STEPS[pl.step].title }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
@@ -133,16 +136,16 @@
     let terr = null;
     if (L.terr || (L.type === 'quiz' && Lesson.answered)) terr = E.scoreArea(s.n, s.board).terr;
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
-    $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
+    $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz' && !(L.buttons && L.buttons($('#quizOptions'), s));
     playView.set({
-      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle ? false : G.settings.coords, libs: !!L.libs,
+      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle && !L.scoring ? false : L.scoring || G.settings.coords, /* a Scoring puzzle's words name points */ libs: !!L.libs,
       marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null,
       own: L.puzzle ? null : G.terrOwn(), shapes: L.puzzle ? null : G.shapeMarks() /* the same board as Coach mode (Boon, 14 Dec 2026) */
     });
     if (G.syncTerrTab) { G.syncTerrTab(); G.syncShapesTab(); }
     if (G.syncBar) G.syncBar();
     if (!L.puzzle && G.mapTerritory) G.mapTerritory();
-    $('#whoTurn').textContent = L.puzzle ? T('who-puzzle', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
+    $('#whoTurn').textContent = L.puzzle ? T(pzKey(L, 'who-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
     const isTask = !L.type;
@@ -206,6 +209,17 @@
     if (k === L.answer && G.gcMode) G.gcMode.solved(L);
     renderLesson();
   }
+  /* A Scoring puzzle's answer by button (scoringpuzzle.js): said, then counted as a tap's result is; a wrong first choice is a miss. */
+  function lessonResult(status, msg) {
+    const L = LS.list[Lesson.idx];
+    if (status) Lesson.status = status;
+    if (status === 'win') markDone(L);
+    say(msg);
+    if (status === 'win' && G.gcMode) G.gcMode.solved(L);
+    if (status && !Lesson.hinted && G.grade) G.grade.lesson(L.id, kyuOf(L), status === 'win');
+    renderLesson(); moved();
+  }
+  const lessonMissed = () => { if (!Lesson.hinted && G.grade) G.grade.lesson(LS.list[Lesson.idx].id, kyuOf(LS.list[Lesson.idx]), false); };
   function lessonHint() {
     const L = LS.list[Lesson.idx];
     Lesson.hintPts = LS.hintPoints(L, Lesson.s); Lesson.hinted = true;
@@ -247,5 +261,5 @@
 
   /* The course game ticks a lesson when it is taught in the game (learnplay.js). */
   const courseDone = id => { const L = LS.list.find(x => x.id === id); if (L && !Lesson.done.has(id)) markDone(L); };
-  Object.assign(G, { Lesson, renderLesson, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  Object.assign(G, { Lesson, renderLesson, lessonResult, lessonMissed, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();
