@@ -31,6 +31,7 @@
       canvas.addEventListener('click', e => {
         /* A tap on a shape's number shows (or hides) that shape's explanation instead of playing a move: for phones, which have no hover. */
         const label = this.badgeAt(e);
+        if (label && this.onShapeTap) { this.shapeHover = 0; this.onShapeTap(label); return; } /* shapesui.js explains it */
         if (label) { this.shapeHover = this.shapeHover === label ? 0 : label; this.draw(); if (this.onShapeHover) this.onShapeHover(this.shapeHover, e.clientX, e.clientY); return; }
         const i = this.pointAt(e); if (i >= 0 && this.onTap) this.onTap(i);
       });
@@ -103,30 +104,38 @@
       }
       ctx.restore();
     }
-    /* Each shape: { pts, rgb, dashed, label, move }. A rounded box around its points, filled lightly (top = false) or
-       outlined and numbered (top = true). A shape that could be made is dashed, with a dashed ring on the move that makes it. */
-    /* Shapes are drawn light, with a border clear of the stones (stones have radius .47 of a cell), so overlapping shapes stay
-       readable. The shape whose number the mouse is over is drawn strongly, on top, and the others fade further. */
+    /* Each shape: { pts, rgb, dashed, label, move, side, box }. Shown as its number in a circle the colour of its stones (side)
+       with the number in the colour of its kind (rgb); only a shape with box (the one being explained) or under the mouse gets
+       its rounded box, filled lightly (top = false) and outlined (top = true). A shape that could be made is dashed, with a
+       dashed ring on the move that makes it. */
     drawShapes(px, cell, top) {
-      const ctx = this.ctx, n = this.n, hov = this.shapeHover;
+      const ctx = this.ctx, n = this.n, hov = this.shapeHover, picked = this.shapes.some(sh => sh.box);
       if (top) this.badges = [];
-      const order = this.shapes.map((sh, k) => [sh, k]).sort((a, b) => (a[0].label === hov) - (b[0].label === hov));
+      const order = this.shapes.map((sh, k) => [sh, k]).sort((a, b) => ((a[0].label === hov) || !!a[0].box) - ((b[0].label === hov) || !!b[0].box));
       for (const [sh, k] of order) {
-        const on = !!hov && sh.label === hov, dim = !!hov && !on;
+        const on = (!!hov && sh.label === hov) || !!sh.box, dim = (!!hov || picked) && !on, boxed = on || sh.box === undefined;
         const xs = sh.pts.map(p => p % n), ys = sh.pts.map(p => (p / n) | 0), m = cell * (.62 - (k % 3) * .05);
         const x0 = px(Math.min(...xs)) - m, y0 = px(Math.min(...ys)) - m, w = px(Math.max(...xs)) + m - x0, h = px(Math.max(...ys)) + m - y0;
         ctx.save();
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, w, h, cell * .3) : ctx.rect(x0, y0, w, h);
-        if (!top) { ctx.fillStyle = `rgba(${sh.rgb},${on ? .3 : dim ? .03 : sh.dashed ? .05 : .09})`; ctx.fill(); ctx.restore(); continue; }
-        ctx.strokeStyle = `rgba(${sh.rgb},${on ? .95 : dim ? .12 : .4})`; ctx.lineWidth = on ? Math.max(2.5, cell * .07) : Math.max(1.5, cell * .035);
-        if (sh.dashed) ctx.setLineDash([cell * .16, cell * .12]);
-        ctx.stroke();
-        if (sh.move >= 0) { ctx.beginPath(); ctx.arc(px(sh.move % n), px((sh.move / n) | 0), cell * .3, 0, 7); ctx.stroke(); }
-        ctx.setLineDash([]);
-        const r = cell * .2, bx = x0 + r * .6, by = y0 + r * .6;
-        ctx.globalAlpha = dim ? .35 : 1;
-        ctx.fillStyle = `rgb(${sh.rgb})`; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(cell * .26) + 'px system-ui, sans-serif';
+        if (boxed) {
+          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, w, h, cell * .3) : ctx.rect(x0, y0, w, h);
+          if (!top) { ctx.fillStyle = `rgba(${sh.rgb},${on ? .3 : dim ? .03 : sh.dashed ? .05 : .09})`; ctx.fill(); ctx.restore(); continue; }
+          ctx.strokeStyle = `rgba(${sh.rgb},${on ? .95 : dim ? .12 : .4})`; ctx.lineWidth = on ? Math.max(2.5, cell * .07) : Math.max(1.5, cell * .035);
+          if (sh.dashed) ctx.setLineDash([cell * .16, cell * .12]);
+          ctx.stroke();
+          if (sh.move >= 0) { ctx.beginPath(); ctx.arc(px(sh.move % n), px((sh.move / n) | 0), cell * .3, 0, 7); ctx.stroke(); }
+          ctx.setLineDash([]);
+        } else if (!top) { ctx.restore(); continue; }
+        const r = cell * (sh.side ? .25 : .2), bx = x0 + r * .6, by = y0 + r * .6;
+        ctx.globalAlpha = dim ? .5 : 1;
+        if (sh.side) { /* the stones' colour, ringed and numbered in the kind's colour */
+          ctx.fillStyle = sh.side === 1 ? '#151515' : '#f7f7f4'; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill();
+          ctx.strokeStyle = `rgb(${sh.rgb})`; ctx.lineWidth = Math.max(1.5, cell * .04);
+          if (sh.dashed) ctx.setLineDash([cell * .06, cell * .05]);
+          ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = `rgb(${sh.rgb})`;
+        } else { ctx.fillStyle = `rgb(${sh.rgb})`; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; }
+        ctx.font = 'bold ' + Math.round(r * 1.3) + 'px system-ui, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(sh.label), bx, by + 1);
         ctx.restore();
         this.badges.push({ x: bx, y: by, r, label: sh.label });

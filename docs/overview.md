@@ -153,6 +153,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   its points from quick play-outs: A's average result, and for B to E how many points less than A and where. **Live** (14 Dec 2026).
 - **Territory and Shapes tabs** under the board: `terr.js` (who owns what, from many random games), `shapes.js` and
   `shapesui.js` (good and bad shapes boxed on the board; tap a number for its explanation). Coach mode only. **Live.**
+  New Shapes view (Boon's design, 18 Dec 2026): each shape is a number on the board (circle the stones' colour, number the
+  kind's colour: green good, blue neutral, orange weak point, red bad); the chat gets one row with counts only ("Black: 2
+  good (green), 2 weak points (orange)"), changed in place; tapping a count, a side, a number or a stone explains that shape
+  on the row's last line and boxes it on the board; the arrows under the board then step from shape to shape and the row
+  says when they reach another group (shapesui.js, board.js drawShapes, boardbar.js). The Welcome's "How it works" now
+  explains Territory and Shapes. **Waiting** (PR #115).
 - **There is no separate lessons mode** (Boon, 14 Dec 2026): "The Lessons are taught by Coach so the mode remains the same. The only
   difference is what Coach does. Along the way, the user will also become familiar with the Coach mode." Opening a lesson
   switches to Coach mode quietly (learn.js openLesson); the lesson row shows "Coach mode" as a button, which leaves the lesson for your game in Play mode (main.js), and so does "Teach me" / the Basic course game (learnplay.js start). **Anything that wakes up Coach takes the board to Coach

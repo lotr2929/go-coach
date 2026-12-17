@@ -1,6 +1,7 @@
 /* World of Go — the bar under the board: undo and redo triangles on the left (the Territory tab, terr.js, is on the right).
    The arrows follow the side panel: they are enabled when its Undo and Redo are, and the whole bar hides when the panel's game buttons do
-   (during lessons and the teacher). In a famous game and while exploring they step back and forward instead. */
+   (during lessons and the teacher). In a famous game and while exploring they step back and forward instead, and while a shape is explained (shapesui.js) they
+   step from shape to shape. */
 (() => {
   'use strict';
   const G = window.GC;
@@ -24,12 +25,14 @@
     if (kifu) { undo.disabled = !G.kifu.canBack(); redo.disabled = !G.kifu.canNext(); }
     else if (ex) { undo.disabled = G.exploring.T.pos <= 1; redo.disabled = false; }
     else for (const [arrow, button] of links) $(arrow).disabled = $(button).disabled;
+    const tour = G.shapeTouring && G.shapeTouring(); /* explaining a shape: the arrows step from shape to shape (shapesui.js) */
+    if (tour) { undo.disabled = tour.first; redo.disabled = tour.last; }
   }
   const watch = new MutationObserver(sync);
   for (const id of ['#controls', '#btnUndo', '#btnRedo']) watch.observe($(id), { attributes: true, attributeFilter: ['hidden', 'disabled'] });
 
-  $('#btnUndoArrow').addEventListener('click', () => (kifuOn() ? G.kifuBack() : exploringOn() ? (G.stopShowMe(), G.exploring.back()) : G.undoMove()));
-  $('#btnRedoArrow').addEventListener('click', () => (kifuOn() ? G.kifuNext() : exploringOn() ? (G.stopShowMe(), G.exploring.forward()) : G.redoMove()));
+  $('#btnUndoArrow').addEventListener('click', () => (G.shapeStep && G.shapeStep(-1)) || (kifuOn() ? G.kifuBack() : exploringOn() ? (G.stopShowMe(), G.exploring.back()) : G.undoMove()));
+  $('#btnRedoArrow').addEventListener('click', () => (G.shapeStep && G.shapeStep(1)) || (kifuOn() ? G.kifuNext() : exploringOn() ? (G.stopShowMe(), G.exploring.forward()) : G.redoMove()));
   /* Everything on the bar is about the board, so an open reading page (such as the history) gives way to it. */
   bar.addEventListener('click', () => { if (G.pageOpen && G.pageOpen()) G.closePage(); }, true);
   G.syncBar = sync;

@@ -201,55 +201,86 @@ weak point
 ## line
 {name} ({where}): {tone}. {text}
 
-## made
-**Shapes:**
+## sum-head
+Shapes: {count} on the board
 
-## list
-**Shapes on the board:**
+## sum-none
+Shapes: none on the board yet
 
-## list-black
-**Black’s shapes on the board:**
+## sum-side
+{side}:
 
-## list-white
-**White’s shapes on the board:**
+## count.good
+{count} good
 
-## none
-None yet.
+## count1.good
+1 good
 
-## could
-**Shapes {who} could make next (dashed borders):**
+## count.neutral
+{count} neutral
 
-## mean
-**What they mean:**
+## count1.neutral
+1 neutral
 
-## mean-line
-{name}: {text}
+## count.weak
+{count} weak points
 
-## colours
-Colours: green good shape, red bad shape, blue neutral, orange weak point. Rest the mouse on a number on the board (or tap it) to bring that shape forward and see what it is.
+## count1.weak
+1 weak point
 
-## tap-tone.good
-a good shape
+## count.bad
+{count} bad
 
-## tap-tone.bad
-a bad shape
+## count1.bad
+1 bad
 
-## tap-tone.neutral
-a common shape
+## colour.good
+(green)
 
-## tap-tone.weak
-a weak point
+## colour.neutral
+(blue)
 
-## tap
-**{label}. {name}:**
-This is {a}, {tone}. {here}
-{more}
+## colour.weak
+(orange)
 
-## here
-Here: {where}.
+## colour.bad
+(red)
 
-## tap-again
-Tap the stone again, or any stone outside a shape, to see all the shapes.
+## sum-next
+Next move:
+
+## sum-next-1
+1 shape
+
+## sum-next-n
+{count} shapes
+
+## sum-tip
+Tap a count, or a number on the board, to see the shapes one by one; the arrows under the board then step through them.
+
+## group
+{side}, {tones}
+
+## group-next
+Shapes you could make next
+
+## tones.good
+good shapes
+
+## tones.neutral
+neutral shapes
+
+## tones.weak
+weak points
+
+## tones.bad
+bad shapes
+
+## now-group
+Now: {group}
+
+## now
+{k} of {count} · {label}. {line}
 
 ## tab-silent
 Shapes are available in Coach mode

@@ -20,6 +20,7 @@ Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go a
 ## end
 **How it works**
 **Play:** tap the board to play; the computer answers. **Coach mode** adds my comments on every move; **Hint** suggests moves; **Analyse** explains the position.
+**Territory** (under the board, Coach mode) shades each point by who KataGo expects to own it. **Shapes** numbers the good shapes and weak points on the board: tap a number to learn what it is.
 **This panel** lists the moves, Black and White on one row. A row with ▸ holds what I said there: tap it to read it. Tap a move to go back to it. Play a different move from there and the row gets a +: tap it to choose between the lines you tried.
 Short requests work best. Type Help to see this again, or Tour for a guided tour.
 
