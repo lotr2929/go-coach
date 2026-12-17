@@ -5,21 +5,20 @@
    - The move: within two points of the group, worth 8 points or more over passing, and 5 points or more better than any other
      move (at most two moves within 1.5 points of the best count as right).
    - Checked again with a deeper search; the answer must stay.
-   - The level: how likely KataGo's human-style model at 20k, 15k, 10k, 5k and 1d is to play the answer; the rank where it
-     reaches one chance in two (between profiles, in proportion). Below 20k the model cannot tell levels apart.
+   - The level: from how likely KataGo's human-style model at 20k, 15k, 10k, 5k and 1d is to play the answer (kggrade.js).
    - Wrong tries: the two most tempting other moves near the group (the human-style model at 15k), each with KataGo's answer,
      and whether the group then lives or dies (KataGo's ownership), never guessed.
    Usage: [KATAGO_SEARCH=extra/b10.bin.gz] node tools/katago/make-tsumego.js [want=30] [firstNumber=601] [visits=80] [games=scoring-games.jsonl]
    Writes puzzles/<band>/p06xx-*.sgf with TP[life]. Then: node make-lessons.js. Building only; never part of the app. */
 const fs = require('fs'), path = require('path');
-const KG = require('./kgengine.js');
+const KG = require('./kgengine.js'), GR = require('./kggrade.js');
 const E = require('../../engine.js');
 const ROOT = path.join(__dirname, '..', '..');
 const want = +process.argv[2] || 30;
 let num = +process.argv[3] || 601;
 const visits = +process.argv[4] || 80;
 const games = fs.readFileSync(path.join(__dirname, 'results', process.argv[5] || 'scoring-games.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
-const PROFILES = ['20k', '15k', '10k', '5k', '1d'], RANKS = [20, 15, 10, 5, 0];
+const PROFILES = GR.PROFILES;
 const sgfPt = (n, i) => String.fromCharCode(97 + (i % n)) + String.fromCharCode(97 + ((i / n) | 0));
 const esc = s => s.replace(/[\]\\]/g, '\\$&');
 const name = c => (c === 1 ? 'Black' : 'White');
@@ -102,11 +101,7 @@ const bandOf = k => (k >= 25 ? '30-25k' : k >= 20 ? '25-20k' : k >= 15 ? '20-15k
       found[prof] = right.reduce((t, m) => t + Math.max(0, h.humanPolicy[KG.fromGtp(n, m.move)]), 0);
       if (prof === '15k') found.pol = h.humanPolicy;
     }
-    let kyu = null;
-    for (let q = 0; q < PROFILES.length; q++) {
-      const p = found[PROFILES[q]];
-      if (p >= 0.5) { kyu = q === 0 ? (p >= 0.8 ? 25 : 21) : Math.round(RANKS[q - 1] - (RANKS[q - 1] - RANKS[q]) * (0.5 - found[PROFILES[q - 1]]) / (p - found[PROFILES[q - 1]])); break; }
-    }
+    const kyu = GR.level(found);
     if (kyu === null) return null; /* no rank finds it one time in two: the model cannot grade it, so it is not used */
     /* wrong tries: the most tempting other moves near the group */
     const tempting = found.pol.slice(0, n * n).map((p, i) => [p, i])

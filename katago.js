@@ -84,7 +84,18 @@
     const visits = Math.min(32, Math.max(8, Math.round(ms / 150))), r = await think(s, visits);
     if (!r) return null;
     const sign = s.turn === 1 ? 1 : -1, own = Float32Array.from(r.ownership, v => v * sign);
-    return { moves: r.moves.filter(m => m.visits > 0), own, diff: r.lead * sign, sims: visits };
+    /* A short search looks closely at only two or three moves (Boon, 17 Dec 2026: "Why is Coach only giving 2 hints? It was
+       supposed to give 5."). The network's next favourites, up to 5 in all, are each judged by one look at the position after
+       them (visits 1), so the coach can still offer five. */
+    const moves = r.moves.filter(m => m.move >= 0 && m.visits >= 2), extra = [];
+    for (const m of r.moves.filter(m => m.move >= 0 && m.visits < 2).sort((a, b) => b.prior - a.prior)) {
+      if (moves.length + extra.length >= 5) break;
+      const t = window.GoEngine.clone(s);
+      if (!window.GoEngine.play(t, m.move).ok) continue;
+      const a = await think(t, 1);
+      if (a) extra.push({ move: m.move, winrate: 1 - a.winrate, visits: 1, prior: m.prior });
+    }
+    return { moves: moves.concat(extra.sort((a, b) => b.winrate - a.winrate)), own, diff: r.lead * sign, sims: visits };
   }
   /* Who owns each point, from one look by the network (about 40 ms on a phone): { own (+1 Black's), diff (Black's points ahead,
      komi included), sims: 1, kata: true }, or null if KataGo is not ready. A finished game is looked at as if still open. */

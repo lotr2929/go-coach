@@ -206,6 +206,8 @@ async function t(name, fn) {
     const warn = CM.describeMove(E, sa, LS.P(5, 0, 0), 1);
     assert(warn.urgent && /only one liberty/.test(warn.warning));
     assert(/More about/.test(CM.deepDive(E, open, 56, 1)) && /What may happen next/.test(CM.deepDive(E, open, 56, 1)));
+    { const d = CM.describeMove(E, open, 56, 1), said = CM.render(d, { bullets: 2 }), more = CM.deepDive(E, open, 56, 1, 1, 2); /* "why" after the move's note adds, never repeats (Boon, 17 Dec 2026) */
+      assert(d.points.slice(0, 2).every(p => said.includes(p) && !more.includes(p)), 'why repeats the reasons already given'); }
     assert(/Stones: you/.test(CM.positionSummary(E, open, 1)));
     assert(/stronger idea/.test(CM.compare(E, open, 72, 56, 1)));
   });

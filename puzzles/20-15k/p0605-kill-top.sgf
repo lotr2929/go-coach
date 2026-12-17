@@ -1,0 +1,11 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Kill in the top (5)]DI[15k]TP[life]PL[B]
+AB[fa][eb][fb][gb][bc][fc][gc][hc][ic][ad][cd][dd][ed][fd][gd][ae][be][fe][ie][bf][df][hf][if][cg][fg][gg][ah][ch][dh][fh][hh][bi][di][fi][hi]
+AW[aa][ca][ea][ha][bb][db][hb][ib][ac][cc][dc][ec][ag][bg]
+C[From a game between two players (KataGo imitating human players), at move 77. Black to play.
+
+White's group in the top (4 stones) is not yet alive: if Black plays elsewhere, it lives. Look at its eye space before you choose.
+
+Task: Kill the white group in the top.]
+(;B[bd]C[RIGHT B6 kills the group: KataGo now counts it dead, and it is worth about 21 points compared with playing elsewhere.])
+(;B[da];W[bd]C[White answers at B6, and the white group in the top lives. That costs about 22 points. Look again at the group's eye space in the top.])
+)

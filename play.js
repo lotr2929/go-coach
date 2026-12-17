@@ -13,7 +13,7 @@
     const CM = window.GoCommentary, s = Play.s;
     const d = CM.describeMove(E, s, idx, color, Play.human);
     G.explained = G.explained || {};
-    G.lastExplain = G.explained[who] = { s: E.clone(s), idx, color };
+    G.lastExplain = G.explained[who] = { s: E.clone(s), idx, color, shown: 2 }; /* shown: the reasons said already, so "why" adds the rest */
     G.focus = 'move';
     const head = T(who === 'hint' ? 'try' : 'computer-plays', { point: d.title });
     return who === 'hint' || settings.mode === 'coach' ? CM.render(d, { head, bullets: 2 }) + '\n' + T('why-more') : '';

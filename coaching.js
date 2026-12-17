@@ -144,7 +144,7 @@
     const o = await S.ownership(E.clone(s), { ms: s.n <= 9 ? 300 : 500, cancelled }); /* KataGo's too, once loaded (katahook.js) */
     if (!o) return null;
     const top = r.moves.filter(m => m.move >= 0), most = top.length ? top[0].visits : 0;
-    let moves = top.filter(m => m.visits >= Math.max(k ? 2 : 10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
+    let moves = top.filter(m => m.visits >= Math.max(k ? 1 : 10, most * 0.02 / (times || 1))) /* a longer look keeps as many options */;
     moves = moves.slice(0, 5).map(m => ({ move: m.move, wr: m.winrate, v: m.visits }));
     /* A big capture and a rescue from atari are always listed; the one with more stones at stake goes first. */
     /* must and stones let the verdict on the player's move say what a move elsewhere missed (verdictFor). */

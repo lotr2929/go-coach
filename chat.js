@@ -52,7 +52,7 @@
   const myTurn = () => Play.s && G.myTurn(Play.s); /* play.js: your turn, or either side's in Play both sides */
   const press = id => { const b = $(id); if (b.disabled) { say(T('cannot')); return false; } b.click(); return true; };
   const MORE_RE = /^(why|why is that( good| better)?|why there|how come|explain( that| it| more)?|tell me more|more( detail| please)?|go on|in more detail|elaborate)\W*$/i;
-  const deepDive = x => CM.deepDive(E, x.s, x.idx, x.color, Play.human);
+  const deepDive = x => CM.deepDive(E, x.s, x.idx, x.color, Play.human, x.shown);
   const lessonIndex = arg => (arg && arg.id ? LS.list.findIndex(l => l.id === arg.id) : -1);
 
   /* What each request does while you are playing a game. */

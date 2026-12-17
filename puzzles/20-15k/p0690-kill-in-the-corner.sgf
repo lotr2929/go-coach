@@ -1,0 +1,12 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Kill in the corner (40)]DI[19k]TP[life]PL[B]
+AB[aa][ba][ca][da][ea][ga][ab][cb][eb][ac][bc][cc][dc][ec][ad][cd][ed][fd][gd][hd][id][ae][be][ce][de][ee][fe][ge][he][ie][af][cf][ef][gf][if][ag][bg][cg][dg][eg][fg][gg][hg][ig][ah][ch][eh][gh][ih][ai][bi][ci][di][ei][fi][gi][hi][ii]
+AW[fa][fb][hb][fc][gc][hc][ic]
+C[A corner problem. The stones filling the rest of the board are only there to settle it: only the corner matters. Black to play.
+
+White's group in the upper right (7 stones) is not yet alive: if Black plays elsewhere, it lives. Count its eye space before you choose.
+
+Task: Kill the white group in the corner.]
+(;B[ha]C[RIGHT H9 kills the group: KataGo now counts it dead.])
+(;B[ia];W[ha]C[White answers at H9, and the white group in the corner lives. That costs about 17 points. Look again at the eye space in the upper right.])
+(;B[gb];W[ha]C[White answers at H9, and the white group in the corner lives. That costs about 17 points. Look again at the eye space in the upper right.])
+)

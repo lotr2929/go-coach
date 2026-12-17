@@ -624,6 +624,14 @@
    "topic": "life"
   },
   {
+   "id": "p0661-kill-in-the-corner",
+   "file": "puzzles/30-25k/p0661-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (11)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
    "id": "p0351-mend-the-cut",
    "file": "puzzles/25-20k/p0351-mend-the-cut.sgf",
    "title": "Mend the cut",
@@ -988,12 +996,100 @@
    "topic": "life"
   },
   {
+   "id": "p0651-live-in-the-corner",
+   "file": "puzzles/25-20k/p0651-live-in-the-corner.sgf",
+   "title": "Live in the corner (1)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0652-live-in-the-corner",
+   "file": "puzzles/25-20k/p0652-live-in-the-corner.sgf",
+   "title": "Live in the corner (2)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0653-live-in-the-corner",
+   "file": "puzzles/25-20k/p0653-live-in-the-corner.sgf",
+   "title": "Live in the corner (3)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0655-kill-in-the-corner",
+   "file": "puzzles/25-20k/p0655-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (5)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0656-live-in-the-corner",
+   "file": "puzzles/25-20k/p0656-live-in-the-corner.sgf",
+   "title": "Live in the corner (6)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0657-live-in-the-corner",
+   "file": "puzzles/25-20k/p0657-live-in-the-corner.sgf",
+   "title": "Live in the corner (7)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0658-live-in-the-corner",
+   "file": "puzzles/25-20k/p0658-live-in-the-corner.sgf",
+   "title": "Live in the corner (8)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0654-kill-in-the-corner",
+   "file": "puzzles/25-20k/p0654-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (4)",
+   "kyu": 20,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
    "id": "p0354-the-net",
    "file": "puzzles/20-15k/p0354-the-net.sgf",
    "title": "The net",
    "kyu": 19,
    "band": "20-15k",
    "topic": "chase"
+  },
+  {
+   "id": "p0675-live-in-the-corner",
+   "file": "puzzles/20-15k/p0675-live-in-the-corner.sgf",
+   "title": "Live in the corner (25)",
+   "kyu": 19,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0685-live-in-the-corner",
+   "file": "puzzles/20-15k/p0685-live-in-the-corner.sgf",
+   "title": "Live in the corner (35)",
+   "kyu": 19,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0690-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0690-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (40)",
+   "kyu": 19,
+   "band": "20-15k",
+   "topic": "life"
   },
   {
    "id": "p0221-a-41-move-win-move-35",
@@ -1024,6 +1120,182 @@
    "band": "20-15k"
   },
   {
+   "id": "p0668-live-in-the-corner",
+   "file": "puzzles/20-15k/p0668-live-in-the-corner.sgf",
+   "title": "Live in the corner (18)",
+   "kyu": 18,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0670-live-in-the-corner",
+   "file": "puzzles/20-15k/p0670-live-in-the-corner.sgf",
+   "title": "Live in the corner (20)",
+   "kyu": 18,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0679-live-in-the-corner",
+   "file": "puzzles/20-15k/p0679-live-in-the-corner.sgf",
+   "title": "Live in the corner (29)",
+   "kyu": 18,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0683-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0683-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (33)",
+   "kyu": 18,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0620-kill-lower-left",
+   "file": "puzzles/20-15k/p0620-kill-lower-left.sgf",
+   "title": "Kill in the lower left (20)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0659-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0659-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (9)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0660-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0660-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (10)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0664-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0664-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (14)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0665-live-in-the-corner",
+   "file": "puzzles/20-15k/p0665-live-in-the-corner.sgf",
+   "title": "Live in the corner (15)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0678-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0678-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (28)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0686-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0686-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (36)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0687-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0687-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (37)",
+   "kyu": 17,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0611-live-centre",
+   "file": "puzzles/20-15k/p0611-live-centre.sgf",
+   "title": "Live in the centre (11)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0663-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0663-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (13)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0666-live-in-the-corner",
+   "file": "puzzles/20-15k/p0666-live-in-the-corner.sgf",
+   "title": "Live in the corner (16)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0671-live-in-the-corner",
+   "file": "puzzles/20-15k/p0671-live-in-the-corner.sgf",
+   "title": "Live in the corner (21)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0674-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0674-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (24)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0676-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0676-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (26)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0681-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0681-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (31)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0684-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0684-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (34)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0688-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0688-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (38)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0689-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0689-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (39)",
+   "kyu": 16,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
    "id": "p0201-one-move-keeps-black-alive",
    "file": "puzzles/20-15k/p0201-one-move-keeps-black-alive.sgf",
    "title": "One move keeps Black alive",
@@ -1046,6 +1318,78 @@
    "band": "20-15k"
   },
   {
+   "id": "p0605-kill-top",
+   "file": "puzzles/20-15k/p0605-kill-top.sgf",
+   "title": "Kill in the top (5)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0662-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0662-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (12)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0667-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0667-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (17)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0669-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0669-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (19)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0672-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0672-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (22)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0677-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0677-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (27)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0680-kill-in-the-corner",
+   "file": "puzzles/20-15k/p0680-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (30)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0682-live-in-the-corner",
+   "file": "puzzles/20-15k/p0682-live-in-the-corner.sgf",
+   "title": "Live in the corner (32)",
+   "kyu": 15,
+   "band": "20-15k",
+   "topic": "life"
+  },
+  {
+   "id": "p0673-kill-in-the-corner",
+   "file": "puzzles/15-10k/p0673-kill-in-the-corner.sgf",
+   "title": "Kill in the corner (23)",
+   "kyu": 11,
+   "band": "15-10k",
+   "topic": "life"
+  },
+  {
    "id": "p0211-iyama-yuta-wins-in-36-moves-move-21",
    "file": "puzzles/15-10k/p0211-iyama-yuta-wins-in-36-moves-move-21.sgf",
    "title": "Iyama Yuta wins in 36 moves: move 21",
@@ -1058,22 +1402,6 @@
    "title": "Iyama Yuta wins in 36 moves: move 17",
    "kyu": 10,
    "band": "15-10k"
-  },
-  {
-   "id": "p0611-live-centre",
-   "file": "puzzles/10-5k/p0611-live-centre.sgf",
-   "title": "Live in the centre (11)",
-   "kyu": 9,
-   "band": "10-5k",
-   "topic": "life"
-  },
-  {
-   "id": "p0620-kill-lower-left",
-   "file": "puzzles/10-5k/p0620-kill-lower-left.sgf",
-   "title": "Kill in the lower left (20)",
-   "kyu": 9,
-   "band": "10-5k",
-   "topic": "life"
   },
   {
    "id": "p0606-live-bottom",
