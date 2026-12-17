@@ -29,7 +29,7 @@
   function asLesson(P, entry) {
     const pz = entry.file.startsWith('puzzles/'); /* a puzzle (Puzzle mode), not a lesson */
     const pairs = pts => pts.map(i => XY(P.n, i));
-    return {
+    const L = {
       id: 'file:' + entry.id, file: true, puzzle: pz, n: P.n, turn: P.turn, kyu: P.kyu, topic: entry.topic || '',
       black: pairs(P.black), white: pairs(P.white), title: P.title, text: P.intro, task: P.task, problem: P,
       hint: s => { const h = PR.hint((s.data && s.data.at) || P.root); return h >= 0 ? [XY(P.n, h)] : []; },
@@ -44,6 +44,7 @@
         return { msg: r.comment ? r.comment + '\n' + T('problem-your-move') : T('problem-reply', { point: where }) };
       }
     };
+    return P.ask && G.scoringPuzzle ? G.scoringPuzzle(L, P) : L; /* a Scoring puzzle: pass, resign or play on, or count (scoringpuzzle.js) */
   }
 
   async function openFile(entry) {

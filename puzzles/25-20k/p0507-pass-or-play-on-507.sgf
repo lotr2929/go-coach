@@ -1,0 +1,15 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Pass, resign or play on? (5)]DI[22k]TP[end]PL[B]
+AB[aa][fa][ab][bb][ib][cc][dc][fc][gc][hc][ic][ad][bd][ed][fd][gd][ae][ce][de][ee][fe][df][eg][fg][dh][fh][gh][di][ei][gi]
+AW[ba][da][ha][cb][db][eb][fb][gb][hb][ec][hd][id][be][ge][ie][af][bf][cf][ef][ff][gf][hf][cg][dg][gg][ah][ch][hh][ci][hi]
+C[Near the end of a game. White has just passed. Black to play. Komi 6.5, area scoring (stones plus surrounded points).
+
+Task: Should Black pass, resign or play on?]
+AS[pass]
+OM[bc]
+CP[Right: the game is over. KataGo finds no move worth even half a point, so Black passes and the count decides: Black wins by about 12 points. But passing does not mean ignoring a threat.]
+CO[There is nothing left to gain: KataGo finds no move worth even half a point, so Black should pass (Black wins by about 12 points). But passing does not mean ignoring a threat.]
+CR[Resign? Black is winning by about 12 points! The game is over: pass, and the count decides. But passing does not mean ignoring a threat.]
+OC[White plays B7. If Black does not answer, White gains about 78 points. How does Black answer?]
+WR[That does not stop White's B7: White would gain about 78 points. The answer is C9 or A7 (marked).]
+(;B[ca]C[RIGHT C9 stops B7: without it White would gain about 78 points. Now the game is over again, and both players pass.])
+(;B[ac]C[RIGHT A7 stops B7: without it White would gain about 78 points. Now the game is over again, and both players pass.]))

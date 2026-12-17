@@ -136,9 +136,9 @@
     let terr = null;
     if (L.terr || (L.type === 'quiz' && Lesson.answered)) terr = E.scoreArea(s.n, s.board).terr;
     $('#scorePanel').hidden = true; $('#controls').hidden = true; $('#chat').hidden = false;
-    $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz';
+    $('#lessonBar').hidden = false; $('#quizOptions').hidden = L.type !== 'quiz' && !(L.buttons && L.buttons($('#quizOptions'), s));
     playView.set({
-      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle ? false : G.settings.coords, libs: !!L.libs,
+      n: s.n, board: s.board, last: s.last, ko: s.ko, coords: L.puzzle && !L.scoring ? false : L.scoring || G.settings.coords, /* a Scoring puzzle's words name points */ libs: !!L.libs,
       marks: LS.marksFor(L, s), markColor: s.turn, hint: Lesson.hintPts, ghost: Lesson.pending, ghostColor: s.turn, hoverColor: 0, terr, dead: null,
       own: L.puzzle ? null : G.terrOwn(), shapes: L.puzzle ? null : G.shapeMarks() /* the same board as Coach mode (Boon, 14 Dec 2026) */
     });
@@ -209,6 +209,17 @@
     if (k === L.answer && G.gcMode) G.gcMode.solved(L);
     renderLesson();
   }
+  /* A Scoring puzzle's answer by button (scoringpuzzle.js): said, then counted as a tap's result is; a wrong first choice is a miss. */
+  function lessonResult(status, msg) {
+    const L = LS.list[Lesson.idx];
+    if (status) Lesson.status = status;
+    if (status === 'win') markDone(L);
+    say(msg);
+    if (status === 'win' && G.gcMode) G.gcMode.solved(L);
+    if (status && !Lesson.hinted && G.grade) G.grade.lesson(L.id, kyuOf(L), status === 'win');
+    renderLesson(); moved();
+  }
+  const lessonMissed = () => { if (!Lesson.hinted && G.grade) G.grade.lesson(LS.list[Lesson.idx].id, kyuOf(LS.list[Lesson.idx]), false); };
   function lessonHint() {
     const L = LS.list[Lesson.idx];
     Lesson.hintPts = LS.hintPoints(L, Lesson.s); Lesson.hinted = true;
@@ -250,5 +261,5 @@
 
   /* The course game ticks a lesson when it is taught in the game (learnplay.js). */
   const courseDone = id => { const L = LS.list.find(x => x.id === id); if (L && !Lesson.done.has(id)) markDone(L); };
-  Object.assign(G, { Lesson, renderLesson, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  Object.assign(G, { Lesson, renderLesson, lessonResult, lessonMissed, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
 })();

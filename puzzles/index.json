@@ -688,6 +688,70 @@
    "topic": "game"
   },
   {
+   "id": "p0501-pass-or-play-on-501",
+   "file": "puzzles/25-20k/p0501-pass-or-play-on-501.sgf",
+   "title": "Pass, resign or play on? (1)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0502-pass-or-play-on-502",
+   "file": "puzzles/25-20k/p0502-pass-or-play-on-502.sgf",
+   "title": "Pass, resign or play on? (2)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0504-pass-or-play-on-504",
+   "file": "puzzles/25-20k/p0504-pass-or-play-on-504.sgf",
+   "title": "Pass, resign or play on? (3)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0507-pass-or-play-on-507",
+   "file": "puzzles/25-20k/p0507-pass-or-play-on-507.sgf",
+   "title": "Pass, resign or play on? (5)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0513-pass-or-play-on-513",
+   "file": "puzzles/25-20k/p0513-pass-or-play-on-513.sgf",
+   "title": "Pass, resign or play on? (8)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0515-pass-or-play-on-515",
+   "file": "puzzles/25-20k/p0515-pass-or-play-on-515.sgf",
+   "title": "Pass, resign or play on? (9)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0516-pass-or-play-on-516",
+   "file": "puzzles/25-20k/p0516-pass-or-play-on-516.sgf",
+   "title": "Pass, resign or play on? (10)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0522-pass-or-play-on-522",
+   "file": "puzzles/25-20k/p0522-pass-or-play-on-522.sgf",
+   "title": "Pass, resign or play on? (11)",
+   "kyu": 22,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
    "id": "p0213-a-young-iyama-yuta-plays-black-move-41",
    "file": "puzzles/25-20k/p0213-a-young-iyama-yuta-plays-black-move-41.sgf",
    "title": "A young Iyama Yuta plays Black: move 41",
@@ -722,6 +786,78 @@
    "kyu": 21,
    "band": "25-20k",
    "topic": "chase"
+  },
+  {
+   "id": "p0506-resign-or-not-506",
+   "file": "puzzles/25-20k/p0506-resign-or-not-506.sgf",
+   "title": "Pass, resign or play on? (4)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0511-resign-or-not-511",
+   "file": "puzzles/25-20k/p0511-resign-or-not-511.sgf",
+   "title": "Pass, resign or play on? (6)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0512-resign-or-not-512",
+   "file": "puzzles/25-20k/p0512-resign-or-not-512.sgf",
+   "title": "Pass, resign or play on? (7)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "end"
+  },
+  {
+   "id": "p0517-count-the-game-517",
+   "file": "puzzles/25-20k/p0517-count-the-game-517.sgf",
+   "title": "Count the game (1)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "count"
+  },
+  {
+   "id": "p0518-count-the-game-518",
+   "file": "puzzles/25-20k/p0518-count-the-game-518.sgf",
+   "title": "Count the game (2)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "count"
+  },
+  {
+   "id": "p0520-count-the-game-520",
+   "file": "puzzles/25-20k/p0520-count-the-game-520.sgf",
+   "title": "Count the game (3)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "count"
+  },
+  {
+   "id": "p0521-count-the-game-521",
+   "file": "puzzles/25-20k/p0521-count-the-game-521.sgf",
+   "title": "Count the game (4)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "count"
+  },
+  {
+   "id": "p0523-count-the-game-523",
+   "file": "puzzles/25-20k/p0523-count-the-game-523.sgf",
+   "title": "Count the game (5)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "count"
+  },
+  {
+   "id": "p0530-resign-or-not-530",
+   "file": "puzzles/25-20k/p0530-resign-or-not-530.sgf",
+   "title": "Pass, resign or play on? (12)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "end"
   },
   {
    "id": "p0354-the-net",

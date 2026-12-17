@@ -32,6 +32,11 @@ Task: Capture it.]
 - `TP` (puzzles only, optional) the topic, from the list in `puzzletopics.js`: `capture`, `escape`, `eyes`, `kill` (Learn the game),
   `cut`, `chase`, `game` (Beginners), `life` (Tsumego). Players choose a topic from the Topics list in Puzzle mode; a puzzle on
   `eyes`, `kill` or `life` shows "Tsumego" in its heading.
+- **Scoring puzzles** (Boon, 17 Dec 2026; `scoringpuzzle.js`, made by `tools/katago/make-scoring.js`): `AS` the answer, `pass`,
+  `resign`, `play` (play on) or `count`. `CP`, `CR` and `CO`: what the coach says when the player chooses Pass, Resign or Play on
+  (the right one starts "Right"; a wrong one shows the right way). Play on: the tries are the moves that still matter, `WR` the
+  words for a wrong tap. Pass: `OM` the opponent's tempting move after the pass and `OC` its words; the tries answer it.
+  Resign and Count: `CH` the choices, `RA` the right one (from 0) and `CX` the explanation.
 - `PL` who plays: `B` or `W` (the player always plays this colour). `AB` / `AW` the black and white stones.
   Points are two letters: column then row, both from `a` at the top left (on 9×9, `ee` is the centre, E5).
 - `C` on the first node: the introduction. Separate paragraphs with a blank line. A paragraph starting `Task:` becomes the task line.

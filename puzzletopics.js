@@ -11,6 +11,7 @@
   const SECTIONS = [
     { key: 'learn', topics: ['capture', 'escape', 'eyes', 'kill'] },
     { key: 'beginners', topics: ['cut', 'chase', 'game'] },
+    { key: 'scoring', topics: ['end', 'count'] }, /* pass, resign or play on, and counting (scoringpuzzle.js) */
     { key: 'tsumego', topics: ['life'] }
   ];
   const TSUMEGO = new Set(['eyes', 'kill', 'life']);

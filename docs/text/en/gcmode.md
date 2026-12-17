@@ -71,7 +71,7 @@ Topics
 Choose what to practise
 
 ## topics-note
-Below 20 kyu, start with Learn the game, then Beginners. Tsumego are life-and-death problems. Each puzzle solved at the first try builds your Go Coach grade.
+Below 20 kyu, start with Learn the game, then Beginners and Scoring. Tsumego are life-and-death problems. Each puzzle solved at the first try builds your Go Coach grade.
 
 ## topics-any
 {mark} All topics, at my grade
@@ -99,6 +99,18 @@ Beginners (25 to 20 kyu)
 
 ## section-beginners-note
 The first fighting techniques, then atari and escapes in real games.
+
+## section-scoring
+Scoring
+
+## section-scoring-note
+When the game is over: pass, resign or play on, and counting the result.
+
+## topic-end
+Pass, resign or play on
+
+## topic-count
+Counting the game
 
 ## section-tsumego
 Tsumego (life and death)

@@ -326,6 +326,8 @@
     return s;
   }
   function handle(L, s, i) {
+    const block = L.blockTap && L.blockTap(s); /* a Scoring puzzle's buttons come before the board (scoringpuzzle.js) */
+    if (block) return { ev: { type: 'illegal', reason: 'blocked', point: i }, status: null, msg: block };
     const r = E.play(s, i);
     let ev;
     if (!r.ok) ev = { type: 'illegal', reason: r.reason, point: i };

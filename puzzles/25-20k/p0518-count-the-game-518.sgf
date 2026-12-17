@@ -1,0 +1,11 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Count the game (2)]DI[21k]TP[count]PL[W]
+AB[fa][ga][gb][gc][hc][bd][hd][be][he][af][bf][cf][gf][hf][cg][fg][ah][bh][ch][dh][fh][gh][di][gi]
+AW[ea][eb][fb][ac][bc][cc][dc][fc][ad][cd][ed][fd][gd][ae][ce][ee][ge][df][ef][ff][dg][eg][eh][ei][fi]
+C[The game is over: both players have passed, and there are no dead stones. Count it with area scoring: each player has their stones plus the empty points they surround. White gets 6.5 points of komi for moving second.
+
+Task: Who wins, and by how much?]
+AS[count]
+CH[Black by 7][Black by 0.5][White by 0.5][Black by 2.5]
+RA[1]
+CX[Black has 44 points (24 stones and 20 empty points). White has 37 (25 stones and 12 empty points), plus 6.5 komi: 43.5. Black wins by 0.5.]
+)

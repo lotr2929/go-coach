@@ -1,0 +1,16 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Pass, resign or play on? (3)]DI[22k]TP[end]PL[B]
+AB[ha][fb][gb][ac][gc][ad][bd][fd][be][ce][fe][ge][he][df][ef][gf][hf][dg][hg][gh][hi]
+AW[fa][ab][bb][eb][hb][bc][cc][dc][ec][fc][hc][ic][cd][ed][gd][hd][de][ee][ie][if][ig][hh][ih]
+C[Near the end of a game. Black to play. Komi 6.5, area scoring (stones plus surrounded points).
+
+Task: Should Black pass, resign or play on?]
+AS[pass]
+OM[fg]
+CP[Right: the game is over. KataGo finds no move worth even half a point, so Black passes and the count decides: Black loses by about 3 points. But passing does not mean ignoring a threat.]
+CO[There is nothing left to gain: KataGo finds no move worth even half a point, so Black should pass (Black loses by about 3 points). But passing does not mean ignoring a threat.]
+CR[No need to resign: the game is over, so Black passes and the count decides (Black loses by about 3 points). But passing does not mean ignoring a threat.]
+OC[White plays F3. If Black does not answer, White gains about 25 points. How does Black answer?]
+WR[That does not stop White's F3: White would gain about 25 points. The answer is F4 or G3 or F2 (marked).]
+(;B[ff]C[RIGHT F4 stops F3: without it White would gain about 25 points. Now the game is over again, and both players pass.])
+(;B[gg]C[RIGHT G3 stops F3: without it White would gain about 25 points. Now the game is over again, and both players pass.])
+(;B[fh]C[RIGHT F2 stops F3: without it White would gain about 25 points. Now the game is over again, and both players pass.]))

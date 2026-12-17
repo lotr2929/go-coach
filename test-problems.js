@@ -31,6 +31,20 @@ module.exports = async function (t) {
     assert.strictEqual(PR.kyuOf('2d'), -1); assert.strictEqual(PR.kyuOf('18k'), 18); assert.strictEqual(PR.kyuOf(''), null);
   });
 
+  await t('puzzles folder: each Scoring puzzle\'s right choice agrees with its own explanation', () => {
+    const dir = 'puzzles/25-20k';
+    let n = 0;
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.sgf'))) {
+      const P = PR.fromSGF(fs.readFileSync(`${dir}/${f}`, 'utf8'), f);
+      if (!P.ask) continue;
+      n++;
+      if (P.ask === 'count') { const m = / (Black|White) wins by ([\d.]+)\./.exec(P.explain); assert(m, f); assert.strictEqual(P.choices[P.right], `${m[1]} by ${m[2]}`, f); }
+      if (P.ask === 'resign') { const m = /about (\d+) points? behind/.exec(P.explain), c = /About (\d+) points/.exec(P.choices[P.right]); assert(m && c, f); assert(Math.abs(+m[1] - +c[1]) <= 3, f); }
+      if (P.ask === 'pass') assert(P.om >= 0, f);
+    }
+    assert(n >= 10, 'the Scoring puzzles are there');
+  });
+
   await t('lessons folder: the checker names what is wrong with a bad lesson', () => {
     const bad = PR.fromSGF('(;GM[1]FF[4]SZ[9]PL[B]AB[ee](;B[ee]C[RIGHT])(;W[aa]C[x]))', 'bad');
     const p = PR.problemsWith(bad, E).join('\n');
