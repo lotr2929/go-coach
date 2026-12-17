@@ -370,9 +370,8 @@
     E.analyse(s, s.turn, { include: [pt], ms: s.n <= 9 ? 1500 : 2500 }).then(r => {
       const mine = r && r.moves.find(m => m.move === pt);
       if (!mine || Play.s !== game) return;
-      const ahead = list.filter(m => m.wr > mine.wr + .02).map((m, i) => LETS[list.indexOf(m)]);
-      const v = { point, pct: pct(mine.wr), best: E.coord(n, best.move), bpct: pct(best.wr), letters: ahead.join(', ') };
-      say(section(T('h.your-idea', { point }), T(best.wr - mine.wr < .05 ? 'your-idea-close' : ahead.length === list.length ? 'your-idea-last' : 'your-idea-between', v) +
+      const v = { point, pct: pct(mine.wr), best: E.coord(n, best.move), bpct: pct(best.wr) };
+      say(section(T('h.your-idea', { point }), T(best.wr - mine.wr < .05 ? 'your-idea-close' : 'your-idea', v) + /* the numbers, then why (Boon: no verdict on which letters are better) */
         '\n' + CM.compare(E, s, pt, best.move, s.turn, Play.human)));
       if (best.wr - mine.wr >= .02) whyBetter(s, best.move, pt);
     });

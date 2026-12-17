@@ -62,13 +62,10 @@ Move by move
 Your idea, {point}, against my suggestions
 
 ## your-idea-close
-KataGo gives {point} about {pct}%, and my first suggestion, A ({best}), about {bpct}%. That is within 5%, so {point} is about as good as my suggestions.
+KataGo gives {point} about {pct}%, and A ({best}) about {bpct}%: about as good.
 
-## your-idea-between
-KataGo gives {point} about {pct}%, and my first suggestion, A ({best}), about {bpct}%. Among my suggestions, {letters} are better than {point}; the others are about as good or worse.
-
-## your-idea-last
-KataGo gives {point} about {pct}%, and my first suggestion, A ({best}), about {bpct}%. All my suggestions, {letters}, are better than {point}.
+## your-idea
+KataGo gives {point} about {pct}%, and A ({best}) about {bpct}%.
 
 ## h.why-beats
 Why {better} beats {worse}
