@@ -275,8 +275,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (katahook.js `E.kataNext`, commentary.js `deepDiveK`); Go proverbs and sayings stay (Boon). "How are the moves scored?" is answered from KataGo (faq.md move-score).
   Your own move in Coach mode is never graded or compared with a move the coach prefers (Boon, 18 Dec 2026: "He didn't ask
   for it ... You can warn the player"): the coach says what it does and its dangers (coaching.js `verdictFor`), then KataGo's
-  warnings, before the computer replies: the likely attacking answer and stones that are exposed, with their chance to live
-  (movewarn.js). Comparisons only when asked ("why not D4?", "compare", the game review).
+  warnings, before the computer replies: the likely answer that hurts one of your groups most (its chance to live before and
+  after, and the side the attack comes from), and stones that are exposed (movewarn.js). Comparisons only when asked ("why not D4?", "compare", the game review).
   **Waiting** (PR #115).
 - **Boon's plan for puzzles (17 Dec 2026)**: then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
   human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,

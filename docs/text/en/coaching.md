@@ -142,6 +142,24 @@ Note: the stones at {stones} are still in atari and can be taken.
 ## warn-reply
 ⚠ Watch for {player} at {point}: {what}
 
+## warn-attack-1
+⚠ Your stone at {stones} is open to attack from {dir}: {player} at {point} would take it from about {before}% to {after}% to live.
+
+## warn-attack-n
+⚠ Your stones at {stones} are open to attack from {dir}: {player} at {point} would take them from about {before}% to {after}% to live.
+
+## warn-dir-left
+the left
+
+## warn-dir-right
+the right
+
+## warn-dir-above
+above
+
+## warn-dir-below
+below
+
 ## warn-exposed-1
 ⚠ Be careful: your stone at {stones} is exposed. KataGo gives it about {pct}% to live.
 
