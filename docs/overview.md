@@ -174,6 +174,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - **How it is kept**: `chatlog.js`. One list under the session's date and time, oldest first; only the newest coach's message
   shows in full, earlier lines fold to one line (tap to open). Only New starts a new session; pull down for earlier sessions,
   folded by day. The last 100 sessions are kept on the device. **Live.**
+  Headings (Boon, 17 Dec 2026): the date on its own line ("Thu 17 Dec 2026", today too), each session's time under it
+  ("7:58pm"), then the session (Welcome, the moves, the explanations), each level folding the next; never date and time on one
+  line. Past sessions keep their Welcome. **Live** (PR #113).
 - **Stage 1 of putting the artifact's trials into Go Coach (Boon, 13 Dec 2026: "all of them"), Live (merged 14 Dec 2026):** the metal
   board switch beside the stone counts (board.js, style.css, index.html); reasons for the suggestions A to E (suggestwhy.js, from
   PR #70); earlier chat sessions fold away when something new arrives (chatlog.js); no Game mode (boardbig.js); the game buttons

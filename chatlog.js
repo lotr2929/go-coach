@@ -19,7 +19,6 @@
   /* A welcome saved by an older version (its wording has changed since) becomes today's, so it shows its buttons.
      Since the beta line was added the welcome no longer starts with "Hello", so the greeting may follow a first paragraph. */
   const freshen = m => (m.who === 'coach' && !isIntro(m.text) && /(^|\n)Hello, I am your Go coach\. I am not an AI model[.:] /.test(m.text) ? { who: 'coach', text: C.INTRO } : m);
-  const stamp = ms => new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
 
   /* ---------- what is kept ---------- */
   let cur = load(KEY.chat, null);
@@ -84,10 +83,17 @@
   const clipOlder = () => { const all = box.querySelectorAll('.msg.coach'); all.forEach((m, i) => { m.classList.toggle('clip', i < all.length - 1); tidy(m); }); };
   /* What you typed: one line, starting with a dash (the dash is drawn by style.css). */
   const userLine = text => Object.assign(document.createElement('div'), { className: 'msg user line', textContent: text });
-  const stampEl = ms => Object.assign(document.createElement('div'), { className: 'stamp', textContent: stamp(ms) });
   const dayKey = ms => new Date(ms).toDateString(); /* the day on the device's own clock and time zone */
-  const dayName = ms => new Date(ms).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const timeName = ms => new Date(ms).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
+  /* The day on one line ("Thu 17 Dec 2026") and each session's time under it ("7:58pm"), never on one line (Boon, 17 Dec 2026). */
+  const dayName = ms => { const d = new Date(ms), f = o => d.toLocaleDateString('en-GB', o); return `${f({ weekday: 'short' })} ${d.getDate()} ${f({ month: 'short' })} ${d.getFullYear()}`; };
+  const timeName = ms => new Date(ms).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '');
+  /* The current session's heading: its day, then its time, indented as in the history. */
+  const stampEl = ms => {
+    const el = Object.assign(document.createElement('div'), { className: 'stamp' });
+    el.append(Object.assign(document.createElement('div'), { className: 'sday', textContent: dayName(ms) }),
+      Object.assign(document.createElement('div'), { className: 'stime', textContent: timeName(ms) }));
+    return el;
+  };
   /* A heading that opens and closes what is under it (a day, or a session within a day). */
   function fold(cls, label) {
     const box = document.createElement('div');
@@ -101,25 +107,26 @@
     box.append(h, inner);
     return box;
   }
-  /* The history. Earlier sessions from today show only their date and time; sessions from earlier days fold into their day
-     (tap the day for its sessions by time). Tap a session to see its lines, a coach's line to read it all. */
+  /* The history: every day folds its sessions, listed by time (Boon, 17 Dec 2026: Date, then Time, then Welcome and the moves,
+     then the explanations). Tap a day for its sessions, a session to see its lines, a coach's line to read it all. Today's
+     earlier sessions sit under today's date, left open, and the current session follows with its time only. */
   function drawPast() {
     const today = dayKey(Date.now());
     let day = null, key = null;
     for (const s of past) {
-      if (dayKey(s.start) === today) { const sess = fold('sess', stamp(s.start)); drawSession(sess.lastChild, s, true); pastEl.append(sess); continue; }
-      if (dayKey(s.start) !== key) { key = dayKey(s.start); day = fold('day', dayName(s.start)); pastEl.append(day); }
+      if (dayKey(s.start) !== key) { key = dayKey(s.start); day = fold('day', dayName(s.start)); if (key === today) day.classList.remove('shut'); pastEl.append(day); }
       const sess = fold('sess', timeName(s.start));
       drawSession(sess.lastChild, s, true);
       day.lastChild.append(sess);
     }
+    nowEl.classList.toggle('sameDay', key === dayKey(cur.start)); /* its date is already the last day's heading */
   }
-  /* A whole session's messages in order. In the history the welcome is left out. */
+  /* A whole session's messages in order: the welcome, then the rest (Boon, 17 Dec 2026). */
   function drawSession(into, s, history) {
     if (!history) into.append(stampEl(s.start));
     for (const m of s.log) {
       if (m.who === 'user') into.append(tag(userLine(m.text), m.at));
-      else if (!(history && isIntro(m.text))) into.append(message(m.text, m.by, m.at));
+      else into.append(message(m.text, m.by, m.at));
     }
   }
 
@@ -158,6 +165,7 @@
     revealed = false;
     pastEl.textContent = ''; pastEl.hidden = true;
     hintEl.hidden = !past.length;
+    nowEl.classList.remove('sameDay');
   }
 
   /* ---------- pulling down from the top ---------- */
