@@ -104,8 +104,8 @@
       }
       ctx.restore();
     }
-    /* Each shape: { pts, rgb, dashed, label, move, side, box }. Shown as its number in a circle the colour of its stones (side)
-       with the number in the colour of its kind (rgb); only a shape with box (the one being explained) or under the mouse gets
+    /* Each shape: { pts, rgb, dashed, label, move, side, box }. Shown as its number in a plain circle the colour of its stones
+       (side), the number in the colour of its kind (rgb); only a shape with box (the one being explained) or under the mouse gets
        its rounded box, filled lightly (top = false) and outlined (top = true). A shape that could be made is dashed, with a
        dashed ring on the move that makes it. */
     drawShapes(px, cell, top) {
@@ -128,11 +128,8 @@
         } else if (!top) { ctx.restore(); continue; }
         const r = cell * (sh.side ? .25 : .2), bx = x0 + r * .6, by = y0 + r * .6;
         ctx.globalAlpha = dim ? .5 : 1;
-        if (sh.side) { /* the stones' colour, ringed and numbered in the kind's colour */
+        if (sh.side) { /* a plain circle the stones' colour, numbered in the kind's colour (Boon, 18 Dec 2026: no coloured border) */
           ctx.fillStyle = sh.side === 1 ? '#151515' : '#f7f7f4'; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill();
-          ctx.strokeStyle = `rgb(${sh.rgb})`; ctx.lineWidth = Math.max(1.5, cell * .04);
-          if (sh.dashed) ctx.setLineDash([cell * .06, cell * .05]);
-          ctx.stroke(); ctx.setLineDash([]);
           ctx.fillStyle = `rgb(${sh.rgb})`;
         } else { ctx.fillStyle = `rgb(${sh.rgb})`; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; }
         ctx.font = 'bold ' + Math.round(r * 1.3) + 'px system-ui, sans-serif';
