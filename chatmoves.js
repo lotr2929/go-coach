@@ -23,6 +23,14 @@
     return { b: mode === 'lesson' ? 'lesson:' + L.idx : mode || 'game', s };
   }
   /* p: in your game, the moves that led here (points in base 36), so a message stays with its own line when the game branches. */
+  /* Help, or anything that shows the welcome again, opens the Welcome row at the top of the game instead of saying it again
+     (Boon, 17 Dec 2026: one Welcome, always at the top). False if there is no Welcome row to open (chatlog.js then says it). */
+  G.chatOpenWelcome = () => {
+    if (!box.querySelector('.now .msg[data-intro]')) return false;
+    wantWelcome = true;
+    later();
+    return true;
+  };
   G.chatPlace = () => {
     const p = live(), at = { b: p.b, k: p.s ? p.s.moves.length : 0 };
     if (p.b === 'game' && p.s) at.p = p.s.moves.map(m => (m.i + 1).toString(36)).join('.');
@@ -49,7 +57,7 @@
 
   let chosen = new WeakMap(); /* a row's first message -> true (opened by a tap) or false (closed by a tap), until your next instruction */
   const chosenK = new Map(); /* the same for rows with nothing said, by board and move */
-  let busy = false, lastOpen = null, lastAsk = null, seq = 0;
+  let busy = false, lastOpen = null, lastAsk = null, seq = 0, wantWelcome = false;
 
   function organise() {
     const now = box.querySelector(':scope > .now');
@@ -99,7 +107,7 @@
     const wasBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     now.textContent = '';
     if (stamp) now.append(stamp);
-    let firstOpen = null, nowRow = null;
+    let firstOpen = null, nowRow = null, welcomeRow = null;
     segs.forEach(seg => {
       const full = own && seg === lastSeg && seg.b === 'game', all = full ? line(P) : null;
       const ls = seg === lastSeg && p.b === seg.b ? p.s : null; /* the board this segment is on, for its moves' names */
@@ -159,7 +167,12 @@
         let openNow = items.filter(m => isOpen.has(m.n));
         const keyItem = items.find(m => !m.n.dataset.auto); /* a drawn Welcome is new each time: remember a tap by the row */
         const pick = keyItem ? chosen.get(keyItem.n) : chosenK.get(seg.b + ':' + r);
-        const open = pick === undefined ? openNow.length > 0 : pick;
+        let open = pick === undefined ? openNow.length > 0 : pick;
+        if (wantWelcome && r === 0 && items.some(m => m.n.dataset.intro)) { /* Help: the Welcome at the top opens (G.chatOpenWelcome) */
+          wantWelcome = false; open = true; openNow = [];
+          if (keyItem) chosen.set(keyItem.n, true); else chosenK.set(seg.b + ':' + r, true);
+          welcomeRow = row;
+        }
         if (pick !== undefined) openNow = [];
         for (const m of items) { m.n.classList.toggle('old', pick === undefined && !isOpen.has(m.n)); body.append(m.n); }
         if (kids.length && open) for (const { k, list: ch } of kids) {
@@ -202,7 +215,8 @@
     if (own && P.thinking && P.phase === 'play' && P.s.turn !== P.human && !P.both) now.append(Object.assign(document.createElement('div'), { className: 'mnote', textContent: T('thinking') }));
     now.append(...tail);
     /* A new answer: show it from its start. Otherwise keep the end (or your place in the game) in view. */
-    if (firstOpen && firstOpen !== lastOpen) box.scrollTop += firstOpen.getBoundingClientRect().top - box.getBoundingClientRect().top - 30;
+    if (welcomeRow) box.scrollTop += welcomeRow.getBoundingClientRect().top - box.getBoundingClientRect().top - 4;
+    else if (firstOpen && firstOpen !== lastOpen) box.scrollTop += firstOpen.getBoundingClientRect().top - box.getBoundingClientRect().top - 30;
     else if (wasBottom) box.scrollTop = box.scrollHeight;
     else if (nowRow && !firstOpen) nowRow.scrollIntoView({ block: 'nearest' });
     lastOpen = firstOpen;
