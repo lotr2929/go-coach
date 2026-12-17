@@ -29,7 +29,7 @@ KataGo judged the position after each move. Here {b} actually scores about {poin
 {Whose} {group} survives in {pa}% of the games after {a}, but in {pb}% after {b}.
 
 ## survives-katago
-{Whose} {group} has about a {pa}% chance to live after {a}, but {pb}% after {b}, as KataGo judges it.
+{Whose} {group} has about a {pa}% chance to live after {a}, but {pb}% after {b}.
 
 ## keeps-alive
 {a} keeps it alive; {b} lets it die.

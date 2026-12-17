@@ -12,7 +12,13 @@ A new question needs its key words added to faq.js as well. Keep answers true an
 ## move-score
 The % next to a move is KataGo's estimate of your chance of winning after that move. KataGo's neural network learned, from millions of games it played against itself, to look at a position and judge who is winning. On your device it also looks ahead through about 10 to 32 positions, most closely at the strongest moves, and combines the network's judgements. The points are its estimate of the final score, komi included.
 
-Moves within about 5% or 2 points of A are about as good. The fourth and fifth suggestions get a single quick look each, so their numbers are rougher. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, the numbers come from many quick random games instead, and are rougher still.
+Moves within about 5% or 2 points of A are about as good. Each of the five suggestions gets the same look, so their numbers can be compared. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, the numbers come from many quick random games instead, and are rougher still.
+
+## katago-how
+KataGo looks at the whole board with a neural network that learned from millions of games it played against itself. For any position it gives three judgements: the chance of winning, the expected final score, and who will own each point at the end (which also shows how likely each group is to live). On your device it also reads ahead through a few dozen likely moves and combines what it sees. Every % and every point the coach gives comes from these judgements.
+
+## katago-reliable
+Good, but not perfect. The full KataGo is far stronger than any human; Go Coach runs its small b10 network with a short look on your device, which we estimate plays at strong amateur level (not yet measured). So a big difference, 10% or several points, can be trusted; a difference of a few % or 1 to 2 points is within its margin of error. It is least sure in complicated fights and kos, where a short look can miss a sequence. Until KataGo has loaded, the numbers come from quick random games and are much rougher.
 
 ## monte-carlo
 The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
