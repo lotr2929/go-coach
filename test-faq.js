@@ -9,6 +9,7 @@ module.exports = async function (t) {
   });
   await t('faq: questions put in different ways find their answer', () => {
     const cases = {
+      'move-score': ['How are the moves scored?', 'How is the percentage calculated?', 'What does the win rate mean?', 'how are the hints judged'],
       'monte-carlo': ['Tell me more about the Monte Carlo method?', 'What is Monte Carlo?', 'How is the score estimated?', 'how does the computer decide'],
       'is-ai': ['Are you an AI?', 'does go coach use AI', 'are you human'],
       'computer-strength': ['How strong is the computer?', "what is the computer's rank"],

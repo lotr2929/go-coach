@@ -74,7 +74,7 @@ async function t(name, fn) {
     const txt = await EXPLAIN.contrast(E, s, 49, 80, 1, 1, { ms: 200 });
     assert(/E4 finishes about \d+ points better/.test(txt), txt);
     assert(/White’s stone at E5 survives/.test(txt), txt);
-    assert(/The weak group is the target: E4 catches it|E4 attacks the weak group|E4 takes the profit/.test(txt), 'the saying should fit the evidence (catching a weak group): ' + txt);
+    assert(!/Go principle|Go master|Go proverb|Sun Tzu/.test(txt), 'no unrequested saying (Boon, 17 Dec 2026): ' + txt);
   });
   await t('one Go saying, only when the evidence favours the better move', () => {
     const P = require('./proverbs.js');

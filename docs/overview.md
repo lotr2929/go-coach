@@ -271,7 +271,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (katago.js `analyse`); "why" after a move's note no longer repeats the reasons already given (commentary.js `deepDive`).
   **Live** (#111, 17 Dec 2026).
 - **"Why not D4?"** (Boon, 17 Dec 2026): your question shows above the coach's answer (chatmoves.js), and a point you name that
-  is not among A to E is judged by KataGo: its % against A's, then why A is better, with no verdict on the letters (coaching.js `yourIdea`). **Waiting** (PR #115).
+  is not among A to E is judged by KataGo: its % against A's, then why A is better, with no verdict on the letters (coaching.js `yourIdea`). No proverbs or general advice in the coach's comparisons (explain.js; Boon: comment on the move,
+  its advantages, disadvantages and threats only). "How are the moves scored?" is answered from KataGo (faq.md move-score).
+  **Waiting** (PR #115).
 - **Boon's plan for puzzles (17 Dec 2026)**: then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
   human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,
   Xuanxuan Qijing), never modern copyrighted books. Games in Coach mode stay out of the grade: Play games and puzzles count.

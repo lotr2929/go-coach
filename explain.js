@@ -89,11 +89,8 @@
       }
     }
 
-    /* 5. One Go principle or proverb that sums up the evidence above, tied back to these two moves. */
-    facts.gain = gain;
-    facts.attackB = E.geom(n).nb[worse].some(j => s.board[j] === o);
-    const saying = lib('GoProverbs', './proverbs.js').line(lib('GoProverbs', './proverbs.js').pick(facts), A, B);
-    if (saying) lines.push(saying);
+    /* No proverb or general advice here (Boon, 17 Dec 2026: "do not offer unrequested advice. Just comment on the move,
+       advantages and disadvantages, including threats"): the evidence above is the answer. */
     return lines.join('\n');
   }
 

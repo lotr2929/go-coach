@@ -9,6 +9,11 @@ Each question has an answer under "## name". It may also have a longer one under
 asked to "tell me more" (or when the question itself asks for detail).
 A new question needs its key words added to faq.js as well. Keep answers true and short; quotations must be real and attributed.
 
+## move-score
+The % next to a move is KataGo's estimate of your chance of winning after that move. KataGo's neural network learned, from millions of games it played against itself, to look at a position and judge who is winning. On your device it also looks ahead through about 10 to 32 positions, most closely at the strongest moves, and combines the network's judgements. The points are its estimate of the final score, komi included.
+
+Moves within about 5% or 2 points of A are about as good. The fourth and fifth suggestions get a single quick look each, so their numbers are rougher. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, the numbers come from many quick random games instead, and are rougher still.
+
 ## monte-carlo
 The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
 
@@ -120,7 +125,7 @@ You can also count along the way: add up the areas each side is sure of and add 
 ## score-bar
 The bar at the top of the board, in Coach mode, shows who is ahead. "● +4.8" means Black is ahead by about 4.8 points, komi included; "+4.8 ○" means White is. The dark part of the bar is Black's chance of winning.
 
-It is an estimate from many quick random games played out from the position, so it moves after each stone and can be wrong in a close fight. Before the first stone the bar shows White's komi ("Komi +6.5 ○"): White starts ahead because Black moves first.
+It is KataGo's estimate of the final score and the chance of winning, from its neural network running on your device (until KataGo has loaded, from many quick random games), so it moves after each stone and can be wrong in a close fight. Before the first stone the bar shows White's komi ("Komi +6.5 ○"): White starts ahead because Black moves first.
 
 ## how-to-use
 Tap a point on the board to play; the computer replies. Type in the chat box below to talk to me: "hint", "what is ko?", or a question about any button or part of the screen.
