@@ -251,6 +251,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   then tap the move; Pass, then answer the opponent's tempting move; Resign, then say about how far behind. A wrong choice is
   explained and the right way shown (the move marked). Counting: who wins and by how much. Buttons under the board
   (`scoringpuzzle.js`; the file format in lessons/README.md). **Waiting** (PR #109).
+- **Tsumego from real games** (17 Dec 2026): 21 life-and-death problems (p0601 to p0624, TP[life]) found in KataGo's human-style
+  games by `tools/katago/make-tsumego.js`: one move decides whether a group of 3 stones or more lives (KataGo's ownership swings),
+  the answer is unique and survives a deeper search, and wrong tries come with KataGo's answer. Graded by the human-style model
+  (the weakest rank finding it one time in two); problems no rank finds that often are not used. Reading with the fast b10
+  network, the human-style model only for grading (Boon: "Why not use KataGo b6?"). 10 at 30-25k, 6 at 25-20k, 4 at 10-5k,
+  1 at 2 dan; **none at 20-15k**: the human-style model hardly tells 20k from 15k, so problems land either side. **Waiting** (PR).
 - **Boon's plan for puzzles (17 Dec 2026)**: then about 30 life-and-death problems a session, one grade band at a time from 20 kyu up, graded by KataGo's
   human-style model and checked to about 1 to 3 dan; dan-level problems later from public-domain classics (Gokyo Shumyo,
   Xuanxuan Qijing), never modern copyrighted books. Games in Coach mode stay out of the grade: Play games and puzzles count.

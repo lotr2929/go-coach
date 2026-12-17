@@ -9,8 +9,11 @@ const COLS = 'ABCDEFGHJKLMNOPQRST';
 const gtp = (n, i) => (i < 0 ? 'pass' : COLS[i % n] + (n - ((i / n) | 0)));
 const fromGtp = (n, v) => { v = String(v).toUpperCase(); if (v === 'PASS') return -1; return (n - +v.slice(1)) * n + COLS.indexOf(v[0]); };
 
-function start(threads = 4) {
-  const p = spawn(path.join(KG, 'katago'), ['analysis', '-config', 'analysis_example.cfg', '-model', 'human.bin.gz', '-human-model', 'human.bin.gz',
+/* model: the network file in KG (default the human-style model, which also answers humanSLProfile queries); another network
+   (e.g. a g170 b10c128 file) reads much faster but has no human profiles. */
+function start(threads = 4, model) {
+  const net = model ? ['-model', model] : ['-model', 'human.bin.gz', '-human-model', 'human.bin.gz'];
+  const p = spawn(path.join(KG, 'katago'), ['analysis', '-config', 'analysis_example.cfg', ...net,
     '-override-config', `logDir=/tmp/katago-logs,numAnalysisThreads=${threads},numSearchThreadsPerAnalysisThread=1`],
     { cwd: KG, env: Object.assign({}, process.env, { LD_LIBRARY_PATH: KG + '/lib' }) });
   let err = '', buf = '', qid = 0;

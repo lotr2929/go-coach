@@ -1,0 +1,12 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Kill in the upper left (10)]DI[21k]TP[life]PL[B]
+AB[da][fa][eb][fb][gb][bc][fc][gc][hc][ic][ad][bd][cd][dd][ed][fd][gd][ae][be][fe][ie][bf][df][hf][if][cg][fg][gg][ah][ch][dh][fh][hh][bi][di][fi][hi]
+AW[aa][ca][ha][ab][bb][db][hb][ib][ac][cc][dc][ec][ag][bg][bh]
+C[From a game between two players (KataGo imitating human players), at move 81. Black to play.
+
+White's group in the upper left (4 stones) is not yet alive: if Black plays elsewhere, it lives. Look at its eye space before you choose.
+
+Task: Kill the white group in the upper left.]
+(;B[cb]C[RIGHT C8 kills the group: KataGo now counts it dead, and it is worth about 19 points compared with playing elsewhere. (C8 or E9 both work.)])
+(;B[ea]C[RIGHT E9 kills the group: KataGo now counts it dead, and it is worth about 19 points compared with playing elsewhere. (C8 or E9 both work.)])
+(;B[af];W[ea]C[White answers at E9, and the white group in the upper left lives. That costs about 19 points. Look again at the group's eye space in the upper left.])
+)

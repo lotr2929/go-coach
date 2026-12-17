@@ -116,7 +116,7 @@ Counting the game
 Tsumego (life and death)
 
 ## section-tsumego-note
-Make your group live, or kill your opponent's. Graded from 20 kyu upwards.
+Make your group live, or kill your opponent's. Positions from real games, each graded by how often players of each rank find the answer.
 
 ## topic-capture
 Atari and capturing

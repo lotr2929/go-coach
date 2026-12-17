@@ -1,0 +1,13 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]KM[6.5]RU[Chinese]GN[Live in the centre (15)]DI[21k]TP[life]PL[B]
+AB[bb][eb][bc][fc][gc][bd][dd][ed][ce][de][ee][fe][ef][ff][eg][eh][gh][di][ei]
+AW[cc][dc][ec][cd][fd][gd][be][ge][bf][cf][df][gf][dg][gg][bh][dh][fh][ci]
+C[From a game between two players (KataGo imitating human players), at move 39. Black to play.
+
+Black's group in the centre (12 stones) is in danger: if Black plays elsewhere, it dies. Look at its eye space before you choose.
+
+Task: Make the black group in the centre live.]
+(;B[db]C[RIGHT D8 makes the group live: KataGo now counts it safe, and it is worth about 38 points compared with playing elsewhere. (D8 or C8 both work.)])
+(;B[cb]C[RIGHT C8 makes the group live: KataGo now counts it safe, and it is worth about 38 points compared with playing elsewhere. (D8 or C8 both work.)])
+(;B[fi];W[fg]C[White answers at F3, and the black group in the centre dies. That costs about 39 points. Look again at the group's eye space in the centre.])
+(;B[fg];W[fi]C[White answers at F1, and the black group in the centre dies. That costs about 44 points. Look again at the group's eye space in the centre.])
+)

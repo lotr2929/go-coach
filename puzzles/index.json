@@ -544,6 +544,86 @@
    "band": "30-25k"
   },
   {
+   "id": "p0602-kill-top",
+   "file": "puzzles/30-25k/p0602-kill-top.sgf",
+   "title": "Kill in the top (2)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0604-live-right-side",
+   "file": "puzzles/30-25k/p0604-live-right-side.sgf",
+   "title": "Live in the right side (4)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0607-live-lower-left",
+   "file": "puzzles/30-25k/p0607-live-lower-left.sgf",
+   "title": "Live in the lower left (7)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0608-live-top",
+   "file": "puzzles/30-25k/p0608-live-top.sgf",
+   "title": "Live in the top (8)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0612-kill-bottom",
+   "file": "puzzles/30-25k/p0612-kill-bottom.sgf",
+   "title": "Kill in the bottom (12)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0613-kill-left-side",
+   "file": "puzzles/30-25k/p0613-kill-left-side.sgf",
+   "title": "Kill in the left side (13)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0614-live-lower-left",
+   "file": "puzzles/30-25k/p0614-live-lower-left.sgf",
+   "title": "Live in the lower left (14)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0617-live-right-side",
+   "file": "puzzles/30-25k/p0617-live-right-side.sgf",
+   "title": "Live in the right side (17)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0619-live-bottom",
+   "file": "puzzles/30-25k/p0619-live-bottom.sgf",
+   "title": "Live in the bottom (19)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
+   "id": "p0621-live-upper-left",
+   "file": "puzzles/30-25k/p0621-live-upper-left.sgf",
+   "title": "Live in the upper left (21)",
+   "kyu": 25,
+   "band": "30-25k",
+   "topic": "life"
+  },
+  {
    "id": "p0351-mend-the-cut",
    "file": "puzzles/25-20k/p0351-mend-the-cut.sgf",
    "title": "Mend the cut",
@@ -860,6 +940,54 @@
    "topic": "end"
   },
   {
+   "id": "p0609-kill-top",
+   "file": "puzzles/25-20k/p0609-kill-top.sgf",
+   "title": "Kill in the top (9)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0610-kill-upper-left",
+   "file": "puzzles/25-20k/p0610-kill-upper-left.sgf",
+   "title": "Kill in the upper left (10)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0615-live-centre",
+   "file": "puzzles/25-20k/p0615-live-centre.sgf",
+   "title": "Live in the centre (15)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0616-live-upper-left",
+   "file": "puzzles/25-20k/p0616-live-upper-left.sgf",
+   "title": "Live in the upper left (16)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0618-live-bottom",
+   "file": "puzzles/25-20k/p0618-live-bottom.sgf",
+   "title": "Live in the bottom (18)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
+   "id": "p0624-live-upper-right",
+   "file": "puzzles/25-20k/p0624-live-upper-right.sgf",
+   "title": "Live in the upper right (24)",
+   "kyu": 21,
+   "band": "25-20k",
+   "topic": "life"
+  },
+  {
    "id": "p0354-the-net",
    "file": "puzzles/20-15k/p0354-the-net.sgf",
    "title": "The net",
@@ -930,6 +1058,46 @@
    "title": "Iyama Yuta wins in 36 moves: move 17",
    "kyu": 10,
    "band": "15-10k"
+  },
+  {
+   "id": "p0611-live-centre",
+   "file": "puzzles/10-5k/p0611-live-centre.sgf",
+   "title": "Live in the centre (11)",
+   "kyu": 9,
+   "band": "10-5k",
+   "topic": "life"
+  },
+  {
+   "id": "p0620-kill-lower-left",
+   "file": "puzzles/10-5k/p0620-kill-lower-left.sgf",
+   "title": "Kill in the lower left (20)",
+   "kyu": 9,
+   "band": "10-5k",
+   "topic": "life"
+  },
+  {
+   "id": "p0606-live-bottom",
+   "file": "puzzles/10-5k/p0606-live-bottom.sgf",
+   "title": "Live in the bottom (6)",
+   "kyu": 8,
+   "band": "10-5k",
+   "topic": "life"
+  },
+  {
+   "id": "p0603-kill-top",
+   "file": "puzzles/10-5k/p0603-kill-top.sgf",
+   "title": "Kill in the top (3)",
+   "kyu": 7,
+   "band": "10-5k",
+   "topic": "life"
+  },
+  {
+   "id": "p0601-kill-top",
+   "file": "puzzles/5k-1d/p0601-kill-top.sgf",
+   "title": "Kill in the top (1)",
+   "kyu": 2,
+   "band": "5k-1d",
+   "topic": "life"
   }
  ]
 }
