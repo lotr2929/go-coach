@@ -10,6 +10,8 @@
   const G = window.GC;
   const { $, KEY, load, store } = G;
   const T = k => window.GoText.T('chat.' + k); /* wording: docs/text/en/chat.md */
+  /* The chat's enlarge icon: drawn on its button (chat.js) and in the welcome's first line, so the two always look the same. */
+  G.ICON_CHAT_BIG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h10v10M13 21H3V11M21 3l-8 8M3 21l8-8"/></svg>';
   const C = window.GoCoach;
   /* Sessions kept in the history: 100 on the free tier (Boon, 25 Nov 2026). A paid tier would keep them all; there is no
      paid tier yet. */
@@ -72,7 +74,9 @@
     if (isIntro(text)) d.dataset.intro = '1'; /* chatmoves.js: the game's Welcome row has it already */
     if (isIntro(text) && G.fillWelcome) { /* the welcome, with its choices as buttons. Its first line says how to enlarge the chat (Boon,
       18 Dec 2026): the move row above already says "Welcome", and a new player on a phone needs this first. */
-      d.append(Object.assign(document.createElement('em'), { textContent: T('welcome-size') }), document.createTextNode('\n\n'));
+      const [before, after = ''] = T('welcome-size').split('{icon}'), em = document.createElement('em');
+      em.append(before, Object.assign(document.createElement('span'), { className: 'sizeIcon', innerHTML: G.ICON_CHAT_BIG }), after);
+      d.append(em, document.createTextNode('\n\n'));
       G.fillWelcome(d, fill);
     } else fill(d, text);
     d.addEventListener('click', e => { if (!e.target.closest('button')) { d.classList.toggle('clip'); tidy(d); } });

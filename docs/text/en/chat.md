@@ -44,7 +44,7 @@ Enlarge the chat
 Pull down to see earlier sessions
 
 ## welcome-size
-Tap ⤢ at the top right to enlarge the chat (or swipe up on it). Tap it again to go back to the board.
+Tap {icon} at the top right to enlarge the chat (or swipe up on it). Tap it again to go back to the board.
 
 ## unanswered-yes
 Yes, send it
