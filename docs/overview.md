@@ -189,8 +189,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   between moves 12 and 13 is in row 12); such rows have ▸ and open with a tap. Only the answer to your latest instruction (a
   message or a move you play) shows; the rest folds, rows opened by hand too. The welcome shows once and folds into "Start".
   A row where the game branches has + instead of ▸; open it for the moves tried there and tap one to follow it. Every game
-  shows a Welcome row first, then the Black | White header, then the moves (Boon, 17 Dec 2026). A new game opens with the
-  welcome showing (it says how the app works, welcome.md); a saved game opened keeps it folded in its row. Help (or anything that shows the welcome again) opens that row and
+  shows a Welcome row first, then the Black | White header (once a move is played: Boon, 18 Dec 2026; it follows the colour you play), then the moves (Boon, 17 Dec 2026). A new game opens with the
+  welcome showing (it says how the app works, welcome.md; its first line, in italics, says how to enlarge the chat: Boon, 18 Dec 2026,
+  in place of a second bold "Welcome" under the Welcome row, as a new player on a phone needs it first, chat.md welcome-size); a saved game opened keeps it folded in its row. Help (or anything that shows the welcome again) opens that row and
   scrolls to it instead of saying the welcome again: one Welcome, always at the top (G.chatOpenWelcome). Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Live** (17 Dec 2026, PR #108).

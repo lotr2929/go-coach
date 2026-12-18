@@ -169,7 +169,7 @@
 
   /* Enlarge / shrink: the chat can cover the screen for easier reading, then go back to its usual place. */
   const sizeBtn = $('#btnChatSize');
-  const ICON_BIG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h10v10M13 21H3V11M21 3l-8 8M3 21l8-8"/></svg>';
+  const ICON_BIG = G.ICON_CHAT_BIG; /* chatlog.js */
   const ICON_SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h10v10M23 11H13V1M13 11l8-8M3 21l8-8"/></svg>';
   function setBig(big) {
     document.body.classList.toggle('chatBig', big);
@@ -177,7 +177,10 @@
     sizeBtn.innerHTML = big ? ICON_SMALL : ICON_BIG;
     sizeBtn.setAttribute('aria-pressed', String(big));
     sizeBtn.title = sizeBtn.ariaLabel = T(big ? 'shrink' : 'enlarge');
-    box.scrollTop = box.scrollHeight;
+    /* Enlarged while the welcome is the only thing the coach has said, the chat opens at its top, to read it from the start
+       (Boon, 18 Dec 2026); otherwise at the newest message, at the bottom. */
+    const said = [...box.querySelectorAll('.now .msg.coach')].filter(m => m.offsetParent);
+    box.scrollTop = big && said.length === 1 && said[0].dataset.intro ? 0 : box.scrollHeight;
     fitKeyboard();
   }
   /* The phone's keyboard: while the chat is enlarged, it ends where the keyboard starts, so the Ask row stays in sight above it

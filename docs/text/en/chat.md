@@ -43,8 +43,8 @@ Enlarge the chat
 ## history-hint
 Pull down to see earlier sessions
 
-## welcome-head
-Welcome
+## welcome-size
+Tap {icon} on the right to enlarge the chat (or swipe up on it). Tap it again to go back to the board.
 
 ## unanswered-yes
 Yes, send it
