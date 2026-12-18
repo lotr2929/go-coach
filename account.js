@@ -7,14 +7,15 @@
    - While signed in, the data stays where the app reads it; at the next open it is put away under the name ('gcacct/').
    Signing in, out or clearing reloads the page, so every part of the app reads the right data. A reload after signing in
    stays signed in for that visit (sessionStorage); closing the app or tab ends it.
-   Kept for the device, not the player: the usage-log switch and its anonymous device number (telemetry.js).
+   Kept for the device, not the player: the usage-log switch and its anonymous device number (telemetry.js), and which
+   KataGo network the device runs (katago.js).
    Names (Boon, 27 Nov 2026): renaming adds a name, and every name an account has had signs in to it ('gcacct:names').
    Storage: browsers give the site about 5 MB; usage() measures it, and when it is full storagewarn.js pauses recording
    (recording() is then false) and asks the player what to do. */
 (() => {
   'use strict';
   const OWN = 'gocoach.', VAULT = 'gcacct/', LIVE = 'gcacct:live', VER = 'gcacct:v', SESS = 'gcacct:session', JUST = 'gcacct:just';
-  const DEVICE = new Set(['gocoach.telemetry']);
+  const DEVICE = new Set(['gocoach.telemetry', 'gocoach.kataNet']);
   const NAME = 'gocoach.user', OLDNAME = 'gocoach.name';
   const ls = (() => { try { return window.localStorage; } catch (e) { return null; } })();
   const ss = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();

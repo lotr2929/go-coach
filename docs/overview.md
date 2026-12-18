@@ -159,6 +159,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   on the row's last line and boxes it on the board; the arrows under the board then step from shape to shape and the row
   says when they reach another group (shapesui.js, board.js drawShapes, boardbar.js). The Welcome's "How it works" now
   explains Territory and Shapes. **Waiting** (PR #115).
+- **One engine at a time, and b6 for slow phones** (Boon, 18 Dec 2026): the app waits for KataGo to start ("KataGo is starting…")
+  and the rules engine takes over only if KataGo fails, for the rest of the visit (katago.js `settle`, katahook.js). The
+  first time on a device KataGo times itself and keeps b10 or the faster b6c96 for that device (katago.js `measure`,
+  'gocoach.kataNet'). **Waiting** (PR #115).
 - **There is no separate lessons mode** (Boon, 14 Dec 2026): "The Lessons are taught by Coach so the mode remains the same. The only
   difference is what Coach does. Along the way, the user will also become familiar with the Coach mode." Opening a lesson
   switches to Coach mode quietly (learn.js openLesson); the lesson row shows "Coach mode" as a button, which leaves the lesson for your game in Play mode (main.js), and so does "Teach me" / the Basic course game (learnplay.js start). **Anything that wakes up Coach takes the board to Coach

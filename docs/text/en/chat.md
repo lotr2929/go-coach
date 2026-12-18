@@ -62,10 +62,10 @@ It could not be sent just now. Check your connection, or write it in the envelop
 All right. Ask me something else whenever you like.
 
 ## kata-starting
-KataGo is starting… (the first time, it downloads about 19 MB)
+KataGo is starting… (the first time, it downloads about 20 MB)
 
 ## by-katago
-Coach (KataGo b10)
+Coach (KataGo {net})
 
 ## by-rules
 Coach (rules engine)

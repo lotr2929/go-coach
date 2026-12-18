@@ -19,12 +19,17 @@
     const K = self.GoKataBoard, S = self.GoKataSearch, ort = self.ort;
     ort.env.wasm.numThreads = 1; /* one core: four were no faster on Boon's phone (16 Dec 2026), and need special headers */
     ort.env.wasm.wasmPaths = new URL('katago/', self.location.href).href;
-    /* The network is kept as base64 text (katago/b10c128.onnx.txt): the claude.ai artifact (the board) cannot serve .onnx
-       files, and both copies use the same files. The site compresses text, so the download is about the network's own size. */
-    const session = fetch(new URL('katago/b10c128.onnx.txt', self.location.href).href)
-      .then(r => { if (!r.ok) throw new Error('network file ' + r.status); return r.text(); })
-      .then(t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; })
-      .then(bytes => ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] }));
+    /* The network is kept as base64 text (katago/<net>.onnx.txt): the claude.ai artifact (the board) cannot serve .onnx
+       files, and both copies use the same files. The site compresses text, so the download is about the network's own size.
+       The page says which network to load (b10c128, or b6c96 on a slow phone) and can load the other one instead. */
+    let session = null;
+    function load(net) {
+      session = fetch(new URL('katago/' + net + '.onnx.txt', self.location.href).href)
+        .then(r => { if (!r.ok) throw new Error('network file ' + r.status); return r.text(); })
+        .then(t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; })
+        .then(bytes => ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] }));
+      session.then(() => self.postMessage({ ready: true, net }), err => self.postMessage({ failed: String(err && err.message || err) }));
+    }
     /* The network on one position: policy (probabilities over legal moves; index n * n is a pass), value (the player to move's
        chance of winning), lead (points ahead, for the player to move), ownership (+1 the player to move's, -1 the opponent's). */
     async function evaluate(pos, root) {
@@ -41,11 +46,17 @@
       return { policy, value: (e[0] + 0.5 * e[2]) / es, lead: out.score.data[0] * 20, ownership };
     }
     self.onmessage = async e => {
-      const { id, pos, visits } = e.data;
-      try { self.postMessage({ id, r: await S.search(pos, evaluate, { visits }) }); }
-      catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
+      const { id, pos, visits, net, bench } = e.data;
+      if (net) { load(net); return; }
+      try {
+        if (bench) { /* the phone's speed: the middle of `bench` timed looks, after one to warm up */
+          await evaluate(pos, true);
+          const ms = [];
+          for (let k = 0; k < bench; k++) { const t = performance.now(); await evaluate(pos, true); ms.push(performance.now() - t); }
+          self.postMessage({ id, r: ms.sort((a, b) => a - b)[bench >> 1] });
+        } else self.postMessage({ id, r: await S.search(pos, evaluate, { visits }) });
+      } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
     };
-    session.then(() => self.postMessage({ ready: true }), err => self.postMessage({ failed: String(err && err.message || err) }));
     return;
   }
 
@@ -53,6 +64,13 @@
   const MAX_VISITS = 64, UNREAD = 0.5, T_MAX = 2;
   const LOAD_LIMIT = 120000; /* two minutes to start, the first visit's download (about 19 MB) included */
   let worker = null, state = 'off', seq = 0, settling = null; /* state: off, loading, ready, failed */
+  /* Which network this phone uses (Boon, 18 Dec 2026: "Add b6"), chosen once and kept: b10c128, or the smaller and about three
+     times faster b6c96 on a slow phone. The first time, b6 is loaded and timed on an empty 9x9 board; if one look takes at most
+     FAST ms, b10 would answer a Hint in a few seconds, so b10 is loaded and used; otherwise b6 stays. Never both in one visit. */
+  const NET_KEY = 'gocoach.kataNet', FAST = 40;
+  let net = null;
+  const kept = () => { try { return localStorage.getItem(NET_KEY); } catch (e) { return null; } };
+  const keep = v => { try { localStorage.setItem(NET_KEY, v); } catch (e) {} };
   const told = () => { if (typeof document !== 'undefined') document.dispatchEvent(new Event('gc:katago')); }; /* the move lists show who plays (chatmoves.js, computer.js) */
   /* KataGo failed: the rules engine takes over for the rest of the visit. */
   function fail(why) {
@@ -88,13 +106,30 @@
     if (typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') { fail('this browser cannot run it'); return; }
     state = 'loading';
     try { worker = new Worker('katago.js'); } catch (err) { fail('no worker'); return; }
+    const chosen = kept() === 'b6c96' || kept() === 'b10c128' ? kept() : null;
     worker.onmessage = e => {
       const d = e.data;
-      if (d.ready) { if (state === 'loading') { state = 'ready'; told(); } }
+      if (d.ready && state === 'loading' && !chosen && d.net === 'b6c96' && !net) { measure(); return; }
+      if (d.ready) { if (state === 'loading') { net = d.net; state = 'ready'; told(); } }
       else if (d.failed) fail('could not start: ' + d.failed);
       else { const f = waiting.get(d.id); if (f) f(d); }
     };
     worker.onerror = () => fail('worker error');
+    worker.postMessage({ net: chosen || 'b6c96' });
+  }
+  /* The first visit: time b6 on this phone, then keep it or load b10 (see NET_KEY). */
+  function measure() {
+    const E = window.GoEngine, pos = window.GoKataBoard.fromState(E.newState(9));
+    pos.board = Int8Array.from(pos.board); pos.prev = pos.prev.map(p => ({ board: Int8Array.from(p.board), ko: p.ko }));
+    const id = ++seq;
+    waiting.set(id, d => {
+      waiting.delete(id);
+      if (d.error) { fail(d.error); return; }
+      const pick = d.r <= FAST ? 'b10c128' : 'b6c96';
+      keep(pick);
+      if (pick === 'b6c96') { net = pick; state = 'ready'; told(); } else worker.postMessage({ net: pick });
+    });
+    worker.postMessage({ id, pos, bench: 5 });
   }
   /* KataGo's search from a Go Coach game state. Resolves to katasearch.js's result, or null if KataGo is not ready or failed. */
   /* Waits while KataGo starts; null once it has failed (the caller then uses the rules engine). */
@@ -182,5 +217,5 @@
 
   /* Load KataGo a moment after the app opens, so the first game's moves can use it. */
   if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(start, 2000));
-  window.GoKata = { choose, think, analyse, ownership, start, settle, status: () => state, ready: () => state === 'ready' };
+  window.GoKata = { choose, think, analyse, ownership, start, settle, status: () => state, ready: () => state === 'ready', net: () => (net || 'b10c128').replace(/c\d+$/, '') };
 })();

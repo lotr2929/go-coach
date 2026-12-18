@@ -18,13 +18,13 @@ Moves within about 5% or 2 points of A are about as good. Each of the five sugge
 For three reasons. It is far stronger: the rules engine judged positions from quick random games, which often misread fights, while KataGo sees what a strong player sees, so the coach's suggestions and warnings can be trusted much more. It is quick enough for a phone: its small network judges a position in a fraction of a second, on your own device. And it is free and open: anyone may use KataGo and this network, and it sends nothing about you or your games anywhere. The coach still explains in plain words from the rules of Go; KataGo tells it which moves are good.
 
 ## katago-private
-No. KataGo runs entirely on your device. Go Coach downloads its files once (about 19 MB) from Go Coach's own site and keeps them; KataGo sends nothing about you or your games anywhere, and works without the internet once loaded.
+No. KataGo runs entirely on your device. Go Coach downloads its files once (about 20 MB) from Go Coach's own site and keeps them; KataGo sends nothing about you or your games anywhere, and works without the internet once loaded.
 
 ## katago-battery
-A little more than before. KataGo works hardest for a second or two when you press Hint or Analyse and when the computer chooses its move; between moves it rests. Its files (about 19 MB) download once and are then kept on your device, so it uses no more data after that.
+A little more than before. KataGo works hardest for a second or two when you press Hint or Analyse and when the computer chooses its move; between moves it rests. Its files (about 20 MB) download once and are then kept on your device, so it uses no more data after that.
 
 ## katago-loading
-When the app opens, KataGo takes a few seconds to start, and longer the first time while its files (about 19 MB) download. Meanwhile the chat says "KataGo is starting…" and the computer and the coach wait for it, so every judgement comes from KataGo. Only if KataGo cannot run on your device, or fails, does the older rules engine take over, for the rest of your visit; the coach's messages are then headed "Coach (rules engine)" instead of "Coach (KataGo b10)".
+When the app opens, KataGo takes a few seconds to start, and longer the first time while its files (about 20 MB) download. Meanwhile the chat says "KataGo is starting…" and the computer and the coach wait for it, so every judgement comes from KataGo. Only if KataGo cannot run on your device, or fails, does the older rules engine take over, for the rest of your visit; the coach's messages are then headed "Coach (rules engine)" instead of "Coach (KataGo b10)" or "b6".
 ## katago-who
 KataGo was written by David Wu (known online as lightvector) and first released in 2019. It is free and open source. The network Go Coach uses comes from KataGo's 2020 training run (g170) and is in the public domain. Go Coach runs it with ONNX Runtime, Microsoft's free software for running neural networks.
 
@@ -38,19 +38,18 @@ KataGo plays to win, not to win by the most points. When it is ahead it may pref
 On a small board one move can decide a lot, and the chance of winning reacts strongly: on 9×9 a single point can move it by 20% or more. Watch the points as well; they change more gently. When both change a lot, the move really mattered.
 
 ## katago-bigger
-Not yet. KataGo's bigger networks (b18, b28 and larger) are stronger but several times larger and slower, too slow for most phones. The small b10 is a good balance: much stronger than the old rules engine, and quick on a phone.
+Not yet. KataGo's bigger networks (b18, b28 and larger) are stronger but several times larger and slower, too slow for most phones. The small b10 (or b6 on a slower phone) is a good balance: much stronger than the old rules engine, and quick on a phone.
 
 ## katago-how
 KataGo looks at the whole board with a neural network that learned from millions of games it played against itself. For any position it gives three judgements: the chance of winning, the expected final score, and who will own each point at the end (which also shows how likely each group is to live). On your device it also reads ahead through a few dozen likely moves and combines what it sees. Every % and every point the coach gives comes from these judgements.
 
 ## katago-reliable
-Good, but not perfect. The full KataGo is far stronger than any human; Go Coach runs its small b10 network with a short look on your device, which we estimate plays at strong amateur level (not yet measured). So a big difference, 10% or several points, can be trusted; a difference of a few % or 1 to 2 points is within its margin of error. It is least sure in complicated fights and kos, where a short look can miss a sequence. If KataGo cannot run on your device, the numbers come from quick random games instead and are much rougher.
+Good, but not perfect. The full KataGo is far stronger than any human; Go Coach runs its small b10 network (b6 on slower phones) with a short look on your device, which we estimate plays at strong amateur level (not yet measured; b6 a little below). So a big difference, 10% or several points, can be trusted; a difference of a few % or 1 to 2 points is within its margin of error. It is least sure in complicated fights and kos, where a short look can miss a sequence. If KataGo cannot run on your device, the numbers come from quick random games instead and are much rougher.
 
 ## katago-b10
-"b10" is the size of the KataGo network Go Coach uses: 10 blocks, the layers its judgement passes through (c128 in its full name means 128 channels in each). KataGo's bigger networks, such as b18 and b28, are stronger but too large and slow for a phone, so Go Coach runs the small b10 on your device. The label shows which one answered: "Coach (KataGo b10)", or "Coach (rules engine)" before KataGo has loaded.
-
+"b10" is the size of the KataGo network: 10 blocks, the layers its judgement passes through (c128 in its full name means 128 channels in each). Go Coach uses b10 on most phones and the smaller b6 (6 blocks, about three times faster) on slower ones: the first time the app opens, it times KataGo on your device and keeps that choice. b6 is a little weaker than b10 but still far stronger than the old rules engine. KataGo's bigger networks, such as b18 and b28, are stronger again but too large and slow for a phone. The label shows which one answered: "Coach (KataGo b10)" or "Coach (KataGo b6)".
 ## monte-carlo
-The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. If KataGo cannot run on your device, or fails, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
+The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network (b6 on slower phones) running on your own device. If KataGo cannot run on your device, or fails, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
 
 The Monte Carlo method is how Go programs worked before neural networks. It sees the broad picture well but can miss fine detail. Say "tell me more" for how it works.
 

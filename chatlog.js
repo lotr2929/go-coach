@@ -67,7 +67,7 @@
   function message(text, by, at) {
     const d = tag(document.createElement('div'), at);
     d.className = 'msg coach';
-    if (by) d.append(Object.assign(document.createElement('div'), { className: 'by', textContent: T('by-' + by) }));
+    if (by) d.append(Object.assign(document.createElement('div'), { className: 'by', textContent: window.GoText.T('chat.by-' + by, { net: window.GoKata ? window.GoKata.net() : 'b10' }) }));
     d.dataset.head = HEADS.some(h => String(text).startsWith(h)) ? '1' : '';
     if (isIntro(text)) d.dataset.intro = '1'; /* chatmoves.js: the game's Welcome row has it already */
     if (isIntro(text) && G.fillWelcome) { /* the welcome, headed "Welcome", with its choices as buttons */

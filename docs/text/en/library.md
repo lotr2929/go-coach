@@ -200,7 +200,7 @@ In 2016 DeepMind's AlphaGo, which added neural networks to Monte Carlo tree sear
 
 KataGo, written by David Wu and first released in 2019, is a free, open-source program of the same kind as AlphaGo Zero: it learned only by playing millions of games against itself. It is far stronger than any human player, and professionals use it to study.
 
-Go Coach runs one of KataGo's small networks (b10) on your own device. It chooses the computer's moves, judges your moves and the position, and draws the Territory map and the score bar. The coach's words are written from the rules of Go; KataGo supplies the judgement behind them. Ask "why does Go Coach use KataGo?" or "how reliable is KataGo?" to learn more.
+Go Coach runs one of KataGo's small networks on your own device (b10, or b6 on slower phones). It chooses the computer's moves, judges your moves and the position, and draws the Territory map and the score bar. The coach's words are written from the rules of Go; KataGo supplies the judgement behind them. Ask "why does Go Coach use KataGo?" or "how reliable is KataGo?" to learn more.
 
 ## players
 **Great players**
