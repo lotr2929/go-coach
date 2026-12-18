@@ -7,7 +7,10 @@
    The computer's move: GoKata.choose (play.js), at a rank as before (rank.js gives the strength setting x for the rank).
    The coach's analysis in a game: GoKata.analyse (coaching.js); everything else that judges a position goes through
    katahook.js, which sends the rules engine's analysis to KataGo once it has loaded.
-   Until KataGo has loaded, or where it cannot run, the computer plays with the rules-based engine as before (rank.js). */
+   One or the other, never both (Boon, 18 Dec 2026: "Better to have the user wait. Unless, for some reason, KataGo fails. Then
+   the rules engine can take over ... Use one or the other. Don't jump around."): while KataGo starts, everything that needs it
+   waits (settle), with "KataGo is starting…" in the chat; only if KataGo fails (cannot run here, takes longer than LOAD_LIMIT
+   to start, or an answer goes wrong) does the rules engine take over, for the rest of the visit. */
 (function () {
   'use strict';
   /* ---------- inside the worker ---------- */
@@ -48,30 +51,61 @@
 
   /* ---------- on the page ---------- */
   const MAX_VISITS = 64, UNREAD = 0.5, T_MAX = 2;
-  let worker = null, state = 'off', seq = 0; /* state: off, loading, ready, failed */
+  const LOAD_LIMIT = 120000; /* two minutes to start, the first visit's download (about 19 MB) included */
+  let worker = null, state = 'off', seq = 0, settling = null; /* state: off, loading, ready, failed */
+  const told = () => { if (typeof document !== 'undefined') document.dispatchEvent(new Event('gc:katago')); }; /* the move lists show who plays (chatmoves.js, computer.js) */
+  /* KataGo failed: the rules engine takes over for the rest of the visit. */
+  function fail(why) {
+    if (state === 'failed') return;
+    state = 'failed'; console.warn('KataGo stopped: ' + why);
+    if (worker) worker.terminate();
+    for (const f of waiting.values()) f({ error: 'failed' });
+    told();
+  }
+  /* Resolves to 'ready' or 'failed' once KataGo has started or failed; starts it if it has not begun. While it waits, the chat
+     says "KataGo is starting…" (chatlog.js chatBusy). */
+  function settle() {
+    if (state === 'off') start();
+    if (state === 'ready' || state === 'failed') return Promise.resolve(state);
+    if (!settling) settling = new Promise(res => {
+      const G = typeof window !== 'undefined' && window.GC, note = window.GoText ? window.GoText.T('chat.kata-starting') : '';
+      if (G && G.chatBusy && note) G.chatBusy(note);
+      const timer = setTimeout(() => fail('took too long to start'), LOAD_LIMIT);
+      const done = () => {
+        if (state !== 'ready' && state !== 'failed') return;
+        document.removeEventListener('gc:katago', done); clearTimeout(timer);
+        const busy = document.querySelector('.chatLog .msg.busy');
+        if (G && G.chatBusy && busy && busy.textContent === note) G.chatBusy('');
+        res(state);
+      };
+      document.addEventListener('gc:katago', done);
+    });
+    return settling;
+  }
   const waiting = new Map();
   function start() {
-    if (worker || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return;
+    if (worker || state === 'failed') return;
+    if (typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') { fail('this browser cannot run it'); return; }
     state = 'loading';
-    try { worker = new Worker('katago.js'); } catch (err) { state = 'failed'; return; }
+    try { worker = new Worker('katago.js'); } catch (err) { fail('no worker'); return; }
     worker.onmessage = e => {
       const d = e.data;
-      const told = () => document.dispatchEvent(new Event('gc:katago')); /* the move lists show who plays (chatmoves.js, computer.js) */
-      if (d.ready) { state = 'ready'; told(); }
-      else if (d.failed) { state = 'failed'; console.warn('KataGo could not start: ' + d.failed); told(); }
+      if (d.ready) { if (state === 'loading') { state = 'ready'; told(); } }
+      else if (d.failed) fail('could not start: ' + d.failed);
       else { const f = waiting.get(d.id); if (f) f(d); }
     };
-    worker.onerror = () => { state = 'failed'; document.dispatchEvent(new Event('gc:katago')); for (const f of waiting.values()) f({ error: 'worker' }); };
+    worker.onerror = () => fail('worker error');
   }
   /* KataGo's search from a Go Coach game state. Resolves to katasearch.js's result, or null if KataGo is not ready or failed. */
-  function think(s, visits) {
-    if (state !== 'ready') return Promise.resolve(null);
+  /* Waits while KataGo starts; null once it has failed (the caller then uses the rules engine). */
+  async function think(s, visits) {
+    if (state !== 'ready' && await settle() !== 'ready') return null;
     const K = window.GoKataBoard, pos = Object.assign(K.fromState(s), { passes: s.passes || 0 });
     pos.board = Int8Array.from(pos.board); pos.prev = pos.prev.map(p => ({ board: Int8Array.from(p.board), ko: p.ko }));
     const id = ++seq;
     return new Promise(res => {
-      const timer = setTimeout(() => { waiting.delete(id); res(null); }, 20000 + visits * 500); /* a stuck worker: the engine plays */
-      waiting.set(id, d => { clearTimeout(timer); waiting.delete(id); res(d.error ? null : d.r); });
+      const timer = setTimeout(() => { waiting.delete(id); fail('no answer'); res(null); }, 20000 + visits * 500); /* stuck: the rules engine takes over */
+      waiting.set(id, d => { clearTimeout(timer); waiting.delete(id); if (d.error && d.error !== 'failed') fail(d.error); res(d.error ? null : d.r); });
       worker.postMessage({ id, pos, visits });
     });
   }
@@ -123,7 +157,7 @@
   async function choose(E, s, color, opts) {
     opts = opts || {};
     const R = window.GoRank;
-    if (state !== 'ready') return R.choose(E, window.GoSearch, s, color, opts); /* until KataGo has loaded */
+    if (await settle() !== 'ready') return R.choose(E, window.GoSearch, s, color, opts); /* KataGo failed: the rules engine plays */
     const x = R.xFor(s.n, opts.rank == null ? R.WEAKEST : opts.rank);
     const cands = E.candidates(s, color, 0.6);
     const noteFor = m => { const c = cands.find(q => q.move === m); return E.describe(c || { why: [], edge: -1 }); };
@@ -134,7 +168,7 @@
     const visits = Math.max(1, Math.round(MAX_VISITS * (1 - x) * (1 - x)));
     const r = await think(s, visits);
     if (opts.cancelled && opts.cancelled()) return null;
-    if (!r) return R.choose(E, window.GoSearch, s, color, opts); /* KataGo failed on this move: the engine plays it */
+    if (!r) return R.choose(E, window.GoSearch, s, color, opts); /* KataGo failed just now: the rules engine plays from here on */
     const temp = x * T_MAX, best = r.moves[0];
     let pick = best;
     if (temp > 0.05) {
@@ -148,5 +182,5 @@
 
   /* Load KataGo a moment after the app opens, so the first game's moves can use it. */
   if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(start, 2000));
-  window.GoKata = { choose, think, analyse, ownership, start, status: () => state, ready: () => state === 'ready' };
+  window.GoKata = { choose, think, analyse, ownership, start, settle, status: () => state, ready: () => state === 'ready' };
 })();

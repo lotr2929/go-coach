@@ -5,18 +5,19 @@
    - E.estimateDead (dead stones at the count) from KataGo's ownership;
    - E.analyse (the famous games' ideas, the game review) from KataGo's search;
    - E.chooseMove (the course game's opponent, the "what happens next" lines in Explore) from KataGo at a rank for the level.
-   Until KataGo has loaded, or where it cannot run, the rules engine answers as before. Loaded before rulesets.js, which
+   While KataGo starts they wait for it; only if it fails (or cannot run) does the rules engine answer. Loaded before rulesets.js, which
    adjusts these for territory scoring. Local only: KataGo runs on the device (katago.js). */
 (() => {
   'use strict';
   const E = window.GoEngine, S = window.GoSearch;
-  const ready = () => window.GoKata && window.GoKata.status() === 'ready';
+  /* Waits while KataGo starts (Boon, 18 Dec 2026: one or the other, never jumping between them); false only if it failed. */
+  const ready = async () => !!window.GoKata && await window.GoKata.settle() === 'ready';
 
   const own0 = S.ownership;
-  S.ownership = async (s, opts) => (ready() && await window.GoKata.ownership(s)) || own0(s, opts);
+  S.ownership = async (s, opts) => (await ready() && await window.GoKata.ownership(s)) || own0(s, opts);
   const terr0 = E.territory;
   E.territory = async (s, sims, cancelled, opts) => {
-    const k = ready() && await window.GoKata.ownership(s);
+    const k = await ready() && await window.GoKata.ownership(s);
     if (k && opts && opts.progress) opts.progress(k.own, 1);
     return k || terr0(s, sims, cancelled, opts);
   };
@@ -25,7 +26,7 @@
      more than 60% of its games, an average ownership below -0.2 for its own colour). */
   const dead0 = E.estimateDead;
   E.estimateDead = async (s, sims, cancelled) => {
-    const k = ready() && await window.GoKata.ownership(s);
+    const k = await ready() && await window.GoKata.ownership(s);
     if (!k) return dead0(s, sims, cancelled);
     const dead = new Set();
     for (const g of E.allGroups(s.n, s.board)) {
@@ -40,7 +41,7 @@
   const analyse0 = E.analyse;
   E.analyse = async (s, color, opts) => {
     opts = opts || {};
-    const k = ready() && color === s.turn && await window.GoKata.analyse(s, opts.ms || (s.n <= 9 ? 1500 : 2500));
+    const k = color === s.turn && await ready() && await window.GoKata.analyse(s, opts.ms || (s.n <= 9 ? 1500 : 2500));
     if (!k) return analyse0(s, color, opts);
     if (opts.cancelled && opts.cancelled()) return null;
     const cands = E.candidates(s, color, 0), note = m => E.describe(cands.find(c => c.move === m) || { why: [], edge: -1 });
@@ -59,7 +60,7 @@
   /* KataGo's likely answer to `idx` played by `color` (reply) and its two best other moves for `color` (alts), for the coach's
      "what may happen next" and "other ideas" (commentary.js deepDiveK, explain.js). Null until KataGo has loaded. */
   E.kataNext = async (s, idx, color, replyOnly) => {
-    if (!ready()) return null;
+    if (!(await ready())) return null;
     const before = E.clone(s); before.turn = color;
     const t = E.clone(before);
     if (!E.play(t, idx).ok) return null;
@@ -74,7 +75,7 @@
   const choose0 = E.chooseMove;
   E.chooseMove = async (s, color, opts) => {
     opts = opts || {};
-    if (!ready()) return choose0(s, color, opts);
+    if (!(await ready())) return choose0(s, color, opts);
     return window.GoKata.choose(E, s, color, { rank: RANK[opts.level] || RANK.medium, cancelled: opts.cancelled });
   };
 })();

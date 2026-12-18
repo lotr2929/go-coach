@@ -36,7 +36,7 @@ Why the first move usually goes in a corner:
 
 ## squares
 The squares on the board are an estimate of who will own each empty point. Switch them on with the Territory tab under the board.
-1. KataGo's neural network, running on your device, judges who will own each point at the end. (Until KataGo has loaded, I play many quick random games from the position instead and score each one; the Accuracy slider in Settings sets how long that may take.)
+1. KataGo's neural network, running on your device, judges who will own each point at the end. (If KataGo cannot run on your device, I play many quick random games from the position instead and score each one; the Accuracy slider in Settings sets how long that may take.)
 2. For every empty point the square shows how sure that judgement is. A dark square means Black usually got it, a light square means White did, and a bigger, stronger square means the result was more consistent. Hover over a point to see its score, from 0 (an even split) to 1 (the same side owned it in every game); the colour shows which side. Squares appear once a score reaches 0.15.
 3. In a real score, an empty region counts for a side only if it touches only that side's stones.
 4. Early in the game the squares are mostly noise, and more so on 13×13 and 19×19. Trust them more in the middle of a game, and most of all on 9×9.

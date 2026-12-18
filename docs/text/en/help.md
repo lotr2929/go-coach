@@ -28,7 +28,7 @@ Only games without help count towards your grade: to build it, play in Play mode
 **The score bar**
 The bar at the top of the board shows who is ahead, in Coach mode. The dark part is Black's share and the light part White's: the bigger a side's part, the better its chance of winning.
 
-The number is the lead in points, komi included. "● +4.8" means Black is ahead by about 4.8 points; "+4.8 ○" means White is. It is KataGo's estimate, from its neural network running on your device (until KataGo has loaded, from many quick random games), so it moves after each stone and can be wrong in a close fight. It looks faded while the computer is still working it out.
+The number is the lead in points, komi included. "● +4.8" means Black is ahead by about 4.8 points; "+4.8 ○" means White is. It is KataGo's estimate, from its neural network running on your device (if KataGo cannot run on your device, from many quick random games), so it moves after each stone and can be wrong in a close fight. It looks faded while the computer is still working it out.
 
 Before the first stone the bar shows "Komi +6.5 ○": White starts 6.5 points ahead because of komi, the points White receives for moving second (7.5 on 19×19, 0.5 in a handicap game). The estimate begins once a stone is on the board.
 
@@ -48,7 +48,7 @@ Hint, under the board, shows the suggestions A to E for this position, once. Pre
 
 ## territory
 **The Territory tab**
-Territory shades each empty point by the side likely to own it at the end. Bigger, stronger squares mean the owner is more certain; small, faint ones mean the point is still open. It is KataGo's judgement of who will own each point (until KataGo has loaded, from many quick random games), and in your own game it works in Coach mode only. Settings > Territory accuracy sets how long it may think.
+Territory shades each empty point by the side likely to own it at the end. Bigger, stronger squares mean the owner is more certain; small, faint ones mean the point is still open. It is KataGo's judgement of who will own each point (if KataGo cannot run on your device, from many quick random games), and in your own game it works in Coach mode only. Settings > Territory accuracy sets how long it may think.
 
 ## shapes
 **The Shapes tab**

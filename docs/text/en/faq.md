@@ -12,7 +12,7 @@ A new question needs its key words added to faq.js as well. Keep answers true an
 ## move-score
 The % next to a move is KataGo's estimate of your chance of winning after that move. KataGo's neural network learned, from millions of games it played against itself, to look at a position and judge who is winning. On your device it also looks ahead through about 10 to 32 positions, most closely at the strongest moves, and combines the network's judgements. The points are its estimate of the final score, komi included.
 
-Moves within about 5% or 2 points of A are about as good. Each of the five suggestions gets the same look, so their numbers can be compared. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, the numbers come from many quick random games instead, and are rougher still.
+Moves within about 5% or 2 points of A are about as good. Each of the five suggestions gets the same look, so their numbers can be compared. If KataGo cannot run on your device, or fails, the numbers come from many quick random games instead, and are rougher still.
 
 ## katago-why
 For three reasons. It is far stronger: the rules engine judged positions from quick random games, which often misread fights, while KataGo sees what a strong player sees, so the coach's suggestions and warnings can be trusted much more. It is quick enough for a phone: its small network judges a position in a fraction of a second, on your own device. And it is free and open: anyone may use KataGo and this network, and it sends nothing about you or your games anywhere. The coach still explains in plain words from the rules of Go; KataGo tells it which moves are good.
@@ -24,8 +24,7 @@ No. KataGo runs entirely on your device. Go Coach downloads its files once (abou
 A little more than before. KataGo works hardest for a second or two when you press Hint or Analyse and when the computer chooses its move; between moves it rests. Its files (about 19 MB) download once and are then kept on your device, so it uses no more data after that.
 
 ## katago-loading
-When the app opens, KataGo takes a few seconds to start, and longer the first time while its files (about 19 MB) download. Until then the computer and the coach use the older rules engine, and the coach's messages are headed "Coach (rules engine)"; once KataGo is ready they read "Coach (KataGo b10)". On a device that cannot run KataGo, the rules engine carries on.
-
+When the app opens, KataGo takes a few seconds to start, and longer the first time while its files (about 19 MB) download. Meanwhile the chat says "KataGo is starting…" and the computer and the coach wait for it, so every judgement comes from KataGo. Only if KataGo cannot run on your device, or fails, does the older rules engine take over, for the rest of your visit; the coach's messages are then headed "Coach (rules engine)" instead of "Coach (KataGo b10)".
 ## katago-who
 KataGo was written by David Wu (known online as lightvector) and first released in 2019. It is free and open source. The network Go Coach uses comes from KataGo's 2020 training run (g170) and is in the public domain. Go Coach runs it with ONNX Runtime, Microsoft's free software for running neural networks.
 
@@ -45,13 +44,13 @@ Not yet. KataGo's bigger networks (b18, b28 and larger) are stronger but several
 KataGo looks at the whole board with a neural network that learned from millions of games it played against itself. For any position it gives three judgements: the chance of winning, the expected final score, and who will own each point at the end (which also shows how likely each group is to live). On your device it also reads ahead through a few dozen likely moves and combines what it sees. Every % and every point the coach gives comes from these judgements.
 
 ## katago-reliable
-Good, but not perfect. The full KataGo is far stronger than any human; Go Coach runs its small b10 network with a short look on your device, which we estimate plays at strong amateur level (not yet measured). So a big difference, 10% or several points, can be trusted; a difference of a few % or 1 to 2 points is within its margin of error. It is least sure in complicated fights and kos, where a short look can miss a sequence. Until KataGo has loaded, the numbers come from quick random games and are much rougher.
+Good, but not perfect. The full KataGo is far stronger than any human; Go Coach runs its small b10 network with a short look on your device, which we estimate plays at strong amateur level (not yet measured). So a big difference, 10% or several points, can be trusted; a difference of a few % or 1 to 2 points is within its margin of error. It is least sure in complicated fights and kos, where a short look can miss a sequence. If KataGo cannot run on your device, the numbers come from quick random games instead and are much rougher.
 
 ## katago-b10
 "b10" is the size of the KataGo network Go Coach uses: 10 blocks, the layers its judgement passes through (c128 in its full name means 128 channels in each). KataGo's bigger networks, such as b18 and b28, are stronger but too large and slow for a phone, so Go Coach runs the small b10 on your device. The label shows which one answered: "Coach (KataGo b10)", or "Coach (rules engine)" before KataGo has loaded.
 
 ## monte-carlo
-The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. Until KataGo has loaded (the first few seconds), or on a device that cannot run it, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
+The computer's moves, the score above the board, the Territory map and the coach's judgement of moves come from KataGo, a strong free Go program, with its small b10 neural network running on your own device. If KataGo cannot run on your device, or fails, they come from the Monte Carlo method instead: the computer plays hundreds of quick, random games to the end and counts each one.
 
 The Monte Carlo method is how Go programs worked before neural networks. It sees the broad picture well but can miss fine detail. Say "tell me more" for how it works.
 
@@ -161,7 +160,7 @@ You can also count along the way: add up the areas each side is sure of and add 
 ## score-bar
 The bar at the top of the board, in Coach mode, shows who is ahead. "● +4.8" means Black is ahead by about 4.8 points, komi included; "+4.8 ○" means White is. The dark part of the bar is Black's chance of winning.
 
-It is KataGo's estimate of the final score and the chance of winning, from its neural network running on your device (until KataGo has loaded, from many quick random games), so it moves after each stone and can be wrong in a close fight. Before the first stone the bar shows White's komi ("Komi +6.5 ○"): White starts ahead because Black moves first.
+It is KataGo's estimate of the final score and the chance of winning, from its neural network running on your device (if KataGo cannot run on your device, from many quick random games), so it moves after each stone and can be wrong in a close fight. Before the first stone the bar shows White's komi ("Komi +6.5 ○"): White starts ahead because Black moves first.
 
 ## how-to-use
 Tap a point on the board to play; the computer replies. Type in the chat box below to talk to me: "hint", "what is ko?", or a question about any button or part of the screen.

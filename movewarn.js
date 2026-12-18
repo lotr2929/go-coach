@@ -38,7 +38,8 @@
   /* s: the position before your move at idx. Says the warnings (if any) and resolves when done. */
   G.coachWarn = async (s, idx) => {
     const P = G.Play, E = G.E, K = window.GoKata, CM = window.GoCommentary;
-    if (!K || !K.ready() || G.settings.mode !== 'coach' || G.boardMode() || P.both || P.guided || idx < 0) return;
+    if (!K || G.settings.mode !== 'coach' || G.boardMode() || P.both || P.guided || idx < 0) return;
+    if (await K.settle() !== 'ready') return;
     const color = s.turn, o = 3 - color, sg = color === 1 ? 1 : -1, t = E.clone(s);
     if (!E.play(t, idx).ok) return;
     const now = P.s, count = now && now.moves.length;

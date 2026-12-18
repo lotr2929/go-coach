@@ -65,7 +65,7 @@
         if (T.pos < 2) { say(w('no-reply-yet')); return; }
         const k = T.pos - 1, sb = at(k), color = sb.turn;
         const tried = T.tried[k] || (T.tried[k] = new Set([T.plies[k].move]));
-        const K = typeof window !== 'undefined' && window.GoKata && window.GoKata.ready() ? await window.GoKata.think(sb, 8) : null; /* KataGo's next choice, once loaded */
+        const K = typeof window !== 'undefined' && window.GoKata ? await window.GoKata.think(sb, 8) : null; /* KataGo's next choice (null only if it failed) */
         const options = (K ? K.moves.filter(m => m.move >= 0).map(m => m.move) : E.candidates(sb, color, 0).map(c => c.move)).filter(m => !tried.has(m));
         if (!options.length) { say(w('no-other')); return; }
         tried.add(options[0]);
