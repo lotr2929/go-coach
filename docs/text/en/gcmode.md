@@ -19,18 +19,6 @@ Puzzles (+ Tsumego): tap to start, tap again to stop
 ## streak-about
 Your streak: {days} in a row with a puzzle solved.
 
-## welcome
-Welcome to Puzzles (+ Tsumego)! Here is a puzzle chosen for your rank. Solve it at the first try to build your Go Coach grade. Tap Topics to choose what to practise.
-
-## welcome-again
-Welcome back to Puzzles (+ Tsumego). Here is the puzzle you were on.
-
-## welcome-left
-Welcome back! Here is the puzzle where you left off, with your moves.
-
-## welcome-streak
-Welcome back! Your streak: {days}. Here is a puzzle chosen for your rank.
-
 ## streak-started
 Puzzle solved: your streak has begun. Solve one tomorrow to keep it going.
 

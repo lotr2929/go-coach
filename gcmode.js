@@ -91,18 +91,15 @@
     /* Back in Puzzle mode during the same visit: carry on with the puzzle the player was on (Boon, 27 Nov 2026). A new visit
        starts afresh: a guest at puzzle 1, a signed-in player where they last left off. */
     const was = at >= 0 && index.find(e => e.id === trail[at]);
-    if (was) { G.say(T('welcome-again')); return openEntry(was); }
+    if (was) return openEntry(was); /* no welcome in Puzzle mode (Boon, 18 Dec 2026) */
     const pos = keep() ? read(KEY.pos, null) : null, last = pos && index.find(e => e.id === pos.id);
     if (last) { /* signed in: where they left off on an earlier visit, with its moves */
-      G.say(T('welcome-left'));
       trail.push(last.id); at = 0;
       await openEntry(last);
       return G.puzzleReplay(pos.line);
     }
     const e = pick(index);
     if (!e) { G.say(T('all-done')); return; }
-    const n = streak();
-    G.say(T(n ? 'welcome-streak' : 'welcome', { days: T(n === 1 ? 'day' : 'days', { n }) }));
     return openNew(e);
   }
   function stop() {

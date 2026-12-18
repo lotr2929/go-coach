@@ -55,6 +55,8 @@
     return node;
   }
 
+  /* The puzzle on a board ('lesson:12'), or null. */
+  const puzzleOf = b => { const m = /^lesson:(\d+)$/.exec(b || ''), L = m && G.LS && G.LS.list[+m[1]]; return L && L.puzzle ? L : null; };
   let chosen = new WeakMap(); /* a row's first message -> true (opened by a tap) or false (closed by a tap), until your next instruction */
   const chosenK = new Map(); /* the same for rows with nothing said, by board and move */
   let busy = false, lastOpen = null, lastAsk = null, seq = 0, wantWelcome = false;
@@ -66,6 +68,7 @@
     const nodes = [];
     for (const c of [...now.children]) {
       if (c.classList.contains('mrow')) nodes.push(...c.querySelector(':scope > .mbody').children);
+      else if (c.classList.contains('mhide')) nodes.push(...c.children);
       else if (!c.classList.contains('mnote') && !c.classList.contains('mcols')) nodes.push(c);
     for (let q = nodes.length - 1; q >= 0; q--) if (nodes[q].dataset && nodes[q].dataset.auto) nodes.splice(q, 1); /* a Welcome drawn here, not said */ /* our own notes and column heads are drawn afresh */
     }
@@ -108,7 +111,32 @@
     now.textContent = '';
     if (stamp) now.append(stamp);
     let firstOpen = null, nowRow = null, welcomeRow = null;
+    /* Puzzle mode (Boon, 18 Dec 2026): one row per puzzle, headed by its title (✓ once solved). Only the puzzle on the board is open,
+       all of it; the others fold to their row. The rest of the session (the Welcome, your game) waits, hidden, until you go back. */
+    const pzNow = puzzleOf(p.b), hide = Object.assign(document.createElement('div'), { className: 'mhide', hidden: true });
+    now.append(hide);
     segs.forEach(seg => {
+      const L = puzzleOf(seg.b);
+      if (!L && pzNow) return hide.append(...seg.items.map(m => m.n));
+      if (L) {
+        const items = seg.items.filter(m => !m.n.dataset.intro);
+        hide.append(...seg.items.filter(m => m.n.dataset.intro).map(m => m.n));
+        const row = document.createElement('div'), head = document.createElement('div'), body = document.createElement('div');
+        row.className = 'mrow has pz'; head.className = 'mhead'; body.className = 'mbody';
+        const title = window.GoText.T('learn.' + (window.GoTopics && window.GoTopics.tsumego(L.topic) ? 'who-tsumego' : 'who-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) });
+        const icon = Object.assign(document.createElement('span'), { className: 'car' });
+        head.append(Object.assign(document.createElement('span'), { className: 'mv start', textContent: G.Lesson.done.has(L.id) ? T('puzzle-solved', { title }) : title }), icon);
+        const cur = seg === lastSeg && seg.b === p.b, key = items[0] && items[0].n;
+        const pick = key ? chosen.get(key) : undefined, open = pick === undefined ? cur : pick;
+        for (const m of items) { m.n.classList.remove('old', 'clip', 'skip'); body.append(m.n); }
+        row.classList.toggle('open', open);
+        icon.textContent = open ? '▾' : '▸';
+        head.addEventListener('click', () => { if (key) chosen.set(key, !row.classList.contains('open')); organise(); });
+        row.append(head, body);
+        now.append(row);
+        if (cur && key && !firstOpen) firstOpen = key;
+        return;
+      }
       const full = own && seg === lastSeg && seg.b === 'game', all = full ? line(P) : null;
       const ls = seg === lastSeg && p.b === seg.b ? p.s : null; /* the board this segment is on, for its moves' names */
       const own2 = seg.b === 'game' && P && P.s, src = full ? all : ls ? ls.moves : own2 ? line(P) : null; /* your game while a lesson is open: its moves still named */

@@ -114,11 +114,13 @@
     const pl = place(L);
     /* The explanation and the task in one message (Boon, 13 Dec 2026): only the newest message shows in full (chatlog.js), so a
        separate task message folded the explanation away before it was read. */
-    const head = L.puzzle ? T(pzKey(L, 'heading-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu), colour: G.colourName(L.turn) })
+    /* A puzzle's title is its row in the chat (chatmoves.js) and above the board, so its message starts with the colour and has no
+       closing line: Hint and the other buttons are under it (Boon, 18 Dec 2026: the text repeated itself). */
+    const head = L.puzzle ? T('puzzle-colour', { colour: G.colourName(L.turn) })
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
       : pl ? T('step-heading', { title: LS.STEPS[pl.step].title }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
-    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
+    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + (L.puzzle ? '' : '\n\n') : '') + (L.puzzle ? '' : T('ask-me')));
     renderLesson();
   }
   function exitLesson(quiet) {

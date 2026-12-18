@@ -104,20 +104,14 @@ That was the last lesson by grade for now. More are on the way.
 ## who-file
 {title} ({grade})
 
-## heading-puzzle
-Puzzle: {title} ({grade}). You play {colour}.
+## puzzle-colour
+You play {colour}.
 
 ## who-puzzle
 Puzzle: {title} ({grade})
 
-## heading-tsumego
-Puzzle (Tsumego): {title} ({grade}). You play {colour}.
-
 ## who-tsumego
 Tsumego: {title} ({grade})
-
-## puzzle-ask
-Ask me for a hint if you are stuck, or say "back to game" to return to your game.
 
 ## puzzle-wrong
 That is not the move. Take it back with Undo, or go back to the start with the first button under the board.
