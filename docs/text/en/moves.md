@@ -51,3 +51,6 @@ Moves tried for move {num} (tap one to follow it):
 
 ## this-line
 (on the board)
+
+## puzzle-solved
+✓ {title}

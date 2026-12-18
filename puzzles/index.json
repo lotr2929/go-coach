@@ -9,25 +9,9 @@
    "topic": "capture"
   },
   {
-   "id": "p0302-take-the-last-liberty-again",
-   "file": "puzzles/30-25k/p0302-take-the-last-liberty-again.sgf",
-   "title": "Take the last liberty again",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
    "id": "p0303-atari-on-the-edge",
    "file": "puzzles/30-25k/p0303-atari-on-the-edge.sgf",
    "title": "Atari on the edge",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0304-atari-on-the-edge-top",
-   "file": "puzzles/30-25k/p0304-atari-on-the-edge-top.sgf",
-   "title": "Atari on the edge (top)",
    "kyu": 30,
    "band": "30-25k",
    "topic": "capture"
@@ -41,49 +25,9 @@
    "topic": "capture"
   },
   {
-   "id": "p0306-atari-in-the-corner-top-right",
-   "file": "puzzles/30-25k/p0306-atari-in-the-corner-top-right.sgf",
-   "title": "Atari in the corner (top right)",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
    "id": "p0307-two-stones-one-liberty",
    "file": "puzzles/30-25k/p0307-two-stones-one-liberty.sgf",
    "title": "Two stones, one liberty",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0308-two-stones-on-the-edge",
-   "file": "puzzles/30-25k/p0308-two-stones-on-the-edge.sgf",
-   "title": "Two stones on the edge",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0309-two-stones-on-the-edge-top-right",
-   "file": "puzzles/30-25k/p0309-two-stones-on-the-edge-top-right.sgf",
-   "title": "Two stones on the edge (top right)",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0310-two-stones-in-the-corner",
-   "file": "puzzles/30-25k/p0310-two-stones-in-the-corner.sgf",
-   "title": "Two stones in the corner",
-   "kyu": 30,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0311-two-stones-in-the-corner-top-right",
-   "file": "puzzles/30-25k/p0311-two-stones-in-the-corner-top-right.sgf",
-   "title": "Two stones in the corner (top right)",
    "kyu": 30,
    "band": "30-25k",
    "topic": "capture"
@@ -105,14 +49,6 @@
    "topic": "capture"
   },
   {
-   "id": "p0314-which-one-is-in-atari-top-right",
-   "file": "puzzles/30-25k/p0314-which-one-is-in-atari-top-right.sgf",
-   "title": "Which one is in atari? (top right)",
-   "kyu": 29,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
    "id": "p0315-count-the-liberties",
    "file": "puzzles/30-25k/p0315-count-the-liberties.sgf",
    "title": "Count the liberties",
@@ -121,41 +57,9 @@
    "topic": "capture"
   },
   {
-   "id": "p0316-three-in-a-row",
-   "file": "puzzles/30-25k/p0316-three-in-a-row.sgf",
-   "title": "Three in a row",
-   "kyu": 29,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0317-four-on-the-edge",
-   "file": "puzzles/30-25k/p0317-four-on-the-edge.sgf",
-   "title": "Four on the edge",
-   "kyu": 29,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0318-four-on-the-edge-top",
-   "file": "puzzles/30-25k/p0318-four-on-the-edge-top.sgf",
-   "title": "Four on the edge (top)",
-   "kyu": 29,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
    "id": "p0319-three-in-the-corner",
    "file": "puzzles/30-25k/p0319-three-in-the-corner.sgf",
    "title": "Three in the corner",
-   "kyu": 29,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0320-three-in-the-corner-top-right",
-   "file": "puzzles/30-25k/p0320-three-in-the-corner-top-right.sgf",
-   "title": "Three in the corner (top right)",
    "kyu": 29,
    "band": "30-25k",
    "topic": "capture"
@@ -412,14 +316,6 @@
    "id": "p0349-atari-towards-the-edge",
    "file": "puzzles/30-25k/p0349-atari-towards-the-edge.sgf",
    "title": "Atari towards the edge",
-   "kyu": 26,
-   "band": "30-25k",
-   "topic": "capture"
-  },
-  {
-   "id": "p0350-atari-towards-the-edge-top-right",
-   "file": "puzzles/30-25k/p0350-atari-towards-the-edge-top-right.sgf",
-   "title": "Atari towards the edge (top right)",
    "kyu": 26,
    "band": "30-25k",
    "topic": "capture"

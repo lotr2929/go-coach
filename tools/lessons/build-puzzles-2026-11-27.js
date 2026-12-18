@@ -2,7 +2,8 @@
    counting liberties, escaping from atari, making two eyes and taking an eye away (Boon: "50 puzzles at the simplest level, to
    teach basic moves like Atari and eyes"). Every answer is read out by the computer: captures and escapes by tactics.js, eyes by
    eyes.js; a puzzle whose answer does not work stops the build. Run from the repository folder:
-   node tools/lessons/build-puzzles-2026-11-27.js, then node make-lessons.js. */
+   node tools/lessons/build-puzzles-2026-11-27.js, then node make-lessons.js. Since 18 Dec 2026 13 of its atari puzzles are left out
+   (Boon; the list is in lessons/README.md): delete them again after running it. */
 const fs = require('fs'), path = require('path');
 const E = require('../../engine.js'), TT = require('./tactics.js'), EY = require('./eyes.js');
 const n = 9, COLS = 'ABCDEFGHJ';

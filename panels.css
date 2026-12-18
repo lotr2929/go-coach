@@ -25,3 +25,4 @@
 .chatLog .mrow .msg.coach { cursor: default; }
 .chatLog .mrow .msg.clip.skip { display: block; }
 .chatLog .mrow .msg.clip .by { display: block; } /* who answered (chatlog.js), shown in an open row */
+.chatLog .mrow.pz .msg .by { display: none; } /* a puzzle's answers come from its file, not KataGo (Boon, 18 Dec 2026: the text repeated itself) */
