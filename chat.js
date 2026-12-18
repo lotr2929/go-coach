@@ -177,7 +177,10 @@
     sizeBtn.innerHTML = big ? ICON_SMALL : ICON_BIG;
     sizeBtn.setAttribute('aria-pressed', String(big));
     sizeBtn.title = sizeBtn.ariaLabel = T(big ? 'shrink' : 'enlarge');
-    box.scrollTop = box.scrollHeight;
+    /* Enlarged while the welcome is the only thing the coach has said, the chat opens at its top, to read it from the start
+       (Boon, 18 Dec 2026); otherwise at the newest message, at the bottom. */
+    const said = [...box.querySelectorAll('.now .msg.coach')].filter(m => m.offsetParent);
+    box.scrollTop = big && said.length === 1 && said[0].dataset.intro ? 0 : box.scrollHeight;
     fitKeyboard();
   }
   /* The phone's keyboard: while the chat is enlarged, it ends where the keyboard starts, so the Ask row stays in sight above it
