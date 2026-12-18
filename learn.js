@@ -18,6 +18,9 @@
     { label: T('chip-topics'), run: () => G.gcMode.topics() }
   ];
   /* A life-and-death puzzle says so in its heading: "Tsumego" (puzzletopics.js; Boon, 17 Dec 2026). */
+  /* A puzzle's result says plainly whether the move was right, with a word of praise (Boon, 18 Dec 2026). */
+  const PRAISE = 4;
+  const verdict = (L, status, msg) => (!L.puzzle || !status ? msg : (status === 'win' ? T('puzzle-praise-' + (1 + Math.floor(Math.random() * PRAISE))) : T('puzzle-not-quite')) + (msg ? '\n' + msg : ''));
   const pzKey = (L, k) => (window.GoTopics && window.GoTopics.tsumego(L.topic) ? k.replace('puzzle', 'tsumego') : k);
   /* Undo and redo in a puzzle: the position, the file's place and the result are kept before each move. */
   const snap = () => { const s = Lesson.s; return { s: E.clone(s), at: s.data && s.data.at, tried: s.data && s.data.tried ? s.data.tried.slice() : [], status: Lesson.status }; };
@@ -44,6 +47,9 @@
     }
     renderLesson(); moved();
   }
+  /* A puzzle opened again from the list (or Previous puzzle) after it was solved starts from the beginning, to play again. */
+  let afresh = null; /* cleared again in openLesson, after the puzzle being left (perhaps this one) is kept */
+  const puzzleAfresh = id => { kept.delete(id); afresh = id; };
   function puzzleFirst() { while (isPuzzle() && Lesson.hist.length) puzzleUndo(); }
   function puzzleLast() { while (isPuzzle() && Lesson.fwd.length) puzzleRedo(); }
 
@@ -100,6 +106,8 @@
        in Coach mode when you go back to it (Boon, 14 Dec 2026). Puzzles are Puzzle mode's own. */
     if (!L.puzzle && G.settings.mode !== 'coach') { G.settings.mode = 'coach'; G.saveSettings(); }
     Lesson.on = true; Lesson.idx = i; Lesson.s = LS.setup(L); Lesson.status = null; Lesson.pending = -1; Lesson.answered = false; Lesson.hintPts = []; Lesson.hinted = false; Lesson.hist = []; Lesson.fwd = []; Lesson.line = []; Lesson.ahead = [];
+    if (afresh === L.id) kept.delete(L.id);
+    afresh = null;
     const k = L.puzzle && kept.get(L.id);
     if (k) { apply(k.now); Object.assign(Lesson, { hist: k.hist, fwd: k.fwd, hinted: k.hinted, line: k.line, ahead: k.ahead }); }
     const q = $('#quizOptions'); q.innerHTML = '';
@@ -146,6 +154,7 @@
     if (G.syncBar) G.syncBar();
     if (!L.puzzle && G.mapTerritory) G.mapTerritory();
     $('#whoTurn').textContent = L.puzzle ? T(pzKey(L, 'who-puzzle'), { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : L.file ? T('who-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) }) : place(L) ? T('who-step', { step: LS.STEPS[place(L).step].title, title: L.title }) : T('heading', { count: Lesson.idx + 1, total: LS.CORE, title: L.title });
+    if (L.puzzle && (Lesson.status === 'win' || Lesson.status === 'fail')) $('#whoTurn').textContent += '  ' + T(Lesson.status === 'win' ? 'puzzle-solved-mark' : 'puzzle-missed-mark');
     $('#capsInfo').textContent = '';
     $('#posInfo').hidden = true;
     const isTask = !L.type;
@@ -189,7 +198,7 @@
     if (r.ev.type === 'move') click();
     if (r.status) Lesson.status = r.status;
     if (r.status === 'win') markDone(L);
-    say(r.msg);
+    say(verdict(L, r.status, r.msg));
     if (r.status === 'win' && G.gcMode) G.gcMode.solved(L); /* Go Coach mode: today's lesson and the streak (gcmode.js) */
     /* The first try at each exercise counts towards the Go Coach grade (grade.js), unless a hint was used; said after the lesson's own words. */
     if (r.status && !Lesson.hinted && G.grade) G.grade.lesson(L.id, kyuOf(L), r.status === 'win');
@@ -214,7 +223,7 @@
     const L = LS.list[Lesson.idx];
     if (status) Lesson.status = status;
     if (status === 'win') markDone(L);
-    say(msg);
+    say(verdict(L, status, msg));
     if (status === 'win' && G.gcMode) G.gcMode.solved(L);
     if (status && !Lesson.hinted && G.grade) G.grade.lesson(L.id, kyuOf(L), status === 'win');
     renderLesson(); moved();
@@ -261,5 +270,5 @@
 
   /* The course game ticks a lesson when it is taught in the game (learnplay.js). */
   const courseDone = id => { const L = LS.list.find(x => x.id === id); if (L && !Lesson.done.has(id)) markDone(L); };
-  Object.assign(G, { Lesson, renderLesson, lessonResult, lessonMissed, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay });
+  Object.assign(G, { Lesson, renderLesson, lessonResult, lessonMissed, courseDone, courseHas: id => Lesson.done.has(id), courseMissed: () => missed(), startMissed, showMenu, courseMenu, openLesson, exitLesson, onLessonTap, lessonInfo, lessonHint, lessonReset, lessonNext, isPuzzle, puzzleUndo, puzzleRedo, puzzleFirst, puzzleLast, puzzleReplay, puzzleAfresh });
 })();

@@ -34,10 +34,10 @@ Tap the marked point to play it.
 Your opponent plays {point}. How do you answer?
 
 ## pick-right
-Right.
+Here is why:
 
 ## pick-wrong
-Not quite. The answer: {answer}.
+The answer: {answer}.
 
 ## done
 This puzzle is finished. Tap Next puzzle for another.

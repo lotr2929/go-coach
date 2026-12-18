@@ -2,14 +2,14 @@
    Where it starts: back during a visit, the puzzle the player was on; a new visit signed in, the puzzle where they last left off (with
    its moves); otherwise the first puzzle at their rank (puzzle 1 for a new player), from puzzles/, picked at the player's Go Coach grade
    moved up or down by the level chosen in Settings. There is no "today's puzzle". Every puzzle keeps its moves (learn.js). Solving a
-   puzzle keeps up a streak of days ("🔥 3" beside the grade at the top); "Next puzzle" keeps going. "Previous puzzle" goes back to the one before, unsolved, to play again. "Puzzles list" shows the puzzles already solved, never
+   puzzle keeps up a streak of days ("🔥 3" beside the grade at the top); "Next puzzle" keeps going. "Previous puzzle" goes back to the one before, unsolved, to play again. "Puzzles list" shows the puzzles already played, never
    the full list. Free players have FREE new puzzles a day; subscribers (G.subscriber, not built yet) have no limit.
    The puzzles run in the usual lesson view (learn.js, lessonfiles.js), so no new board mode is needed. */
 (() => {
   'use strict';
   const G = window.GC;
   const T = (k, v) => window.GoText.T('gcmode.' + k, v); /* wording: docs/text/en/gcmode.md */
-  const KEY = { pos: 'gocoach.gcpos', streak: 'gocoach.streak', level: 'gocoach.gclevel', plays: 'gocoach.gcplays', topic: 'gocoach.gctopic' };
+  const KEY = { pos: 'gocoach.gcpos', streak: 'gocoach.streak', level: 'gocoach.gclevel', plays: 'gocoach.gcplays', topic: 'gocoach.gctopic', played: 'gocoach.gcplayed' };
   const FREE = 3; /* free puzzles a day once the beta ends; subscribers have no limit (Boon, 27 Nov 2026) */
   /* Signed in, the records are kept on the device; a guest's only in memory for this visit, so nothing is recorded (Boon, 27 Nov 2026). */
   const mem = {}, keep = () => window.GoAccount.recording(); /* signed in and storage not full (account.js) */
@@ -43,6 +43,8 @@
   const level = () => { const v = +read(KEY.level, 0); return Number.isFinite(v) ? v : 0; };
   /* New puzzles opened today (one opened again counts once); a guest's count lasts only for the visit. */
   const plays = () => { const p = read(KEY.plays, null); return p && p.date === today() ? p : { date: today(), ids: [] }; };
+  /* Every puzzle the player has opened, solved or not, for the Puzzles list (Boon, 18 Dec 2026: a puzzle skipped can be found again). */
+  const played = () => read(KEY.played, []);
   const solvedId = e => G.Lesson.done.has('file:' + e.id);
   const BETA = true; /* no daily limit during the free beta (Boon, 27 Nov 2026); set to false when subscriptions start */
   const canPlay = e => BETA || !!G.subscriber || solvedId(e) || plays().ids.includes(e.id) || plays().ids.length < FREE;
@@ -50,6 +52,7 @@
     if (!canPlay(e)) { G.say(T('limit', { n: FREE })); return null; }
     const p = plays();
     if (!solvedId(e) && !p.ids.includes(e.id)) { p.ids.push(e.id); write(KEY.plays, p); }
+    const pl = played(); if (!pl.includes(e.id)) { pl.push(e.id); write(KEY.played, pl); }
     return G.lessonFiles.openFile(e).then(r => { M.moved(e.id, G.Lesson.line.slice()); return r; });
   }
   /* Where the player is: the puzzle and the moves tapped in it, so a signed-in player comes back to it next visit (learn.js calls this). */
@@ -154,15 +157,24 @@
     if (!index || at <= 0) { G.say(T('no-previous')); return; }
     const e = index.find(x => x.id === trail[at - 1]);
     if (!e) { G.say(T('no-previous')); return; }
-    at--; return openEntry(e);
+    at--; if (solvedId(e)) G.puzzleAfresh('file:' + e.id); return openEntry(e);
   }
-  /* "Puzzles list": the puzzles the player has solved, easiest first; the full list stays hidden. */
+  /* "Puzzles list": the puzzles the player has played, solved (✓) or not yet (•), easiest first; the full list stays hidden. Choosing
+     one plays it: a solved one from the beginning, one not yet solved as it was left (Boon, 18 Dec 2026). */
   async function list() {
-    const index = await load();
-    const mine = (index || []).filter(solvedId);
+    const index = await load(), pl = played();
+    const mine = (index || []).filter(e => solvedId(e) || pl.includes(e.id));
     if (!mine.length) { G.say(T('list-empty')); return; }
     const items = [{ head: true, label: T('list-head', { n: mine.length }), note: T('list-note') }];
-    for (const e of mine) items.push({ label: T('list-label', { grade: G.lessonFiles.gradeText(e.kyu), title: e.title }), done: true, run: () => { trail.splice(at + 1); trail.push(e.id); at = trail.length - 1; openEntry(e); } });
+    for (const e of mine) {
+      const done = solvedId(e);
+      items.push({ label: T('list-label', { mark: done ? '✓' : '•', grade: G.lessonFiles.gradeText(e.kyu), title: e.title }), done, run: () => {
+        if (!M.on) { M.on = true; paint(); }
+        trail.splice(at + 1); trail.push(e.id); at = trail.length - 1;
+        if (done) G.puzzleAfresh('file:' + e.id);
+        openEntry(e);
+      } });
+    }
     G.chatMenu(items, T('list-title'));
   }
   /* A puzzle solved in Puzzle mode (learn.js): the streak moves on, once a day. */
