@@ -80,6 +80,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   the puzzle on the board is open, all of it; the rest of the session is hidden until you go back to your game. A puzzle's
   message starts "You play Black." (the title is the row), without the "Ask me for a hint" line or the "Coach (…)" line
   (`chatmoves.js` puzzleOf, `learn.js`, `gcmode.js`, `panels.css`). **Waiting** (PR for this).
+  **Fewer obvious ataris** (Boon, 18 Dec 2026): 13 atari puzzles taken out (mirror copies and near-repeats; list in
+  lessons/README.md), so a new player gets 9 simple ataris, then harder puzzles. 168 puzzles now. **Waiting** (PR for this).
 - **Full-screen board** (the button beside the prisoners): the board as large as the screen, with Pass, Resign and New, and
   no coach; in a game against the computer the Computer panel lists its moves (`boardbig.js`, `computer.js`). **Live.**
   Boon's later decision (28 Nov 2026): **three modes only, Play, Coach and Puzzles, no Game mode**: the board's expand arrow

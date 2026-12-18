@@ -98,6 +98,9 @@ those positions small and clear; other ideas (shape, territory, life and death) 
 liberty, counting liberties, escaping from atari, making two eyes and taking an eye away. Captures are read by tactics.js;
 escapes by a check that reads six White moves ahead; eyes by `tools/lessons/eyes.js`, which reads every reply inside a small
 eye space (up to 5 points). Each position is written once for the bottom left and can be flipped to another corner or side.
+On 18 Dec 2026 Boon had 13 of its atari puzzles taken out (the mirror copies and near-repeats: p0302, p0304, p0306, p0308 to
+p0311, p0314, p0316 to p0318, p0320, p0350), so a new player meets 9 simple ataris and then harder puzzles. Running the
+build again would bring them back: delete them again afterwards.
 
 Later, lessons will also be checked with KataGo (that the right answer is really the best move, and how hard it is).
 
