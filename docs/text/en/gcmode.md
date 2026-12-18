@@ -50,19 +50,19 @@ That is your {n} free puzzles for today. Subscribers play as many as they like (
 There is no earlier puzzle in this visit.
 
 ## list-title
-Puzzles solved
+Puzzles played
 
 ## list-head
-Puzzles you have solved ({n})
+Puzzles you have played ({n})
 
 ## list-note
-Tap one to play it again.
+✓ solved, • not solved yet. Tap one to play it: a solved one starts again from the beginning.
 
 ## list-label
-{grade} · {title}
+{mark}  {grade} · {title}
 
 ## list-empty
-You have not solved a puzzle yet. Solve one and it will appear here.
+You have not played a puzzle yet. Each one you play will appear here.
 
 ## topics-title
 Topics

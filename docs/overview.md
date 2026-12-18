@@ -75,7 +75,10 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   said what a move does but not what it is for. **Waiting** (PR for this).
 - **Puzzle mode**: tap the title "Go Coach" (or its logo). Puzzles at the player's grade, one after another, with a streak of
   days. Only "Back to game" at the top; Hint, Previous puzzle, Next puzzle and Puzzles list as buttons in the chat; four
-  video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.**
+  video-style buttons under the board. `gcmode.js`, `learn.js`. **Live.** Boon, 18 Dec 2026: a right move says "✓ Correct!" with
+  a word of praise, a wrong one "✗ Not quite.", and the heading above the board shows "✓ Solved" or "✗ Try again"; the Puzzles
+  list shows every puzzle played (✓ solved, • not yet), and a solved one chosen from it (or Previous puzzle) starts afresh.
+  **Waiting** (PR for this).
 - **Full-screen board** (the button beside the prisoners): the board as large as the screen, with Pass, Resign and New, and
   no coach; in a game against the computer the Computer panel lists its moves (`boardbig.js`, `computer.js`). **Live.**
   Boon's later decision (28 Nov 2026): **three modes only, Play, Coach and Puzzles, no Game mode**: the board's expand arrow

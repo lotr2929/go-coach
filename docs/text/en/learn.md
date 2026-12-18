@@ -122,6 +122,27 @@ Ask me for a hint if you are stuck, or say "back to game" to return to your game
 ## puzzle-wrong
 That is not the move. Take it back with Undo, or go back to the start with the first button under the board.
 
+## puzzle-praise-1
+✓ Correct! Well done.
+
+## puzzle-praise-2
+✓ Correct! Excellent move.
+
+## puzzle-praise-3
+✓ That's it! Nicely played.
+
+## puzzle-praise-4
+✓ Correct! You've got it.
+
+## puzzle-not-quite
+✗ Not quite.
+
+## puzzle-solved-mark
+✓ Solved
+
+## puzzle-missed-mark
+✗ Try again
+
 ## puzzle-again
 Take it back with Undo to try again.
 
