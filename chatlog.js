@@ -70,8 +70,9 @@
     if (by) d.append(Object.assign(document.createElement('div'), { className: 'by', textContent: T('by-' + by) }));
     d.dataset.head = HEADS.some(h => String(text).startsWith(h)) ? '1' : '';
     if (isIntro(text)) d.dataset.intro = '1'; /* chatmoves.js: the game's Welcome row has it already */
-    if (isIntro(text) && G.fillWelcome) { /* the welcome, headed "Welcome", with its choices as buttons */
-      d.append(Object.assign(document.createElement('strong'), { textContent: T('welcome-head') }), document.createTextNode('\n'));
+    if (isIntro(text) && G.fillWelcome) { /* the welcome, with its choices as buttons. Its first line says how to enlarge the chat (Boon,
+      18 Dec 2026): the move row above already says "Welcome", and a new player on a phone needs this first. */
+      d.append(Object.assign(document.createElement('em'), { textContent: T('welcome-size') }), document.createTextNode('\n\n'));
       G.fillWelcome(d, fill);
     } else fill(d, text);
     d.addEventListener('click', e => { if (!e.target.closest('button')) { d.classList.toggle('clip'); tidy(d); } });
