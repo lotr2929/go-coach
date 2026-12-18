@@ -74,7 +74,7 @@
   "chat.shrink": "Shrink the chat",
   "chat.enlarge": "Enlarge the chat",
   "chat.history-hint": "Pull down to see earlier sessions",
-  "chat.welcome-size": "Tap {icon} at the top right to enlarge the chat (or swipe up on it). Tap it again to go back to the board.",
+  "chat.welcome-size": "Tap {icon} on the right to enlarge the chat (or swipe up on it). Tap it again to go back to the board.",
   "chat.unanswered-yes": "Yes, send it",
   "chat.unanswered-no": "No, thanks",
   "chat.unanswered-sent": "Sent. Thank you: it will help improve Go Coach. If there is a reply, it will appear in the envelope at the top.",
