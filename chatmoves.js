@@ -202,7 +202,7 @@
         });
         row.append(head, body);
         now.append(row);
-        if (full && r === 0) { /* then the column heads: who plays Black and White */
+        if (full && r === 0 && cells.length) { /* then the column heads: who plays Black and White, once a move is on the board (Boon, 18 Dec 2026) */
           const h = document.createElement('div');
           h.className = 'mhead mcols';
           for (const c of [1, 2]) h.append(Object.assign(document.createElement('span'), { className: 'ch', textContent: who(P, c) }));
