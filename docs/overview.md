@@ -351,7 +351,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (`boardlog.js`), trials while they are tried (none on 14 Dec 2026: all were built into Go Coach), and a Refresh button ↻ beside the gear (`refresh.js`; keeps the
   game in progress).
   The board also has `boardkeep.js` (its history between visits), `boarddrive.js` (the log's copy in Boon's Google Drive) and
-  `boardstatus.js` (the "Board memory" line in Settings: device storage, history, log, Drive). It opens its database once
+  `boardstatus.js` (the "Board memory" line in Settings: device storage, history, log, Drive), and `claude-chat.js` (Boon, 21 Dec 2026: the round chat button, shared with his Sketch and MarkPad artifacts: a full-screen chat with Claude where files and pictures can be attached and a screenshot of the board goes with each message; kept in the board's database `claude/talk`, sent with comments.sendToClaude; Claude answers by adding to `claude/talk`). It opens its database once
   (window.lgbDb), with a 10-second limit on each call, since on the phone a call can go unanswered. Anything tried on the
   artifact goes into `tools/lgb` on `main` in the same session, or the next build drops it.
 
@@ -434,6 +434,7 @@ Each needs Boon's decision: try it, merge it, or drop it.
 | #67 | Coach mode: quiet switch, friendlier first message, "No suggestions" | Contained in #69 and #63 |
 | #66 | Learn by playing Level 1 in the app; Teach me starts it | Waiting |
 | #65 | Learn by playing: Lesson 5 "Where to play" | Waiting |
+| (new) | Board: full-screen chat with Claude (`tools/lgb/claude-chat.js`) | On the board; waiting for Boon |
 | #63 | Live Go Board v20 (move reactions, A to E in Play mode, Computer rank setting) | Its last change (Show suggestions replaces Coach me) was not wanted |
 | #62 | Coach forgives spelling slips; "Did you mean" buttons | Waiting |
 | #61 | Trial: a small KataGo model above the engine (plan and script only) | Trial, nothing in the app |
