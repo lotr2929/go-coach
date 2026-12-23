@@ -191,7 +191,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   A row where the game branches has + instead of ▸; open it for the moves tried there and tap one to follow it. Every game
   shows a Welcome row first, then the Black | White header, then the moves (Boon, 17 Dec 2026). A new game opens with the
   welcome showing (it says how the app works, welcome.md); a saved game opened keeps it folded in its row. Help (or anything that shows the welcome again) opens that row and
-  scrolls to it instead of saying the welcome again: one Welcome, always at the top (G.chatOpenWelcome). Lessons and famous games
+  scrolls to it instead of saying the welcome again: one Welcome, always at the top (G.chatOpenWelcome),
+  titled by its row only: the message's own heading shows in the history alone (Boon, 23 Dec 2026; **Live**). Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Live** (17 Dec 2026, PR #108).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and

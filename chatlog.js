@@ -71,7 +71,10 @@
     d.dataset.head = HEADS.some(h => String(text).startsWith(h)) ? '1' : '';
     if (isIntro(text)) d.dataset.intro = '1'; /* chatmoves.js: the game's Welcome row has it already */
     if (isIntro(text) && G.fillWelcome) { /* the welcome, headed "Welcome", with its choices as buttons */
-      d.append(Object.assign(document.createElement('strong'), { textContent: T('welcome-head') }), document.createTextNode('\n'));
+      /* In a game's Welcome row the row is already headed "Welcome", so this heading is hidden there (panels.css; Boon, 23 Dec 2026). */
+      const head = Object.assign(document.createElement('span'), { className: 'wh' });
+      head.append(Object.assign(document.createElement('strong'), { textContent: T('welcome-head') }), document.createTextNode('\n'));
+      d.append(head);
       G.fillWelcome(d, fill);
     } else fill(d, text);
     d.addEventListener('click', e => { if (!e.target.closest('button')) { d.classList.toggle('clip'); tidy(d); } });
