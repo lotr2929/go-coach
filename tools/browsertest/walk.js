@@ -63,6 +63,8 @@ function check(name, ok, detail) {
 
   /* Your own game, in Play mode and in Coach mode */
   await step('the app opens in Play mode', PLAY);
+  const welcomes = () => page.evaluate(() => document.querySelector('.chatLog').innerText.split('\n').filter(x => x.trim() === 'Welcome').length);
+  check('the welcome is headed "Welcome" once', await welcomes() === 1, `found ${await welcomes()}`);
   await tap(0.5, 0.5); await step('a move in Play mode', PLAY);
   await page.click('#btnMode'); await wait(800); await step('Coach mode shows the coach\'s buttons', COACH);
   await tap(0.3, 0.3); await step('a move in Coach mode', COACH);
