@@ -36,7 +36,7 @@ You can type your commands into the "Ask your coach" box below and I will respon
 Type "Tour" for a tour of this app and how to use it. Type "Commands" for a list of commands that help you use the app fully. "Welcome" opens this message.
 
 ## membership
-Membership: Free, or Annual at $12 a year. Tap to see what each one includes.
+Membership: Free, or Annual at US$12 a year. Tap to see what each one includes.
 
 ## membership-word
 Membership

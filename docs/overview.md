@@ -203,7 +203,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   uncertain, they can ask Coach"), each with one line on how to switch to it, the ranking, asking the coach, "Tour", "Commands" and "Welcome", and a link to
   the **Membership** page (pages/membership.md; "membership" typed opens it too). Why Play Go?, the
   history and Teach me are not in it; they still work when typed. faq.js answers how to open each mode, and typing 1, 2 or 3
-  gives that answer. **Waiting** (PR #123).
+  gives that answer. **Live** (24 Dec 2026, PR #123).
 - **The tour** ("How to use the app"): `tour.js`, words in tour.md. "tour" opens a menu in the middle of the screen
   (Boon, 24 Dec 2026: the earlier tour was too complicated; the menu is a pop-up, not in the chat): Overview, Puzzles, Play,
   Coach. The **Overview** has four stops: the title bar (name and ranking, messages, update, settings), then Puzzles, Play and
@@ -301,8 +301,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - Always called "Go Coach grade", Go Coach's own scale, never an official rank (Australian consumer law).
 - **Planned**: publishing the method. (The earlier plan, free up to 10 kyu with a subscription above, is replaced by the plan
   below.)
-- **Two memberships (Boon, 24 Dec 2026): Free (sign-in and ranking) and Annual, $12 a year.** The Membership page lists what
-  Annual is planned to add, chosen from the Premium list below, and says none of it is on sale yet. **Waiting** (PR #123).
+- **Two memberships (Boon, 24 Dec 2026): Free (sign-in and ranking) and Annual, US$12 a year.** The Membership page lists what
+  Annual is planned to add, chosen from the Premium list below, and says none of it is on sale yet. **Live** (24 Dec 2026, PR #123).
 - **Free and Premium (Boon, 15 Dec 2026; not built, nothing switched on during the beta)**: Go Coach is free; a Premium
   subscription adds more. Keep the free app good enough to teach: the Basic Course, play against the computer, Hint and
   puzzles up to the middle grades stay free. **Premium**, Boon's list: tracking on all devices; lessons beyond the Basic

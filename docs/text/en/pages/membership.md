@@ -11,7 +11,7 @@ Sign in with a name and you have:
 - **The three modes:** Play, Coach and Puzzles.
 - **The Basic Course.** Type "Teach me" to start it.
 
-## Annual: $12 a year
+## Annual: US$12 a year
 
 Everything in Free. We also plan to add these for Annual members:
 
