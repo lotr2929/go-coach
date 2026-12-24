@@ -90,13 +90,40 @@ function check(name, ok, detail) {
   await send('set up the board'); await step('Set up is refused in a famous game', { mode: 'kifu' });
   await send('exit', 1000); await step('leaving the famous game', { mode: null, controls: true });
 
-  /* The tour: the Coach tour switches to Coach mode and back */
+  /* The tour: the menu, the Overview turning each mode on, Details and back to the same stop, and the player's own mode after it */
   await page.click('#btnMode'); await wait(500); await step('back to Play mode', PLAY);
+  const press = async name => { await page.click(`.tourTip [data-tour="${name}"]`); await wait(700); };
+  const at = () => page.evaluate(() => (document.querySelector('.tourTip .tourCount') || {}).textContent);
+  const menu = () => page.locator('.tourChoices button').count();
+  const tourAt = async (name, want) => { const now = await at(); check(name, now === want, `it is at "${now}"`); };
+  const helped = await page.evaluate(() => window.GC.Play.helped), chat = () => page.evaluate(() => document.querySelector('.chatLog').children.length);
   await send('tour', 500);
-  check('"tour" offers the whole tour or one part', await page.locator('.tourChoices button').count() === 4);
-  await page.keyboard.press('Escape'); await wait(300);
-  await send('coach tour', 500); await step('the Coach tour switches to Coach mode', { word: 'Coach mode' });
-  await page.keyboard.press('Escape'); await wait(300); await step('closing the Coach tour returns to Play mode', PLAY);
+  const said = await chat();
+  check('"tour" opens the menu of four', await menu() === 4);
+  await press('part.overview'); await tourAt('the Overview starts at the title bar', 'Overview 1/4');
+  await wait(7500); await tourAt('the tour does not move on by itself', 'Overview 1/4');
+  await press('next'); await step('the Overview turns Puzzles on', { mode: 'lesson', controls: false });
+  await press('details'); await tourAt('Details opens the Puzzles tour', 'Puzzles 1/7');
+  check('a mode\'s own tour has no Exit', await page.locator('.tourTip [data-tour="exit"]').count() === 0);
+  while (await page.locator('.tourTip [data-tour="next"]').count()) await press('next');
+  await tourAt('the Puzzles tour reaches its end', 'Puzzles 7/7');
+  await press('return'); await tourAt('Return goes back to the same stop', 'Overview 2/4');
+  await press('next'); await step('the Overview turns Play mode on', PLAY);
+  await press('next'); await step('the Overview turns Coach mode on', { mode: null, word: 'Coach mode', hint: true });
+  await press('back'); await press('back'); await step('Back turns Puzzles on again', { mode: 'lesson' });
+  await press('next'); await press('next');
+  await press('finish'); check('the Overview ends at the menu', await menu() === 4); await step('the player\'s own mode is back at the menu', PLAY);
+  await press('part.coach'); await step('Coach from the menu turns Coach mode on', { word: 'Coach mode' });
+  await press('return'); check('Return goes back to the menu', await menu() === 4);
+  check('the tour says nothing in the chat on its way', await chat() === said, `${await chat() - said} more`);
+  await press('exit'); await step('Exit returns to Play mode', PLAY);
+  check('the tour leaves the game\'s record alone', await page.evaluate(() => window.GC.Play.helped) === helped);
+  await page.click('header h1'); await wait(1500);
+  const puzzle = await page.textContent('#whoTurn');
+  await send('play tour', 700); await step('the Play tour from a puzzle shows the game', PLAY);
+  await press('return'); await press('exit'); await wait(500); await step('and the puzzle comes back', { mode: 'lesson' });
+  check('it is the same puzzle', await page.textContent('#whoTurn') === puzzle);
+  await page.click('#btnLBack'); await wait(500); await step('back to the game', PLAY);
 
   /* The engine's analysis (engineanalysis.js) runs in the page */
   const eng = await page.evaluate(async () => {

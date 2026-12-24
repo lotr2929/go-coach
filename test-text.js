@@ -47,8 +47,9 @@ module.exports = async function (t) {
     /* names the code builds from parts */
     for (const k of C.WELCOME_KEYS) if (!TX.has('welcome.' + k)) missing.push('welcome.' + k);
     for (const id of C.LESSON_IDS) if (id !== 'firstmove' && !TX.has('lesson-help.' + id)) missing.push('lesson-help.' + id);
-    for (const m of fs.readFileSync(path.join(__dirname, 'tour.js'), 'utf8').matchAll(/\{ key: '([a-z]+)'/g))
+    for (const m of fs.readFileSync(path.join(__dirname, 'tour.js'), 'utf8').matchAll(/, key: '([a-z-]+)'/g))
       for (const part of ['title', 'text']) if (!TX.has(`tour.${m[1]}.${part}`)) missing.push(`tour.${m[1]}.${part}`);
+    for (const k of ['part.overview', 'part.puzzles', 'part.play', 'part.coach', 'back', 'next', 'finish', 'details', 'return', 'exit']) if (!TX.has('tour.' + k)) missing.push('tour.' + k); /* the tour's buttons */
     for (const L of require('./lessons.js').list) {
       for (const part of ['title', 'text'].concat(L.type === 'quiz' ? ['options', 'wrong', 'explain'] : [])) if (!TX.has(`lessons.${L.id}.${part}`)) missing.push(`lessons.${L.id}.${part}`);
       if (L.type === 'quiz' && !(L.options.length > L.answer)) missing.push(`lessons.${L.id}.options (the right answer is option ${L.answer + 1})`);

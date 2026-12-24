@@ -47,17 +47,17 @@
     return P.ask && G.scoringPuzzle ? G.scoringPuzzle(L, P) : L; /* a Scoring puzzle: pass, resign or play on, or count (scoringpuzzle.js) */
   }
 
-  async function openFile(entry) {
+  async function openFile(entry, quiet) { /* quiet: nothing said (gcmode.js preview) */
     let P = null;
     try {
       const res = await fetch(entry.file, { cache: 'no-cache' });
       if (res.ok) P = PR.fromSGF(await res.text(), entry.id);
     } catch (e) { /* offline and not kept yet */ }
-    if (!P) { G.say(T('files-failed')); return; }
+    if (!P) { if (!quiet) G.say(T('files-failed')); return; }
     const L = asLesson(P, entry);
     let i = LS.list.findIndex(x => x.id === L.id);
     if (i < 0) { LS.list.push(L); i = LS.list.length - 1; } else LS.list[i] = L;
-    G.openLesson(i);
+    G.openLesson(i, quiet);
   }
   /* "Next lesson" after a lesson file: the next one in the list (easiest first). */
   async function openNext(id) {

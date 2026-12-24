@@ -199,11 +199,14 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
   5 How to use the app. "Help" brings it back. It starts with a sentence saying Go Coach is in beta. **Live.**
-- **The tour** ("How to use the app"): `tour.js`, a moving highlight over each part of the screen. **Live.** In three parts
-  (Boon, 16 Dec 2026): the app, playing a game (the mode button says how to switch and what changes) and the coach's buttons
-  (Hint, Analyse, score bar, Territory, Shapes; the tour switches to Coach mode quietly for this part and back at the end).
-  "tour" or 5 offers the whole tour or one part; "app tour", "play tour", "coach tour" go straight to a part. The Coach's first
-  line in Coach mode points to "coach tour". **Live** (17 Dec 2026, PR #108).
+- **The tour** ("How to use the app"): `tour.js`, words in tour.md. "tour" or 5 opens a menu in the middle of the screen
+  (Boon, 24 Dec 2026: the earlier tour was too complicated; the menu is a pop-up, not in the chat): Overview, Puzzles, Play,
+  Coach. The **Overview** has four stops: the title bar (name and ranking, messages, update, settings), then Puzzles, Play and
+  Coach, each mode turned on as it is introduced, with a **Details** button for its own tour. A mode's tour has **Return**: to the
+  Overview stop it was opened from, otherwise to the menu. Only the menu and the Overview have **Exit**. Nothing moves on by
+  itself. The player's own mode or puzzle comes back at the menu and at the end; the puzzle shown is not counted or kept
+  (gcmode.js `preview`). It runs from your own game or from Puzzles; elsewhere it says to go back to the game first. "overview
+  tour", "puzzles tour", "play tour" and "coach tour" go straight to one. Back and Next are triangles. **Live** (24 Dec 2026, PR #122).
 
 ## Learning
 

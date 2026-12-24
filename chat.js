@@ -137,6 +137,7 @@
     if (G.unansweredAsk && G.unansweredAsk(q)) return; /* yes or no to "send it to the developer?" (unanswered.js) */
     const info = G.lessonInfo();
     const mode = G.boardMode(), teaching = mode === 'teaching', exploring = mode === 'exploring', kifu = mode === 'kifu', setup = mode === 'setup';
+    if (mode && /\btour\b/i.test(q) && window.GoWelcome.match(q) === 'tour') return G.startTour(q); /* from a puzzle too; elsewhere the tour says to go back to the game first */
     if (teaching && G.teaching.ask(q)) return;
     if (exploring && G.stopShowMe) G.stopShowMe(); /* typing while "show me" plays stops it */
     if (exploring && G.exploring.ask(q)) return;
