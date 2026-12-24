@@ -207,6 +207,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   itself. The player's own mode or puzzle comes back at the menu and at the end; the puzzle shown is not counted or kept
   (gcmode.js `preview`). It runs from your own game or from Puzzles; elsewhere it says to go back to the game first. "overview
   tour", "puzzles tour", "play tour" and "coach tour" go straight to one. Back and Next are triangles. **Live** (24 Dec 2026, PR #122).
+  The mode button is bold in Play mode as in Coach mode, and the Play and Coach stops say to tap it to change (Boon, 24 Dec 2026).
 
 ## Learning
 
