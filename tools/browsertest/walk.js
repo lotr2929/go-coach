@@ -65,6 +65,10 @@ function check(name, ok, detail) {
   await step('the app opens in Play mode', PLAY);
   const welcomes = () => page.evaluate(() => document.querySelector('.chatLog').innerText.split('\n').filter(x => x.trim() === 'Welcome').length);
   check('the welcome is headed "Welcome" once', await welcomes() === 1, `found ${await welcomes()}`);
+  /* Its first line opens the chat full screen, from the top of the Welcome, and then goes back to the board. */
+  const top = () => page.evaluate(() => { const r = document.querySelector('.mrow.open').getBoundingClientRect().top - document.querySelector('.chatLog').getBoundingClientRect().top; return document.body.classList.contains('chatBig') + ' ' + (r > -2 && (r < 60 || document.querySelector('.chatLog').scrollHeight - document.querySelector('.chatLog').scrollTop - document.querySelector('.chatLog').clientHeight < 2)); });
+  await page.click('.mrow .sizeLine.expand'); await wait(400); check('the welcome opens full screen from its start', await top() === 'true true', await top());
+  await page.click('.mrow .sizeLine.shrink'); await wait(400); check('and goes back to the board', await top() === 'false true', await top());
   await tap(0.5, 0.5); await step('a move in Play mode', PLAY);
   await page.click('#btnMode'); await wait(800); await step('Coach mode shows the coach\'s buttons', COACH);
   await tap(0.3, 0.3); await step('a move in Coach mode', COACH);

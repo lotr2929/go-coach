@@ -14,6 +14,11 @@
 .chatLog .mrow:not(.open) > .mbody { display: none; }
 .chatLog .mrow > .mbody > .old { display: none; }
 .chatLog .mrow > .mbody .wh { display: none; } /* the row's own title already says "Welcome" (Boon, 23 Dec 2026) */
+/* the welcome's first line: what the full-screen arrows do (welcomeui.js; Boon, 24 Dec 2026). Only the line that fits shows */
+.chatLog .sizeLine { display: none; }
+.chatLog .mrow .sizeLine.expand, body.chatBig .chatLog .mrow .sizeLine.shrink { display: block; margin: 0 0 .9em; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; font-weight: 600; color: var(--accent); text-align: left; white-space: normal; cursor: pointer; }
+body.chatBig .chatLog .mrow .sizeLine.expand { display: none; }
+.chatLog .sizeLine .ic svg { width: 1.05em; height: 1.05em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .chatLog .mnote { color: var(--mute); font-style: italic; padding: 4px 0; }
 .chatLog .branches { display: grid; gap: 2px; margin: 4px 0 8px 12px; }
 .chatLog .branches .bt { color: var(--mute); font-size: .9rem; }

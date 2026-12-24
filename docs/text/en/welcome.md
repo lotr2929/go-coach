@@ -5,6 +5,12 @@ The coach's first message in the chat, shown again whenever someone types Help.
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 In the app, a single line break starts a new line and a blank line starts a new paragraph.
 
+## expand
+Tap ⤢ to read this full screen.
+
+## shrink
+Tap ⤡ to go back to the board.
+
 ## beta
 Go Coach is in beta: it is free to use while we find out what players like and what needs fixing.
 

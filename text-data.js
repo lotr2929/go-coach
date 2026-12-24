@@ -1674,6 +1674,8 @@
   "tour.close": "End the tour",
   "tour.end-mouse": "That was the tour. Rest the mouse on any button to see its explanation again. Type \"tour\" to see it again, or \"app tour\", \"play tour\" or \"coach tour\" for one part.",
   "tour.end-touch": "That was the tour. Press and hold any button to see its explanation again. Type \"tour\" to see it again, or \"app tour\", \"play tour\" or \"coach tour\" for one part.",
+  "welcome.expand": "Tap ⤢ to read this full screen.",
+  "welcome.shrink": "Tap ⤡ to go back to the board.",
   "welcome.beta": "Go Coach is in beta: it is free to use while we find out what players like and what needs fixing.",
   "welcome.beta-word": "beta",
   "welcome.top": "Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go and with KataGo, a strong Go program that runs on your device. Choose one, or ask in your own words:",
