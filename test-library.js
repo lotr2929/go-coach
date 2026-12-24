@@ -16,7 +16,7 @@ module.exports = async function (t) {
   await t('library: questions about the app find the help (help.md)', () => {
     assert(L.HELP.length >= 20, 'the help has ' + L.HELP.length + ' pages');
     for (const id of L.HELP) assert(/^\*\*.+\*\*$/.test(TX.T('help.' + id).split('\n')[0]), id + ': the first line must be a **bold** title');
-    const cases = { 'What is Coach mode?': 'modes', 'what is play mode': 'modes', 'How do I start a puzzle?': 'puzzles', 'what does the clear button do': 'clear', 'what is the streak': 'puzzles', 'what is the refresh button': 'updates',
+    const cases = { 'What is Coach mode?': 'modes', 'what is play mode': 'modes', 'what does the clear button do': 'clear', 'what is the streak': 'puzzles', 'what is the refresh button': 'updates',
       'what are the letters A to E on the board': 'suggestions', 'how do I save a game': 'save', 'where are my saved games': 'save', 'how do I make the text bigger': 'settings',
       'what is the metal board': 'board', 'how do I sign in': 'account', 'what is the envelope for': 'messages', 'what does the territory tab show': 'territory',
       'what are the coloured boxes on the shapes tab': 'shapes', 'what does the auto button do': 'kifu', 'how do I make the chat full screen': 'chat',

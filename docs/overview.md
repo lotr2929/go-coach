@@ -192,14 +192,18 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   shows a Welcome row first, then the Black | White header, then the moves (Boon, 17 Dec 2026). A new game opens with the
   welcome showing (it says how the app works, welcome.md); a saved game opened keeps it folded in its row. Help (or anything that shows the welcome again) opens that row and
   scrolls to it instead of saying the welcome again: one Welcome, always at the top (G.chatOpenWelcome),
-  titled by its row only: the message's own heading shows in the history alone (Boon, 23 Dec 2026; **Live**). Lessons and famous games
+  titled by its row only: the message's own heading shows in the history alone (Boon, 23 Dec 2026; **Live**). Its first line says what the chat's full-screen arrows do and does it when tapped
+  (welcomeui.js sizeLine, welcome.md expand / shrink; Boon, 24 Dec 2026; **Waiting**, on the artifact). Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Live** (17 Dec 2026, PR #108).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
-- **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
-  5 How to use the app. "Help" brings it back. It starts with a sentence saying Go Coach is in beta. **Live.**
-- **The tour** ("How to use the app"): `tour.js`, words in tour.md. "tour" or 5 opens a menu in the middle of the screen
+- **The welcome**: `welcome.js`, `welcomeui.js`, words in welcome.md. Short and to the point (Boon, 24 Dec 2026): how to read it
+  full screen, the beta, the three modes by name (no buttons: "the user taps on the various buttons to enter the modes. If
+  uncertain, they can ask Coach"), the ranking, asking the coach, and "Tour", "Commands" and "Welcome". Why Play Go?, the
+  history and Teach me are not in it; they still work when typed. faq.js answers how to open each mode, and typing 1, 2 or 3
+  gives that answer. **Waiting** (PR #123).
+- **The tour** ("How to use the app"): `tour.js`, words in tour.md. "tour" opens a menu in the middle of the screen
   (Boon, 24 Dec 2026: the earlier tour was too complicated; the menu is a pop-up, not in the chat): Overview, Puzzles, Play,
   Coach. The **Overview** has four stops: the title bar (name and ranking, messages, update, settings), then Puzzles, Play and
   Coach, each mode turned on as it is introduced, with a **Details** button for its own tour. A mode's tour has **Return**: to the

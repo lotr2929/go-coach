@@ -122,10 +122,21 @@ The bar at the top of the board, in Coach mode, shows who is ahead. "● +4.8" m
 
 It is an estimate from many quick random games played out from the position, so it moves after each stone and can be wrong in a close fight. Before the first stone the bar shows White's komi ("Komi +6.5 ○"): White starts ahead because Black moves first.
 
+## open-puzzles
+Tap the title Go Coach at the top left. A puzzle chosen for your ranking opens on the board. Tap the title again, or "Back to game", to return to your game.
+
+## open-coach
+Tap "Play mode", the first button in the row under the board (at the top left on a wide screen). It changes to "Coach mode", and I comment on your moves. Tap it again to go back to Play mode.
+
+## open-play
+Go Coach opens in Play mode: tap the board to play. In Coach mode, tap "Coach mode", the first button in the row, to change back to Play mode. In Puzzles, tap the title Go Coach first.
+
+A game in which you used Coach mode does not count towards your ranking, so tap "New" to start one that does.
+
 ## how-to-use
 Tap a point on the board to play; the computer replies. Type in the chat box below to talk to me: "hint", "what is ko?", or a question about any button or part of the screen.
 
-Type "help" for the welcome, then 5 for a tour of the screen, or "commands" for the list of things you can type. Resting the mouse on a button, or pressing and holding it, shows what it does.
+Type "welcome" for the welcome, "tour" for a tour of the screen, or "commands" for the list of things you can type. Resting the mouse on a button, or pressing and holding it, shows what it does.
 
 ## count-during
 Count roughly: add up the areas each side is sure of, then add komi to White. If you are ahead, play safely and close your borders; if you are behind, look for a fight or an invasion. In Coach mode, the score bar above the board shows Go Coach's estimate as you play.

@@ -76,7 +76,7 @@ button.tri.fwd::before { clip-path: polygon(0 0, 0 100%, 100% 50%); }
 /* Who answered: "Coach (KataGo b10)" above the coach's words (chatlog.js); a folded message shows its words, not this line. */
 .msg.coach .by { color: var(--mute); font-weight: 600; }
 .chatLog .msg.clip .by { display: none; }
-.chatLog .msg.clip .welcomeChoices, .chatLog .msg.menu.clip > :not(.menuTitle) { display: none; }
+.chatLog .msg.menu.clip > :not(.menuTitle) { display: none; }
 .msg.menu .menuTitle { margin: 0 2px 4px; }
 .chatLog .msg.menu.clip .menuTitle { font-weight: normal; margin: 0; }
 /* Every earlier line of the chat (a folded coach's message, or what you typed) starts with a dash. The dash hangs in the margin,

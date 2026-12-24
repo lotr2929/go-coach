@@ -22,7 +22,7 @@ module.exports = async function (t) {
     assert.strictEqual(problems.length, 3, problems.join(' | '));
   });
   await t('T fills in {names} and marks a missing name', () => {
-    assert.strictEqual(TX.T('welcome.whatisgo'), 'Why Play Go?');
+    assert.strictEqual(TX.T('welcome.beta-word'), 'beta');
     const warn = console.warn; console.warn = () => {}; /* the app warns about a missing name; not needed here */
     try { assert.strictEqual(TX.T('no.such-name'), '[no.such-name]'); } finally { console.warn = warn; }
     assert.strictEqual(TX.page('history'), 'docs/text/en/pages/history.md');
@@ -45,7 +45,6 @@ module.exports = async function (t) {
     }
     for (const id of require('./coach.js').TERM_IDS) if (!TX.has('terms.' + id)) missing.push('terms.' + id);
     /* names the code builds from parts */
-    for (const k of C.WELCOME_KEYS) if (!TX.has('welcome.' + k)) missing.push('welcome.' + k);
     for (const id of C.LESSON_IDS) if (id !== 'firstmove' && !TX.has('lesson-help.' + id)) missing.push('lesson-help.' + id);
     for (const m of fs.readFileSync(path.join(__dirname, 'tour.js'), 'utf8').matchAll(/, key: '([a-z-]+)'/g))
       for (const part of ['title', 'text']) if (!TX.has(`tour.${m[1]}.${part}`)) missing.push(`tour.${m[1]}.${part}`);
@@ -88,10 +87,14 @@ module.exports = async function (t) {
       assert.notStrictEqual(r(q).text, TX.T('coach.fallback'), 'commands.md suggests "' + q + '" but the coach does not understand it');
     }
   });
-  await t('the welcome: numbers, words and help pick the right request', () => {
+  await t('the welcome: mode numbers, words and help pick the right request', () => {
     const W = require('./welcome.js');
-    assert.deepStrictEqual(W.OPTIONS.map(o => o.key), C.WELCOME_KEYS);
-    assert.deepStrictEqual(['1', '2', '3', '4', '5'].map(W.match), ['whatisgo', 'history', 'teach', 'coach', 'tour']);
+    /* The modes are numbered in the welcome in the order of W.MODES; typing the number says how to open one. */
+    assert.deepStrictEqual(['1', '2', '3', '4'].map(W.match), ['open-play', 'open-coach', 'open-puzzles', null]);
+    assert(/1\. \*\*Play\*\*\n2\. \*\*Coach\*\*\n3\. \*\*Puzzles\*\*/.test(C.INTRO_TOP));
+    for (const id of W.MODES) assert(TX.has('faq.' + id), id);
+    assert.strictEqual(W.match('Teach me'), 'teach');
+    assert.strictEqual(W.match('Welcome'), 'help');
     assert.strictEqual(W.match('What is Go?'), 'whatisgo');
     assert.strictEqual(W.match('Why play Go?'), 'whatisgo');
     assert.strictEqual(W.match('How do I use the app?'), 'tour');
@@ -99,9 +102,9 @@ module.exports = async function (t) {
     assert.strictEqual(W.match('coach me'), 'coach');
     assert.strictEqual(W.match('what is ko?'), null);
     assert.strictEqual(W.match('D4'), null);
-    assert.strictEqual(W.OPTIONS[0].label, '1  Why Play Go?');
-    /* The saved welcome must stay word for word as before, or chats saved on phones would lose their buttons. */
-    assert.strictEqual(C.INTRO, C.INTRO_BETA + '\n\n' + C.INTRO_TOP + '\n\n1. Why Play Go?\n2. A Short History of Go.\n3. Teach me.\n4. Coach me.\n5. How to use the app.\n\n' + C.INTRO_END + '\n\n' + C.INTRO_PUZZLES);
+    /* chatlog.js freshen() knows an older saved welcome by these opening words. */
+    assert.strictEqual(C.INTRO, [C.INTRO_BETA, C.INTRO_TOP, C.INTRO_END].join('\n\n'));
+    assert(/(^|\n)Hello, I am your Go coach\. I am not an AI model[.:] /.test(C.INTRO));
     assert(/^Hello, I am your Go coach\./.test(C.INTRO_TOP));
   });
   await t('whatisgo.md reads as a page with no mistakes', () => {

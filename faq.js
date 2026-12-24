@@ -16,6 +16,9 @@
 
   const ENTRIES = [
     /* How Go Coach works */
+    ['open-puzzles', ['how|where & puzzle|tsumego & open|start|get to|get into|go to|enter|play|find|turn|switch|change|use|leave|exit|stop|close|work']],
+    ['open-coach', ['how|where & coach mode|coaching mode & open|start|get|go|enter|find|turn|switch|change|use|leave|exit|stop|close']],
+    ['open-play', ['how|where & play mode & open|start|get|go|enter|find|turn|switch|change|use|leave|exit|stop|close']],
     ['how-to-use', ['how & use|start using|get started & app|go coach|this app', 'how does & app|this app & work', 'what can i|what can you & ask|type|say', 'what can you do']],
     ['score-bar', ['score bar|bar at the top|bar above|the bar|win bar', 'score|lead|ahead|white|black & \\d \\d\\b', 'empty board|no stones|first stone & white|komi|score|ahead|\\d']],
     ['monte-carlo', ['monte carlo|montecarlo|mcts|tree search|playouts|play outs', 'random|quick & games|play outs',
@@ -24,7 +27,7 @@
       'artificial intelligence|neural network|chatgpt']],
     ['computer-strength', ['how & strong|good & computer|opponent|bot', 'computer & rank|level|strength|difficulty', 'make & computer & easier|harder|stronger|weaker']],
     ['grade-credible', ['grade|grading|ranking|rank|kyu & credib|accura|reliab|trust|real|official|sure|correct|valid|compare|believ|honest']],
-    ['grade', ['go coach grade|my grade|what grade', 'grade & how|what|work|mean|go up|change']],
+    ['grade', ['go coach grade|my grade|what grade|go coach ranking|my ranking', 'grade|ranking & how|what|work|mean|go up|change|build']],
     ['offline', ['offline|without internet|no internet|without wifi|install|home screen|app store|play store']],
     /* The rules */
     ['first-player', ['who|which colour|which color|which side & first|start|begin|goes', 'why & black & first']],
