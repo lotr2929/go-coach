@@ -109,6 +109,8 @@
     b.onclick = e => { e.stopPropagation(); f(); };
     return b;
   };
+  /* Back and Next are triangles, like Undo and Redo under the board (Boon, 24 Dec 2026); the word is for screen readers. */
+  const arrow = (name, f, way) => { const b = button(name, f, 'tri ' + way); b.ariaLabel = b.title = b.textContent; b.textContent = ''; return b; };
   /* Goes to step i, or in direction d past it when it is hidden at the moment. */
   async function go(i, d = 1) {
     const mine = ++turn, s = steps[i];
@@ -130,8 +132,8 @@
     const count = mk('span', 'tourCount'); count.textContent = T('tour.count', { name: T('tour.part.' + part), n: idx + 1, total: steps.length });
     const onward = more(1);
     bar.append(count);
-    if (more(-1)) bar.append(button('back', () => go(idx - 1, -1)));
-    if (onward) bar.append(button('next', () => go(idx + 1), 'primary'));
+    if (more(-1)) bar.append(arrow('back', () => go(idx - 1, -1), 'back'));
+    if (onward) bar.append(arrow('next', () => go(idx + 1), 'fwd'));
     if (over && !onward) bar.append(button('finish', back, 'primary'));
     bar.append(over ? button('exit', end) : button('return', back, onward ? '' : 'primary'));
     tip.replaceChildren(h, p);

@@ -14,6 +14,7 @@ body:not(.touring) .tourShade, body:not(.touring) .tourRing, body:not(.touring) 
 body.tourLight .tourRing { box-shadow: 0 0 0 9999px rgba(0,0,0,.3); } /* the Overview: the mode turned on can be seen */
 .tourBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .tourBar button { padding: 3px 8px; min-width: 36px; }
+.tourBar button.tri { width: 40px; height: 36px; padding: 0; }
 .tourCount { flex: 1; color: var(--mute); font-size: .85rem; }
 /* "tour": the menu of tours, with no ring and the whole screen darkened */
 body.tourChoosing .tourRing { display: none; }
