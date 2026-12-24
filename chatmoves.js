@@ -3,8 +3,8 @@
    - The panel lists the moves played, one row each ("12. ● D4"). Tap the move to go back to it (your own game).
    - Whatever the coach said is kept inside the row of the move it followed (what you asked between moves 12 and 13 is in
      row 12). A row with something inside has a ▸; tap the row to open or close it. In Play mode the rows are just moves.
-   - Only the answer to your latest instruction shows: something you type, or a move you play. Everything before folds into its
-     row. The welcome shows once, at the start, then folds into the first row ("Start").
+   - Only the row of your latest instruction (something you type, or a move you play) is open. It shows all that was said there,
+     what you typed above each answer, as in any chat (Boon, 24 Dec 2026). The other rows are folded. The welcome shows once, at the start, then folds into the first row ("Start").
    - A move you went back to and played differently from has a +; open it for the moves tried there and tap one to follow it
      (the tree is play.js Play.tree, kept by movetree.js).
    It arranges what chatlog.js draws in the current session (.now); chatlog.js tags each message with where it was said
@@ -91,7 +91,7 @@
     }
     const P = G.Play, p = live(), own = !G.boardMode() && P && P.s;
     if (own && (!segs.length || segs[segs.length - 1].b !== 'game')) segs.push({ b: 'game', items: [] });
-    /* What is open: the answer to the latest instruction, i.e. what came after the last thing you typed and, in your game, after
+    /* What is open: the last thing you typed and the answer to it, i.e. what came after it, and, in your game, after
        your last move (the computer's reply and the coach's notes on it come after your move). */
     let U = -1;
     msgs.forEach((m, j) => { if (m.n.classList.contains('user')) U = j; });
@@ -102,7 +102,7 @@
     const ask = (U >= 0 ? msgs[U].n.textContent : '') + '|' + U + '|' + thr;
     if (ask !== lastAsk) { chosen = new WeakMap(); chosenK.clear(); lastAsk = ask; }
     const isOpen = new Set();
-    if (lastSeg) for (const m of lastSeg.items) if (msgs.indexOf(m) > U && !m.n.classList.contains('user') && (lastSeg.b !== 'game' || m.k >= thr)) isOpen.add(m.n);
+    if (lastSeg) for (const m of lastSeg.items) if (msgs.indexOf(m) >= U && (lastSeg.b !== 'game' || m.k >= thr)) isOpen.add(m.n);
 
     const wasBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
     now.textContent = '';
@@ -174,7 +174,7 @@
           welcomeRow = row;
         }
         if (pick !== undefined) openNow = [];
-        for (const m of items) { m.n.classList.toggle('old', pick === undefined && !isOpen.has(m.n)); body.append(m.n); }
+        for (const m of items) body.append(m.n); /* an open row shows all that was said there, each question above its answer */
         if (kids.length && open) for (const { k, list: ch } of kids) {
           const list = document.createElement('div');
           list.className = 'branches';

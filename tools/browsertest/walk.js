@@ -76,6 +76,7 @@ function check(name, ok, detail) {
   await page.click('#btnMode'); await wait(800); await step('Coach mode shows the coach\'s buttons', COACH);
   await tap(0.3, 0.3); await step('a move in Coach mode', COACH);
   await send('hint', 3000); await step('hint', COACH);
+  check('what you typed shows above the answer', await page.evaluate(() => { const v = [...document.querySelectorAll('.chatLog .now .msg')].filter(m => m.offsetParent !== null && !m.classList.contains('busy')); const q = v.map(m => m.classList.contains('user')).lastIndexOf(true); return q >= 0 && v[q].textContent === 'hint' && !!v[q + 1] && v[q + 1].classList.contains('coach'); }));
   await send('analyse', 3000); await step('analyse', COACH);
   await send('show me', 3000); await step('show me', COACH);
   await send('back to game'); await step('back from show me', COACH);
