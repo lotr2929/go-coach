@@ -13,7 +13,7 @@
     { key: 'history', words: /^(a )?(short )?history( of go)?$/ },
     { key: 'teach', words: /^teach me$/ },
     { key: 'coach', words: /^(coach me|coach mode)$/ },
-    { key: 'tour', words: /^(how (do i|to|can i) use (the |this )?app|((app|play|coach|whole|full) )?tour|show me (around|the app)|how does (the |this )?app work)\b/ }
+    { key: 'tour', words: /^(how (do i|to|can i) use (the |this )?app|((app|overview|puzzles?|play|coach|whole|full) )?tour|show me (around|the app)|how does (the |this )?app work)\b/ }
   ];
   OPTIONS.forEach((o, i) => { o.label = `${i + 1}  ${TX.T('welcome.' + o.key)}`; });
 

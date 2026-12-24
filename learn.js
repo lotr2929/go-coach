@@ -90,7 +90,7 @@
   /* A task as the player should read it: the sentence about tapping twice only while that setting is on (Boon, 13 Dec 2026:
      the lessons must show how the app works). */
   const taskText = L => (L.task || '').replace('{confirm}', G.settings.confirm && L.taskConfirm ? ' ' + L.taskConfirm : '');
-  function openLesson(i) {
+  function openLesson(i, quiet) { /* quiet: nothing said in the chat (the tour shows a puzzle, gcmode.js preview) */
     if (Play.thinking) return say(window.GoText.T('app.busy-thinking'));
     if (G.kifu && G.kifu.on) G.exitKifu(true);
     if (G.setupOn && G.setupOn()) G.leaveSetup();
@@ -118,7 +118,7 @@
       : L.file ? T('heading-file', { title: L.title, grade: G.lessonFiles.gradeText(L.kyu) })
       : pl ? T('step-heading', { title: LS.STEPS[pl.step].title }) + '\n' + T('lesson-heading', { count: pl.pos + 1, title: L.title })
       : T('heading', { count: i + 1, total: LS.CORE, title: L.title });
-    say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
+    if (!quiet) say(head + '\n\n' + L.text.join('\n\n') + '\n\n' + (L.task ? T('task', { task: taskText(L) }) + '\n\n' : '') + T(L.puzzle ? 'puzzle-ask' : 'ask-me'));
     renderLesson();
   }
   function exitLesson(quiet) {

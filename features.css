@@ -8,12 +8,14 @@ body:not(.touring) .tourShade, body:not(.touring) .tourRing, body:not(.touring) 
 .tourTip, .tourHint { position: fixed; z-index: 42; background: var(--surface); color: var(--ink); border: 0; border-radius: 0; padding: 10px 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25); font-size: .95rem; line-height: 1.45; }
 .tourHint { z-index: 50; pointer-events: none; font-size: .88rem; padding: 8px 12px; }
 .tourTitle { display: block; margin-bottom: 2px; }
-.tourText { margin: 0; }
-.tourBar { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.tourText { margin: 0; white-space: pre-line; }
+.tourMore { margin-top: 8px; }
+.tourMore button { padding-left: 0; text-decoration: underline; text-underline-offset: 3px; }
+body.tourLight .tourRing { box-shadow: 0 0 0 9999px rgba(0,0,0,.3); } /* the Overview: the mode turned on can be seen */
+.tourBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .tourBar button { padding: 3px 8px; min-width: 36px; }
 .tourCount { flex: 1; color: var(--mute); font-size: .85rem; }
-.tourPart { color: var(--mute); font-size: .85rem; margin-bottom: 4px; }
-/* "tour": the choice of the whole tour or one part, with no ring and the whole screen darkened */
+/* "tour": the menu of tours, with no ring and the whole screen darkened */
 body.tourChoosing .tourRing { display: none; }
 body.tourChoosing .tourShade { background: rgba(0,0,0,.55); }
 .tourChoices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }

@@ -105,6 +105,16 @@
     G.say(T(n ? 'welcome-streak' : 'welcome', { days: T(n === 1 ? 'day' : 'days', { n }) }));
     return openNew(e);
   }
+  /* For the tour (tour.js): the puzzle Puzzle mode would show, quietly; nothing is said, counted or kept. */
+  async function preview() {
+    const index = await load();
+    if (!index) return;
+    const pos = keep() ? read(KEY.pos, null) : null, id = at >= 0 ? trail[at] : pos && pos.id;
+    const e = index.find(x => x.id === id) || pick(index) || index[0];
+    if (!e) return;
+    await G.lessonFiles.openFile(e, true);
+    if (G.Lesson.on) { M.on = true; paint(); }
+  }
   function stop() {
     M.on = false; paint();
     if (G.Lesson && G.Lesson.on) G.exitLesson();
@@ -191,6 +201,6 @@
   const sel = document.getElementById('setGcLevel');
   if (sel) { sel.value = String(level()); sel.addEventListener('change', () => write(KEY.level, +sel.value)); }
   paint();
-  Object.assign(M, { start, stop, next, prev, list, topics, solved, left, streak });
+  Object.assign(M, { start, preview, stop, next, prev, list, topics, solved, left, streak });
   G.gcMode = M;
 })();

@@ -1,38 +1,104 @@
 # How to use the app
 
-The tour that highlights each part of the screen in turn, in three parts: the app, playing a game, and the coach's buttons.
-"tour" offers the whole tour or one part; "app tour", "play tour" and "coach tour" go straight to a part. The same words appear
-as a tip when the mouse rests on a button, or a finger presses and holds it. Each step has a title (".title") and an
-explanation (".text").
+The tour. "tour" opens a menu: Overview, Puzzles, Play or Coach. The Overview shows the title bar, then each of the three modes,
+with a Details button for that mode's own tour. "overview tour", "puzzles tour", "play tour" and "coach tour" go straight to one.
+The same words appear as a tip when the mouse rests on a button, or a finger presses and holds it. Each step has a title
+(".title") and an explanation (".text").
 
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 
 ## choose.title
-Which tour?
+Tour of Go Coach
 
 ## choose.text
-See the whole tour, or just one part of it. You can also type "app tour", "play tour" or "coach tour".
+Start with the Overview, or choose the part you would like to know more about.
 
-## choose.all
-The whole tour
+## part.overview
+Overview
 
-## part.app
-The app
+## part.puzzles
+Puzzles
 
 ## part.play
-Playing a game
+Play
 
 ## part.coach
-The coach's buttons
+Coach
 
-## part-of
-Part {n} of 3: {name}
+## count
+{name} {n}/{total}
+
+## busy
+The tour uses your own game. Say "back to game" first, then "tour".
+
+## bar.title
+The title bar
+
+## bar.text
+Your name and ranking: tap Sign in to have them kept.
+✉ Messages: write to Go Coach.
+↻ Update: loads the newest version and keeps your game.
+⚙ Settings: how the board, coach and computer behave.
+
+## see-puzzles.title
+Puzzles
+
+## see-puzzles.text
+New puzzles for you every day, chosen to match your ranking. Your first try at each one moves your ranking up or down, and solving at least one a day builds a streak 🔥. Sign in to keep your ranking and streak. Tap the title Go Coach to start, and again to stop.
+
+## see-play.title
+Play
+
+## see-play.text
+A normal game of Go against the computer. The coach stays quiet, and these games count towards your ranking when you are signed in.
+
+## see-coach.title
+Coach
+
+## see-coach.text
+The same game with the coach beside you, commenting on your moves and suggesting better ones. Games played with the coach do not count towards your ranking. The first button switches between Play mode and Coach mode.
 
 ## title.title
-Go Coach
+Puzzles
 
 ## title.text
-Tap the title to play Go Coach: today's lesson, chosen for your grade, and a streak of days. Tap it again to stop. The date under the title is the version you are using. If it looks old, open Settings (⚙) and tap Check for updates.
+Tap the title Go Coach to start the puzzles, and tap it again to go back to your game. The date under the title is the version you are using.
+
+## puzzle-name.title
+The puzzle
+
+## puzzle-name.text
+The name of this puzzle and how hard it is.
+
+## puzzle-board.title
+Solving it
+
+## puzzle-board.text
+Read what the coach asks in the chat, then tap the board to play your answer. The coach tells you whether it is right. Only your first try counts towards your ranking.
+
+## puzzle-arrows.title
+Step through your moves
+
+## puzzle-arrows.text
+Back to the start, one move back, one move forward, and forward to your last move.
+
+## puzzle-buttons.title
+The puzzle buttons
+
+## puzzle-buttons.text
+Hint helps you (the puzzle then does not count towards your ranking). Previous puzzle and Next puzzle move between puzzles. Puzzles list shows those you have solved. Topics lets you choose what to practise.
+
+## puzzle-rank.title
+Your ranking and streak
+
+## puzzle-rank.text
+When you are signed in, your ranking shows here and moves with each puzzle. 🔥 counts the days in a row on which you solved a puzzle.
+
+## puzzle-back.title
+Back to game
+
+## puzzle-back.text
+Leaves the puzzles. Your game is just as you left it.
 
 ## flag.title
 Messages
@@ -104,7 +170,7 @@ Place and remove stones by hand, for example to copy a position from a book, the
 Coach mode
 
 ## coachon.text
-These buttons show only in Coach mode. If you were in Play mode, the tour has switched to Coach mode to show them, and switches back at the end.
+Tap here to switch between Play mode and Coach mode. The next few buttons show only in Coach mode.
 
 ## hint.title
 Hint
@@ -175,20 +241,23 @@ Sends your message. Pressing Enter does the same.
 ## back
 Back
 
-## pause
-Pause
-
-## play
-Play
-
 ## next
 Next
 
-## close
-End the tour
+## finish
+Finish
+
+## details
+Details
+
+## return
+Return
+
+## exit
+Exit
 
 ## end-mouse
-That was the tour. Rest the mouse on any button to see its explanation again. Type "tour" to see it again, or "app tour", "play tour" or "coach tour" for one part.
+That was the tour. Rest the mouse on any button to see its explanation. Type "tour" to see the tour again.
 
 ## end-touch
-That was the tour. Press and hold any button to see its explanation again. Type "tour" to see it again, or "app tour", "play tour" or "coach tour" for one part.
+That was the tour. Press and hold any button to see its explanation. Type "tour" to see the tour again.
