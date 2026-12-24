@@ -51,12 +51,14 @@ Play
 
 ## see-play.text
 A normal game of Go against the computer. The coach stays quiet, and these games count towards your ranking when you are signed in.
+Tap Play mode to change to Coach mode.
 
 ## see-coach.title
 Coach
 
 ## see-coach.text
-The same game with the coach beside you, commenting on your moves and suggesting better ones. Games played with the coach do not count towards your ranking. The first button switches between Play mode and Coach mode.
+The same game with the coach beside you, commenting on your moves and suggesting better ones. Games played with the coach do not count towards your ranking.
+Tap Coach mode to change back to Play mode.
 
 ## title.title
 Puzzles
@@ -212,7 +214,7 @@ Choose the board size (9 × 9 is quick, 13 × 13 is medium, 19 × 19 is the full
 The chat
 
 ## chat.text
-The coach’s messages appear here. Bold headings mark analyses, reviews and explanations.
+The coach’s messages appear here, in the list of moves: Black and White on one row. Tap a row with ▸ to read what the coach said there. Tap a move to go back to it. If you then play a different move, the row gets a +: tap it to choose between the lines you tried.
 
 ## chatsize.title
 Enlarge the chat

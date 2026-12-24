@@ -61,7 +61,7 @@ button { font: inherit; color: var(--ink); background: none; border: 0; border-r
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button.primary { font-weight: 700; }
 /* The mode word (Play mode or Coach mode) is the one underlined button, so the current mode stands out from the rest. */
-#lessonMode { font-weight: 600; }
+#btnMode, #lessonMode { font-weight: 700; } /* the mode is bold in Play mode too (Boon, 24 Dec 2026) */
 #btnMode, #lessonMode { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 button:disabled { opacity: .38; cursor: default; }
 
@@ -193,8 +193,6 @@ dialog::backdrop { background: rgba(20, 24, 23, .45); }
 .msg.menu { display: grid; gap: 0; width: 92%; padding: 0; background: none; }
 .msg.menu .lcard { padding: 1px 8px; }
 /* The welcome's five choices, as buttons inside the welcome message. */
-.welcomeChoices { display: grid; gap: 0; margin: 6px 0; white-space: normal; }
-.welcomeChoices .lcard { padding: 1px 8px; }
 
 .chat { flex: 1 1 auto; min-height: 150px; display: flex; flex-direction: column; background: var(--surface); border: 0; border-radius: 0; overflow: hidden; position: relative; }
 /* The enlarge/shrink button at the top right of the chat; when enlarged the chat covers the screen until tapped again. */

@@ -24,4 +24,4 @@ While you use Go Coach it sends a usage log: what you tap and type in the app, t
 
 ## After the beta
 
-We plan to start subscriptions in the new year. Lessons, games against the computer and a Go Coach grade up to 10 kyu will stay free. A subscription will add a grade stronger than 10 kyu and more. We will tell you before anything changes.
+We plan to start an Annual membership in the new year. Free membership, with sign-in and ranking, will stay. Type "membership" to see what each one includes. We will tell you before anything changes.

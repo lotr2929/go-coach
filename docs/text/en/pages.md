@@ -23,5 +23,11 @@ Go Coach is in beta
 ## beta-opened
 "What beta means" is open in the board window. Press "Back to the board" when you have finished reading.
 
+## membership-title
+Membership
+
+## membership-opened
+"Membership" is open in the board window. Press "Back to the board" when you have finished reading.
+
 ## failed
 This page could not be loaded just now. It needs a connection the first time; after that it is kept for offline use. Please try again.

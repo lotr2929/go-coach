@@ -17,15 +17,13 @@
     ['suicide', ['suicide']], ['ko', ['ko']], ['eyes', ['eye', 'eyes', 'alive']], ['scoring', ['counting', 'scoring', 'score']], ['strategy', ['strategy', 'first ideas']], ['opening', ['where to start', 'first stone']],
     ['connect', ['connect', 'connecting']], ['cut', ['cut', 'cutting']], ['ending', ['ending', 'passing', 'finish']], ['handicap', ['handicap', 'komi']], ['firstmove', ['first move', 'opening']]];
 
-  /* The welcome (docs/text/en/welcome.md): the first message in the chat, shown again by "help". welcome.js knows its five choices,
-     in the same order as WELCOME_KEYS. In the chat, welcomeui.js shows INTRO_TOP, the choices as buttons, then INTRO_END.
-     INTRO is the whole text as saved in the chat, with the choices as a numbered list. */
-  const WELCOME_KEYS = ['whatisgo', 'history', 'teach', 'coach', 'tour'];
+  /* The welcome (docs/text/en/welcome.md): the first message in the chat, shown again by "help" or "welcome". INTRO is the whole
+     text as saved in the chat; welcomeui.js shows its parts. */
   const INTRO_TOP = T('welcome.top');
   const INTRO_END = T('welcome.end');
-  const INTRO_PUZZLES = T('welcome.puzzles'); /* the Puzzle mode section (Go Coach mode, gcmode.js), at the end */
   const INTRO_BETA = T('welcome.beta'); /* first, with the word welcome.beta-word as a link to the beta page (welcomeui.js) */
-  const INTRO = INTRO_BETA + '\n\n' + INTRO_TOP + '\n\n' + WELCOME_KEYS.map((k, i) => { const w = T('welcome.' + k); return `${i + 1}. ${w}${/[.?!]$/.test(w) ? '' : '.'}`; }).join('\n') + '\n\n' + INTRO_END + '\n\n' + INTRO_PUZZLES;
+  const INTRO_MEMBERSHIP = T('welcome.membership'); /* last, with the word welcome.membership-word as a link to that page */
+  const INTRO = [INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP].join('\n\n');
   const HELP = INTRO;
   /* The coach's answers are in docs/text/en/coach.md, Go terms in terms.md, points in point.md, lesson help in lesson-help.md. */
   const FIRST_MOVE_SHORT = T('coach.first-move');
@@ -319,5 +317,5 @@
     return null;
   }
 
-  return { reply, lessonReply, describePoint, weakReport, parseCoord, INTRO, INTRO_BETA, INTRO_TOP, INTRO_PUZZLES, INTRO_END, WELCOME_KEYS, TERM_IDS: TERMS.map(x => x.id), LESSON_IDS, HELP, RULES };
+  return { reply, lessonReply, describePoint, weakReport, parseCoord, INTRO, INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP, TERM_IDS: TERMS.map(x => x.id), LESSON_IDS, HELP, RULES };
 });

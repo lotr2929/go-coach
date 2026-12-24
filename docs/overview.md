@@ -192,14 +192,19 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   shows a Welcome row first, then the Black | White header, then the moves (Boon, 17 Dec 2026). A new game opens with the
   welcome showing (it says how the app works, welcome.md); a saved game opened keeps it folded in its row. Help (or anything that shows the welcome again) opens that row and
   scrolls to it instead of saying the welcome again: one Welcome, always at the top (G.chatOpenWelcome),
-  titled by its row only: the message's own heading shows in the history alone (Boon, 23 Dec 2026; **Live**). Lessons and famous games
+  titled by its row only: the message's own heading shows in the history alone (Boon, 23 Dec 2026; **Live**). Its first line says what the chat's full-screen arrows do and does it when tapped
+  (welcomeui.js sizeLine, welcome.md expand / shrink; Boon, 24 Dec 2026; **Waiting**, on the artifact). Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Live** (17 Dec 2026, PR #108).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
-- **The welcome**: `welcome.js`, `welcomeui.js`. Five choices: 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me,
-  5 How to use the app. "Help" brings it back. It starts with a sentence saying Go Coach is in beta. **Live.**
-- **The tour** ("How to use the app"): `tour.js`, words in tour.md. "tour" or 5 opens a menu in the middle of the screen
+- **The welcome**: `welcome.js`, `welcomeui.js`, words in welcome.md. Short and to the point (Boon, 24 Dec 2026): how to read it
+  full screen, the beta, the three modes by name (no buttons: "the user taps on the various buttons to enter the modes. If
+  uncertain, they can ask Coach"), each with one line on how to switch to it, the ranking, asking the coach, "Tour", "Commands" and "Welcome", and a link to
+  the **Membership** page (pages/membership.md; "membership" typed opens it too). Why Play Go?, the
+  history and Teach me are not in it; they still work when typed. faq.js answers how to open each mode, and typing 1, 2 or 3
+  gives that answer. **Live** (24 Dec 2026, PR #123).
+- **The tour** ("How to use the app"): `tour.js`, words in tour.md. "tour" opens a menu in the middle of the screen
   (Boon, 24 Dec 2026: the earlier tour was too complicated; the menu is a pop-up, not in the chat): Overview, Puzzles, Play,
   Coach. The **Overview** has four stops: the title bar (name and ranking, messages, update, settings), then Puzzles, Play and
   Coach, each mode turned on as it is introduced, with a **Details** button for its own tour. A mode's tour has **Return**: to the
@@ -207,6 +212,7 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   itself. The player's own mode or puzzle comes back at the menu and at the end; the puzzle shown is not counted or kept
   (gcmode.js `preview`). It runs from your own game or from Puzzles; elsewhere it says to go back to the game first. "overview
   tour", "puzzles tour", "play tour" and "coach tour" go straight to one. Back and Next are triangles. **Live** (24 Dec 2026, PR #122).
+  The mode button is bold in Play mode as in Coach mode, and the Play and Coach stops say to tap it to change (Boon, 24 Dec 2026).
 
 ## Learning
 
@@ -295,6 +301,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
 - Always called "Go Coach grade", Go Coach's own scale, never an official rank (Australian consumer law).
 - **Planned**: publishing the method. (The earlier plan, free up to 10 kyu with a subscription above, is replaced by the plan
   below.)
+- **Two memberships (Boon, 24 Dec 2026): Free (sign-in and ranking) and Annual, US$12 a year.** The Membership page lists what
+  Annual is planned to add, chosen from the Premium list below, and says none of it is on sale yet. **Live** (24 Dec 2026, PR #123).
 - **Free and Premium (Boon, 15 Dec 2026; not built, nothing switched on during the beta)**: Go Coach is free; a Premium
   subscription adds more. Keep the free app good enough to teach: the Basic Course, play against the computer, Hint and
   puzzles up to the middle grades stay free. **Premium**, Boon's list: tracking on all devices; lessons beyond the Basic

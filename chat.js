@@ -170,15 +170,16 @@
 
   /* Enlarge / shrink: the chat can cover the screen for easier reading, then go back to its usual place. */
   const sizeBtn = $('#btnChatSize');
-  const ICON_BIG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h10v10M13 21H3V11M21 3l-8 8M3 21l8-8"/></svg>';
-  const ICON_SMALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h10v10M23 11H13V1M13 11l8-8M3 21l8-8"/></svg>';
   function setBig(big) {
     document.body.classList.toggle('chatBig', big);
     if (G.chatCollapse) G.chatCollapse(); /* enlarging or shrinking shows only the current session */
-    sizeBtn.innerHTML = big ? ICON_SMALL : ICON_BIG;
+    sizeBtn.innerHTML = big ? G.CHAT_ICONS.small : G.CHAT_ICONS.big;
     sizeBtn.setAttribute('aria-pressed', String(big));
     sizeBtn.title = sizeBtn.ariaLabel = T(big ? 'shrink' : 'enlarge');
-    box.scrollTop = box.scrollHeight;
+    /* The Welcome, while it is all that is open, is read from its start (Boon, 24 Dec 2026); otherwise the newest is in view. */
+    const open = box.querySelectorAll('.mrow.open');
+    if (open.length === 1 && open[0].querySelector('.msg[data-intro]')) box.scrollTop += open[0].getBoundingClientRect().top - box.getBoundingClientRect().top - 4;
+    else box.scrollTop = box.scrollHeight;
     fitKeyboard();
   }
   /* The phone's keyboard: while the chat is enlarged, it ends where the keyboard starts, so the Ask row stays in sight above it

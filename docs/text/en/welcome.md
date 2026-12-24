@@ -5,6 +5,12 @@ The coach's first message in the chat, shown again whenever someone types Help.
 How to edit: change the words under a "## name" heading, but leave the heading itself as it is.
 In the app, a single line break starts a new line and a blank line starts a new paragraph.
 
+## expand
+Tap ⤢ to read this full screen.
+
+## shrink
+Tap ⤡ to go back to the board.
+
 ## beta
 Go Coach is in beta: it is free to use while we find out what players like and what needs fixing.
 
@@ -12,31 +18,28 @@ Go Coach is in beta: it is free to use while we find out what players like and w
 beta
 
 ## top
-Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go and with KataGo, a strong Go program that runs on your device. Choose one, or ask in your own words:
+Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go and with KataGo, a strong Go program that runs on your device. Go Coach runs in 3 modes:
 
-## puzzles
-**Puzzles (+ Tsumego):** tap the title Go Coach for puzzles at your level, or tap Topics to choose what to practise. Each one solved at the first try moves your grade (when signed in). Tap the title again to leave.
+1. **Play**: the default mode. Tap "Coach mode" to switch to Play mode.
+2. **Coach**: tap "Play mode" to switch to Coach mode, and again to switch back to Play mode.
+3. **Puzzles**: tap the title, Go Coach, to switch to Puzzles, and again to switch back.
+
+If you are not sure, ask me, for example "How do I open the Puzzles mode?"
 
 ## end
-**How it works**
-**Play:** tap the board to play; the computer answers. **Coach mode** adds my comments on every move; **Hint** suggests moves; **Analyse** explains the position.
-**This panel** lists the moves, Black and White on one row. A row with ▸ holds what I said there: tap it to read it. Tap a move to go back to it. Play a different move from there and the row gets a +: tap it to choose between the lines you tried.
-Short requests work best. Type Help to see this again, or Tour for a guided tour.
+**Your ranking**
+Go Coach ranks you against KataGo. While this is an objective ranking, it cannot match or replace established ranks. It is offered as a guide. Sign in to build your ranking, in the Play and Puzzles modes. A game in which you use Coach mode does not count: start a new game in Play mode, or solve puzzles, to continue building your ranking.
 
-## whatisgo
-Why Play Go?
+**Asking me**
+You can type your commands into the "Ask your coach" box below and I will respond as best I can. Not being AI, I am not as "intelligent" as a typical AI chat.
 
-## history
-A Short History of Go
+Type "Tour" for a tour of this app and how to use it. Type "Commands" for a list of commands that help you use the app fully. "Welcome" opens this message.
 
-## teach
-Teach me
+## membership
+Membership: Free, or Annual at US$12 a year. Tap to see what each one includes.
 
-## coach
-Coach me
-
-## tour
-How to use the app
+## membership-word
+Membership
 
 ## coach-busy
 Coach mode is for your own game. Say "back to game" first, then "coach me".

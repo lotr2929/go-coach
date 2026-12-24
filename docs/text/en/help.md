@@ -12,7 +12,7 @@ node make-text.js. Describe only what the app does today.
 **How to use Go Coach**
 Go Coach is the board, the buttons under it and the chat with the coach. Tap a point to play a stone; the computer replies. Type anything in the chat box at the bottom, such as "hint", "what is ko?" or a question about a button, and press Send.
 
-To see the welcome again, type "help". Its choices are 1 Why Play Go?, 2 A Short History of Go, 3 Teach me, 4 Coach me and 5 How to use the app. Type 5 for the tour, which highlights each part of the screen in turn and explains it. It opens a menu: Overview, Puzzles, Play or Coach.
+To see the welcome again, type "welcome" or "help". Type "tour" for the tour, which highlights each part of the screen in turn and explains it. It opens a menu: Overview, Puzzles, Play or Coach.
 
 To see everything you can type, type "commands". Resting the mouse on a button, or pressing and holding it with a finger, shows what it does.
 
@@ -118,7 +118,7 @@ Type "famous games" to choose one of 100 famous games and play through it. The b
 
 ## reading
 **Reading pages**
-Type "why play go" or "history of go" for the reading pages, Why Play Go? and A Short History of Go. They are also choices 1 and 2 of the welcome.
+Type "why play go" or "history of go" for the reading pages, Why Play Go? and A Short History of Go.
 
 ## review
 **Review and explore**
