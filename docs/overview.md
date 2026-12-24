@@ -140,6 +140,9 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   yes sends it as an envelope message with the position and chat (`messages.js` G.sendToDeveloper). **Live** (14 Dec 2026).
 - **On the artifact**, only a message starting "Ask Claude" goes to Claude (tools/lgb/lgb.js, Boon, 14 Dec 2026): alone, it
   sends the previous question; "Ask Claude <question>" sends that one. Everything else is Go Coach's own coach.
+- **Buttons you tap show in the chat** (Boon, 25 Dec 2026: "it shows the dialogue between the user and the Coach"): Hint, Analyse,
+  Shapes, the mode button and the other game buttons appear above the coach's answer, like typed words (`taps.js`); a tap the coach
+  does not answer in the chat (Territory, Save) is not shown. **Waiting** (on the artifact).
 - **The review counts points, and "should I resign?"** (Boon, 24 Dec 2026): with KataGo loaded, each move in a review is graded by the
   points it lost against KataGo's best move (`reviewgrade.js`; under 2 good, 2-3 slight, 4-7 mistake, 8 or more blunder), because in a
   nearly decided game grading by the chance of winning called every move good. Without KataGo it grades by chance, as before.
@@ -202,6 +205,8 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   (welcomeui.js sizeLine, welcome.md expand / shrink; Boon, 24 Dec 2026; **Waiting**, on the artifact). Lessons and famous games
   have their own rows, headed by the lesson's title. `chatmoves.js` (chatlog.js tags each message with its board and moves),
   `panels.css`, words in moves.md. **Live** (17 Dec 2026, PR #108).
+  The open row shows each question you typed, in a soft box on the right, above its answer, as in any chat (Boon, 24 Dec 2026).
+  The Black | White header waits for the first move. **Waiting** (PR #124).
 - **The panel and requests**: `chat.js` (sending, what each request does in a game, a lesson or the teacher; full screen and
   swipe up). **Live.**
 - **The welcome**: `welcome.js`, `welcomeui.js`, words in welcome.md. Short and to the point (Boon, 24 Dec 2026): how to read it

@@ -105,7 +105,7 @@ module.exports = async function (t) {
     assert.strictEqual(W.match('what is ko?'), null);
     assert.strictEqual(W.match('D4'), null);
     /* chatlog.js freshen() knows an older saved welcome by these opening words. */
-    assert.strictEqual(C.INTRO, [C.INTRO_BETA, C.INTRO_TOP, C.INTRO_END, C.INTRO_MEMBERSHIP].join('\n\n'));
+    assert.strictEqual(C.INTRO, [C.INTRO_BETA, C.INTRO_TOP, C.INTRO_END, C.INTRO_MEMBERSHIP, C.INTRO_START].join('\n\n'));
     assert(/(^|\n)Hello, I am your Go coach\. I am not an AI model[.:] /.test(C.INTRO));
     assert(/^Hello, I am your Go coach\./.test(C.INTRO_TOP));
   });

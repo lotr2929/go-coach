@@ -69,13 +69,25 @@ function check(name, ok, detail) {
   const top = () => page.evaluate(() => { const r = document.querySelector('.mrow.open').getBoundingClientRect().top - document.querySelector('.chatLog').getBoundingClientRect().top; return document.body.classList.contains('chatBig') + ' ' + (r > -2 && (r < 60 || document.querySelector('.chatLog').scrollHeight - document.querySelector('.chatLog').scrollTop - document.querySelector('.chatLog').clientHeight < 2)); });
   await page.click('.mrow .sizeLine.expand'); await wait(400); check('the welcome opens full screen from its start', await top() === 'true true', await top());
   await page.click('.mrow .sizeLine.shrink'); await wait(400); check('and goes back to the board', await top() === 'false true', await top());
+  const heads = () => page.locator('.chatLog .now .mcols').count();
+  check('no Black and White heads before the first move', await heads() === 0);
   await tap(0.5, 0.5); await step('a move in Play mode', PLAY);
+  check('the heads show once a move is played', await heads() === 1);
   await page.click('#btnMode'); await wait(800); await step('Coach mode shows the coach\'s buttons', COACH);
   await tap(0.3, 0.3); await step('a move in Coach mode', COACH);
   await send('hint', 3000); await step('hint', COACH);
+  check('what you typed shows above the answer', await page.evaluate(() => { const v = [...document.querySelectorAll('.chatLog .now .msg')].filter(m => m.offsetParent !== null && !m.classList.contains('busy')); const q = v.map(m => m.classList.contains('user')).lastIndexOf(true); return q >= 0 && v[q].textContent === 'hint' && !!v[q + 1] && v[q + 1].classList.contains('coach'); }));
   await send('analyse', 3000); await step('analyse', COACH);
   await send('show me', 3000); await step('show me', COACH);
   await send('back to game'); await step('back from show me', COACH);
+  /* Buttons you tap show above their answers too, once each (taps.js); a typed request that presses a button shows only as typed. */
+  const shown = () => page.evaluate(() => [...document.querySelectorAll('.chatLog .now .msg')].filter(m => m.offsetParent !== null && !m.classList.contains('busy')).map(m => (m.classList.contains('user') ? m.textContent : '')));
+  const answered = (q, l) => l.filter(x => x === q).length === 1 && l[l.indexOf(q) + 1] === '';
+  { const l = await shown(); check('a typed request shows once', answered('analyse', l) && !l.includes('Analyse'), l.join('|')); }
+  for (const [id, q] of [['#btnAnalyse', 'Analyse'], ['#btnHint', 'Hint'], ['#btnShapes', 'Shapes']]) {
+    await page.click(id); await wait(3500); const l = await shown(); check('the ' + q + ' button shows above its answer', answered(q, l), l.join('|'));
+  }
+  await page.click('#btnShapes'); await wait(300); check('a tap the coach does not answer is not shown', (await shown()).filter(x => x === 'Shapes').length === 1);
 
   /* Modes that take over the board */
   await send('explore D4', 2000); await step('explore D4', Object.assign({ mode: 'exploring' }, TAKEN));

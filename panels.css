@@ -12,7 +12,6 @@
 .chatLog .mhead .mv.later { opacity: .5; }
 .chatLog .mhead .mv.now { font-weight: 600; color: var(--accent); }
 .chatLog .mrow:not(.open) > .mbody { display: none; }
-.chatLog .mrow > .mbody > .old { display: none; }
 .chatLog .mrow > .mbody .wh { display: none; } /* the row's own title already says "Welcome" (Boon, 23 Dec 2026) */
 /* the welcome's first line: what the full-screen arrows do (welcomeui.js; Boon, 24 Dec 2026). Only the line that fits shows */
 .chatLog .sizeLine { display: none; }
@@ -28,5 +27,8 @@ body.chatBig .chatLog .mrow .sizeLine.expand { display: none; }
 .chatLog .mrow .msg.clip::before { content: none; }
 .chatLog .mrow .msg.menu.clip > * { display: revert; }
 .chatLog .mrow .msg.coach { cursor: default; }
+/* what you typed, above the answer to it: a soft box on the right, as in any chat, in full (Boon, 24 Dec 2026) */
+.chatLog .mrow .msg.user.line { display: block; -webkit-line-clamp: unset; width: fit-content; max-width: 85%; margin: 10px 0 4px auto; padding: 6px 12px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+.chatLog .mrow .msg.user.line::before { content: none; }
 .chatLog .mrow .msg.clip.skip { display: block; }
 .chatLog .mrow .msg.clip .by { display: block; } /* who answered (chatlog.js), shown in an open row */

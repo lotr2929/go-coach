@@ -183,6 +183,7 @@
     const last = cur.log[cur.log.length - 1];
     if (who === 'coach' && last && last.who === 'coach' && last.text === text) return;
     if (who === 'coach' && isIntro(text) && G.chatOpenWelcome && G.chatOpenWelcome()) return; /* one Welcome, at the top (chatmoves.js) */
+    const tap = who === 'coach' && G.chatTap ? G.chatTap() : ''; if (tap) record('user', tap); /* the button this answers (taps.js) */
     collapse(); /* anything new in the chat folds the history away again */
     const by = who === 'coach' && !isIntro(text) ? (window.GoKata && window.GoKata.status() === 'ready' ? 'katago' : 'rules') : '';
     const at = G.chatPlace ? G.chatPlace() : null, m = { who, text };
