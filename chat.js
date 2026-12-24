@@ -63,6 +63,7 @@
     hint: () => { if (!myTurn()) return say(T('hints-on-turn')); G.giveHint(); },
     analyse: () => press('#btnAnalyse'),
     review: () => G.review(),
+    shouldresign: () => G.shouldResign(),
     why: () => {
       const x = (G.explained && G.explained.coach) || G.lastExplain;
       say(x ? deepDive(x) : T('nothing-to-explain'));
@@ -129,7 +130,7 @@
     set: arg => { Object.assign(settings, arg); saveSettings(); }
   };
 
-  const COACH_ASKS = new Set(['hint', 'review', 'why', 'summary', 'think', 'weak', 'point', 'explore', 'showme']);
+  const COACH_ASKS = new Set(['hint', 'review', 'shouldresign', 'why', 'summary', 'think', 'weak', 'point', 'explore', 'showme']);
   function ask(text) {
     const q = text.trim();
     if (!q) return;

@@ -54,7 +54,7 @@
     span.append(line.slice(0, at), a, line.slice(at + word.length));
     return span;
   }
-  /* Fills one chat message with the welcome: the full-screen line, the beta line, the text and the membership line.
+  /* Fills one chat message with the welcome: the full-screen line, the beta line, the text, the membership line and how to start.
      chatlog.js calls this whenever it shows the welcome, so they work wherever it is in the chat. */
   function fillWelcome(el, fill) {
     el.append(sizeLine('expand', '⤢', CHAT_ICONS.big), sizeLine('shrink', '⤡', CHAT_ICONS.small));
@@ -62,7 +62,8 @@
     fill(el, C.INTRO_TOP);
     el.append(document.createTextNode('\n\n'));
     fill(el, C.INTRO_END);
-    el.append(document.createTextNode('\n\n'), linked(C.INTRO_MEMBERSHIP, 'membership'));
+    el.append(document.createTextNode('\n\n'), linked(C.INTRO_MEMBERSHIP, 'membership'), document.createTextNode('\n\n'));
+    fill(el, C.INTRO_START);
   }
   const show = () => G.say(C.INTRO);
   /* A typed message: true when it was one of the welcome's requests. */

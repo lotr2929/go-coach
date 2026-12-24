@@ -19,6 +19,7 @@
     ['open-puzzles', ['how|where & puzzle|tsumego & open|start|get to|get into|go to|enter|play|find|turn|switch|change|use|leave|exit|stop|close|work']],
     ['open-coach', ['how|where & coach mode|coaching mode & open|start|get|go|enter|find|turn|switch|change|use|leave|exit|stop|close']],
     ['open-play', ['how|where & play mode & open|start|get|go|enter|find|turn|switch|change|use|leave|exit|stop|close']],
+    ['switch-sides', ['how|where|can i & switch|swap|change & side|sides|colour|color', 'how|where|can i & play|be|start & as white|as black|white$']],
     ['how-to-use', ['how & use|start using|get started & app|go coach|this app', 'how does & app|this app & work', 'what can i|what can you & ask|type|say', 'what can you do']],
     ['score-bar', ['score bar|bar at the top|bar above|the bar|win bar', 'score|lead|ahead|white|black & \\d \\d\\b', 'empty board|no stones|first stone & white|komi|score|ahead|\\d']],
     ['monte-carlo', ['monte carlo|montecarlo|mcts|tree search|playouts|play outs', 'random|quick & games|play outs',
@@ -42,7 +43,7 @@
     ['capture-own', ['capture|take & my own|own stones|own stone']],
     ['draw', ['draw|tie|tied|jigo|no result']],
     ['pass-when', ['when & pass', 'should i pass|why pass|why would i pass']],
-    ['resign-when', ['when & resign', 'should i resign|resign & rude|polite|manners']],
+    ['resign-when', ['when & resign', 'should i resign|should i give up', 'resign & rude|polite|manners']],
     ['run-out', ['run out & stones|stone', 'enough stones', 'how many & stones & set|bowl|box|come']],
     /* How to play well */
     ['beginner-mistakes', ['common|typical|beginner|usual & mistake|error|blunder', 'keep losing|always lose|why do i lose|why i lose|losing every|i lose every']],

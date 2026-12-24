@@ -22,8 +22,9 @@
   const INTRO_TOP = T('welcome.top');
   const INTRO_END = T('welcome.end');
   const INTRO_BETA = T('welcome.beta'); /* first, with the word welcome.beta-word as a link to the beta page (welcomeui.js) */
-  const INTRO_MEMBERSHIP = T('welcome.membership'); /* last, with the word welcome.membership-word as a link to that page */
-  const INTRO = [INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP].join('\n\n');
+  const INTRO_MEMBERSHIP = T('welcome.membership'); /* with the word welcome.membership-word as a link to that page */
+  const INTRO_START = T('welcome.start'); /* the last line: how to start playing */
+  const INTRO = [INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP, INTRO_START].join('\n\n');
   const HELP = INTRO;
   /* The coach's answers are in docs/text/en/coach.md, Go terms in terms.md, points in point.md, lesson help in lesson-help.md. */
   const FIRST_MOVE_SHORT = T('coach.first-move');
@@ -132,6 +133,10 @@
     /* "What does kifu mean?" or "what is joseki?": the meaning of a Go term, before any request the same word would start
        (so "what is kifu?" explains the word, while "kifu" alone still opens the famous games). Only clear questions about a
        word count: "what does X mean", "meaning of X", "define X", or "what is" followed by a single word. */
+    /* About the game on the board, before the general answers: "where did I go wrong?" is a review, and "should I resign?" is
+       answered from the position (Boon, 24 Dec 2026). Without a game, "should I resign?" gets the general answer (faq.js). */
+    if (has(/\b(where|what|when|how) (did|have|had|i|was|were)\b.*\b(wrong|my (biggest |worst |main )?(mistakes?|errors?))\b|\bwhy (did|have) i (lose|lost)\b|\bmy (biggest|worst|main) (mistakes?|errors?|moves?)\b/)) return out(T('coach.review'), { action: 'review' });
+    if (ctx.phase && !has(/\bwhen\b/) && has(/\b(should|shall|must|do) i (have to |need to |just |now )*(resign|give up)\b|\b(time|worth|better) (to |for me to )?(resign|resigning|give up|giving up)\b/)) return out('', { action: 'shouldresign' });
     /* A question the coach has an answer for (faq.js), before "tell me more", so "tell me more about X" gets X's longer answer,
        and before the Go terms, so "what does the score +4.8 mean?" is about the score bar, not the word "score". */
     { const f = faq().reply(t); if (f) return out(f.text, { topic: f.topic }); }
@@ -317,5 +322,5 @@
     return null;
   }
 
-  return { reply, lessonReply, describePoint, weakReport, parseCoord, INTRO, INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP, TERM_IDS: TERMS.map(x => x.id), LESSON_IDS, HELP, RULES };
+  return { reply, lessonReply, describePoint, weakReport, parseCoord, INTRO, INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP, INTRO_START, TERM_IDS: TERMS.map(x => x.id), LESSON_IDS, HELP, RULES };
 });

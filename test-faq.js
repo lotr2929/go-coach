@@ -22,6 +22,7 @@ module.exports = async function (t) {
       'open-puzzles': ['How do I open the Puzzles mode?', 'how do I open puzzles', 'How do I start a puzzle?', 'how do I leave puzzles', 'How do I open the Puzzles modes?'],
       'open-coach': ['How do I open the Coach mode?', 'how do I switch to coach mode', 'How can I turn off Coach mode?'],
       'open-play': ['How do I open Play mode?', 'how do I get back to play mode'],
+      'switch-sides': ['How do I switch sides?', 'how can I change my colour', 'How do I play as White?', 'can I play White?'],
       offline: ['Does it work offline?', 'how do I install the app'],
       'first-player': ['Who goes first?', 'Why does black play first?', 'which colour starts'],
       'game-end': ['How does the game end?', 'when is the game over'],

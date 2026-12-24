@@ -19,7 +19,8 @@ Type in the box at the bottom and press Send (or Enter). I understand short requ
 "play D4": play a move without tapping the board.
 "am I in danger?": groups that are short of liberties.
 "explain the position": who has which part of the board, and who is ahead.
-"review": how each side played, move by move.
+"review" or "where did I go wrong?": how each side played, move by move, and the moves that lost the most points.
+"should I resign?": how far behind you are, and whether the game can still turn.
 "undo", "pass", "resign", "new game".
 
 **Looking ahead**

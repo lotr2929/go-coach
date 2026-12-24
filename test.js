@@ -275,6 +275,7 @@ async function t(name, fn) {
   await require('./test-suggestwhy.js')(t); /* the line under each suggestion A to E */
   await require('./test-grade.js')(t); /* the Go Coach grade */
   await require('./test-endgame.js')(t); /* when the computer passes first or resigns */
+  await require('./test-reviewgrade.js')(t); /* the review's points and "should I resign?" */
   await require('./test-problems.js')(t); /* lessons from the lessons/ folder */
   await require('./test-faq.js')(t); /* the coach's questions and answers */
   await require('./test-library.js')(t); /* the library search */
