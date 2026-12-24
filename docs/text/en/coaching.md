@@ -148,6 +148,9 @@ Coach is analysing…
 ## swing
 Move {count}, {player} {point}: {kind}, about {pct}% win chance lost. {best} was better.
 
+## swing-points
+Move {count}, {player} {point}: {kind}, about {points} points lost. {best} was better.
+
 ## no-swings
 No big mistakes by either side.
 
@@ -155,7 +158,7 @@ No big mistakes by either side.
 {count} moves. The percentages are Black's chance of winning after each move; they come from quick random games, so small differences are noise.
 
 ## review-intro-katago
-{count} moves. The percentages are Black's chance of winning after each move, as KataGo judges it in a short look, so small differences are noise.
+{count} moves. Each move is graded by the points it lost against KataGo's best move. The percentages are Black's chance of winning after the move. KataGo takes only a short look, so small differences are noise.
 
 ## final
 {side} ahead by about {points} points (komi included).
@@ -165,6 +168,33 @@ No big mistakes by either side.
 
 ## row
 {count}. {stone} {point}: {kind} (Black {pct}%)
+
+## row-points
+{count}. {stone} {point}: {kind}, {points} points lost (Black {pct}%)
+
+## h.resign
+Resigning
+
+## resign-early
+It is too early to tell. Play on: most of the board is still open.
+
+## resign-ahead
+No. You are the favourite, with about a {pct}% chance of winning.
+
+## resign-close
+No, play on. You have about a {pct}% chance of winning, so the game is still open.
+
+## resign-behind
+Not yet. You are behind by about {points} points, but the gap is small enough for one big mistake to change it. Look for a weak group to attack, or play to the end and count.
+
+## resign-resign
+Yes, resigning is reasonable. You are behind by about {points} points (komi included), with almost no chance of winning, and resigning a lost position is good manners. You can also play on for practice. Type "review" to see where the game turned.
+
+## resign-over
+This game is already over. Type "review" to see where it turned.
+
+## ask-after-move
+The computer is choosing its move. Ask me again once it has played.
 
 ## nothing-to-review
 There are no moves to review yet.

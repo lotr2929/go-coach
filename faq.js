@@ -42,7 +42,7 @@
     ['capture-own', ['capture|take & my own|own stones|own stone']],
     ['draw', ['draw|tie|tied|jigo|no result']],
     ['pass-when', ['when & pass', 'should i pass|why pass|why would i pass']],
-    ['resign-when', ['when & resign', 'should i resign|resign & rude|polite|manners']],
+    ['resign-when', ['when & resign', 'should i resign|should i give up', 'resign & rude|polite|manners']],
     ['run-out', ['run out & stones|stone', 'enough stones', 'how many & stones & set|bowl|box|come']],
     /* How to play well */
     ['beginner-mistakes', ['common|typical|beginner|usual & mistake|error|blunder', 'keep losing|always lose|why do i lose|why i lose|losing every|i lose every']],

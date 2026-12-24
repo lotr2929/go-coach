@@ -140,6 +140,12 @@ them. `sw.js` is the offline cache; its version number (`node bump-version.js`) 
   yes sends it as an envelope message with the position and chat (`messages.js` G.sendToDeveloper). **Live** (14 Dec 2026).
 - **On the artifact**, only a message starting "Ask Claude" goes to Claude (tools/lgb/lgb.js, Boon, 14 Dec 2026): alone, it
   sends the previous question; "Ask Claude <question>" sends that one. Everything else is Go Coach's own coach.
+- **The review counts points, and "should I resign?"** (Boon, 24 Dec 2026): with KataGo loaded, each move in a review is graded by the
+  points it lost against KataGo's best move (`reviewgrade.js`; under 2 good, 2-3 slight, 4-7 mistake, 8 or more blunder), because in a
+  nearly decided game grading by the chance of winning called every move good. Without KataGo it grades by chance, as before.
+  "Where did I go wrong?" and similar run the review; "should I resign?" is answered from the points gap and the chance of winning
+  (coaching.js `shouldResign`; test-reviewgrade.js). **Waiting** (on the artifact). Next, suggested and not built: "why am I
+  behind?" (territory and dead groups) and "can I play D1 then C1?" (KataGo plays the line out).
 - **Analysis, review and move feedback**: `coaching.js` (analysis on every core, `parallel.js`; the letters A to E; game
   review; the verdict on your move; the score bar showing the points lead, e.g. "● +8.5"). The coach always thinks at the
   strongest level. **Live.** A short reaction to every move in Coach mode, even when you move quickly, and the A to E

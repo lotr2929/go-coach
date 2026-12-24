@@ -9,7 +9,7 @@
   const CM = window.GoCommentary;
   /* The wording is in docs/text/en/coaching.md. head(k): the heading a commentary.md line starts with, before its colon. */
   const T = (k, v) => window.GoText.T('coaching.' + k, v), head = k => window.GoText.T('commentary.' + k).split(':')[0];
-  const LETS = 'ABCDE';
+  const RG = window.GoReviewGrade, LETS = 'ABCDE';
   const pct = x => Math.round(x * 100);
   const say = text => { if (G.say && text) G.say(text); };
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -238,6 +238,7 @@
   }
 
   /* ---------- game review ---------- */
+  /* With KataGo each move is graded by the points it lost (res.lost, reviewgrade.js); without, by the chance of winning. */
   function reviewText(full, results, fin) {
     const n = full.n, rows = [];
     let carry = 50;
@@ -246,8 +247,9 @@
       const pl = m.i >= 0 ? res.moves.find(x => x.move === m.i) : null;
       let kind = m.i < 0 ? 'pass' : 'unrated', loss = 0;
       if (best && pl) { loss = Math.max(0, best.wr - pl.wr); kind = m.i === best.move ? 'good' : kindOf(loss); }
+      if (res.lost) { loss = Math.round(res.lost.points); kind = RG.kindOfPoints(loss); }
       if (pl) carry = pct(m.c === 1 ? pl.wr : 1 - pl.wr);
-      rows.push({ k, m, best, loss, kind, black: carry });
+      rows.push({ k, m, best: res.lost ? { move: res.lost.best } : best, loss, kind, black: carry, points: !!res.lost });
     });
     const who = c => (c === Play.human ? T('you', { player: colourName(c) }) : colourName(c));
     const tally = [];
@@ -255,22 +257,28 @@
       const mine = rows.filter(r => r.m.c === c && r.m.i >= 0), t = k => mine.filter(r => r.kind === k).length;
       if (mine.length) tally.push(T('tally', { who: who(c), good: t('good'), slight: t('slight'), mistake: t('mistake'), blunder: t('blunder') }));
     }
-    const worst = rows.filter(r => r.loss >= .06 && r.best).sort((a, b) => b.loss - a.loss).slice(0, 3);
+    const worst = rows.filter(r => (r.kind === 'mistake' || r.kind === 'blunder') && r.best).sort((a, b) => b.loss - a.loss).slice(0, 3);
     const swings = worst.length
-      ? worst.map(r => T('swing', { count: r.k + 1, player: colourName(r.m.c), point: E.coord(n, r.m.i), kind: kindName(r.kind), pct: pct(r.loss), best: E.coord(n, r.best.move) })).join('\n')
+      ? worst.map(r => T(r.points ? 'swing-points' : 'swing', { count: r.k + 1, player: colourName(r.m.c), point: E.coord(n, r.m.i), kind: kindName(r.kind), pct: pct(r.loss), points: r.loss, best: E.coord(n, r.best.move) })).join('\n')
       : T('no-swings');
     return [
       section(T('h.review'), T(window.GoKata && window.GoKata.ready() ? 'review-intro-katago' : 'review-intro', { count: rows.length })),
       section(T('h.where-we-stand'), T(fin.blackPct != null ? 'final-chance' : 'final', { side: colourName(fin.diff > 0 ? 1 : 2), points: Math.abs(fin.diff).toFixed(1), pct: fin.blackPct })),
       section(T('h.how-played'), tally.join('\n')),
       section(T('h.swings'), swings),
-      section(T('h.move-by-move'), rows.map(r => T('row', { count: r.k + 1, stone: r.m.c === 1 ? '●' : '○', point: r.m.i >= 0 ? E.coord(n, r.m.i) : T('pass'), kind: kindName(r.kind), pct: r.black })).join('\n'))
+      section(T('h.move-by-move'), rows.map(r => T(r.points && r.kind !== 'good' ? 'row-points' : 'row', { count: r.k + 1, stone: r.m.c === 1 ? '●' : '○', point: r.m.i >= 0 ? E.coord(n, r.m.i) : T('pass'), kind: kindName(r.kind), pct: r.black, points: r.loss })).join('\n'))
     ].join('\n\n');
   }
 
+  /* The computer is choosing its move: the board is about to change, so say to ask again. (The coach's own quiet analysis does
+     not count: a review or "should I resign?" replaces it.) */
+  const computerMoving = () => { const b = Play.thinking && !Play.both && Play.s.turn !== Play.human; if (b) say(T('ask-after-move')); return b; };
+  /* Black's points ahead in a position, from one look by KataGo (reviewgrade.js). */
+  const kataLead = async t => { const o = await window.GoKata.ownership(t); return o && o.diff; };
+
   async function review() {
     const full = Play.s;
-    if (!full || Play.thinking || Play.phase === 'setup' || G.boardMode()) return;
+    if (!full || Play.phase === 'setup' || G.boardMode() || computerMoving()) return;
     const tot = full.moves.length, n = full.n;
     if (!tot) return say(T('nothing-to-review'));
     wakeCoach();
@@ -282,6 +290,8 @@
       const st = E.stateAt(full, k), mv = full.moves[k];
       const res = await E.analyse(st, st.turn, { include: mv.i >= 0 ? [mv.i] : [], ms, cancelled });
       if (!res || cancelled()) return;
+      if (res.kata && mv.i >= 0) res.lost = await RG.pointsLost(E, st, mv.i, res.moves, kataLead);
+      if (cancelled()) return;
       results.push(res);
     }
     Play.note = { tok, text: T('working-out') }; renderPlay();
@@ -300,6 +310,26 @@
     Play.thinking = false;
     say(reviewText(full, results, fin));
     renderPlay();
+  }
+
+  /* "Should I resign?" (Boon, 24 Dec 2026): answered from the position on the board: the points between the players and the
+     chance of winning, for the side you play (the side to move when you play both). */
+  async function shouldResign() {
+    const s0 = Play.s;
+    if (!s0 || G.boardMode()) return;
+    if (Play.over || Play.phase !== 'play') return say(T('resign-over'));
+    if (computerMoving()) return;
+    wakeCoach();
+    const s = E.clone(s0), tok = ++Play.token, cancelled = () => tok !== Play.token, me = Play.both ? s.turn : Play.human;
+    Play.helped = true; /* the coach's judgement: the game no longer counts towards the grade, as with Analyse */
+    Play.thinking = true; Play.note = { tok, text: T('analysing') }; renderPlay();
+    const res = await strongAnalysis(s, E.analysisMs(coachLevel(), s.n), cancelled);
+    if (cancelled()) return;
+    Play.thinking = false; renderPlay();
+    if (!res || !res.moves.length) return say(T('could-not'));
+    const wr = res.moves[0].wr, chance = me === s.turn ? wr : 1 - wr, lead = me === 1 ? res.diff : -res.diff;
+    say(section(T('h.resign'), T('resign-' + RG.resignAdvice(s.n, s.moves.length, lead, chance), { points: Math.round(Math.abs(lead)), pct: pct(chance) })));
+    coachAuto();
   }
 
   /* ---------- questions about the lettered suggestions ---------- */
@@ -446,5 +476,5 @@
   $('#btnAnalyse').onclick = () => { toCoach(); analyse(false); };
   $('#btnMode').onclick = () => setMode(settings.mode === 'coach' ? 'play' : 'coach');
 
-  Object.assign(G, { analyse, review, coachLevel, askCoach: ask, anaMarks: marks, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, toCoach, wakeCoach, setCoachMode: setMode, hintBusy: () => hinting });
+  Object.assign(G, { analyse, review, shouldResign, coachLevel, askCoach: ask, anaMarks: marks, paintPos, refreshEstimate, coachVerdict: verdictFor, coachPrev: current, coachAuto, toCoach, wakeCoach, setCoachMode: setMode, hintBusy: () => hinting });
 })();
