@@ -20,11 +20,11 @@ beta
 ## top
 Hello, I am your Go coach. I am not an AI model: I answer from the rules of Go and with KataGo, a strong Go program that runs on your device. Go Coach runs in 3 modes:
 
-1. **Play**
-2. **Coach**
-3. **Puzzles**
+1. **Play**: the default mode. Tap "Coach mode" to switch to Play mode.
+2. **Coach**: tap "Play mode" to switch to Coach mode, and again to switch back to Play mode.
+3. **Puzzles**: tap the title, Go Coach, to switch to Puzzles, and again to switch back.
 
-Tap the buttons to enter the modes. If you are not sure how, ask me, for example "How do I open the Puzzles mode?"
+If you are not sure, ask me, for example "How do I open the Puzzles mode?"
 
 ## end
 **Your ranking**
@@ -34,6 +34,12 @@ Go Coach ranks you against KataGo. While this is an objective ranking, it cannot
 You can type your commands into the "Ask your coach" box below and I will respond as best I can. Not being AI, I am not as "intelligent" as a typical AI chat.
 
 Type "Tour" for a tour of this app and how to use it. Type "Commands" for a list of commands that help you use the app fully. "Welcome" opens this message.
+
+## membership
+Membership: Free, or Annual at $12 a year. Tap to see what each one includes.
+
+## membership-word
+Membership
 
 ## coach-busy
 Coach mode is for your own game. Say "back to game" first, then "coach me".

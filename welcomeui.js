@@ -15,6 +15,7 @@
   const ACTIONS = {
     whatisgo: () => G.openDoc('whatisgo'),
     history: () => G.openHistory(),
+    membership: () => G.openDoc('membership'),
     teach: () => G.showMenu(), /* "Teach me" goes straight to the lessons (Boon, 25 Nov 2026) */
     coach: () => {
       if (busy()) return G.say(T('welcome.coach-busy'));
@@ -30,7 +31,7 @@
   };
 
   function choose(key, q) {
-    if (key !== 'whatisgo' && key !== 'history' && key !== 'tour' && G.pageOpen()) G.closePage();
+    if (key !== 'whatisgo' && key !== 'history' && key !== 'membership' && key !== 'tour' && G.pageOpen()) G.closePage();
     ACTIONS[key](q);
   }
   /* The welcome's first line says what the arrows at the top right do: open the chat on the full screen, and once it is, go back
@@ -44,22 +45,24 @@
     b.addEventListener('click', () => $('#btnChatSize').click());
     return b;
   }
-  /* Fills one chat message with the welcome: the full-screen line, the beta line with its link, then the rest.
+  /* A line of the welcome with one word in it (welcome.md, page + '-word') as a link that opens that page. */
+  function linked(line, page) {
+    const span = document.createElement('span'), word = T('welcome.' + page + '-word'), at = line.indexOf(word);
+    if (at < 0) { span.textContent = line; return span; }
+    const a = Object.assign(document.createElement('button'), { type: 'button', className: 'inlineLink link', textContent: word });
+    a.addEventListener('click', () => { G.chatRecord('user', word); G.openDoc(page); });
+    span.append(line.slice(0, at), a, line.slice(at + word.length));
+    return span;
+  }
+  /* Fills one chat message with the welcome: the full-screen line, the beta line, the text and the membership line.
      chatlog.js calls this whenever it shows the welcome, so they work wherever it is in the chat. */
   function fillWelcome(el, fill) {
     el.append(sizeLine('expand', '⤢', CHAT_ICONS.big), sizeLine('shrink', '⤡', CHAT_ICONS.small));
-    const beta = document.createElement('span');
-    const word = T('welcome.beta-word'), at = C.INTRO_BETA.indexOf(word);
-    if (at < 0) beta.textContent = C.INTRO_BETA;
-    else {
-      const a = Object.assign(document.createElement('button'), { type: 'button', className: 'inlineLink link', textContent: word });
-      a.addEventListener('click', () => { G.chatRecord('user', word); G.openDoc('beta'); });
-      beta.append(C.INTRO_BETA.slice(0, at), a, C.INTRO_BETA.slice(at + word.length));
-    }
-    el.append(beta, document.createTextNode('\n\n'));
+    el.append(linked(C.INTRO_BETA, 'beta'), document.createTextNode('\n\n'));
     fill(el, C.INTRO_TOP);
     el.append(document.createTextNode('\n\n'));
     fill(el, C.INTRO_END);
+    el.append(document.createTextNode('\n\n'), linked(C.INTRO_MEMBERSHIP, 'membership'));
   }
   const show = () => G.say(C.INTRO);
   /* A typed message: true when it was one of the welcome's requests. */

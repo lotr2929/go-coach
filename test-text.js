@@ -57,7 +57,7 @@ module.exports = async function (t) {
       if (!TX.has(`curriculum.${st.id}.title`)) missing.push(`curriculum.${st.id}.title`);
       st.scenes.forEach((sc, k) => { for (const part of ['text', 'more']) if (!TX.has(`curriculum.${st.id}.${k + 1}.${part}`)) missing.push(`curriculum.${st.id}.${k + 1}.${part}`); });
     }
-    for (const p of ['whatisgo', 'history']) for (const part of ['title', 'opened']) if (!TX.has(`pages.${p}-${part}`)) missing.push(`pages.${p}-${part}`);
+    for (const p of ['whatisgo', 'history', 'beta', 'membership']) for (const part of ['title', 'opened']) if (!TX.has(`pages.${p}-${part}`)) missing.push(`pages.${p}-${part}`);
     assert.deepStrictEqual(missing, []);
   });
   await t('the page (index.html) takes its words from screen.md, and each data-t element holds text only', () => {
@@ -91,10 +91,12 @@ module.exports = async function (t) {
     const W = require('./welcome.js');
     /* The modes are numbered in the welcome in the order of W.MODES; typing the number says how to open one. */
     assert.deepStrictEqual(['1', '2', '3', '4'].map(W.match), ['open-play', 'open-coach', 'open-puzzles', null]);
-    assert(/1\. \*\*Play\*\*\n2\. \*\*Coach\*\*\n3\. \*\*Puzzles\*\*/.test(C.INTRO_TOP));
+    assert(/1\. \*\*Play\*\*.*\n2\. \*\*Coach\*\*.*\n3\. \*\*Puzzles\*\*/.test(C.INTRO_TOP));
     for (const id of W.MODES) assert(TX.has('faq.' + id), id);
     assert.strictEqual(W.match('Teach me'), 'teach');
     assert.strictEqual(W.match('Welcome'), 'help');
+    for (const q of ['Membership', 'How much is membership?', 'how much does it cost?', 'annual membership']) assert.strictEqual(W.match(q), 'membership', q);
+    for (const k of ['beta', 'membership']) assert(TX.T('welcome.' + k).includes(TX.T('welcome.' + k + '-word')), 'the link word is missing from welcome.' + k);
     assert.strictEqual(W.match('What is Go?'), 'whatisgo');
     assert.strictEqual(W.match('Why play Go?'), 'whatisgo');
     assert.strictEqual(W.match('How do I use the app?'), 'tour');
@@ -103,7 +105,7 @@ module.exports = async function (t) {
     assert.strictEqual(W.match('what is ko?'), null);
     assert.strictEqual(W.match('D4'), null);
     /* chatlog.js freshen() knows an older saved welcome by these opening words. */
-    assert.strictEqual(C.INTRO, [C.INTRO_BETA, C.INTRO_TOP, C.INTRO_END].join('\n\n'));
+    assert.strictEqual(C.INTRO, [C.INTRO_BETA, C.INTRO_TOP, C.INTRO_END, C.INTRO_MEMBERSHIP].join('\n\n'));
     assert(/(^|\n)Hello, I am your Go coach\. I am not an AI model[.:] /.test(C.INTRO));
     assert(/^Hello, I am your Go coach\./.test(C.INTRO_TOP));
   });

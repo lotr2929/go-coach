@@ -149,6 +149,12 @@ function check(name, ok, detail) {
   });
   check('KataGo loads and chooses a move', !kata, kata);
 
+  /* The Membership page, from the link at the end of the Welcome while the chat is full screen */
+  await send('welcome', 700);
+  await page.evaluate(() => { document.getElementById('btnChatSize').click(); [...document.querySelectorAll('.inlineLink')].filter(b => b.textContent === 'Membership').pop().click(); }); await wait(900);
+  check('the Membership link opens its page in view', await page.evaluate(() => { const v = document.querySelector('.pageView'); return window.GC.pageOpen() && v.offsetParent !== null && /Annual/.test(v.textContent) && !document.body.classList.contains('chatBig'); }));
+  await page.evaluate(() => window.GC.closePage());
+
   /* The New game box */
   await send('new game', 1500);
   check('"new game" opens the New game box', await page.evaluate(() => document.getElementById('newDlg').open));

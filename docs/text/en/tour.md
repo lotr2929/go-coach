@@ -214,7 +214,7 @@ Choose the board size (9 × 9 is quick, 13 × 13 is medium, 19 × 19 is the full
 The chat
 
 ## chat.text
-The coach’s messages appear here. Bold headings mark analyses, reviews and explanations.
+The coach’s messages appear here, in the list of moves: Black and White on one row. Tap a row with ▸ to read what the coach said there. Tap a move to go back to it. If you then play a different move, the row gets a +: tap it to choose between the lines you tried.
 
 ## chatsize.title
 Enlarge the chat

@@ -12,6 +12,7 @@
     { key: 'history', words: /^(a )?(short )?history( of go)?$/ },
     { key: 'teach', words: /^teach me$/ },
     { key: 'coach', words: /^(coach me|coach mode)$/ },
+    { key: 'membership', words: /^((what is |tell me about |show me |about |how much is )?(the )?((free|annual|paid) )?memberships?|how much (does (it|this|go coach) cost|is (it|go coach))|subscribe|subscriptions?)$/ },
     { key: 'tour', words: /^(how (do i|to|can i) use (the |this )?app|((app|overview|puzzles?|play|coach|whole|full) )?tour|show me (around|the app)|how does (the |this )?app work)\b/ }
   ];
   /* The numbers of the modes in the welcome: typing one says how to open that mode (answers in faq.md). */

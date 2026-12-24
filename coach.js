@@ -22,7 +22,8 @@
   const INTRO_TOP = T('welcome.top');
   const INTRO_END = T('welcome.end');
   const INTRO_BETA = T('welcome.beta'); /* first, with the word welcome.beta-word as a link to the beta page (welcomeui.js) */
-  const INTRO = [INTRO_BETA, INTRO_TOP, INTRO_END].join('\n\n');
+  const INTRO_MEMBERSHIP = T('welcome.membership'); /* last, with the word welcome.membership-word as a link to that page */
+  const INTRO = [INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP].join('\n\n');
   const HELP = INTRO;
   /* The coach's answers are in docs/text/en/coach.md, Go terms in terms.md, points in point.md, lesson help in lesson-help.md. */
   const FIRST_MOVE_SHORT = T('coach.first-move');
@@ -316,5 +317,5 @@
     return null;
   }
 
-  return { reply, lessonReply, describePoint, weakReport, parseCoord, INTRO, INTRO_BETA, INTRO_TOP, INTRO_END, TERM_IDS: TERMS.map(x => x.id), LESSON_IDS, HELP, RULES };
+  return { reply, lessonReply, describePoint, weakReport, parseCoord, INTRO, INTRO_BETA, INTRO_TOP, INTRO_END, INTRO_MEMBERSHIP, TERM_IDS: TERMS.map(x => x.id), LESSON_IDS, HELP, RULES };
 });
