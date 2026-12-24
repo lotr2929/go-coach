@@ -69,7 +69,10 @@ function check(name, ok, detail) {
   const top = () => page.evaluate(() => { const r = document.querySelector('.mrow.open').getBoundingClientRect().top - document.querySelector('.chatLog').getBoundingClientRect().top; return document.body.classList.contains('chatBig') + ' ' + (r > -2 && (r < 60 || document.querySelector('.chatLog').scrollHeight - document.querySelector('.chatLog').scrollTop - document.querySelector('.chatLog').clientHeight < 2)); });
   await page.click('.mrow .sizeLine.expand'); await wait(400); check('the welcome opens full screen from its start', await top() === 'true true', await top());
   await page.click('.mrow .sizeLine.shrink'); await wait(400); check('and goes back to the board', await top() === 'false true', await top());
+  const heads = () => page.locator('.chatLog .now .mcols').count();
+  check('no Black and White heads before the first move', await heads() === 0);
   await tap(0.5, 0.5); await step('a move in Play mode', PLAY);
+  check('the heads show once a move is played', await heads() === 1);
   await page.click('#btnMode'); await wait(800); await step('Coach mode shows the coach\'s buttons', COACH);
   await tap(0.3, 0.3); await step('a move in Coach mode', COACH);
   await send('hint', 3000); await step('hint', COACH);

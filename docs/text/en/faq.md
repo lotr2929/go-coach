@@ -133,6 +133,9 @@ Go Coach opens in Play mode: tap the board to play. In Coach mode, tap "Coach mo
 
 A game in which you used Coach mode does not count towards your ranking, so tap "New" to start one that does.
 
+## switch-sides
+Tap "New" and choose your colour: Black, White, Random, or both sides. Then tap "Start". This begins a new game, so finish or save the one you are playing first.
+
 ## how-to-use
 Tap a point on the board to play; the computer replies. Type in the chat box below to talk to me: "hint", "what is ko?", or a question about any button or part of the screen.
 

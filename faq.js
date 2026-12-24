@@ -19,6 +19,7 @@
     ['open-puzzles', ['how|where & puzzle|tsumego & open|start|get to|get into|go to|enter|play|find|turn|switch|change|use|leave|exit|stop|close|work']],
     ['open-coach', ['how|where & coach mode|coaching mode & open|start|get|go|enter|find|turn|switch|change|use|leave|exit|stop|close']],
     ['open-play', ['how|where & play mode & open|start|get|go|enter|find|turn|switch|change|use|leave|exit|stop|close']],
+    ['switch-sides', ['how|where|can i & switch|swap|change & side|sides|colour|color', 'how|where|can i & play|be|start & as white|as black|white$']],
     ['how-to-use', ['how & use|start using|get started & app|go coach|this app', 'how does & app|this app & work', 'what can i|what can you & ask|type|say', 'what can you do']],
     ['score-bar', ['score bar|bar at the top|bar above|the bar|win bar', 'score|lead|ahead|white|black & \\d \\d\\b', 'empty board|no stones|first stone & white|komi|score|ahead|\\d']],
     ['monte-carlo', ['monte carlo|montecarlo|mcts|tree search|playouts|play outs', 'random|quick & games|play outs',
